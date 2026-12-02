@@ -1,0 +1,927 @@
+%#% extstart include preface.tex
+%\chapter{Foreword}
+
+
+\chapter{Preface}
+
+    From personal experience and also from lurking on the \url{comp.text.tex}
+newsgroup the major problems with using \ltx\ are related to document
+design. Some years ago most questions on \ctt\ were answered by
+someone providing a piece of code that solved a particular problem, and
+again and again. More recently these questions are answered along the
+lines of `Use the ---------{} package', and again and again.
+
+    I have used many of the more common of these packages but my filing system
+is not always well ordered and I tend to mislay the various user manuals,
+even for the packages I have written. The \Pclass{memoir} class is an attempt
+to integrate some of the more design-related packages with the LaTeX
+\Pclass{book} class. I chose the \Pclass{book} class as the \Pclass{report} class
+is virtually identical to \Pclass{book}, except that \Pclass{book} does
+not have an \Ie{abstract} environment while \Pclass{report} does; however it is 
+easy to fake an \Ie{abstract} if it is needed. With a little bit of tweaking,
+\Pclass{book} class documents can be made to look just like \Pclass{article}
+class documents, and the \Pclass{memoir} class is designed with tweaking very
+much in mind.
+
+    The \Pclass{memoir} class effectively incorporates the facilties that
+are usually accessed by using external packages. In most cases the class
+code is new code reimplementing package functionalities. The exceptions
+tend to be where I have cut and pasted code from some of my packages.
+I could not have written the \Pclass{memoir} class without the excellent 
+work presented by the implementors of \ltx\ and its many packages.
+
+    Apart from packages that I happen to have written I have gained many
+ideas from the other packages listed in the \bibname. One way or another
+their authors have all contributed, albeit unknowingly. 
+The participants in the
+\url{comp.text.tex} newsgroup have also provided valuable input, partly
+by questioning how to do something in \ltx, and partly by providing
+answers. It is a friendly and educational forum.
+
+{\raggedleft{\scshape Peter Wilson} \\ Seattle, WA \\ June 2001\par}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{comment}
+% \chapter{Introduction to the first edition}
+
+%     This is not a guide to the general use of LaTeX but rather concentrates
+% on where the \index{class}\Lclass{memoir} class differs from the standard LaTeX
+% \Lclass{book} and \Lclass{report} classes. There are other sources that deal with LaTeX in 
+% general, some of which are listed in the \bibname. Lamport~\cite{LAMPORT94}
+% is of course the original user manual for LaTeX, while the Companion
+% series, for example~\cite{COMPANION}, go into further details and auxiliary
+% programs. The Comprehensive TeX Archive Network (CTAN) is a valuable source
+% of free information and the LaTeX system itself. For general questions see
+% the FAQ~\cite{FAQ} which also has pointers to information sources. Among
+% these are \btitle{The Not So Short Introduction to LaTeX2e}~\cite{LSHORT},
+% Keith Reckdahl's \btitle{Using imported graphics in LaTeX2e}~\cite{EPSLATEX}
+% and Piet van Oostrum's \btitle{Page layout in LaTeX}~\cite{FANCYHDR}.
+% The question of how to use different fonts with LaTeX is left strictly alone;
+% Alan Hoenig's book~\cite{HOENIG98} is the best guide to this that I know of
+% although Philipp Lehman's \btitle{The Font Installation Guide}~\cite{FONTINST} 
+% has much information.
+
+
+%     The first part of the manual discusses briefly some aspects of book
+% design and typography, independently of the means of typesetting. Among
+% the several books on the subject listed in the \bibname{} I prefer
+% Bringhurst's \btitle{The Elements of Typographic Style}~\cite{BRINGHURST99}.
+% I have used the LaTeX \Lclass{book} design, which is the default
+% \Lclass{memoir} class style, in typesetting Part~\ref{part:art}.
+
+%     The second part then goes into some detail on how the \Lclass{memoir}
+% class can be used to implement a particular design.
+
+%     With two exceptions, the \Lclass{memoir} class has all the capabilities
+% of the standard LaTeX \Lclass{book} class. These exceptions are:
+% \begin{itemize}
+% \item The old LaTeX v2.09 font commands --- 
+%       \cmd{\rm} (roman), 
+%       \cmd{\tt} (\texttt{typewriter}), 
+%       \cmd{\sf} (\textsf{sans}),
+%       \cmd{\bf} (\textbf{bold}), 
+%       \cmd{\sl} (\textsl{slanted}), 
+%       \cmd{\it} (\textit{italic}),
+%       and \cmd{\sc} (\textsc{small caps}) ---
+%       are not supported and will give error messages if used.
+ 
+%       The \cmd{\em} (\emph{emphasis}) command is supported but gives 
+% a warning message if used.
+
+% \item There are no commands for making titles. This is because title pages are
+%       usually designed individually for each book. The 
+%      \index{package}\Lpack{titling}
+%       package~\cite{TITLING} can be used if you want the titling commands.
+%       The package
+%       provides extended titling facilities when compared to those in the
+%       standard LaTeX classes.
+
+% \end{itemize}
+% I hope that, apart from these, the class supports everything that the 
+% \Lclass{book} class provides.
+
+%     The major extra functions provided by the class include:
+% \begin{itemize}
+% \item Font sizes for the main text of 9, 10, 11, 12 and 14pt.
+% \item A reasonably intuitive means of setting the page, text and margin sizes.
+% \item Page trimming marks.
+% \item If really required, typesetting as though in the olden typewriter days
+%       (double spaced, raggedright, no hyphenation, typewriter font).
+% \item Configurable sectional headings, with several predefined styles for
+%       chapter headings and simple methods for defining new ones.
+% \item `Anonymous' section breaks (e.g., a blank or decorated line or two).
+% \item Configurable page headers and footers, with several predefined styles
+%       and simple methods for defining new ones.
+% \item Configurable captions, with several predefined captioning styles and
+%       methods for defining new ones.
+% \item Ability to define new `\listofx' and new floats with their accompanying
+%       captions and `\listofx'.
+% \item Control over whether the `\listofx', bibliography, index, etc., appear
+%       in the Table of Contents.
+% \item Support for epigraphs.
+% \end{itemize}
+% Also, along the way you will find other more minor but still useful things.
+
+%     As Part~\ref{part:practice} progresses I demonstrate some of the changes
+% that the \Lclass{memoir} class lets you easily make to the normal LaTeX
+% page and titling style.
+
+% \section{Type conventions}
+
+%     The following conventions are used in the manual:
+% \begin{itemize}
+% \item \Pclass{The names of LaTeX classes\index{class} and 
+%               packages\index{package} are typeset in this font,
+%              as are class and package options\index{option}.}
+% \item \Ppstyle{The names of chapterstyles\index{chapterstyle} and 
+%                pagestyles\index{pagestyle} are typeset in this font.}
+% \item \texttt{LaTeX code is typeset in this font.}
+% \end{itemize}
+
+% \section{Caveats}
+
+%     At the moment both this manual and the class code are in a beta state.
+% That is, they hopefully serve the purposes they are intended for, but 
+% it is probable that there are errors, poor explanations and missing
+% elements. So, be warned that I'm sure that there will be further releases
+% and these may not be entirely compatible with the current release.
+
+%     That said, I will be grateful for any constructive comments that 
+% anyone\footnote{I have received valuable comments from
+% Javier Bezos, 
+% Sven Bovin,
+% Scott Pakin,
+% and
+% Paul Stanley.}
+% may have, especially regarding errors, mispeaking, and desireable 
+% enhancements. I can be reached by posting to \url{comp.text.tex}.
+
+%     TeX was designed principally for typesetting documents containing a 
+% lot of mathematics. In such works the mathematics breaks up the flow
+% of the text on the page, and the vertical space required for displayed
+% mathematics is arbitrary. Most non-technical books are typeset on a fixed
+% grid as they do not have arbitrary insertions into the text.
+
+%     TeX is designed to handle arbitrary sized inserts in an elegant manner,
+% and does this by allowing vertical spaces to stretch and shrink a little
+% so that the actual height of the typeblock is constant. Therefore LaTeX, being
+% built on top of TeX, does not typeset on a fixed grid, and it would be a 
+% very major task to try and make it do so; this has been tried but as far as 
+% I know nobody has been successful. Experimental work, though, is still ongoing.
+
+%     The manual includes many unbreakable names of LaTeX commands,
+% some of which stick out into the margin. The way of getting rid of these
+% is to rewrite the text so that they don't come at the end of a typeset
+% line. This is tedious and I haven't done it because I expect the manual
+% to be revised and that would throw off any hand tweaking done now.
+
+
+% \chapter{Introduction to the second edition}
+
+%     Since the first edition of the manual was published the \Lclass{memoir}
+% class has undergone some changes and extensions. The changes, to remove
+% some unfortunate errors, are upwards compatible. The extensions, by 
+% their nature, are not upward compatible.
+
+%     The main extensions and changes include:
+% \begin{itemize}
+% \item A \index{option}\Lopt{subfigure} option to counteract an unfortunate 
+%       interplay\footnote{Discovered by Ignasi Furi\'{o} Caldentey.}
+%       if the \Lpack{subfigure} package is used with the class.
+
+% \item An \Lopt{article} option so that \Lclass{article} class typesetting
+%       may be \emph{simulated}.
+
+% \item Incorporation of the essential code from the \Lpack{titling}
+%       package~\cite{TITLING} (to support the \Lopt{article} option).
+
+% \item Incorporation of the essential code from the \Lpack{abstract}
+%       package~\cite{ABSTRACT} (to support the \Lopt{article} option).
+
+% \end{itemize}
+
+%     The description of how to modify the \prtoc, \prlof{} and \prlot{} headings
+% in the first edition was completely wrong, as was the corresponding
+% description of the \cmd{\newlistof} macro. No noticeable
+% changes have been made to the class code but the descriptions now
+% reflect reality. I must have been a few bricks short of a full load when
+% I wrote the original.
+
+%     There are other more minor changes and extensions\footnote{With thanks
+% to, among others, Kevin Lin and
+% Adriano Pascoletti.} 
+% which you may find if you recall the first edition.
+
+%     There was no mention of typesetting verse in the first edition,
+% although the class does provide the normal LaTeX \Ie{verse}
+% environment. A poem
+% is usually individually typeset as the appearance often has an
+% effect on the emotional response when reading it. The \Lpack{verse}
+% package~\cite{VERSE} may be useful when typesetting poetry.
+
+% \chapter{Introduction to the third edition}
+
+%     Since the second  edition of the manual was published the \Lclass{memoir}
+% class has been upgraded from beta code to a production release. Extensions
+% have been made to both the class and this manual.
+
+%     The main extensions and changes include:
+% \begin{itemize}
+% \item An \Lopt{openleft} option to enable chapters to start
+%       on verso pages.
+
+% \item Incorporation of the essential code from the \Lpack{verse}
+%       package~\cite{VERSE} for more flexibility when typesetting
+%       poetry.
+
+% \item Replacement of the macro called \cmd{\makepshook} by
+%       \cmd{\makepsmarks}. Note that this is a non-upward compatible
+%       change.
+
+% \item The first part of the manual has been reorganised and
+%       extended, principally
+%       by providing more typesetting examples.
+
+% \item As usual, minor glitches have been removed from both the code
+%       and the manual; each revision, of course, eliminates the gap between
+%       advertisement and reality.
+
+% \end{itemize}
+
+
+%     There are other more minor changes and extensions\footnote{With thanks
+% to, among others, Ignasi Furi\'{o} Caldentey,
+% Daniel Richard G. and
+% Vladimir G. Ivanovi\'c.} 
+% which you may find if you recall the second edition.
+
+% \chapter{Introduction to the fourth edition}
+
+%     Since the third edition of the manual was published the \Lclass{memoir}
+% class has been upgraded from version~1.0 to version~1.1. Modifications 
+% have been made to both the class and this manual.
+
+%     The main extensions and changes include:
+% \begin{itemize}
+% \item The \Lopt{subfigure} option is no longer required.
+
+% \item Subfloats have been added to the class. Steve Cochran kindly gave
+%       permission for me to use some of his \Lpack{subfigure} package
+%       code for this.
+
+% \item Some packages still use the old, deprecated LaTeX version~2.09
+%       font commands. I have reluctantly introduced an option
+%       to enable the old, deprecated font commands to be used.
+
+% \item The class now works harmoniously with the \Lpack{natbib}
+%       package~\cite{NATBIB}.
+
+% \item As usual, minor glitches have been removed from both the code
+%       and the manual; each revision hopefully eliminates the gap between
+%       advertisement and reality.
+
+% \end{itemize}
+
+
+%     There are other more minor changes and extensions\footnote{With thanks
+% to, among others, 
+% William Adams
+% Ignasi Furi\'{o} Caldentey,
+% Steven Douglas Cochran,
+% Henrik Holm,
+% and Rolf Niepraschk.
+% }
+% which you may find if you have used earlier editions.
+
+% \chapter{Introduction to the fifth edition}
+
+%     Since the fourth edition of the manual was published the \Lclass{memoir}
+% class has been upgraded from version~1.1 to version~1.2. Modifications 
+% have been made to both the class and this manual.
+
+%     The main extensions and changes include:
+% \begin{itemize}
+% \item The size options have been extended\footnote{At the
+%       request of Vittorio De Martino whose children use LaTeX
+%       for their school projects.}
+%       to include a \Lopt{17pt} option.
+
+% \item A few font sizes corresponding to the font size commands (e.g., \verb?\Large?)
+%       have been changed to give regular steps between sizes.
+
+% \item Boxes that can break over pages and/or contain verbatim text.
+
+% \item Several ways of dealing with verbatim text, including footnotes
+%       that can contain verbatim text.
+
+% \item Some control over the typesetting of footnotes. Unfortunately
+%       this necessitated some changes in the methods for styling
+%       thanks notes.
+
+% \item Comment environments.
+
+% \item Convenient methods for file input and output.
+
+% \item Additional \verb?\provide...? commands.
+
+% \item The \Ie{description} environment has been modified to match
+%       the appearance of the standard environment. The original
+%       \Lclass{memoir} form is still available as the \Ie{blockdescription}
+%       environment.
+
+% \item A new optional argument has been added to the \cmd{\chapter} and 
+%       \cmd{\chapter*} commands for setting header texts.
+
+% \end{itemize}
+
+%      As usual, minor glitches have been removed from both the code
+% and the manual. Hopefully, new ones have not been introduced.
+
+% \chapter{Introduction to the sixth edition}
+
+%     Since the fifth edition of the manual was published the \Lclass{memoir}
+% class has been upgraded from version~1.2 to version~1.6. 
+% Many new functions have
+% been added to the class and this manual has been updated to reflect all
+% the additions.
+
+%     The main extensions and changes include:
+% \begin{itemize}
+
+% \item Major extensions for typesetting arrays and tabulars, including
+%       continuous tabulars and automatic tabulation.
+
+% \item Major extensions to footnote styles and the ability to have
+%       multiple series of footnotes.
+
+% \item Major extensions for indexing, including one column and multiple indexes.
+
+% \item Major extensions to crop marks. 
+
+% \item \verb?\tableofcontents? and friends can be used multiple times.
+
+% \item Section titles (as well as numbers) can be referenced.
+
+% \item Sheet numbers and access to the numbers of the last sheet and last page.
+
+% \item Various methods for formatting numbers.
+
+% \item Better cooperation with the \Lpack{chapterbib} and \Lpack{natbib} packages.
+
+% \end{itemize}
+
+%      There are many more minor additions.
+%      As usual, glitches have been removed from both the code
+% and the manual. Hopefully, new ones have not been introduced.
+
+
+%      Many people have contributed to the \Lclass{memoir} class and this manual
+% in the forms of code, solutions to problems, suggestions for new functions, 
+% bringing my attention to errors and infelicities in the code 
+% and manual, and last but not least in simply being encouraging. 
+% I am very grateful to the following for all they have done, whether they
+% knew it or not:
+% Paul Abrahams,
+% William Adams,
+% Donald Arseneau,
+% Jens Berger,
+% Karl Berry,
+% Javier Bezos,
+% Sven Bovin,
+% Alan Budden,
+% Ignasi Furi\'{o} Caldentey,
+% Ezequiel Mart\'{\i}n C\'{a}mara,
+% David Carlisle,
+% Steven Douglas Cochran,
+% Michael Downes,
+% Victor Eijkhout,
+% Danie Els,
+% Robin Fairbairns,
+% Simon Fear,
+% Kai von Fintel,
+% Daniel Richard G,
+% Romano Giannetti,
+% Kathryn Hargreaves,
+% Sven Hartrumpf,
+% Florence Henry,
+% Cartsten Heinz,
+% Peter Heslin,
+% Morton H\o{}gholm,
+% Henrik Holm,
+% Vladimir Ivanovich,
+% Stefan Kahrs,
+% J\o{}gen Larsen,
+% Kevin Lin,
+% Matthew Lovell,
+% Daniel Luecking,
+% Lars Madsen,
+% Vittorio De Martino,
+% Frank Mittelbach,
+% Rolf Niepraschk,
+% Patrik Nyman,
+% Heiko Oberdiek, 
+% Scott Pakin,
+% Adriano Pascoletti,
+% Bernd Raichle,
+% Robert,
+% Chris Rowley,
+% Doug Schenck,
+% Rainer Sch\"{o}pf,
+% Paul Stanley,
+% Reuben Thomas,
+% Bastiaan Niels Veelo,
+% Emanuele Vicentini,
+% J\"{u}rgen Vollmer,
+% and others.
+
+% If I have inadvertently left anyone off the list I apologise, 
+% and please let me know so that I can correct the omisssion.
+
+%     Of course, none of this would have been possible without Donald Knuth's
+% TeX system and the subsequent development of LaTeX by Leslie Lamport.
+
+% \end{comment}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{comment}
+% \chapter{Introduction to the seventh edition}
+
+%     The \Lclass{memoir} class and this manual have seen many changes since
+% they first saw the light of day. The major functions, and extensions to
+% them, were listed in the various
+% introductions to the previous editions of this manual and it would now be 
+% tedious to read them.
+
+% The \Mname\ class was first released in 2001 and since then has proven
+% to be reasonably popular. The class can be used as a replacement for
+% the \Lclass{book} and \Lclass{report} classes, by default generating
+% documents virtually indistinguisable from ones produced by those
+% classes.  The class includes some options to produce documents with
+% other appearances; for example an \Lclass{article} class look or one
+% that looks as though the document was produced on a typewriter with a
+% single font, double spacing, no hyphenation, and so on. In the
+% following I use the term `standard class'\index{standard class} to
+% denote the \Lclass{book} and \Lclass{report} classes and, when
+% appropriate, the \Lclass{article} class as well.
+
+%     The \Mname\ class includes the functionality of many packages, for
+% instance the \Lpack{tocloft} package for controlling the table of contents or
+% methods similar to the \Lpack{fancyhdr} package for designing your own
+% headers. The built-in package functions are mainly related to document
+% design and layout; \Mname\ does not touch upon areas like those that are 
+% covered by the \Lpack{babel} or \Lpack{hyperref} packages or any related to 
+% typesetting mathematics. On the other hand it is easy to configure a work
+% produced with \Mname\ 
+% to meet a university's thesis layout requirements.
+
+%     \Mname\ has improved substantially since it was first released ---
+% over 50 \ltx ers have provided code or suggestions for improvements.
+% The class is included in the \TeXUG\ \tx\ distributions and the latest 
+% version of the class and its supporting documentation is always
+% available from %
+% \ctan\ at \url{latex/contrib/memoir}.
+
+%     This is not a guide to the general use of \ltx\ but rather concentrates
+% on where the \index{class}\Lclass{memoir} class differs from the standard \ltx\
+% \Lclass{book} and \Lclass{report} classes. There are other sources that deal 
+% with \ltx\ in general, some of which are noted later.
+% I assume that you have already used \ltx\ and therefore know how to prepare
+% a \ltx\ manuscript, how to run \ltx\ and print the resulting document,
+% and that you can also use auxiliary programs like \Lmakeindex\ 
+% and \Lbibtex.
+
+
+% \section{General considerations}
+
+%     The class is a large one consisting of about 10,000 lines of \ltx\ code
+% documented in a 400 page report; there is no need for most users to look at 
+% this~\cite{MEMCODE}. However if you want to see exactly how some part, 
+% or all of, \Mname\ is defined it is there for you to peruse.
+% The document you are now reading is the separate comprehensive 
+% User Manual~\cite{MEMMAN} which runs to about 500 pages, and from time to 
+% time an Addendum~\cite{MEMADD} is released noting extensions to the class.
+% Again, if you want to see how something was done in this Manual, which
+% of course was prepared using \Mname\ itself, the source
+% is available for you to read.
+% There is also the \Lpack{memexsupp} package by Lars Madsen~\cite{MEMEXSUPP} 
+% which provides some extra facilities for the class.
+
+
+% The first part of this Manual discusses some aspects of book design 
+% and typography in
+% general, something that I haven't come across in the usual \ltx\ books
+% and manuals. This is intended to provide a little background for when
+% you design your own printed documents.
+
+%     The second, and by far the longer part, describes the capabilities
+% of \Mname\ and how to use them. This manual is not a \ltx\ tutorial; I assume
+% that you already know the basics. If you don't then there are several 
+% free tutorials available. In some instances I show you the internal code
+% for the class which may involve \ltx\ commands that you won't come
+% across in the tutorials and also sometimes basic \tx\ commands. Information
+% on these, if you want it, is obtained from reading the \ltx\ source itself
+% and the \txbook, and perhaps one of the free \tx\ manuals such as
+% \btitle{TeX for the Impatient}~\cite{IMPATIENT} or 
+% \btitle{TeX by Topic}~\cite{TEXBYTOPIC}.
+
+% \section{Class options}
+
+%     The standard classes provide point options of 10, 11, or 12 points for the
+% main body font. \Mname\ extends this by also providing a 9 point option, and 
+% options ranging from 14 to 60 points.
+% The width of the text block is automatically adjusted according to 
+% the selected point size to try and keep within generally accepted 
+% typographical limits for line lengths; you can override this if you wish. 
+% The class also provides easy methods for specifying the 
+% page layout parameters such as the margins --- both the side margins and 
+% those at 
+% the top and bottom of the page; the methods are similar to those of the
+% \Lpack{geometry} package.
+
+%     The page layout facilities also include methods, like those provided
+% by the \Lpack{fancyhdr} package, for defining your own
+% header and footer styles, and you can have as many different ones as you wish.
+% In fact the class provides seven styles to choose from before having to
+% create your own if none of the built-in styles suit you. 
+
+%    Sometimes it is useful, or even required, to place trimming marks on
+% each page showing the desired size of the final page with respect to the sheet
+% of paper that is used in the printer. This is provided by the \Lopt{showtrims}
+% option. A variety of trim marks are provided and you can define your own 
+% if you need some other kind.
+
+% \section{Sectioning styles}
+
+%     Handles are provided for designing and using your own styles for chapter
+% titles and such. The class comes with over 20 predefined chapter styles ranging
+% from the default look to a style that mimics that used in the 
+% \emph{Companion} series of \ltx\ books. There are even a couple which use
+% words instead of numerals for chapter numbers.
+% % The Manual shows 
+% %examples of these styles and about 30 are shown in Lars 
+% %Madsen's collection~\cite{MEMCHAPS}.
+
+%    For those who like putting quotations near chapter titles the 
+% \Ie{epigraph} environment can be used.
+
+%     The options for changing \cs{section} and lower level titles
+% are more constrained, but generally speaking document design, unless for
+% advertisements or other eye-catching ephemera, should be constrained.
+% The class does provide 9 integrated sets of sectional heading styles instead
+% of the usual single set.
+
+%     Sometimes, but particularly in novels, a sectional division is indicated
+% by just leaving a blank line or two between a pair of paragraphs, or there 
+% might be some decorative item like three or four asterisks, or a fleuron
+% or two. (A \emph{fleuron}\index{fleuron} is a printers ornament looking 
+% like a leaf, such as \ding{166} or \ding{167}.) Commands
+% are available for typesetting such anonymous divisions.
+
+%    In the standard classes the sectioning commands have an optional argument
+% which can be used to put a short version of the section title into the 
+% table of contents and the page header. \Mname\ extends this with a second 
+% optional argument so you can specify one short version for the contents and 
+% an even shorter one for page headers where space is at a premium.
+
+% \section{Captions}
+
+%     \Mname\ incorporates the code from my \Lpack{ccaption} package which
+% lets you easily modify the appearance of figure and table captions; bilingual
+% captions are available if required, as are captions placed at the side of
+% a figure or table or continuation captions from, say, one illustration to
+% another. Captioning can also be applied
+% to `non-floating' illustrations or as legends (i.e., unnumbered captions) to
+% the regular floats. The captioning system
+% also supports subfigures and subtables along the lines of the \Lpack{subfig}
+% package, plus letting you define your own new kinds of floats together
+% with the corresponding `\listofx'. 
+
+% \section{Tables}
+
+%     Code from the \Lpack{array}, \Lpack{dcolumn}, \Lpack{delarray} and
+% \Lpack{tabularx} packges is integrated within the class. To improve
+% the appearance of rules in tabular material the \Lpack{booktabs}
+% package is also included.
+
+%     Multipage tabulations are often set with the \Lpack{longtable} or
+% \Lpack{xtab} packages, which can of course be used with the class. For
+% simple tabulations that may continue from one page to the next, \Mname\
+% offers a `continuous tabular' environment. This doesn't have all the 
+% flexibility provided by the packages but can often serve instead
+% of using them.
+
+%     More interestingly, but more limited, the class provides `automatic 
+% tabulars'. For these you provide a list of simple entries, like a set of names,
+%  and a number of
+% columns and the entries are automatically put into the appropriate column.
+% You choose whether the entries should be added row-by-row, like this with
+% the \cs{autorows} command:
+
+% \begin{lcode}
+% \autorows{c}{5}{l}{one, two, three, four,
+%     five, six, seven, eight, nine, ten,
+%     eleven, twelve, thirteen }
+% \end{lcode}
+
+% \showit{
+% {\centering
+% \begin{tabular}{lllll}
+% one & two & three & four & five \\
+% six & seven & eight & nine & ten \\
+% eleven & twelve & thirteen \\
+% \end{tabular} 
+% \par}
+% }
+
+%  Or if you use the \cs{autocols} command the entries are listed 
+% column-by-column, like this :
+
+% \begin{lcode}
+% \autocols{c}{5}{l}{one, two, three, four,
+%     five, six, seven, eight, nine, ten,
+%     eleven, twelve, thirteen }
+% \end{lcode}
+
+% \showit{
+% {\centering
+% \begin{tabular}{lllll}
+% one &    four & seven & ten & thirteen \\
+% two &    five & eight & eleven &  \\
+% three &  six  & nine  & twelve &  \\
+% \end{tabular} 
+% \par}
+% }
+
+% \section{Verse}
+
+%     The standard classes provide a very simple \Ie{verse} environment for
+% typesetting poetry. This is greatly extended in \Mname. For example in the
+% standard classes the verse stanzas are at a fixed indentation from the 
+% left margin whereas \Mname\ lets you control the amount of indentation so 
+% that you can make a poem appear optically centered within the textwidth.
+
+%     Stanzas may be numbered, as can individual lines within a poem. There is
+% a special environment for stanzas where lines are alternately indented. Also
+% you can define an indentation pattern for stanzas when this is not regular 
+% as, for example, in a limerick where the 3rd and 4th of the five lines are 
+% indented with respect to the other three as shown below. 
+
+% \begin{lcode}
+% \indentpattern{00110}
+% \begin{verse}
+% \begin{patverse}
+% There was a young man of Quebec \\
+% Who was frozen in snow to his neck. \\
+% When asked: `Are you friz?' \\
+% He replied: `Yes, I is, \\
+% But we don't call this cold in Quebec.'
+% \end{patverse}
+% \end{verse}
+% \end{lcode}
+
+% \showit{
+% \begin{verse}
+% There was a young man of Quebec \\
+% Who was frozen in snow to his neck. \\
+% \hspace*{2em}When asked: `Are you friz?' \\
+% \hspace*{2em}He replied: `Yes, I is, \\
+% But we don't call this cold in Quebec.'
+% \end{verse}
+% }
+
+%     It is not always possible to fit
+% a line into the available space and you can specify the particular indentation
+% to be used when a `logical' verse line spills over the available textwidth, 
+% thus forming two or more typeset `physical' lines. On other occasions
+% where there are two half lines the poet might want the second half line
+% to start where the first one finished, like this:
+
+% \begin{lcode}
+% \begin{verse}
+% Come away with me. \\
+% \vinphantom{Come away with me.} Impossible!
+% \end{verse}
+% \end{lcode}
+
+% \showit{
+% \begin{verse}
+% Come away with me. \\
+% \leavevmode\phantom{Come away with me.} Impossible!
+% \end{verse}
+% }
+
+
+% \section{End matter}
+
+%     Normally appendices come after the main body of a book. The class provides
+% various methods for introducing appendices at the end, or you can place one or 
+% more appendices at the end of selected chapters if that suits you better.
+
+%     \Mname\ also lets you have more than one index and an index can be set in 
+% either the normal double column style or as a single column which would be more
+% appropriate, say, for an index of first lines in a book of poetry. The titles
+% of any bibliography or indexes are added to the table of contents, but you
+% can prevent this if you wish.
+
+%     The class provides a set of tools for making glossaries or lists of 
+% symbols, the appearance of which can, of course, be easily altered. The 
+% \Lmakeindex\ program is used to sort the entries. 
+% %An example is
+% %shown in the current version of the Addendum. A recent addition
+% Also, the class provides configurable end notes which can be used as well as, 
+% or instead of, footnotes. 
+
+
+% \section{Miscellaneous}
+
+% %    As already noted, the Manual for \Mname\ runs to some 300 pages and it
+% %is impossible to cover everything in a short article. 
+% %Suffice it to say that 
+% Hooks and macros are provided for most aspects of document layout; 
+% for instance,
+% footnotes can be as normal, typeset in two or three columns, or all run 
+% into a single paragraph. There is a \cs{sidepar} macro which
+% is a non-floating \cs{marginpar} as well as the \cs{sidebar} macro for
+% typesetting sidebars in the margin, starting at the top of the text block. 
+% You can create new verbatim-like environments, read 
+% and write information in external files, design your own style of 
+% \cs{maketitle}, convert numbers to words, reserve space at the bottom of a 
+% page, and so on and so forth.
+
+
+% %% \appendix
+% \section{Packages}
+
+%     Most packages work with the \Mname\ class, the main exception being
+% the \Lpack{hyperref} package. This package modifies
+% many of the internals of the standard classes but does not cater for all of
+% the differences between \Mname\ and the standard ones. If you wish to use
+% \Lpack{hyperref} with \Mname\ then you must use the \Lpack{memhfixc}
+% package\footnote{\Lpack{memhfixc} is supplied as part of the \Mname\
+% distribution.} after using \Lpack{hyperref}. For example like:
+% \begin{lcode}
+% \documentclass[...]{memoir}
+% ...
+% \usepackage[...]{hyperref}
+% \usepackage{memhfixc}
+% ...
+% \begin{document}
+% \end{lcode}
+% However, if you have a version of \Lpack{hyperref} dated 2006/11/15 or after, 
+% \Lpack{hyperref}
+% will automatically call in \Lpack{memhfixc} so that you don't have to do 
+% anything.
+
+% The \Mname\ class includes code either equivalent to, or extensions of, the 
+% following packages; that is, the set of commands and environments is at least
+% the same as those in the packages: 
+% %\begin{itemize}%\item 
+% \begin{lineitems}
+%       \Lpack{abstract}
+% \item \Lpack{appendix}
+% \item \Lpack{array}
+% \item \Lpack{booktabs}
+% \item \Lpack{ccaption}
+% \item \Lpack{chngcntr}
+% \item \Lpack{chngpage}
+% \item \Lpack{dcolumn}
+% \item \Lpack{delarray}
+% \item \Lpack{enumerate}
+% \item \Lpack{epigraph}
+% \item \Lpack{framed}
+% \item \Lpack{ifmtarg}
+% \item \Lpack{ifpdf}
+% \item \Lpack{index}
+% \item \Lpack{makeidx}
+% \item \Lpack{moreverb}
+% \item \Lpack{needspace}
+% \item \Lpack{newfile}
+% \item \Lpack{nextpage}
+% \item \Lpack{parskip}
+% \item \Lpack{patchcmd}
+% \item \Lpack{setspace}
+% \item \Lpack{shortvrb}
+% \item \Lpack{showidx}
+% \item \Lpack{tabularx}
+% \item \Lpack{titleref}
+% \item \Lpack{titling}
+% \item \Lpack{tocbibind}
+% \item \Lpack{tocloft}
+% \item \Lpack{verbatim}
+% \item \Lpack{verse}.
+% \end{lineitems}
+% %\end{itemize}
+% The class automatically ignores any 
+% \verb?\usepackage? or \verb?\RequirePackage? related to these. However, if
+% you want to specifically use one of these packages rather than the integrated
+% version then you can do so. For arguments sake, assuming you really want 
+% to use the \Lpack{titling} the package you can do this:
+% \begin{lcode}
+% \documentclass[...]{memoir}
+% \DisemulatePackage{titling}
+% \usepackage{titling}
+% \end{lcode}
+
+%     The \Mname\ class incorporates a version of the \Lpack{setspace} package, 
+% albeit using different names for the macros. The package enables documents
+% to be set double spaced but leaves some document elements, 
+% like captions for example, single spaced. To do this it has to make some 
+% assumptions about how the document class works. I felt that this kind
+% of capability should be part of the class and not depend on assumptions.
+% In the particular case of the \Lpack{setspace} package, even with the
+% standard classes, there can be some unexpected spacing around displayed
+% material; this has not occured with \Mname's implementation. 
+
+% The class also provides functions similar to those provided by the following 
+% packages, although the commands are different: 
+% %\begin{itemize}%\item 
+% \begin{lineitems}%\item 
+% \Lpack{crop}
+% \item \Lpack{fancyhdr}
+% \item \Lpack{geometry}
+% \item \Lpack{sidecap}
+% \item \Lpack{subfigure}
+% \item \Lpack{titlesec}.
+% \end{lineitems}
+% %\end{itemize}
+% You can use these packages 
+% if you wish, or just use the capabilities of the \Mname\ class.
+
+
+% \section{Resources} \label{sec:resources}
+
+
+%     Scattered throughout
+% %, but mainly in Part~\ref{part:art},
+% are comments about aspects of book design and typography, in some cases
+% accompanied by examples of better and poorer practice. If you want more
+% authorative remarks there are several books on the subject listed in 
+% the \bibname;  I prefer
+% Bringhurst's \textit{The Elements of Typographic Style}~\cite{BRINGHURST99}.
+
+
+%     \ltx\ is based on the \tx\ program which was designed principally 
+% for typesetting documents containing a 
+% lot of mathematics. In such works the mathematics breaks up the flow
+% of the text on the page, and the vertical space required for displayed
+% mathematics is highly dependent on the mathematical particularities. 
+% Most non-technical books are typeset on a fixed
+% grid as they do not have arbitrary insertions into the text; it is these
+% kinds of publications that typographers are most comfortable talking about.
+
+%     There are other sources that deal with \ltx\ in 
+% general, some of which are listed in the \bibname. Lamport~\cite{LAMPORT94}
+% is of course the original user manual for \ltx, while the Companion
+% series~\cite{COMPANION,GCOMPANION,WCOMPANION} go into further 
+% details and auxiliary
+% programs. George Gr\"{a}tzer's \textit{Math into \ltx} is valuable if you
+% typeset a lot of mathematics with excellent coverage of the American
+% Mathematical Society's packages.
+
+%    The \cTeXan{} (\pixctan) is an invaluable source
+% of free information and of the \ltx\ system itself. For general questions see
+% the FAQ (Frequently Asked Questions, and answers) maintained by
+% Robin Fairbairns~\cite{FAQ}, which also has pointers to many information 
+% sources. Among
+% these are \textit{The Not So Short Introduction to \ltxe}~\cite{LSHORT},
+% Keith Reckdahl's \textit{Using imported graphics in \ltxe}~\cite{EPSLATEX}
+% and Piet van Oostrum's \textit{Page layout in \ltx}~\cite{FANCYHDR}.
+% Peter Flynn's \textit{Formatting information}~\cite{FLYNN02} is unique 
+% in that it describes how to install a \ltx\ system and editors for 
+% writing your documents as well as how to use \ltx. There are a myriad
+% of packages and software tools freely available to enhance any \ltx\ system;
+% the great majority of these are listed in Graham Williams' magnificent 
+% on line searchable catalogue~\cite{CATALOGUE}, which also links directly
+% to \pixctan. This is just one of the services offered by the \TeXUG{} (\pixtug)
+% and information on how to access it is available 
+% at \url{http://www.tug.org}
+% which is the homepage for the \TeXUG.
+
+%     The most recent crops of messages on the \url{comp.text.tex}
+% newsgroup (\pixctt) show an increasing interest in using a wider range
+% of fonts with \ltx. This is a question that I have left alone.
+% Alan Hoenig's book~\cite{HOENIG98} is the best guide to this that I know of.
+% \pixctan\ hosts Philipp Lehman's font installation guide~\cite{FONTINST}; 
+% this is well worth looking at just as an example of fine typesetting.
+
+%     The source code for the \Lclass{memoir} class is, of course,
+% freely available from \pixctan\ if you wish to see exactly what it does
+% and how it does it.
+
+%     For a more interactive resource you can ask questions on the
+% \url{comp.text.tex} newsgroup. If you are a newcomer to \pixctt\
+% please read the FAQ~\cite{FAQ} before asking a question, and also read
+% a few day's worth of messages to check that your question hasn't just
+% been answered.
+
+% \end{comment}
+
+%#% extend
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 

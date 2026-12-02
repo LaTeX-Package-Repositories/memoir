@@ -1,0 +1,2468 @@
+%#% extstart include the-terrors-of-errors.tex
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\input{merrors} % errors chapter \label{chap:errors}
+
+% merrors.tex    Chapter on (La)TeX errors/warnings
+
+
+\chapter{The terrors of errors} \label{chap:errors}
+
+    No matter how conscientious you are a mistake or two will occasionally
+creep into your document source. The good news is that whatever happens
+\tx\ will not destroy your files --- it may produce some odd looking output,
+or even no output at all, but your work is safe. The bad news is that you
+have to correct any errors that \tx\ finds. To assist you in this \tx\ stops
+whenever it comes across what it thinks is an error\index{error} 
+and tells you about it.
+If you're not sure what to do it will also provide some possibly helpful 
+advice.
+
+    \tx\ underlies \ltx\ which underlies classes and packages. You may get
+messages than originate from \tx, or from \ltx, or from the class and any
+packages you may be using. I'll describe the \tx, \ltx, and class messages
+below.
+
+    In general, you will see a message\index{error message!response} 
+on your terminal and \ltx\ will
+stop and wait for you to respond. It prints a question mark and is 
+expecting you to type one of the following:
+\begin{itemize}
+\item \meta{return} (or \meta{enter} or what is the equivalent on your
+       keyboard): \ltx\ will continue\index{error message!response!continue} 
+      processing the document.
+\item \texttt{H} (help): the help\index{error message!response!help}  
+      message is output and \ltx\
+      waits for you to respond again.
+\item \texttt{S} (scroll): Continue\index{error message!response!scroll}  
+      processing, outputting any
+      further error messages, but not stopping.
+\item \texttt{Q} (quiet): Continue\index{error message!response!quiet}
+      processing without stopping
+      and with no further messages.
+\item \texttt{R} (run): Like\index{error message!response!run}   
+      the \texttt{Q} option but not even
+      stopping if your document requires some user input.
+\item \texttt{I} (insert): To insert\index{error message!response!insert}
+      some material for \tx\ to
+      read but no changes are made to the source file.
+\item \texttt{E} (edit): This\index{error message!response!edit}   
+      may return you to an editor so you can
+      change the file. What actually happens is system dependent.
+\item \texttt{X} (exit): Stop\index{error message!response!exit}   
+      this \ltx\ run.
+\end{itemize}
+On the system I am used to the case of the characters does not matter.
+I must admit that the only ones I have used are \meta{return}, \texttt{q},
+\texttt{h} and \texttt{x}, in approximately that order of frequency.
+
+    All messages are output to the \pixfile{log} file so you can study
+them later if you need to.
+
+\section{\tx\ messages}
+
+\index{error!TeX?\tx|(}
+\index{TeX?\tx!error|(}
+\index{warning!TeX?\tx|(}
+\index{TeX?\tx!warning|(}
+
+    The following is an alphabetical list of some of \tx's messages,
+abbreviated in some cases, together
+with their corresponding remarks. As an example of how these appear on your
+terminal, if you had a line in your source that read: \\
+\verb?resulting in $x^3^4$.?\\
+then \tx\ would output this:
+\begin{lcode}
+! Double superscript
+l.102 resulting in $x^3^
+                        4^$.
+?
+\end{lcode}
+If you typed \texttt{h} in response to this you would then see:
+\begin{lcode}
+I treat `x^1^2' essentially like `x^1{}^2'.
+\end{lcode}
+
+    \tx's messages start with \verb?!? followed by the particular message 
+text. The second line starts \verb?l.?
+and a number, which is the number of the line in your file where the error
+is. This is followed by the text of the line itself up to the point where
+the error was detected, and the next line in the report shows the rest of
+the erroneous line. The last line of the report is a \verb+?+ and \tx\
+awaits your response.
+
+
+%% List of TeX messages
+\newcommand{\textmess}[1]{\texttt{#1}}
+\newcommand{\texthelp}[1]{\textit{#1}}
+
+    In the listing I have used \textmess{this font for the error message}
+and \texthelp{this font for the comment message}.
+\vspace{\onelineskip}
+
+\begin{plainlist}
+%1084 
+\item[\textmess{!}]\index{A box was supposed to be here} 
+     \textmess{A box was supposed to be here.} \\
+     \texthelp{I was expecting to see \cmd{\hbox}{} or \cmd{\vbox}{} or 
+            \cmd{\copy}{} or \cmd{\box}{} or something like that. 
+             So you might find
+             something missing in your output. But keep trying; you can 
+             fix this later.}
+
+%395 
+\item[\textmess{!}]\index{Argument of ... has an extra \rb} 
+    \textmess{Argument of ... has an extra \}.} \\
+    \texthelp{I've run across a `\}' that doesn't seem to match anything.
+            For example,} \verb?`\def\a#1{...}'? \texthelp{and} \verb?`\a}'?
+           \texthelp{would produce this error. If you simply proceed now, 
+            the \piif{par} that I've just inserted will cause me to report 
+            a runaway argument that might be the root of the problem. But if
+            your `\}' was spurious, just type `2' and it will go away.} 
+
+      In \ltx\ terms, the example can be translated into \\
+      \verb?`\newcommand{\a}[1]{...}'? and \verb?`\a}'?.
+
+    If you can't find the extra \} it might be that you have used a fragile
+command\index{fragile} in a moving\index{moving argument} argument. 
+Footnotes\index{footnote!in heading}\index{footnote!in caption} 
+or math\index{math!in caption or title} in division titles 
+or captions
+are a fruitful source for this kind of error. You shouldn't be putting 
+footnotes into titles that will get listed in the \toc. For maths, put 
+\cmd{\protect} before each fragile command.
+
+%1236 
+\item[\textmess{!}]\index{Arithmetic overflow}
+     \textmess{Arithmetic overflow.} \\
+     \texthelp{I can't carry out that multiplication or division,
+       since the result is out of range.} 
+
+    The maximum\index{maximum number} number that \tx\
+       can deal with is 2,147,483,647 and it balks at 
+    dividing\index{divide by zero} by zero.
+
+
+%168 \texttt{AVAIL list clobbered at \ldots}
+
+%293/4 \texttt{BAD.}
+
+%961 \texttt{Bad \cmd{\patterns}}
+%    \texttt{(See Appendix H.)}
+
+%1244 
+%\item[\textmess{!}] \textmess{Bad \cmd{\prevgraf}.} \\
+%     \texthelp{I allow only nonnegative values here.}
+
+%432 
+%\item[\textmess{!}] \textmess{Bad character code} \\
+%      \texthelp{The numeric code for a character must be between 0 and 127.
+%              I changed this one to zero.}
+
+%435 
+%\item[\textmess{!}] \textmess{Bad character code} \\
+%      \texthelp{A character number must be between 0 and 255.
+%              I changed this one to zero.}
+
+%437 
+%\item[\textmess{!}] \textmess{Bad delimter code} \\
+%    \texthelp{A numeric delimeter code must be between 0 and} \verb?2^{27}-1.?
+%    \texthelp{I changed this one to zero.}
+
+%170 \texttt{Bad flag at}
+
+%170 \texttt{Bad link, display aborted.}
+
+%436 
+%\item[\textmess{!}] \textmess{Bad math code} \\
+%    \texthelp{A numeric math code must be between 0 and 32767.
+%            I changed this one to zero.}
+
+%434 
+%\item[\textmess{!}] \textmess{Bad number.} \\
+%    \texthelp{Since I expected to read a number between 0 and 15,
+%            I changed this one to zero.}
+
+%433 
+%\item[\textmess{!}] \textmess{Bad register code} \\
+%    \texthelp{A register number must be between 0 and 255.
+%            I changed this one to zero.}
+
+%1243 
+%\item[\textmess{!}] \textmess{Bad space factor} \\
+%     \texthelp{I allow only values in the range 1..32767 here.}
+
+%1328 \texttt{Beginning to dump on file \ldots}
+
+%484 \texttt{*** (cannot \cmd{\read} from terminal in nonstop modes)} fatal error
+
+%638 \texttt{Completed box being shipped out}
+
+%639 \texttt{Memory usage before: }
+
+%460 
+\item[\textmess{!}]\index{Dimension too large}
+    \textmess{Dimension too large.} \\
+    \texthelp{I can't work with sizes\index{maximum length} bigger 
+           than about 19 feet.
+            Continue and I'll use the largest value I can.}
+
+%1120 
+%\item[\textmess{!}] \textmess{Discretionary list is too long.} \\
+%     \texthelp{Wow---I never thought anyone would tweak me here.
+%             You can't seriously need such a huge discretionary list?}
+
+
+
+%1197 
+\item[\textmess{!}]\index{Display math should end with \$\$}
+     \textmess{Display math should end with \$\$.} \\
+     \texthelp{The `\$' that I just saw supposedly matches a previous `\$\$'.
+             So I shall assume that you typed `\$\$' both times.}
+
+    Although \$\$ is one of \tx's methods for starting and ending
+display math, do \emph{not} use it in \ltx.
+
+%1177 
+\item[\textmess{!}]\index{Double subscript}
+     \textmess{Double subscript.} \\
+     \texthelp{I treat} \verb?`x_1_2'? \texthelp{essentially like} 
+     \verb?`x_1{}_2'.? 
+
+    This would produce $x_1{}_2$. If you were after
+      say, $x_{2_{3}}$ instead, type \verb?x_{2_{3}}?.
+
+%1177 
+\item[\textmess{!}]\index{Double superscript}
+     \textmess{Double superscript.} \\
+     \texthelp{I treat} \verb?`x^1^2'? \texthelp{essentially like} 
+     \verb?`x^1{}^2'.? 
+
+  This would produce $x^1{}^2$. If you were after
+      say, $x^{2^{3}}$ instead, type \verb?x^{2^{3}}?.
+
+%169 \texttt{Double-AVAIL list clobbered at \ldots}
+
+%169 \texttt{Doubly free location at ldots}
+
+%1335 
+\item[\textmess{!}]\index{end occurred inside?\cs{end} occurred inside a group ...}
+     \textmess{(\cmd{\end} occurred inside a group at level ...).}
+
+    This is message is output at the end of a run. It means that you have not
+ended all the groups that you started; a group can be started by
+a simple open brace (\{), but there are other starting mechanisms as well,
+such as \senv{...}. If the problem is a missing \eenv{...}, \ltx\ is kind 
+enough to tell you what the mismatch is.
+
+%1335 
+\item[\textmess{!}]\index{end occurred when?\cs{end} occurred when ...}
+      \textmess{(\cmd{\end} occurred when ... was incomplete).}
+
+%1335 \texttt{(\cmd{\dump} is performed only by INITEX)}
+
+%963 \texttt{Duplicate pattern}
+%    \texttt{(See Appendix H.)}
+
+%93 \texttt{Emergency stop}
+
+%183 \texttt{Unknown node type!}
+
+%292 \texttt{\cs{ETC}.}
+
+%293 \texttt{\cs{CLOBBERED}.}
+
+%293/4 \texttt{\cs{BAD}.}
+
+%510 
+\item[\textmess{!}]\index{Extra fi?Extra \cs{fi}}%
+                   \index{Extra else?Extra \cs{else}}%
+                   \index{Extra or?Extra \cs{or}}
+     \textmess{Extra \cs{fi}.} or  \textmess{Extra \cs{else}.} or \textmess{Extra \cs{or}.} \\
+    \texthelp{I'm ignoring this; it doesn't match any \cs{if}.}
+
+%1135 
+\item[\textmess{!}]\index{Extra endcsname?Extra \cs{endcsname}}
+     \textmess{Extra \cmd{\endcsname}.} \\
+     \texthelp{I'm ignoring this, since I wasn't doing a \cmd{\csname}.}
+
+%1192 
+\item[\textmess{!}]\index{Extra right?Extra \cs{right}}
+     \textmess{Extra \cmd{\right}.} \\
+     \texthelp{I'm ignoring a \cmd{\right} that had no matching \cmd{\left}.}
+
+%1069 
+\item[\textmess{!}]\index{Extra ... or forgotten ...} 
+     \textmess{Extra \}, or forgotten \cmd{\endgroup}, \$, or \cmd{\right}.} \\
+     \texthelp{I've deleted a group closing symbol because it seems to be 
+       spurious, as in `\$x\}\$'. But perhas the \} is legitimate and
+       you forgot something else, as in} \verb?`\hbox{$x}'.? %$
+       \texthelp{In such cases the way to recover is to insert both the
+       forgotten and the deleted material, e.g., by typing `I\$\}'.}
+
+       The braces or math mode delimeters didn't match. You might have
+       forgotten a \texttt{\{}, \cmd{\[}, \cmd{\(} or \texttt{\$}.
+
+%1066 
+\item[\textmess{!}]\index{Extra ...}
+      \textmess{Extra ...} \\
+     \texthelp{Things are pretty mixed up, but I think the worst is over.}
+
+%792 
+\item[\textmess{!}]\index{Extra alignment tab ...}
+    \textmess{Extra alignment tab has been changed to \cmd{\cr}.} \\
+    \texthelp{You have given more \cmd{\span} or \& marks than there were
+      in the preamble to the \cmd{\halign} or \cmd{\valign} now in progress.
+      So I'll asume that you meant to type \cmd{\cr} instead.} 
+
+    Internally, \ltx\ uses
+      \cmd{\halign} for its \Ie{array}\index{array} and 
+     \Ie{tabular}\index{tabular} environments.
+      The message means that you have too many column entries in a row 
+      (i.e., too many \texttt{\&} before the end of the row). Perhaps
+      you have forgotten to put \cmd{\\} at the end of the preceding row.
+
+%789 
+%\item[\textmess{!}] \textmess{(interwoven alignment preambles are not allowed).} (fatal error)
+
+%1303 
+%\item[\textmess{!}] \textmess{(Fatal format file error; I'm stymied).}
+
+%338 
+\item[\textmess{!}]\index{File ended while scanning ...}%
+       \index{Forbidden control sequence found ...}
+     \textmess{File ended while scanning \ldots .} or 
+\textmess{Forbidden control sequence found while scanning \ldots .}  \\
+    \texthelp{I suspect you have forgotten a `\}', causing me
+      to read past where you wanted me to stop. I'll try to recover;
+      but if the error is serious you'd better type `E' or `X' now
+      and fix your file.}
+
+
+%579 
+%\item[\textmess{!}] \textmess{Font \ldots has only \ldots fontdimen parameters.} \\
+%    \texthelp{To increase the number of font parameters, you must use
+%      \cmd{\fontdimen} immediately after the \cmd{\font} is loaded.}
+
+%561 
+\item[\textmess{!}]\index{Font ... not loadable ...}
+ \textmess{Font \ldots not loadable: Metric (TFM) file not found.} \\
+\item[\textmess{!}]\index{Font ... not loadable ...}
+    \textmess{Font \ldots not loadable: Bad metric (TFM) file.} \\
+    \texthelp{I wasn't able to read the size data for this font, so I will
+      ignore the font specification.
+      [Wizards can fix TFM files using TFtoPL/PLtoTF.]
+      You might try inserting a different font spec;
+      e.g., type} 
+      \verb?`I\font<same font id>=<substitute font name>'.?
+
+  \ltx\ can't find a font you have asked for.
+
+%567 
+%\item[\textmess{!}] \textmess{Font \ldots not loaded: Not enough room left.} \\
+%    \texthelp{I'm afraid I won't be able to make use of this font,
+%      because my memory for character-size data is too small.
+%      If you're really stuck, ask a izard to enlarge me.
+%      Or maybe try} 
+%      \verb?`I\font<same font id>=<name of loaded font>'.?
+
+%641 
+\item[\textmess{!}]\index{Huge page cannot be shipped out}
+    \textmess{Huge page cannot be shipped out.} \\
+    \texthelp{The page just created is more than 18 feet tall or
+      more than 18 feet wide, so I suspect something went wrong.}
+
+%530 
+\item[\textmess{!}]\index{I can't find file ...}
+     \textmess{I can't find file `\ldots', please type another.} \\
+
+  \tx\ couldn't find the file you asked it to read. You can also
+  get this message with \ltx\ if you have missed the braces around
+  the argument to \cmd{\input}.
+
+%95 
+\item[\textmess{!}]\index{I can't go on meeting you like this} 
+   \textmess{I can't go on meeting you like this.} \\
+   \texthelp{One of your faux pas seems to have wounded me deeply...
+     in fact, I'm barely conscious. Plase fix it and try again.}
+   
+
+%530 
+\item[\textmess{!}]\index{I can't write on file ...}
+     \textmess{I can't write on file `\ldots', please type another.} \\
+
+  \tx\ couldn't write on a file, you might have mispelled the name
+   or not have permission to use it.
+
+%535 
+%\item[\textmess{!}] \textmess{I can't write on file `\ldots'.} (fatal error?)
+
+%51 \texttt{! I can't read TEX.POOL}
+
+%288/1258 
+%\item[\textmess{!}] \textmess{Illegal magnification has been changed to 1000.} \\
+%    \texthelp{The magnification ratio must be between 1 and 32768.}
+
+%1120 
+%\item[\textmess{!}] \textmess{Illegal math \cmd{\discretionary}.} \\
+%     \texthelp{Sorry: The third part of a discretionary break must be empty,
+%       in math formulas. I had to delete your third part.}
+
+%479 
+\item[\textmess{!}]\index{Illegal parameter number ...} 
+    \textmess{Illegal parameter number in definition of \ldots .} \\
+    \texthelp{You meant to type \#\# instead of \#, right?
+      Or maybe a \} was forgotten somewhere earlier, and things are
+      all screwed up? I'm going to assume that you meant \#\#.}
+
+    This is probably due to a command defining command like \cmd{\newcommand}
+ or \cmd{\renewcommand} or \cmd{\providecommand}, or an environment
+ defining command like \cmd{\newenvironment} or \cmd{\renewenvironment}, where 
+a \verb?#? has been used incorrectly. Apart from the command \cmd{\#},
+a \verb?#? can only be used to indicate an argument parameter, like \verb?#3?
+which denotes the third argument. You cannot use an argument parameter,
+like the \verb?#3? in the last argument of either the \cmd{\newenvironment}
+or the \cmd{\renewenvironment} commands.
+
+    You get the same error if you try to include any of the above defining
+commands inside another one.
+
+
+%454 
+\item[\textmess{!}]\index{Illegal unit of measure ...}
+    \textmess{Illegal unit of measure (replaced by filll).} \\
+    \texthelp{I dddon't go any higher than filll.}
+
+    You have tried to use a \texttt{filll} with more than 3 `l's.
+
+%456 
+\item[\textmess{!}]\index{Illegal unit of measure ...}
+    \textmess{Illegal unit of measure (mu inserted).} \\
+    \texthelp{The unit of measurement in math glue must be mu.
+      To recover gracefully from this error it's best to delete
+      the erroneous units; e.g., type `2' to delete two letters.
+      (See Chapter 27 of The TeXbook.)}
+
+     \tx\ was in math mode
+      and expecting a length, which must be in \texttt{mu} units.
+
+%459 
+\item[\textmess{!}]\index{Illegal unit of measure ...} 
+    \textmess{Illegal unit of measure (pt inserted).} \\
+    \texthelp{Dimensions can be in units of em, ex, in, pt, pc, cm, mm, dd,
+      cc, bp, or sp; but yours is a new one!
+      I'll assume you meant to say pt, for printers' points.
+      To recover gracefully from this error it's best to delete
+      the erroneous units; e.g., type `2' to delete two letters.
+      (See Chapter 27 of The TeXbook.)} 
+
+    \tx\ was expecting a length
+      but it found just a number without a known length unit. For example
+you wrote \verb?2ib? instead of \verb?2in?.
+
+%1121 
+%\item[\textmess{!}] \textmess{Improper discretionary list.} \\
+%     \texthelp{Discretionary lists must contain only boxes and kerns.
+%       The following discretionary sublist has been deleted: \ldots}
+
+%935 
+\item[\textmess{!}]\index{Improper \cs{hyphenation} ...}
+    \textmess{Improper \cmd{\hyphenation} will be flushed.} \\
+    \texthelp{Hyphenation exceptions must contain only letters
+      and hyphens. But continue; I'll forgive and forget.}
+
+%288 
+%\item[\textmess{!}] \textmess{Incompatible magnification (\ldots); the previous value will
+%            be retained.} \\
+%    \texthelp{I can handle only one magnification ratio per job. So I've
+%      reverted to the magnification you used earlier on this run.}
+
+%336 
+\item[\textmess{!}]\index{Incomplete ...}
+    \textmess{Incomplete \ldots all text was ignored after line \ldots.} \\
+    \texthelp{A forbidden control sequence occurred in skipped text.
+      This kind of error happens when you say `\cs{if}...' and forget
+      the matching `\cs{fi}'. I've inserted a `\cs{fi}'; this might work.}
+
+%993 
+%\item[\textmess{!}] \textmess{Insertions can only be aded to a vbox.} \\
+%    \texthelp{Tut tut: You're trying to insert into a
+%      box register that now contains an \cmd{\hbox}.
+%      Proceed, and I'll discard its present contents.}
+
+%826 
+\item[\textmess{!}]\index{Infinite glue shrinkage ...}
+    \textmess{Infinite glue shrinkage found in a paragraph.} \\
+    \texthelp{The paragraph just ended includes some glue that has
+       infinite shrinkability, e.g.,} \verb?`\hskip 0pt minus 1fil'.?
+       \texthelp{Such glue doesn't belong there---it allows a paragraph
+       of any length to fit on one line. But it's safe to proceed,
+       since the offensive shrinkability has been made finite.}
+
+%1232 
+%\item[\textmess{!}] \textmess{Invalid code (\ldots) should be in the range 0 to \ldots.}
+%or \textmess{Invalid code (\ldots) should be at most \ldots} \\
+%     \texthelp{I'm going to use 0 instead of that illegal code value.}
+
+%1159 
+\item[\textmess{!}]\index{Limit controls ...}
+     \textmess{Limit controls must follow a math operator.} \\
+     \texthelp{I'm ignoring this misplaced \cmd{\limits} or \cmd{\nolimits} 
+       command.}
+
+%660 
+%\item[\textmess{!}] \textmess{Loose \cmd{\hbox} (badness \ldots).}
+
+%674 
+%\item[\textmess{!}] \textmess{Loose \cmd{\vbox} (badness \ldots).}
+
+
+%1195 
+%\item[\textmess{!}]\textmess{Math formula deleted: Insufficient extension fonts.} \\
+%     \texthelp{Sorry, but I can't typeset math unless \cmd{\textfont} 3
+%       and \cmd{\scriptfont} 3 and \cmd{\scriptscriptfont} 3
+%       have all the \cmd{\fontdimen} values needed in math extension fonts.}
+
+%1195 
+%\item[\textmess{!}] \textmess{Math formula deleted: Insufficient symbol fonts.} \\
+%     \texthelp{Sorry, but I can't typeset math unless \cmd{\textfont} 2
+%       and \cmd{\scriptfont} 2 and \cmd{\scriptscriptfont} 2
+%       have all the \cmd{\fontdimen} values needed in math symbol fonts.}
+
+%1128 
+\item[\textmess{!}]\index{Misplaced \&}\index{Misplaced \cs{cr}}\index{Misplaced \cs{span}} 
+      \textmess{Misplaced \&.} or \textmess{Misplaced \cmd{\cr}.} or \textmess{Misplaced \cmd{\span}.} \\
+     \texthelp{I can't figure out why you would want to use a tab mark
+       or \cmd{\cr} or \cmd{\span} here. 
+       If you just want an ampersand the remedy is simple: Just type}
+       \verb?`I\&'? 
+       \texthelp{now. But if some right brace
+       up above has ended a previous alignment prematurely,
+       you're probably due for more error messages, and you
+       might try typing `S' now just to see what is salvageable.}
+
+     In \ltx\ the most likely of these messages is the 
+     \textmess{Misplaced \&}. You can only use a naked \texttt{\&} in 
+     environments like \Ie{array} and \Ie{tabular} as column separators.
+     Anywhere else you have to use \cmd{\&}.
+
+
+%1129 
+\item[\textmess{!}]\index{Misplaced \cs{noalign}} 
+     \textmess{Misplaced \cmd{\noalign}.} \\
+     \texthelp{I expect to see \cmd{\noalign} only after the \cmd{\cr} of
+       an alignment. Proceed, and I'll ignore this case.}
+
+%1129 
+\item[\textmess{!}]\index{Misplaced \cs{omit}} 
+     \textmess{Misplaced \cmd{\omit}.} \\
+     \texthelp{I expect to see \cmd{\omit} only after the tab marks or 
+       the \cmd{\cr} of an alignment. Proceed, and I'll ignore this case.}
+
+%1132 
+\item[\textmess{!}]\index{Missing \cs{cr} inserted} 
+     \textmess{Missing \cmd{\cr} inserted.} \\
+     \texthelp{I'm guessing that you meant to end an alignment here.}
+    
+ You might have missed a \cmd{\\} at the end of the last row
+     of a \Ie{tabular} or \Ie{array}.
+
+%503 
+\item[\textmess{!}]\index{Missing = inserted ...} 
+    \textmess{Missing = inserted for \ldots .} \\
+    \texthelp{I was expecting to see `$<$', `$=$', or `$>$'. Didn't.}
+
+%783 
+\item[\textmess{!}]\index{Missing \# inserted ...} 
+     \textmess{Missing \# inserted in alignment preamble.} \\
+    \texthelp{There should be exactly one \# between \&'s, when an 
+      \cmd{\halign} or \cmd{\valign} is being set up. In this case you had
+      none, so I've put one in; maybe that will work.}
+
+    If you get this in \ltx\ then there are problems with the argument
+    to an \Ie{array} or \Ie{tabular}. 
+
+\item[\textmess{!}]\index{Missing \$ inserted}%
+    \index{Missing \cs{endgroup} inserted}%
+    \index{Missing \cs{right} inserted}%
+    \index{Missing \rb inserted} 
+    \textmess{Missing \$ inserted.} or 
+    \textmess{Missing \cmd{\endgroup} inserted.} or 
+    \textmess{Missing \cmd{\right} inserted.} or 
+    \textmess{Missing \} inserted.} \\
+     \texthelp{I've inserted something that you may have forgotten.
+       (See the $<$inserted text$>$ above.)
+       With luck, this will get me unwedged, But if you 
+       really didn't forget anything, try typing `2' now; then
+       my insertion and my current dilemma will both disappear.}
+
+   This is a general response to the above messages. There is also a
+more specific response for each of the messages, as listed below.
+
+
+%1047 
+\item[\textmess{!}]\index{Missing \$ inserted} 
+     \textmess{Missing \$ inserted.} \\
+     \texthelp{I've inserted a begin-math/end-math symbol since I think
+       you left one out. Proceed with fingers crossed.}
+
+    Certain commands can only be executed in math mode and there are 
+others that cannot be used in math mode. \tx\ has come across a command that
+cannot be used in the current mode, so it switches into, or out of, math
+mode on the assumption that that was what you had forgotten to do.
+
+%1065 
+%373 
+\item[\textmess{!}]\index{Missing \cs{endcsname} inserted} 
+    \textmess{Missing \cmd{\endcsname} inserted.} \\
+    \texthelp{The control sequence marked $<$to be read again$>$ should
+      not appear between \cmd{\csname} and \cmd{\endcsname}.}
+
+%403 
+\item[\textmess{!}]\index{Missing \lb{} inserted} 
+    \textmess{Missing \{ inserted.} \\
+    \texthelp{A left brace was mandatory here, so I've put one in.
+      You might want to delete and/or insert some corrections
+      so that I will find a matching right brace soon.
+      If you're confused by all this, try typing `I\}' now.}
+
+%475 
+\item[\textmess{!}]\index{Missing \lb{} inserted} 
+    \textmess{Missing \{ inserted.} \\
+    \texthelp{Where was the left brace? You said something like}
+      \verb?\def\a}',?
+      \texthelp{which I'm going to interpret as}
+      \verb?\def\a{}'.?
+
+     In \ltx\ terms, the example wrongdoing would be \verb?\newcommand{\a}}?
+
+%1127 
+\item[\textmess{!}]\index{Missing \lb{} inserted} 
+     \textmess{Missing \{ inserted.} \\
+     \texthelp{I've put in what seems becessary to fix
+       the current column of the current alignment.
+       Try to go on, since this might almost work.}
+
+      It seems that a \texttt{\{} might have been missing in a \Ie{tabular}
+      or \Ie{array} entry.
+
+%1082 
+%\item[\textmess{!}] \textmess{Missing `to' inserted.} \\
+%     \texthelp{I'm working on} \verb?`\vsplit<box number> to <dimen>';?
+%       \texthelp{will look for the $<$dimen$>$ next.}
+
+%1207 
+%\item[\textmess{!}] \textmess{Missing \$\$ inserted.} \\
+%     \texthelp{Displays can use special alignments (like \cmd{eqalignno})
+%       only if nothing but the alignment itself is between \$\$'s.}
+
+%581 
+%\item[\textmess{!}] \textmess{Missing character: there is no \ldots in font \ldots.}
+
+%1215 
+\item[\textmess{!}]\index{Missing control sequence inserted} 
+   \textmess{Missing control sequence inserted.} \\
+     \texthelp{Please don't say} \verb?`\def cs{...}',? \texthelp{say}
+       \verb?`\def\cs{...}'.?
+       \texthelp{I've inserted an inaccessible control sequence so that your
+       definition will be completed without mixing me up too badly.
+       You can recover graciously from this error, if you're
+       careful; see exercise 27.2 in The TeXbook.}
+
+%1161 
+\item[\textmess{!}]\index{Missing delimeter(. inserted).} 
+     \textmess{Missing delimeter(. inserted).} \\
+     \texthelp{I was expecting to see something like} 
+       \verb?`('? 
+       \texthelp{or}
+       \verb?`\{'? 
+       \texthelp{or} 
+       \verb?`\}'? 
+       \texthelp{here. If you typed, e.g.,} 
+       \verb?`{'? 
+       \texthelp{instead of}
+       \verb?`\{'? 
+       \texthelp{you should probably delete the}
+       \verb?`{'? 
+       \texthelp{by typing `1' now, so that braces don't get unbalanced.
+       Otherwise just proceed.
+       Acceptable delimeters are characters whose \cmd{\delcode} is
+       nonnegative, or you can use `\cmd{\delimeter} $<$delimeter code$>$'.}
+
+%577 
+%\item[\textmess{!}] \textmess{Missing font identifier.} \\
+%    \texthelp{I was looking for a control sequence whose
+%      current meaning has been defined by \cmd{\font}.}
+
+%415/446 
+\item[\textmess{!}]\index{Missing number ...}
+    \textmess{Missing number, treated as zero.} \\
+    \texthelp{A number should have been here; I inserted `0'.
+      (If you can't figure out why I needed to see a number,
+      look up `weird error' in the index to The TeXbook.)}
+
+    In \ltx\ this is often caused by a command expecting a number or a length
+argument but not finding it. You might have forgotten the argument or
+an opening square bracket in the text might have been taken as the start
+of an optional argument. For example, the \cmd{\\} (newline) command takes 
+an optional length argument, so the following will produce this error:
+\begin{lcode}
+... next line\\
+[Horatio:] ...
+\end{lcode}
+                         
+%937 
+\item[\textmess{!}]\index{Not a letter} 
+    \textmess{Not a letter.} \\
+    \texthelp{Letters in \cmd{\hyphenation} words must have \cmd{\lccode}>0.}
+
+    One or more characters in the argument to the \cmd{\hyphenation} command
+    should not be there.
+
+
+%962 
+%\item[\textmess{!}] \textmess{Nonletter.} \\
+%    \texthelp{(See Appendix H.)}
+
+%445 
+\item[\textmess{!}]\index{Number too big} 
+    \textmess{Number too big.} \\
+    \texthelp{I can only go up to 2147483647 = '17777777777 = "7FFFFFFF,
+      so I'm using that number instead of yours.} 
+
+    These all represent the
+      same value, firstly in decimal, secondly in octal, and lastly in
+      hexadecimal notations.
+
+%1024 
+\item[\textmess{!}]\index{Output loop ...}
+     \textmess{Output loop--- \ldots consecutive dead cycles.} \\
+     \texthelp{I've concluded that your \cmd{\output} is awry; it never does a
+       \cs{shipout}, so I'm shipping \cmd{\box255} out myself. Next time
+       increase \cmd{\maxdeadcycles} if you want me to be more patient!}
+
+       \tx\ appears to be spinning its wheels, doing nothing.
+
+%1024 
+%\item[\textmess{!}] \textmess{Output routine didn't use all of \cmd{\box255}.} \\
+%     \texthelp{Your \cmd{\output} commands should empty \cmd{\box255},
+%       e.g., by saying `\cs{shipout}\cmd{\box255}'.
+%       Proceed; I'll discard its present contents.}
+
+%666 
+\item[\textmess{!}]\index{Overfull \cs{hbox} ...} 
+    \textmess{Overfull \cmd{\hbox} (\ldots pt too wide).}
+
+    This is a warning that \tx\ couldn't cram some text into the alloted
+horizontal space.
+
+%677 
+\item[\textmess{!}]\index{Overfull \cs{vbox} ...}
+    \textmess{Overfull \cmd{\vbox} (\ldots pt too high).}
+
+    This is a warning that \tx\ couldn't find a good place for a
+pagebreak, so it has put too much onto the current page.
+
+
+%396 
+\item[\textmess{!}]\index{Paragraph ended before ...} 
+    \textmess{Paragraph ended before \ldots was complete.} \\
+    \texthelp{I suspect you've forgotten a `\}', causing me to apply this
+      control sequence to too much text. How can we recover?
+      My plan is to forget the whole thing and hope for the best.}
+
+      Either a blank line or a \piif{par} command appeared in the
+      argument to a macro that cannot handle paragraphs (e.g.,
+      a macro that was defined using \cmd{\newcommand*}).
+
+%476 
+%\item[\textmess{!}] \textmess{Parameters must be numbered consecutively.} \\
+%    \texthelp{I've inserted the digit you should have used after the \#.
+%      Type `1' to delete what you did use.}
+
+%1252 \texttt{Patterns can only be loaded by INITEX}
+
+%360 
+\item[\textmess{!}]\index{Please type a command ...}  
+     \textmess{Please type a command or say `\cmd{\end}'.} 
+
+    This is the message that causes me the most trouble. My computer
+always ignores whatever I say to it and even typing \cmd{\end} has
+no effect. What I usually do, after having tried a few variations
+like \eenv{document}, is to kill the program by whatever means the operating
+system provides. Some other possible responses include:
+\begin{itemize}
+\item Type \cmd{\stop}
+\item Type \verb?\csname @@end\endcsname? (\ltx\ stores \tx's version of
+      \cmd{\end} as \cmd{\@@end})
+\item Type some macro that you think is unknown, perhaps \cs{qwertyuiod},
+      then respond to the error message: \textmess{Undefined control sequence.}
+\item Sometimes nothing works except killing the program. If you are are sure you
+      know how to kill a program, try the following highly contrived code:
+\begin{lcode}
+\documentclass{article}
+  \newif\ifland
+  \newif\ifprint
+  \newcommand{\Xor}[2]{\ifx #1 #2}
+\begin{document}
+%  \Xor{\ifland}{\ifprint}% try uncommenting this
+  \iffalse
+\end{document}
+\end{lcode}
+\end{itemize}
+
+
+
+%1166 
+%\item[\textmess{!}] \textmess{Please use \cmd{\mathaccent} for accents in math mode.} \\
+%     \texthelp{I'm changing \cmd{\accent} to \cmd{\mathaccent} here; wish 
+%       me luck. Accents are not the same in formulas as they are in text.}
+
+%306 
+\item[\textmess{!}]\index{Runaway argument}%
+                   \index{Runaway definition}%
+                   \index{Runaway preamble}%
+                   \index{Runaway text}
+    \textmess{Runaway argument.} or 
+    \textmess{Runaway definition.} or
+    \textmess{Runaway preamble.} or 
+    \textmess{Runaway text.} 
+
+%524 
+%\item[\textmess{!}] \textmess{Sorry, I can't find that format; will try PLAIN.}
+
+%1050 
+\item[\textmess{!}]\index{Sorry, but I'm not ...}
+     \textmess{Sorry, but I'm not programmed to handle this case.} \\
+     \texthelp{I'll just pretend that you didn't ask for it.
+       If you're in the wrong mode, you might be able to
+       return to the right one by typing `I\}' or `I\$' or
+       `I\cs{par}'.}
+
+
+%94 
+\item[\textmess{!}]\index{TeX capacity exceeded ...} 
+   \textmess{TeX capacity exceeded, sorry [\ldots].} \\
+   \texthelp{If you absolutely need more capacity, you can ask a wizard 
+     to enlarge me.}
+
+   This is dealt with in more detail below.
+
+%346 
+\item[\textmess{!}]\index{Text line contains ...} 
+    \textmess{Text line contains an invalid character.} \\
+    \texthelp{A funny symbol that I can't read has just been input.
+      Continue, and I'll forget that it ever happened.}
+
+    The input file contains a nonprinting (control) character; only
+printing characters should be in the file. Some programs, 
+like word processors, insert invisible characters into their output file. If
+you have used one of these to prepare your input file, make sure you
+save it as a plain text file (also known as an ASCII file).
+
+
+%82 
+\item[\textmess{!}]\index{That makes 100 errors ...} 
+     \textmess{That makes 100 errors; please try again.}
+
+%95 
+\item[\textmess{!}]\index{This can't happen ...} 
+    \textmess{This can't happen (\ldots).} \\
+   \texthelp{I'm broken. Please show this to someone who can fix can fix}
+
+    This is the message you should never see!
+
+%667 
+%\item[\textmess{!}] \textmess{Tight \cmd{\hbox} (badness \ldots).}
+
+%678 
+%\item[\textmess{!}] \textmess{Tight \cmd{\vbox} (badness \ldots).}
+
+
+%1068 
+\item[\textmess{!}]\index{Too many \rb's} 
+     \textmess{Too many \}'s.} \\
+     \texthelp{You've closed more groups than you opened.
+       Such booboos are generally harmless, so keep going.}
+
+    There are more closing braces (\}) than there are opening braces (\{).
+
+%1027 
+\item[\textmess{!}]\index{Unbalanced output routine} 
+     \textmess{Unbalanced output routine.} \\
+     \texthelp{Your sneaky output routine has fewer real \{'s than \}'s.
+       I can't handle that very well; good luck.}
+
+     A package or class has done nasty things to one of \ltx's most
+     delicate parts --- the output routine.
+
+%1372 
+\item[\textmess{!}]\index{Unbalanced write command} 
+     \textmess{Unbalanced write command.} \\
+     \texthelp{On this page there's a \cmd{\write} with fewer real \{'s 
+       than \}'s. I can't handle that very well; good luck.}
+
+%370 
+\item[\textmess{!}]\index{Undefined control sequence} 
+    \textmess{Undefined control sequence.} \\
+    \texthelp{The control sequence at the end of the top line
+      of your error message was never \cmd{\def}'ed. If you have
+      misspelled it (e.g., `\cs{hobx}'), type `I' and the correct
+      spelling (e.g., `I\cs{hbox}'). Otherwise just continue,
+      and I'll forget whatever was undefined.}
+
+    \tx\ has come across a macro name that it does not know about.
+Perhaps you mispelled it, or it is defined in a package you did not include.
+Another possibility is that you used a macro name that included the
+\texttt{@} character without enclosing it between \cmd{\makeatletter}
+and \cmd{\makeother} (\seeatincode)\idxatincode. 
+In this case \tx\ would think that the name was 
+just the portion up to the \texttt{@}.
+
+
+%660 
+\item[\textmess{!}]\index{Underfull \cs{hbox} ...} 
+    \textmess{Underfull \cmd{\hbox} (badness \ldots).}
+
+    This is a warning. There might be some extra horizontal space. It could
+be caused by trying to use two \cmd{\newline} or \cmd{\\} commands
+in succession with nothing intervening, or by using a \cmd{\linebreak}
+command or typesetting with the \cmd{\sloppy} declaration.
+
+%674 
+\item[\textmess{!}]\index{Underfull \cs{vbox} ...}  
+   \textmess{Underfull \cmd{\vbox} (badness \ldots).}
+
+    This is a warning that \tx\ couldn't find a good place for a
+pagebreak, so it produced a page with too much whitespace on it.
+
+%398 
+\item[\textmess{!}]\index{Use of ... doesn't match ...}
+    \textmess{Use of \ldots doesn't match its definition.} \\
+    \texthelp{If you say, e.g.,}
+     \verb?`\def\a1{...}',?
+     \texthelp{then you must always put `1' after `\cs{a}', since the control
+       sequence names are made up of letters only. 
+       The macro here has not been followed by the required stuff,
+       so I'm ignoring it.}
+
+
+%476 
+%\item[\textmess{!}] \textmess{You already have nine parameters.} \\
+%    \texthelp{I'm going to ignore the \# sign you just used.}
+
+
+
+%1304 \texttt{You can't dump inside a group}
+%     \texttt{`\{...\cmd{\dump}\}' is a no-no.}
+
+%1099 
+%\item[\textmess{!}] \textmess{You can't \cs{insert255}.} \\
+%     \texthelp{I'm changing to \cs{insert0}; box 255 is special.}
+
+%1095 
+%\item[\textmess{!}] \textmess{You can't use `\cmd{\hrule}' here without leaders.} \\
+%     \texthelp{To put a horizontal rule in an hbox or an alignment,
+%       you should use \cmd{\leaders} or \cmd{\hrulefill} 
+%       (see The TeXbook).}
+
+%1213 
+%\item[\textmess{!}] \textmess{You can't use `\cmd{\long}' or `\cmd{\outer}' with \ldots} \\
+%     \texthelp{I'll pretend you didn't say \cmd{\long} or \cmd{\outer} here.}
+
+%1212 
+%\item[\textmess{!}] \textmess{You can't use a prefix with \ldots} \\
+%     \texthelp{I'll pretend you didn't say \cmd{\long} or \cmd{\outer} 
+%       or \cmd{\global}.}
+
+%428 
+%\item[\textmess{!}] \textmess{You can't use `\ldots' after \cmd{\the}.} \\
+%    \texthelp{I'm forgetting what you said and using zero instead.}
+
+%428 
+%\item[\textmess{!}] \textmess{You can't use `\ldots' after `\ldots'.} \\
+%    \texthelp{I'm forgetting what you said and not changing anything.}
+
+%1049 
+\item[\textmess{!}]\index{You can't use ... in ...} 
+    \textmess{You can't use `\ldots' in `\ldots'.} \\
+
+ This often manifests itself in the form \\
+\textmess{You can't use `\cmd{\spacefactor}' in vertical 
+ mode}\index{You can't use `\cs{spacefactor}' in vertical mode} \\
+ the cause
+is usually trying to use a macro with \texttt{@} in its name, typically
+in the preamble (\seeatincode)\idxatincode. 
+The solution is to enclose the macro within
+\cmd{\makeatletter} and \cmd{\makeatother}. 
+
+    Another version is \\
+\textmess{You can't use `macro parameter character \#' in ... 
+mode.}\index{You can't use `macro parameter character \#' in ... mode} \\
+In this case you have used a naked \texttt{\#} in ordinary text; it can only
+be used in the definition of a macro. In ordinary text you have to use 
+\cmd{\#}.
+
+%486 
+%\item[\textmess{!}] \textmess{File ended within \cmd{\read}.} \\
+%    \texthelp{This \cmd{\read} has unbalanced braces.}
+
+\end{plainlist}
+
+\index{TeX?\tx!warning|)}
+\index{warning!TeX?\tx|)}
+
+\subsection{\tx\ capacity exceeded}
+
+\index{TeX capacity exceeded ...|(} 
+    \tx\ has run out of computer space before it finished processing your
+document. The most likely cause is an error in the input file rather than
+there really not being enough space --- I have processed documents consisting
+of more than 1400 pages without any capacity problems.
+
+    You can very easily make \tx\ run out of space. Try inputting this:
+\begin{lcode}
+\documentclass{article}
+\newcommand*{\fred}{Fred}          % should print `Fred'
+% try to make it print `Frederick' instead
+\renewcommand{\fred}{\fred erick}  
+\begin{document}
+  His name is \fred.
+\end{document}
+\end{lcode}
+and \tx\ will tell you that it has run out of stack space:
+\begin{lcode}
+! TeX capacity exceeded, sorry [input stack size=15000].
+\fred ->\fred
+             erick
+l.5 His name is \fred
+                      .
+No pages of output.
+Transcript written on errors.log.
+\end{lcode}
+
+ The offending code above
+tries to define \cs{fred} in terms of itself, and \tx\ just keeps chasing 
+round and round trying to pin down \cs{fred} until it is exhausted.
+
+    At the end of the \file{log} file for a run, \tx\ prints the memory space
+it has used. For example:
+\begin{lcode}
+Here is how much of TeX's memory you used:
+ 2432 strings out of 60985
+ 29447 string characters out of 4940048
+ 106416 words of memory out of 8000001
+ 5453 multiletter control sequences out of 10000+65535
+ 8933 words of font info for 31 fonts out of 1000000 for 1000
+ 276 hyphenation exceptions out of 1000
+ 26i,11n,21p,210b,380s stack positions out of 
+            15000i,4000n,6000p,200000b,40000s
+\end{lcode}
+
+    The error message says what kind of space it exhausted (input stack size
+in the example above). The most common are:
+\begin{plainlist}
+
+\item[\texttt{buffer size}\index{buffer size}] 
+   Can be caused by too long a section or caption title appearing
+   in the \toc, \lof, etc. Use the optional argument to produce a 
+   shorter entry.
+
+\item[\texttt{exception dictionary}\index{exception dictionary}] There
+    are too many words listed in \cmd{\hyphenation} commands. Remove any 
+    that are not actually used and if that doesn't work, remove the less 
+    common ones and insert \cmd{\-} in the words in the text.
+
+\item[\texttt{hash size}\index{hash size}]
+    The document defines too many command names and/or uses too many
+    cross-referencing \cmd{\label}s.
+
+\item[\texttt{input stack size}\index{input stack size}]
+    Typically caused by a self-referencing macro definition.
+
+
+\item[\texttt{main memory size}\index{main memory size}]
+    There are three main things that  cause \tx\ to run out of main memory:
+\begin{itemize}
+\item Defining a lot of very long complicated macros.
+\item Having too many \cmd{\index} or \cmd{\glossary} commands on a page.
+\item Creating such a complicated page that \tx\ cannot hold all it needs
+      to process it.
+\end{itemize}
+The solution to the first two problems is to simplify and eliminate. The
+third is more problematic.
+
+    Large \Ie{tabular}s, \Ie{array}s and \Ie{picture}s (the \cmd{\qbezier}
+command is a memory hog) can gobble up memory. A queue of floats also demands
+memory space. Try putting a \cmd{\clearpage} just before the place where the
+error occurs and if it still runs out of room then there may be an error in
+your file, otherwise you did exceed the capacity.
+
+    If you have a long paragraph or a long \Ie{verbatim} environment try
+breaking it up, as \tx\ keeps these in memory until it is ready to 
+typeset them. If you have a queue of floats make sure that you have done
+your best to help \ltx\ find a way to output them (see \Sref{sec:floatplace})
+and try adding \cmd{\clearpage} at appropriate places to flush the queue.
+
+
+\item[\texttt{pool size}\index{pool size}]
+    Typically caused by having too many characters in command names
+    and label names.
+
+    It can also be caused by omitting the right brace that ends the
+argument of a counter command (\cmd{\setcounter} or \cmd{\addtocounter})
+or of a \cmd{\newenvironment} or \cmd{\newtheorem} command.
+
+\item[\texttt{save stack size}\index{save stack size}]
+   This happens if commands or environments are nested too deeply.
+For instance a \Ie{picture} that contains a \Ie{picture} that includes
+a \cmd{\multiput} that includes a \Ie{picture} that includes a \ldots
+
+
+\index{TeX capacity exceeded ...|)} 
+
+\end{plainlist}
+
+\index{TeX?\tx!error|)}
+\index{error!TeX?\tx|)}
+
+
+\section{\ltx\ errors}
+
+\index{LaTeX?\ltx!error|(}
+\index{error!LaTeX?\ltx|(}
+
+    \ltx\ errors introduce themselves differently from those
+that \tx\ finds. For example, if you ever happended to
+use the \cmd{\caption} command outside a float, like:
+\begin{lcode}
+\caption{Naked}
+\end{lcode}
+you would get the message:
+\begin{lcode}
+! LaTeX Error: \caption outside float.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type H <return> for immediate help.
+ ...
+
+l.624 \caption
+              {Naked}
+?
+\end{lcode}
+If you then typed \texttt{H} in response you would get the following
+helpful message:
+\begin{lcode}
+You're in trouble here. Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+?
+\end{lcode}
+The majority of \ltx's help messages follow this formula, so I have
+not noted them in the alphabetical listing below.
+
+
+%%%%\subsection{Errors}
+
+\begin{plainlist}
+
+%LTTAB
+\item[]\index{\cs{<} in mid line} 
+   \textmess{\cs{<} in mid line}
+
+    A \cmd{\<} appears in the middle of a line in a \Ie{tabbing} environment;
+it should only come at the start of a line.
+
+%LTFSSDCL
+\item[]\index{... allowed only in math mode} 
+   \textmess{... allowed only in math mode}
+
+    You have tried to use a math command in a non-math mode.
+
+
+%%%% BBBBBBBBBBBBBBBBBB
+
+%LTERROR
+\item[]\index{Bad \cs{line} or \cs{vector} argument} 
+   \textmess{Bad \cmd{\line} or \cmd{\vector} argument}
+
+    A \cmd{\line} or \cmd{\vector} has a negative length argument or
+the slope is not within the allowed range.
+
+%LTERROR
+\item[]\index{Bad math environment delimeter} 
+   \textmess{Bad math environment delimeter}
+
+    If in math mode there is a start math mode command like \cmd{\(}
+or \cmd{\[} or if in LR or paragraph mode there is an end math mode
+command like \cmd{\)}or \cmd{\]}. The basic problem is unmatched math
+mode delimeters or unbalanced braces.
+
+%LTERROR
+\item[]\index{begin{...} ended by end{...}?\senv{...} ended by \eenv{...}} 
+   \textmess{\senv{...} ended by \eenv{...}}
+
+    The name of the \cmd{\begin} argument is not the same as the
+name of the \cmd{\end} argument. This could be caused by a typo or a missing
+\cmd{\end}.
+
+%%%% CCCCCCCCCCCCCCCC
+
+%LTERROR
+\item[]\index{Can only be used in the preamble} 
+    \textmess{Can only be used in the preamble}
+
+    Some commands can only be used in the preamble\index{preamble}, such
+as \cmd{\usepackage}, but
+there was one of these after the \senv{document}.
+
+
+%LTFLOAT
+\item[]\index{caption outside float?\cs{caption} outside float} 
+   \textmess{\cmd{\caption} outside float}
+
+    You have used the \cmd{\caption} command outside a float, such as
+a \Ie{figure} or \Ie{table} environment. 
+
+
+%LTERROR
+\item[]\index{Command \cs{...} already defined ...}
+   \textmess{Command \cs{...} already defined or name \cs{end}... illegal}
+
+    This is normally because you have used one of the \cs{new...}
+commands to define a command or environment or counter name that has 
+already been used; remember also that defining an environment \verb?foo?
+automatically defines the macro \cs{foo}. Either choose a new name or
+use the appropriate \cs{renew...}; also, see \Sref{sec:nameclash}.
+In the unlikely event that you have
+tried to define something beginning with \cs{end...}, choose another name.
+\label{alreadydefined}
+
+
+
+%LTERROR %LTFSSINI
+\item[]\index{Command ... invalid ...} 
+   \textmess{Command ... invalid in math mode}
+
+    You have used a non-math command in math mode.
+
+%LTFSSDCL
+%\item[]\index{Command \cs{..} not defined as a math alphabet}
+%     \textmess{Command \cs{..} not defined as a math alphabet} 
+%       (use \cmd{\DeclareMathAlphabet} to define it)
+
+%LTFSSINI
+\item[]\index{Command ... not provided ...}
+     \textmess{Command ... not provided in base LaTeX2e} 
+
+    You have tried to use a symbol that is not part of basic \ltx.
+Try loading the \Lpack{latexsym} or \Lpack{amsfonts} package which
+might define the symbol.
+
+%LTOUTENC
+%\item[] \textmess{Command ... unavailable in encoding ...}
+
+%LTFSSBAS
+%\item[] \textmess{Corrupted NFSS tables}
+
+
+%LTERROR
+\item[]\index{Counter too large} 
+   \textmess{Counter too large}
+
+    You are using a non-numeric counter representation, such as letters
+or footnote symbols, and the counter has exceeded the allowed number
+(for example there are only 26 alphabetic characters).
+
+
+%%%% EEEEEEEEEEEEEEEEEEEE
+
+%LTFSSBAS
+%\item[] \textmess{Encoding scheme `...' unknown}
+
+%LTOUTENC
+%\item[] \textmess{Encoding file ... not found. You might have misspelt the
+%       name of the encoding.}
+
+
+%LTDEFNS %LTERROR %LTMISCEN
+\item[]\index{Environment ... undefined}  
+    \textmess{Environment ... undefined} 
+
+    \ltx\ does not know the name of the argument of a \cmd{\begin}.
+You have probably misspelled it.
+
+
+%%%% FFFFFFFFFFFFFFFFFFFFF
+
+%LTFILES
+\item[]\index{File not found ...}
+     \textmess{File not found. Type X to quit or <RETURN> to proceed
+       or enter new name (Default extension: ...)}
+
+    \ltx\ cannot find the file you requested. The extension \file{tex}
+results from a problematic \cmd{\input} or \cmd{\include}; the extension
+\file{sty} from a \cmd{\usepackage} and an extension \file{cls}
+from a \cmd{\documentclass}. 
+
+%LTERROR %LTOUTPUT
+\item[]\index{Float(s) lost} 
+    \textmess{Float(s) lost}
+
+    Usually caused by having too many \cmd{\marginpar}s on a page.
+
+%LTFSSBAS
+%\item[] \textmess{Font family `..+..' unknown}
+
+%LTFSSTRC
+%\item[] \textmess{Font ... not found}
+
+
+
+%%%% IIIIIIIIIIIIIIIIII
+
+%LTERROR
+\item[]\index{Illegal character ...} 
+    \textmess{Illegal character in array argument} 
+
+    There is an illegal character in the argument of an \Ie{array} or
+\Ie{tabular} environment, or in the second argument of a
+\cmd{\multicolumn} command.
+
+%LTFILES
+\item[]\index{\cs{include} cannot be nested}
+   \textmess{\cmd{\include} cannot be nested}
+
+    A file that is \cmd{\include}d cannot \cmd{\include} any other files.
+
+
+%%%%% LLLLLLLLLLLLLLLL
+
+%LTCLASS
+\item[]\index{\cs{LoadClass} in package file}
+  \textmess{\cmd{\LoadClass} in package file} 
+
+    This is an error in a package file you are using 
+(you can only use \cmd{\LoadClass} in a class file). Complain to the author.
+
+%LTLISTS
+\item[]\index{Lonely \cs{item} ...}
+   \textmess{Lonely \cmd{\item} --- perhaps a missing list environment}
+
+    An \cmd{\item} command appears to be outside any list environment.
+
+
+%%%% MMMMMMMMMMMMMMMM
+
+%LTFSSBAS
+%\item[] \textmess{Math alphabet identifier ...is undefined in math version `...'} 
+%       (Check the spelling or use the \cmd{\SetMathAlphabet} command)
+
+%LTFSSBAS %LTFSSDCL
+%\item[] \textmess{Math version `..' is not defined} (misspelled or need a package)
+
+
+%LTERROR
+\item[]\index{Missing \senv{document}}  
+  \textmess{Missing \cs{begin}\{document\}} 
+
+    If you haven't forgotten \senv{document} then there is something
+wrong in the preamble as \ltx\ is trying to typeset something before
+the document starts. This is often caused by missing the backslash from
+a command, misplaced braces round an argument, a stray character, or
+suchlike.
+
+\item[]\index{Missing @-exp ...}
+  \textmess{Missing @-exp in array argument} 
+
+    The \texttt{@} character is not followed by an \pixatexp{}
+in the argument of an \Ie{array} or
+\Ie{tabular} environment, or in the second argument of a
+\cmd{\multicolumn} command.
+
+\item[]\index{Missing p-arg ...}
+  \textmess{Missing p-arg in array argument} 
+
+    There is a \texttt{p} not followed by braces 
+in the argument of an \Ie{array} or
+\Ie{tabular} environment, or in the second argument of a
+\cmd{\multicolumn} command.
+
+%%%% NNNNNNNNNNNNNNNN
+
+%LTERROR
+\item[]\index{No counter ... defined}
+  \textmess{No counter ... defined} 
+
+    The argument to a \cmd{\setcounter} or \cmd{\addtocounter}
+command, or in the optional argument to \cmd{\newcounter}
+or \cmd{\newtheorem} is not the name of a counter. Perhaps you 
+misspelled the name.
+However, if the error occured while an \file{aux} file was being read
+then you might well have used a \cmd{\newcounter} in an \cmd{\include}d file.
+
+
+%LTFSSDCL
+%\item[] \textmess{Not a command name: \cs{...}}
+
+%LTFSSTRC
+%\item[] \textmess{No declaration for shape ...}
+
+%LTPLAIN
+\item[]\index{No room for a new ...}
+  \textmess{No room for a new ...}
+
+    \tx\ is limited in the numbers of different things it can handle. You 
+might not recognize the thing that the message mentions as some of them are
+hidden in \ltx. The \ltx\ \texttt{counter} uses a \tx\ \cmd{\count} for
+example, and a length is a \tx\ \cmd{\skip}. Most things are limited to a 
+maximum of 256 but there can be no more than 16 files open for reading
+and 16 for writing.
+
+%LTSECT
+\item[]\index{No title given?No \cs{title} given}
+  \textmess{No \cmd{\title} given}
+
+You did not put a \cmd{\title} command before using \cmd{\maketitle}.
+
+
+%LTERROR
+\item[]\index{Not in outer par mode}
+   \textmess{Not in outer par mode}
+
+    There is a float (e.g., a \Ie{figure} or a \cmd{\marginpar})
+in math mode or in a parbox (e.g., in another float).
+
+
+%%%% OOOOOOOOOOOOOOOO
+
+%LTHYPHEN
+%\item[] \textmess{OOPS! I can't find any hyphenation patterns for US English.
+%       Think of getting some otherwise latex2e setup will never succeed.}
+
+
+%LTCLASS
+\item[]\index{Option clash for ...}
+  \textmess{Option clash for ...} 
+
+    The same package was used twice but with different options. It is possible
+for one package to use another package which might be the cause if you 
+can't see anything obvious.
+
+%%%% PPPPPPPPPPPPPPPPPP
+
+%LTOUTPUT
+\item[]\index{Page height already too large} 
+  \textmess{Page height already too large}
+
+    You are trying to use \cmd{\enlargethispage} when the page is already
+too large.
+
+
+%LTERROR
+\item[]\index{pushtabs and poptabs don't match?\cs{pushtabs} and \cs{poptabs} don't match}
+   \textmess{\cmd{\pushtabs} and \cmd{\poptabs}  don't match}
+
+    There are unmatched \cmd{\pushtabs} and \cmd{\poptabs} in a
+\Ie{tabbing} environment.
+
+
+%%%% RRRRRRRRRRRRRRRR
+
+%LTCLASS
+\item[]\index{RequirePackage or LoadClass in Options Section?\cs{RequirePackage} or \cs{LoadClass} in Options Section}
+   \textmess{\cmd{\RequirePackage} or \cmd{\LoadClass} in Options Section}
+
+    This is a problem in a class or package file. Complain to the author.
+
+%%%% SSSSSSSSSSSSSSSS
+
+%LTERROR
+\item[]\index{Something's wrong ...}
+  \textmess{Something's wrong --- perhaps a missing \cmd{\item}} 
+
+   This can be caused by not starting a list environment, such as \Ie{itemize}
+with a \cmd{\item} command, or by omitting the argument to the
+\Ie{thebibliography} environment. There are many other non-obvious
+causes, such as calling some macro that ends up using \cmd{\addvspace} 
+or \cmd{\addpenalty} when not in \texttt{vmode}.
+
+%LTOUTPUT
+\item[]\index{Suggested extra height ...}
+  \textmess{Suggested extra height (...) dangerously large} 
+
+    \ltx\ is concerned that you a trying to increase the page size
+    too much with the \cmd{\enlargthispage} command.
+
+
+%LTFSSDCL
+%\item[] \textmess{Symbol font ... not defined}
+
+%%%% TTTTTTTTTTTTTTTT
+
+%LTERROR %LTTAB
+\item[]\index{Tab overflow}
+  \textmess{Tab overflow}
+
+    In the \Ie{tabbing} environment a \cmd{\=} has exceeded \ltx's maximum
+number of tab stops.
+
+
+%LTCLASS
+\item[]\index{The file needs format ...}
+   \textmess{The file needs format ... but this is ...}
+
+    The document uses a document class or package that is not compatible
+with the  version of \ltx\ you are using. If you are using only standard
+files then there is a problem with your \ltx\ installation.
+
+%LTFNTCMD
+%\item[] \textmess{The font size command \cmd{\normalsize} is not defined:
+%       there is probably something wrong with the class file}
+
+%LTERROR
+\item[]\index{There's no line to end here}
+   \textmess{There's no line to end here} 
+
+    A \cmd{\newline} or \cmd{\\} appears in vertical mode, for example 
+between paragraphs. Or perhaps you have tried to put \cmd{\\} immediately 
+after an \cmd{\item} to start the text on a new line. If this is the case, 
+then try this:
+\begin{lcode}
+\item \mbox{} \\
+...
+\end{lcode}
+
+%LTERROR
+\item[]\index{This may be a LaTeX bug} 
+  \textmess{This may be a LaTeX bug} % (in output routine)
+ 
+    This is a message you don't want to see as it is produced by the
+output routine --- perhaps the most obscure part of \ltx. It is probably
+due to an earlier error. If it is the first error, though, and you can't 
+see anything wrong, ask for somebody's help.
+
+%LTFSSDCL
+%\item[] \textmess{This NFSS system isn't set up properly} (For encoding scheme ...
+%       .../.../... do not form a valid font shape)
+
+%LTFSSDCL
+%5\item[] \textmess{This NFSS system isn't set up properly} 
+%      (The system manitainer forgot
+%       to specify a suitable substitution font shape using the 
+%       \cmd{\DeclareErrorFont} command)
+
+%LTERROR
+\item[]\index{Too deeply nested} 
+   \textmess{Too deeply nested}
+
+    There are too many list environments nested within each other. At least
+four levels are usually available but some list environments are not obvious
+(for example the \Ie{quotation} environment is actually a list).
+
+%LTMATH
+\item[]\index{Too many columns ...}
+   \textmess{Too many columns in eqnarray environment}
+
+    An \Ie{eqnarray} environment has three \texttt{\&} column separators
+with no \cmd{\\} between.
+
+%LTFSSDCL
+%\item[] \textmess{Too many math alphabets used in version ...}
+
+%LTERROR
+\item[]\index{Too many unprocessed floats}
+   \textmess{Too many unprocessed floats}
+
+    There may be too many \cmd{\marginpar}s to fit on a page, but it's more
+likely that \ltx\ hasn't been able to find locations for printing all the
+figures or tables. If one float cannot be placed, all later ones are saved 
+until \ltx\ runs out of storage space. See \Sref{sec:floatplace} for 
+details on how \ltx\ decides to place a float.
+
+%LTCLASS
+\item[]\index{Two documentclass commands?Two \cs{documentclass} commands}
+   \textmess{Two \cmd{\documentclass} commands} 
+
+    Your document has two \cmd{\documentclass} commands; only one is
+permitted.
+
+
+%LTCLASS
+\item[]\index{Two LoadClass commands?Two \cmd{\LoadClass} commands}
+  \textmess{Two \cmd{\LoadClass} commands}% (only one allowed)
+
+    This is an error in the class file. Complain to the author.
+
+%%%% UUUUUUUUUUUUUUUUUUUUUUUUUUU
+
+%LTFSSTRC
+%\item[] \textmess{Undefined font size function ...}
+
+%LTERROR
+\item[]\index{Undefined tab position}
+   \textmess{Undefined tab position}
+
+    A \cmd{\>}, \cmd{\+}, \cmd{\-}, or \cmd{\<} tabbing command
+is trying to move to a tab position that has not been defined by a 
+\cmd{\=} command.
+
+%LTCLASS
+\item[]\index{Unknown option ...}
+   \textmess{Unknown option ... for class/package ...} 
+
+    You have asked for an option that the class or package does not know about.
+Perhaps you have mispelled something, or omitted a comma.
+
+%LTFSSDCL
+%\item[] \textmess{Unknown symbol font ...}
+
+%LTCLASS
+\item[]\index{usepackage before documentclass?\cs{usepackage} before \cs{documentclass}}
+  \textmess{\cmd{\usepackage} before \cmd{\documentclass}} 
+
+    In general, the \cmd{\usepackage} command can only be used in the 
+preamble\index{preamble}.
+
+%%%% VVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+
+%LTMISCEN
+\item[]\index{verb ended by end of line?\cs{verb} ended by end of line}
+  \textmess{\cs{verb} ended by end of line}
+
+     The argument of a \piif{verb} command runs past the end of the line.
+Perhaps you forgot to put in the correct ending character.
+
+%LTMISCEN
+\item[]\index{verb illegal in command argument?\cs{verb} illegal in command argument}
+  \textmess{\cs{verb} illegal in command argument}
+
+    A \piif{verb} cannot be part of the argument to another command.
+
+
+%%%%%%%%%%%%%%%%%%%%% TBD
+
+
+
+%LTVERS
+%\textmess{LaTeX source files more than 1 year old!}
+
+
+
+%LTFSSCMP
+%\textmess{*** What's this? NFSS release 0? ***}
+ 
+%LTFSSCMP
+%\textmess{*** NFSS release 1 command ... found 
+%       *** Recovery not possible. Use ...}
+
+%LTFSSCMP
+%\textmess{*** NFSS release 1 command \cmd{\newmathalphabet} found
+%       *** Automatic recovery not possible}
+
+\end{plainlist}
+
+\index{error!LaTeX?\ltx|)}
+\index{LaTeX?\ltx!error|)}
+
+
+\section{\ltx\ warnings}
+
+\index{warning!LaTeX?\ltx|(}
+\index{LaTeX?\ltx!warning|(}
+
+    Most warnings are given at the point in the document where
+a potential problem is discovered, while others are output
+after the document has been processed.
+
+For example, the following code
+\begin{lcode}
+... \ref{joe}... \cite{FRED96} ...
+\end{lcode}
+may produce warnings like
+\begin{lcode}
+Latex Warning: Reference `joe' on page 12 undefined 
+               on input line 881.
+Latex Warning: Citation `FRED96' on page 12 undefined 
+               at lines 890--897.
+\end{lcode}
+during the document processing, and then at the end there will also
+be the warning:
+\begin{lcode}
+LaTeX Warning: There were undefined references. 
+\end{lcode}
+
+Some warning messages pinpoint where a problem might lie, as in the citation
+warning above, while others make no attempt to do so. In the alphabetical
+listing that follows I have not included such information, even if it is
+supplied.
+
+\begin{plainlist}
+%%%% AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+%LTOUTPUT
+%\item[] \textmess{Active ... character found while output routine is active.
+%         This may be a bug in a package you are using}
+
+
+%%%% BBBBBBBBBBBBBBBBBBBBBB
+
+
+%%%% CCCCCCCCCCCCCCCCCCCCCCC
+
+%LTBIBL
+\item[]\index{Citation ... on page ...} 
+  \textmess{Citation ... on page ... undefined}
+
+    The key in a \cmd{\cite} command was not defined by any \cmd{\bibitem}.
+
+%LTBIBL
+\item[]\index{Citation ... undefined}
+   \textmess{Citation ... undefined}
+
+    The key in a \cmd{\cite} command was not defined by any \cmd{\bibitem}.
+
+%LTDEFNS
+%\item[] \textmess{Command ... has changed. Check if current package is valid} 
+%  (from \cmd{\CheckCommand})
+
+%LTFSSBAS
+\item[]\index{Command ... invalid ...}
+   \textmess{Command ... invalid in math mode}
+
+    The command is not permitted in math mode but was used there anyway.
+Remember that font size commands and \cmd{\boldmath} or \cmd{\unboldmath}
+cannot be used in math mode.
+
+
+%LTFSSTRC
+%\item[] \textmess{Command \cmd{\tracingfonts} not provided. Use the 'tracefnt' 
+%         package. Command found: ...}
+
+%%%% EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+
+%LTFSSDCL
+%\item[] \textmess{Encoding ... has changed to ... for symbol font ...
+%         in the math version ...}
+
+
+%%%% FFFFFFFFFFFFFFFFFFFFFFFFFFFF
+
+%LTCLASS
+%\item[] \textmess{File ... already exits on the system. Not generating it from this source}
+
+%LTFLOAT
+\item[]\index{Float too large ...}
+   \textmess{Float too large for page by ...}
+
+     A float (table or figure) is too tall to fit properly on a page by
+the given amount. It is put on a page by itself.
+
+
+%LTFSSTRC
+\item[]\index{Font shape ...}
+   \textmess{Font shape ... in size ... not available size ... substituted}
+
+    You asked for a font size that was not available. The message also 
+says what font is being used instead.
+
+%LTFSSBAS
+\item[]\index{Font shape ...}
+   \textmess{Font shape ... undefined using ... instead}
+
+    You asked for a font shape that was not available. The message also 
+says what font is being used instead.
+
+%%%% HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+
+%LTOUTPUT
+\item[]\index{h float specifier ...}\index{"!h float specifier ...}
+   \textmess{h float specifier changed to ht} or 
+        \textmess{!h float specifier changed to !ht}
+
+    A float has an optional \texttt{h} or \texttt{!h} argument but
+as it wouldn't fit on the curent page it has been moved to the top
+pf the next page.
+
+
+%%%% IIIIIIIIIIIIIIIIIIIIIIIIII
+
+%LTFILES
+%\item[] \textmess{Inputting ... instead of obsolete ...}
+
+%%%% LLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+%LTXREF
+\item[]\index{Label ... multiply defined}
+   \textmess{Label ... multiply defined}
+
+    Two \cmd{\label} or \cmd{\bibitem} commands have the same argument
+(at least during the previous \ltx\ run).
+
+%LTMISCEN
+\item[]\index{Label(s) may have changed ...}
+   \textmess{Label(s) may have changed. Rerun to get cross-references right}
+
+    This is only output at the end of the run.
+
+One of the numbers printed by \cmd{\cite}, \cmd{\ref}
+or \cmd{\pageref} commands might be incorrect because the correct values
+have changed since the preceding \ltx\ run.
+
+
+%%%% MMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+
+%LTOUTPUT
+\item[]\index{Marginpar on page ...}
+   \textmess{Marginpar on page ... moved}
+
+    A \cmd{\marginpar} was moved down the page to avoid overwriting an earlier
+one. The result will not be aligned with the \cmd{\marginpar} call.
+
+%%%% NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
+
+%LTSECT
+\item[]\index{No author given?No \cs{author} given} 
+  \textmess{No \cmd{\author} given}
+
+    There is no \cmd{\author} command before calling \cmd{\maketitle}.
+
+%LTOUTPUT
+\item[]\index{No positions in optional float specifier ...}
+  \textmess{No positions in optional float specifier.
+         Default added (so using `tbp')}
+
+    You have used an empty optional argument to a float, for example: \\
+\verb?\begin{figure}[]? \\
+so it has used \\
+\verb?\begin{figure}[tbp]? \\
+instead.
+
+%%%% OOOOOOOOOOOOOOOOOOOOO
+
+%LTOUTPUT
+\item[]\index{Optional argument of twocolumn ...?Optional argument of \cs{twocolumn} ...}
+   \textmess{Optional argument of \cmd{\twocolumn} too tall on page ...}
+
+     The contents of the optional argument to \cmd{\twocolumn} was too
+long to fit on the page.
+
+%LTPICTUR
+\item[]\index{oval, circle, or line size unavailable?\cs{oval}, \cs{circle}, or \cs{line} size unavailable}
+   \textmess{\cmd{\oval}, \cmd{\circle}, or \cmd{\line} size unavailable}
+
+    You have asked for too large (or too small) an oval or circle,
+ or too short a line, in a \Ie{picture}.
+
+%%%% RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+
+%LTXREF
+\item[]\index{Reference ... on page ...}
+   \textmess{Reference ... on page ... undefined}
+
+    The argument of a \cmd{\ref} or \cmd{\pageref} has not been defined
+on the preceding run by a \cmd{\label} command.
+
+%%%% SSSSSSSSSSSSSSSSSSSSSS
+
+%LTFINAL
+\item[]\index{Size substitutions ....}
+     \textmess{Size substitutions with differences up to ... have occured.
+         Please check the transcript file carefully and redo the
+         format generation if necessary!}
+
+    This is only output at the end of the run.
+
+    Some fonts have had to be used as substitutes for requested ones and
+they are a different size.
+
+%LTFSSBAS
+\item[]\index{Some shapes ...}
+   \textmess{Some shapes were not available, defaults substituted}
+
+    This is only output at the end of the run.
+
+    At least one font had to be substituted.
+
+%%%% TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+
+%LTOUTPUT
+\item[]\index{Text page ... contains only floats}
+   \textmess{Text page ... contains only floats}
+
+    The page should have included some textual material but there was
+no room for it.
+
+%LTXREF
+\item[]\index{There were multiply defined labels}
+   \textmess{There were multiply defined labels}
+
+    This is only output at the end of the run.
+
+    Two or more \cmd{\label} or \cmd{\cite} commands had the same argument.
+
+%LTXREF
+\item[]\index{There were undefined references} 
+  \textmess{There were undefined references}
+
+    This is only output at the end of the run.
+
+    There was at least one \cmd{\ref} or \cmd{\pageref} or \cmd{\cite} 
+whose argument had not been defined
+on the preceding run by a \cmd{\label} or \cmd{\biblabel} command.
+
+%%%% UUUUUUUUUUUUUUUUUUUUUUUUUUUU
+
+%LTFILES
+\item[]\index{Unused global option(s) ...} 
+  \textmess{Unused global option(s) [...]}
+
+    The listed options were not known to the document class or any packages
+you used.
+
+%%%% WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+
+%LTCLASS
+%\item[] \textmess{Writing text ... before \cs{end}\{...\} as last line of ...}
+
+
+%%%% YYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+
+%LTCLASS
+%\item[] \textmess{You have requested class/package ... but the class/package provides ...}
+
+%LTCLASS
+\item[]\index{You have requested release ...}
+   \textmess{You have requested release ... of LaTeX but only release ... is available}
+
+    You are using a class or package that requires a later release of \ltx\
+than the one you are using. You should get the latest release.
+
+%LTCLASS
+\item[]\index{You have requested version ...}
+   \textmess{You have requested version ... of class/package ... but only version
+      ... is available}
+
+    You (or the class or one of the packages you are using) needs a later 
+release of a class or package than the one you are using. You should get
+the latest release.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%LTCLASS
+%\textmess{... has been converted to Blank ...3e}
+
+
+%%LTFSSCMP
+%\textmess{*** NFSS release 1 command ... found 
+%         *** Update by using release 2 command ...}
+
+
+\end{plainlist}
+
+\index{LaTeX?\ltx!warning|)}
+\index{warning!LaTeX?\ltx|)}
+
+\section{Class errors}
+
+%%\index{memoir class!error|(}
+\Iclasssub{memoir}{error|(}
+\index{error!memoir class|(}
+
+    The class errors introduce themselves differently from those
+that \ltx\ finds. Instead of starting with \\
+\verb?! LaTeX Error:?  \\
+the class errors start with \\
+\verb?! Class memoir Error:? \\
+After that, it is indistinguishable from a \ltx\ error.
+For example, if you ever happened to input the
+next line as line 954 in your document you would get the error message
+that follows \\
+\verb?\sidecapmargin{either}? 
+\begin{verbatim}
+! Class memoir Error: Unrecognized argument for \sidecapmargin.
+
+See the memoir class documentation for explanation.
+Type H <return> for immediate help.
+ ...
+
+l.954 \sidecapmargin{either}
+?
+\end{verbatim}
+If you then typed \texttt{H} (or \texttt{h}) in response you would 
+get the following helpful message:
+\begin{lcode}
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+?
+\end{lcode}
+The majority of the help messages follow this formula, so I have
+not noted them in the alphabetical listing below.
+
+
+%%%%%\subsection{Errors}
+
+\begin{plainlist}
+
+\item[]\index{... is negative}
+    \textmess{... is negative} 
+
+    The value is negative. It should be at least zero.
+
+\item[]\index{... is not a counter}
+    \textmess{... is not a counter}
+
+    An argument that should be the name of a counter is not.
+
+\item[]\index{... is zero or negative}
+    \textmess{... is zero or negative}
+
+    The value must be greater than zero.
+
+
+\item[]\index{>\lb...\rb at wrong position ...}
+   \textmess{>\{...\} at wrong position: token ignored}
+
+    A \verb?>{...}? in the argument to an \Ie{array} or \Ie{tabular}
+is incorrectly placed and is being ignored.
+
+\item[]\index{<\lb...\rb at wrong position ...}
+   \textmess{<\{...\} at wrong position: changed to !\{...\}} 
+
+    A \verb?<{...}? in the argument to an \Ie{array} or \Ie{tabular}
+is incorrectly placed. It has been changed to \verb?!{...}? instead.
+
+\item[]\index{A pattern has not been specified}
+   \textmess{A pattern has not been specified}% (\cmd{\getstar@vsindent}
+
+   You are trying to use the \Ie{patverse} or \Ie{patverse*} environment
+without having first defined a pattern.
+
+\item[]\index{Argument to \cs{setsidecappos} is not ...}
+  \textmess{Argument to \cmd{\setsidecappos} is not t or c or b}
+
+    The argument will be assumed to be \texttt{c}.
+
+\item[]\index{Argument to \cs{overridesidecapmargin} neither  ...}
+  \textmess{Argument to \cmd{\overridesidecapmargin} neither left nor right}
+
+    The argument to \cmd{\overridesidecapmargin} must be either
+\texttt{left} or \texttt{right}. The attempted override will be ignored.
+
+
+\item[]\index{Cannot change a macro that has delimited arguments}
+  \textmess{Cannot change a macro that has delimited arguments}
+
+   You are using \cmd{patchcmd} on a macro that has delimted arguments.
+
+\item[]\index{Empty preamble: `l' used} 
+  \textmess{Empty preamble: `l' used} % (array/tabular)
+
+    The argument to an \Ie{array} or \Ie{tabular} is empty. The
+specification \verb?{l}? is being used instead.
+
+\item[]\index{Font command ... is not supported}
+   \textmess{Font command ... is not supported} 
+
+    You have tried to use a deprecated font command. Either replace
+it with the current font command or declaration or use 
+the \Lopt{oldfontcommands} class option.
+
+\item[]\index{footskip is too large ...?\cs{footskip} is too large ...}
+   \textmess{\lnc{\footskip} is too large for \lnc{\lowermargin} by ...}
+
+    The \lnc{\footskip} is too large for the \lnc{\lowermargin}. Either
+increase the \lnc{\lowermargin} or decrease the \lnc{\footskip}.
+
+
+\item[]\index{headheight and/or headsep are too large ...?\cs{headheight} and/or \cs{headsep} are too large ...}
+   \textmess{\lnc{\headheight} and/or \lnc{\headsep} are too large for
+        \lnc{\uppermargin} by ...}
+
+        The sum of the \lnc{\headheight} and the \lnc{\headsep} is
+  larger than the \lnc{\uppermargin}. Either increase the \lnc{\uppermargin}
+  or reduce the others.
+
+
+\item[]\index{Illegal pream-token ...}
+    \textmess{Illegal pream-token (...): `c' used}
+
+    An illegal character is used in the argument to an \Ie{array}
+or \Ie{tabular}. The `c' specifier is being used instead 
+(which centers the column).
+
+
+\item[]\index{Index ... outside limits ...} 
+    \textmess{Index ... outside limits for array ...} % (\cmd{\checkarrayindex}
+
+    Trying to access an index for the array data structure that is not between
+the low and high indices.
+
+
+\item[]\index{Limits for array ... }
+    \textmess{Limits for array ... are in reverse order} 
+
+    The low index is not less than the high index in \cmd{\newarray}.
+
+
+\item[]\index{Missing arg: token ignored} 
+    \textmess{Missing arg: token ignored} % (array/tabular)
+
+    The argument to a column specifier for a \Ie{array} or \Ie{tabular}
+is missing.
+
+
+
+\item[]\index{No array called ...}
+    \textmess{No array called ...} % (\cmd{\checkarrayindex}
+
+    You have tried to access an unknown array data structure.
+
+
+\item[]\index{Not defined: ...}
+  \textmess{Not defined: ...}
+
+    You are using \cmd{\patchcmd} on a macro that is not defined.
+
+\item[]\index{Not redefinable: ...}
+  \textmess{Not redefinable: ...}
+
+    You are using \cmd{\patchcmd} on a macro that it is unable to
+modify.
+
+
+
+\item[]\index{Only one column-spec. allowed}
+    \textmess{Only one column-spec. allowed}% (array/tabular)
+
+    There can only be one column specifier in a \cmd{\multicolumn}.
+
+\item[]\index{Optional argument is not one of: ...}
+  \textmess{Optional argument is not one of: classic, fixed, lines,
+            or nearest. I will assume the default.}
+
+    You have provided an unknown name for the optional argument to
+\cmd{\checkthelayout}. The default \texttt{classic} will be used instead.
+
+
+\item[]\index{paperheight and/or trimtop are too large ...?\cs{paperheight} and/or \cs{trimtop} are too large ...}
+    \textmess{\lnc{\paperheight} and/or \lnc{\trimtop} are too large for
+        \lnc{\stockheight} by ...}
+
+        The sum of the \lnc{\paperheight} and the \lnc{\trimtop} is
+  larger than the \lnc{\stockheight}. Either increase the \lnc{\stockheight}
+  or reduce the others.
+
+\item[]\index{paperwidth and/or trimedge are too large ...?\cs{paperwidth} and/or \cs{trimedge} are too large ...}
+   \textmess{\lnc{\paperwidth} and/or \lnc{\trimedge} are too large for
+        \lnc{\stockwidth} by ...}
+
+        The sum of the \lnc{\paperwidth} and the \lnc{\trimedge} is
+  larger than the \lnc{\stockwidth}. Either increase the \lnc{\stockwidth}
+  or reduce the others.
+
+\item[]\index{spinemargin and/or textwidth and/or foremargin are too large ...?\cs{spinemargin} and/or \cs{textwidth} and/or \cs{foremargin} are too large ...}
+ \textmess{\lnc{\spinemargin} and/or \lnc{\textwidth} and/or \lnc{\foremargin}
+        are too large for \lnc{\paperwidth} by ...}
+
+        The sum of the \lnc{\spinemargin} and the \lnc{\textwidth}
+  and the \lnc{\foremargin} is
+  larger than the \lnc{\paperwidth}. Either increase the \lnc{\paperwidth}
+  or reduce the others.
+
+
+\item[]\index{The combination of argument values ...} 
+   \textmess{The combination of argument values is ambiguous.
+        The lengths will be set to zero} 
+%    (\cmd{\setrectanglesize}, \cmd{\setfillsize})
+
+    The combination of values in the arguments to one of the commands
+for page layout does not make sense.
+
+\item[]\index{The `extrafontsizes' option ...}
+  \textmess{The `extrafontsizes' option is required to use the `...pt' option}
+
+    If you want to use a `...pt' class option greater than \Lopt{25pt}
+you also have to use the \Lopt{extrafontsizes} option. The class will
+use the \Lopt{17pt} option.
+
+
+\item[]\index{Unknown document division ...}
+    \textmess{Unknown document division name (...)}
+
+    You have used an unknown division name in the argument to 
+\cmd{\settocdepth} or \cmd{\setsecnumdepth} and friends. If you haven't
+mistyped it you will have to use \cmd{\setcounter} instead.
+
+\item[]\index{Unknown mark setting type ...}
+    \textmess{Unknown mark setting type `...' for ...mark}
+
+    In \cmd{\createmark} or \cmd{\createplainmark} the mark setting 
+type should have been \texttt{left} or \texttt{both} 
+or \texttt{right}. The class will use \texttt{both}.
+
+\item[]\index{Unknown numbering type ...}
+  \textmess{Unknown numbering type ... for ...mark}
+
+  In \cmd{\createmark} the class expected either \texttt{shownumber} or
+\texttt{nonumber} for displaying the number. It will use 
+\texttt{shownumber}.
+
+\item[]\index{Unrecognized argument for \cs{sidecapmargin}}
+  \textmess{Unrecognized argument for \cmd{\sidecapmargin}}
+
+    The argument to \cmd{\sidecaption} should be \texttt{left} or 
+\texttt{right} or \texttt{inner} or \texttt{outer}.
+
+\item[]\index{uppermargin and/or textheight and/or lowermargin are too large ...?\cs{uppermargin} and/or \cs{textheight} and/or \cs{lowermargin} are too large ...}
+   \textmess{\lnc{\uppermargin} and/or \lnc{\textheight} and/or 
+        \lnc{\lowermargin} are too large for \lnc{\paperheight} by ...}
+
+        The sum of the \lnc{\uppermargin} and the \lnc{\textheight}
+  and the \lnc{\lowermargin} is
+  larger than the \lnc{\paperheight}. Either increase the \lnc{\paperheight}
+  or reduce the others.
+
+\item[]\index{You have used the `*pt' option but file ...}
+  \textmess{You have used the `*pt' option but file ... can't be found}
+
+    You have used the \Lopt{*pt} option but the corresponding 
+\pixfile{clo} file can't be found. Check your definitions of
+\cmd{\anyptfilebase} and \cmd{\anyptsize}. The \pixfile{mem10.clo} 
+file will be used instead.
+
+\item[]\index{XeTeX is required to process this document}
+  \textmess{XeTeX is required to process this document}
+
+   The document needs to be processed via \pixxetx. Try using 
+\texttt{xelatex} instead of \texttt{(pdf)latex}, or try removing 
+any \pixxetx\ packages from the document.
+
+    
+
+\end{plainlist}
+
+
+\index{error!memoir class|)}
+%%\index{memoir class!error|)}
+\Iclasssub{memoir}{error|)}
+
+\section{Class warnings}
+
+%%\index{memoir class!warning|(}
+\Iclasssub{memoir}{warning|(}
+\index{warning!memoir class|(}
+
+    These are introduced by \verb?Class memoir Warning:? 
+
+% For example
+% \verb?\addtodef{alf}{\joe}{fred}? will produce a message along the lines of:
+% \begin{verbatim}
+% Class memoir Warning: `alf' is not a macro on input line 91.
+% \end{verbatim}
+% while 
+% \verb?\addtodef{\joe}{alf}{fred}? might produce:
+% \begin{verbatim}
+% Class memoir Warning: `\joe' is not a macro on input line 97.
+% \end{verbatim}
+
+    The following is an alphabeticised list of some known class warnings.
+
+\begin{plainlist}
+
+%%%%%%%%%%%%%%%%%%%%%%%
+
+\item[]\index{... at index ... in pattern ...}
+    \textmess{... at index ... in pattern ... is not a digit}% (\cmd{\get@vsindent}
+
+    The character at the given position in the verse pattern is not a digit.
+
+% \item[]\index{... is not a macro}
+%     \textmess{... is not a macro}
+    
+%     Using \cmd{\addtodef} or \cmd{\addtoiargdef} you have tried to extend 
+% the definition of an unknown macro.
+
+\item[]\index{... is not an input stream}
+    \textmess{... is not an input stream} 
+
+    You are trying to access a non-existent input stream.
+
+\item[]\index{... is not an output stream}
+    \textmess{... is not an output stream}% (\cmd{\outstre@mandopen}, \cmd{\outstre@mandclosed}
+
+    You are trying to access a non-existent output stream.
+
+\item[]\index{Bad \cs{sidebarmargin} argument}
+  \textmess{Bad \cs{sidebarmargin} argument}
+
+   The argument to \cs{sidebarmargin} is not recognized. The class
+will use \texttt{right}.
+
+
+\item[]\index{Characters dropped after \eenv{...}}
+    \textmess{Characters dropped after \eenv{...}} % (\cmd{\verbatim@rescan}
+
+    At the end of a \Ie{verbatim} environment there should be no characters
+after the \eenv{...} on the same line. 
+
+\item[]\index{Column ... is already defined}
+    \textmess{Column ... is already defined} % (tabulars
+
+    The column type has been defined by a previous \cmd{\newcolumntype}.
+
+
+\item[]\index{Counter ... already defined}
+    \textmess{Counter ... already defined}
+
+    For information only, the counter in \cmd{\providecounter} 
+is already defined.
+
+\item[]\index{Do not use footnote ...?Do not use \cs{footnote} ...}
+   \textmess{Do not use \cmd{\footnote} in \cmd{\maketitle}. Use \cmd{\thanks} instead}
+
+    You cannot use \cmd{\footnote} in any of the \cmd{\maketitle} elements
+(i.e., \cmd{\title} or \cmd{\author} or \cmd{\date}) but you can use 
+\cmd{\thanks}.
+
+\item[]\index{Empty `thebibliography' environment}
+    \textmess{Empty `thebibliography' environment}
+
+    There are no \cmd{\bibitem}s in the \Ie{thebibliography} environment.
+
+\item[]\index{Environment ... already defined}
+    \textmess{Environment ... already defined}% (\cmd{\m@mprovenv}
+
+    For information only, the environment in \cmd{\provideenvironment} 
+is already defined.
+
+
+\item[]\index{Index ... for pattern ...}
+    \textmess{Index ... for pattern ... is out of bounds}% (\cmd{\get@vsindent}
+
+    The index for the verse pattern is either too low or too high.
+
+\item[]\index{Input stream ... is already defined}
+    \textmess{Input stream ... is already defined} 
+
+     You are trying to use \cmd{\newinputstream} to create an already existing
+input stream.
+
+\item[]\index{Input stream ... is not open}
+    \textmess{Input stream ... is not open}% (\cmd{\instre@mandopen}
+
+    You are trying to access or close an input stream that is closed.
+
+\item[]\index{Input stream ... is open}
+    \textmess{Input stream ... is open}% (\cmd{\instre@mandclosed}
+
+    You are trying to open an input stream that is already open.
+
+\item[]\index{Length ... already defined}
+    \textmess{Length ... already defined}
+
+    For information only, the length in \cmd{\providelength} 
+is already defined.
+
+
+
+\item[]\index{Marginpar on page ...}
+    \textmess{Marginpar on page ... moved by ...}
+
+    A marginal note has been lowered by the given amount to avoid overwriting
+a previous note; the moved note will not be aligned with its \cmd{\marginpar}.
+(This is a more informative message than the normal \ltx\ one.)
+
+\item[]\index{No more to read from stream ...}
+    \textmess{No more to read from stream ...}% (\cmd{\readaline})
+
+    There is nothing left in the stream to be read.
+
+\item[]\index{Optional argument of twocolumn ...?Optional argument of \cs{twocolumn} ...}
+   \textmess{Optional argument of \cmd{\twocolumn} too tall on page ...}% (\cmd{\@topnewpage}
+
+     The contents of the optional argument to \cmd{\twocolumn} was too
+long to fit on the page.
+
+\item[]\index{Output stream ... is already defined} 
+    \textmess{Output stream ... is already defined}
+
+     You are trying to use \cmd{\newoutputstream} to create an already existing
+output stream.
+
+\item[]\index{Output stream ... is not open}
+    \textmess{Output stream ... is not open}% (\cmd{\outstre@mandopen}
+
+    You are trying to access or close an output stream that is closed.
+
+\item[]\index{Output stream ... is open}
+    \textmess{Output stream ... is open}% (\cmd{\outstre@mandclosed}
+
+    You are trying to open an output stream that already open.
+
+\item[]\index{Redefining primitive column ...}
+    \textmess{Redefining primitive column ...} % (tabulars
+
+    The argument to \cmd{\newcolumntype} is one of the basic column types.
+
+
+
+\item[]\index{Stream ... is not open}
+    \textmess{Stream ... is not open}% (\cmd{stre@mverb@input} \cmd{\stre@mbvin}
+
+    You are trying to access a stream, either input or output, that is closed.
+
+
+\item[]\index{The ... font command is deprecated ...}
+    \textmess{The ... font command is deprecated. Use ... or ... instead}
+
+    You are using a deprecated font command. Consider using one of the
+alternatives.
+
+\item[]\index{The counter will not be printed ...}
+    \textmess{The counter will not be printed. The label is: ...}% (\cmd{\@@enum@}
+
+    The optional \meta{style} argument to the \Ie{enumerate} environment
+does not include one of the special characters.
+
+\item[]\index{Undefined index file ...}
+    \textmess{Undefined index file ...}% (\cmd{\@index}, \cmd{\@spindex}
+
+    You are trying to add an index entry to an unknown \file{idx} file.
+
+
+\item[]\index{Unknown toclevel for ...}
+  \textmess{Unknown toclevel for ...}
+
+    The division name you have used for \cmd{\settocdepth} is not 
+recognized.
+
+
+
+\item[]\index{verb may be unreliable ...?\cs{verb} may be unreliable ...}
+    \textmess{\cs{verb} may be unreliable inside tabularx} 
+
+    A \cs{verb} in a \Ie{tabularx} may work, but may not.
+
+\item[]\index{X columns too narrow ...} 
+    \textmess{X columns too narrow (table too wide)} % (tabulars
+
+    The width of the X columns in a \Ie{tabularx} had to be made too narrow.
+
+\end{plainlist}
+
+\index{warning!memoir class|)}
+%%\index{memoir class!warning|)}
+\Iclasssub{memoir}{warning|)}
+
+%#% extend
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 

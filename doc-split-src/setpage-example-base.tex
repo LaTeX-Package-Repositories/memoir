@@ -1,0 +1,24 @@
+%\def\tmp{setpagecc}
+\documentclass[showtrims]{memoir}
+\trimLmarks
+\setstocksize{18cm}{15cm}
+\makeatletter
+\@nameuse{\tmp}{16cm}{12cm}{*}
+\makeatother
+\setlrmarginsandblock{15mm}{15mm}{*}
+\setulmarginsandblock{15mm}{15mm}{*}
+\setheadfoot{5mm}{5mm}
+\checkandfixthelayout[fixed]
+\pagestyle{empty}
+\AtBeginDocument{\LARGE}
+\begin{document}
+\begin{vplace}
+  \centering
+  \cs{\tmp}\marg{height}\marg{width}\marg{ratio}
+\end{vplace}
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% End:

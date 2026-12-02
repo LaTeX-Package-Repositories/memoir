@@ -1,0 +1,362 @@
+%#% extstart include cross-referencing.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Cross referencing} \label{chap:xref}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\section{Introduction}
+
+    A significant aspect of \ltx\ is that it provides a variety of
+cross referencing\index{cross reference} methods, many of 
+which are automatic. An example
+of an automatic\index{cross reference!automatic} cross reference is the way in which a \cmd{\chapter}
+command automatically adds its title and page number to the \toc,
+or where a \cmd{\caption} adds itself to a \listofx.
+
+    Some cross references have to be 
+specifically\index{cross reference!specified} specified, such as
+a reference in the text to a particular chapter number, and for
+these \ltx\ provides a general mechanism that does not require you
+to remember the particular number and more usefully does not require
+you to remember to change the reference if the chapter number is later 
+changed.
+
+\section{Labels and references} \label{sec:lab&ref}
+
+\index{reference!by number|(}
+
+    The general \ltx\ cross reference method uses a pair of macros.
+\begin{syntax}
+\cmd{\label}\marg{labstr} \\
+ \cmd{\ref}\marg{labstr} \cmd{\pageref}\marg{labstr} \\
+\end{syntax}
+\glossary(label)%
+  {\cs{label}\marg{labstr}}%
+  {Associates the current (section, caption, \ldots) number, and page number,
+   to \meta{labstr}.}
+\glossary(ref)%
+  {\cs{ref}\marg{labstr}}%
+  {Prints the (section, or other) number associated with \meta{labstr}
+   from a \cs{label}.}
+\glossary(pageref)%
+  {\cs{pageref}\marg{labstr}}%
+  {Prints the page number associated with \meta{labstr}
+   from a \cs{label}.}
+You can put a \cmd{\label} command where you want to label\index{label} 
+some numbered
+element in case you might want to refer to the number from elsewhere in
+the document. The \meta{labstr} argument is a sequence of letters, digits, 
+and punctuation symbols; upper and lower case letters are different.
+The \cmd{\ref} macro prints the number\index{reference!to label} 
+associated with \meta{labstr}. 
+The \cmd{\pageref} macro prints the number of the 
+page\index{reference!to page} where the
+\cmd{\label} specifying the \meta{labstr} was placed.
+
+    The \cmd{\label} and \cmd{\ref} mechanism is simple to use and
+works well but
+on occasions you might be surprised\index{reference!unexpected result}  
+at what \cmd{\ref} prints.
+
+    \ltx\ maintains a current \textit{ref} 
+value\index{reference!current value} which is 
+set\index{reference!set current value} by
+the \cmd{\refstepcounter} command. This command is used by the sectioning
+commands, by \cmd{\caption}, by numbered environments like
+\Ie{equation}, by \cmd{\item} in an \Ie{enumerate} environment, and
+so on. The \cmd{\label} command\index{label} writes an entry in the 
+\pixfile{aux} file consisting of the \meta{labstr}, the current 
+\textit{ref} value\index{reference!current value} and the curent 
+page\index{page!current number} number. 
+A \cmd{\ref} command picks up the \textit{ref}
+value for \meta{labstr} and prints it. Similarly \cmd{\pageref} prints
+the page number for \meta{labstr}.
+
+    The critical point is that the \cmd{\label} command picks up the
+value set by the \emph{most recent} visible\footnote{Remember, a
+change within a group, such as an environment, is not visible
+outside the group.}  \cmd{\refstepcounter}. 
+\begin{itemize}
+\item A \cmd{\label} after a \cmd{\section} picks up the \cmd{\section}
+      number, not the \cmd{\chapter} number.
+\item A \cmd{\label} after a \cmd{\caption} picks up the caption number.
+\item A \cmd{\label} \emph{before} a \cmd{\caption} picks up the surrounding
+      sectional number.
+\end{itemize}
+If you are defining your own macro that sets a counter, the counter value
+will be invisible to any \cmd{\label} unless it is 
+set\index{reference!set current value} using \cmd{\refstepcounter}. 
+
+% ***
+
+
+% \begin{syntax}
+% \cmd{\fref}\marg{labstr} \cmd{\figurerefname} \\
+% \cmd{\tref}\marg{labstr} \cmd{\tablerefname} \\
+% \cmd{\pref}\marg{labstr} \cmd{\pagerefname} \\
+% \end{syntax}
+% \glossary(fref)%
+%   {\cs{fref}\marg{labstr}}%
+%   {Prints a named (\cs{figurerefname}) reference to a \cs{label}ed figure. Deprecated, to be removed in 2026.}
+% \glossary(figurerefname)%
+%   {\cs{figurerefname}}%
+%   {Name for a figure used by \cs{fref}.}
+% \glossary(tref)%
+%   {\cs{tref}\marg{labstr}}%
+%   {Prints a named (\cs{tablerefname}) reference to a \cs{label}ed table. Deprecated, to be removed in 2026.}
+% \glossary(tablerefname)%
+%   {\cs{tablerefname}}%
+%   {Name for a table used by \cs{tref}.}
+% \glossary(pref)%
+%   {\cs{pref}\marg{labstr}}%
+%   {Prints a named (\cs{pagerefname}) reference to a \cs{label} page reference. Deprecated, to be removed in 2026.}
+% \glossary(pagerefname)%
+%   {\cs{pagerefname}}%
+%   {Name for a page used by \cs{pref}.}
+%     The class provides these more particular named\index{reference!to figure} 
+% references to a figure\index{figure!reference},
+% table\index{table!reference}\index{reference!to table} or 
+% page\index{page!reference}\index{reference!to page}. For example the 
+% default definitions of \cmd{\fref} and 
+% \cmd{\pref} are
+% \begin{lcode}
+% \newcommand{\fref}[1]{\figurerefname~\ref{#1}}
+% \newcommand{\pref}[1]{\pagerefname~\pageref{#1}}
+% \end{lcode}
+% and can be used as 
+% \begin{lcode}
+% \ldots footnote parameters are shown in~\fref{fig:fn} 
+% on~\pref{fig:fn}.
+% \end{lcode}
+% which in this document prints as: 
+% \begin{syntax}
+% \ldots footnote parameters are shown in~\fref{fig:fn} on~\pref{fig:fn}. \\
+% \end{syntax}
+
+% \begin{syntax}
+% \cmd{\Aref}\marg{labstr} \cmd{\appendixrefname} \\
+% \cmd{\Bref}\marg{labstr} \cmd{\bookrefname} \\
+% \cmd{\Pref}\marg{labstr} \cmd{\partrefname} \\
+% \cmd{\Cref}\marg{labstr} \cmd{\chapterrefname} \\
+% \cmd{\Sref}\marg{labstr} \cmd{\sectionrefname} \\
+% \end{syntax}
+% \glossary(Aref)%
+%   {\cs{Aref}\marg{labstr}}%
+%   {Prints a named (\cs{appendixrefname}) reference to a \cs{label}ed appendix. Deprecated, to be removed in 2026.}
+% \glossary(appendixrefname)%
+%   {\cs{appendixrefname}}%
+%   {Name for an appendix used by \cs{Aref}.}
+% \glossary(Bref)%
+%   {\cs{Bref}\marg{labstr}}%
+%   {Prints a named (\cs{bookrefname}) reference to a \cs{label}ed book. Deprecated, to be removed in 2026.}
+% \glossary(bookrefname)%
+%   {\cs{bookrefname}}%
+%   {Name for a book used by \cs{Bref}.}
+% \glossary(Pref)%
+%   {\cs{Pref}\marg{labstr}}%
+%   {Prints a named (\cs{partrefname}) reference to a \cs{label}ed part. Deprecated, to be removed in 2026.}
+% \glossary(partrefname)%
+%   {\cs{partrefname}}%
+%   {Name for a part used by \cs{Pref}.}
+% \glossary(Cref)%
+%   {\cs{Cref}\marg{labstr}}%
+%   {Prints a named (\cs{chapterrefname}) reference to a \cs{label}ed chapter. Deprecated, to be removed in 2026.}
+% \glossary(chapterrefname)%
+%   {\cs{chapterrefname}}%
+%   {Name for a chapter used by \cs{Cref}.}
+% \glossary(Sref)%
+%   {\cs{Sref}\marg{labstr}}%
+%   {Prints a named (\cs{sectionrefname}) reference to a \cs{label}ed section. Deprecated, to be removed in 2026.}
+% \glossary(sectionrefname)%
+%   {\cs{sectionrefname}}%
+%   {Name for a section used by \cs{Sref}.}
+% Similarly, specific commands are supplied for referencing sectional 
+% divisions; \cmd{\Aref}\index{reference!to appendix} for \appendixrefname,
+% \cmd{\Bref}\index{reference!to book} for \bookrefname,
+% \cmd{\Pref}\index{reference!to part} for \partrefname, 
+% \cmd{\Cref}\index{reference!to chapter} for \chapterrefname,
+% and \cmd{\Sref}\index{reference!to section} for divisions 
+% below \chapterrefname. For example:
+% \begin{lcode}
+% This is \Sref{sec:lab&ref} in \Cref{chap:xref}.
+% \end{lcode}
+% This is \Sref{sec:lab&ref} in \Cref{chap:xref}.
+
+\begin{tip}
+  Earlier version of the class provided pre-made helpers macros like \cs{fref} that eaualed
+\begin{verbatim}
+\figurerefname~\ref{#1}
+\end{verbatim}
+  As the precise setup of these macros often varies from project to
+  project, we decided it was better to leave the definition to the
+  users. This they were removed from the class in June 2026.
+  
+  Users are encouraged to define the macros manually in your preamble. The default versions were
+\begin{verbatim}
+\newcommand*{\fref}[1]{\figurerefname~\ref{#1}}
+\newcommand*{\tref}[1]{\tablerefname~\ref{#1}}
+\newcommand*{\pref}[1]{\pagerefname~\pageref{#1}}
+\newcommand*{\Aref}[1]{\appendixrefname~\ref{#1}}
+\newcommand*{\Bref}[1]{\bookrefname~\ref{#1}}
+\newcommand*{\Pref}[1]{\partrefname~\ref{#1}}
+\newcommand*{\Cref}[1]{\chapterrefname~\ref{#1}}
+\newcommand*{\Sref}[1]{\sectionrefname\ref{#1}}
+% here \figurerefname just points to \figurename...
+\end{verbatim}
+
+  As an example of user preference: most people use \Lpack{hyperref}
+  and might like the entire thing to be a link, not just the number:
+\begin{verbatim}
+\newcommand*{\fref}[1]{\hyperref[#1]{\figurerefname~\ref*{#1}}
+\end{verbatim}
+\end{tip}
+
+
+
+\index{reference!by number|)}
+
+\section{Reference by name} \label{sec:nxref}
+
+\index{reference!by name|(}
+
+    In technical works it is common to reference a chapter, say, by its
+number. In non-technical works such cross references are likely to be
+rare, and when they are given it is more likely that the chapter title
+would be used instead of the number, as in:
+\begin{lcode}
+The chapter \textit{\titleref{chap:bringhurst}} describes \ldots
+\end{lcode}
+The chapter \textit{\titleref{chap:bringhurst}} describes \ldots
+
+% There are two packages, \Lpack{nameref}~\cite{NAMEREF} and
+% \Lpack{titleref}~\cite{TITLEREF}, that let you refer to things by name
+% instead of number. Over time \Lpack{nameref} has turned out to be the
+% industry standard.
+
+\begin{Changed}[Summer 2023]
+  We are now autoloading the \Lpack{nameref} (see \cite{NAMEREF}) and
+  use that for our implementation for \cmd{\titleref} (it is just an
+  alias for \cmd{\nameref}).\footnotemark
+\end{Changed}
+\footnotetext{This change fixes several incompatability issues we've
+  had with the old implementation of \cs{titleref}, which needed a
+  redefinition of \cs{label} to work. For the coming PDF-tagging
+  project such redefinitions of kernel macros like \cs{label} is
+  frowned upon. At their end the kernel team has updated \cmd{\label}
+  for even easier sopport for \Lpack{nameref}.}
+
+\begin{syntax}
+\cmd{\titleref}\marg{labstr} \qquad
+\cmd{\titleref*}\marg{labstr} \\
+\end{syntax}
+\glossary(titleref)%
+  {\cs{titleref}\marg{labstr}}%
+  {Prints the (section, or other) title of the number associated 
+   with \meta{labstr} from a \cs{label}.}%
+\glossary(titleref*)%
+  {\cs{titleref*}\marg{labstr}}%
+  {Similar to \cs{titleref}, but if \protect\Lpack{hyperref} is loaded this
+    does \emph{not} add a hyperlink. Mapped onto \cs{nameref*}.}
+The macro \cmd{\titleref} is a class addition to the usual set of
+cross referencing commands. Instead of printing a number it typesets
+the title associated with the labelled number. This is really only useful
+if there \emph{is} a title, such as from a \cmd{\caption} or
+\cmd{\section} command. The starred version is for when
+\Lpack{hyperref} is loaded, then the starred version does \emph{not}
+create a hyperlink. If \Lpack{hyperref} is \emph{not} loaded, then the
+two macros does the same thing.
+
+
+
+
+% For an example, look at this code and its result.
+% \begin{egsource}{eg:sec:nxref:1}
+% Labels may be applied to:
+% \begin{enumerate}
+% \item Chapters, sections, etc.            \label{sec:nxref:1}
+% ...
+% \item Items in numbered lists, etc. \ldots \label{sec:nxref:5}
+% \end{enumerate}
+% Item \ref{sec:nxref:1} in section \textit{\titleref{sec:nxref}} 
+% mentions sections while item \titleref{sec:nxref:5}, on page 
+% \pageref{sec:nxref:5} in the same section, mentions things like
+% items in enumerated lists that should not be referenced 
+% by \verb?\titleref?.
+% \end{egsource}
+
+% \begin{egresult}[Named references should be to titled elements]{eg:sec:nxref:1}
+% Labels may be applied to:
+% \begin{enumerate}
+% \item Chapters, sections, etc.            \label{sec:nxref:1}
+% \item Captions
+% \item Legends
+% \item Poem titles
+% \item Items in numbered lists, etc. \ldots \label{sec:nxref:5}
+% \end{enumerate}
+% Item \ref{sec:nxref:1} in section \textit{\titleref{sec:nxref}} 
+% mentions sections while item\index{reference!unexpected result} 
+% \titleref{sec:nxref:5}, on page 
+% \pageref{sec:nxref:5} in the same section, mentions things like
+% items in enumerated lists 
+% that should not be referenced by \verb?\titleref?.
+% \end{egresult}
+
+
+%\newpage
+
+
+There can be three possibilities for the name of a sectional division;
+the full name, the name in the \toc, and the name in the page header.
+Aka
+\begin{verbatim}
+\section[toc][header]{title}
+\end{verbatim}
+Following the tradition used by \Lpack{nameref}\footnote{The old
+  \cmd{\titleref} implementation did the same.} we generally use the
+title for the \toc{}. This corresponds to the default setting
+\cmd{\tocnameref}. Issuing \cmd{\headnameref} we instead use the
+header (if available) when preparing the title for the label.
+
+\begin{syntax}
+\cmd{\headnameref} \cmd{\tocnameref} \\
+\end{syntax}
+\glossary(headnameref)%
+  {\cs{headnameref}}%
+  {Use header title for sectional title references.}
+\glossary(tocnameref)%
+  {\cs{tocnameref}}%
+  {Use \prtoc{} title for sectional title references (default).}
+
+\fancybreak{}
+
+  
+\Note{} In general it is \emph{not} recommended to place
+\cmd{\label} inside an argument for a \cmd{\chapter}, \cmd{\section},
+\cmd{\caption}, etc., command. At that point there is not title data
+available to use for the label.
+
+% \fancybreak{}
+
+
+\begin{Changed}[Summer 2023]
+  The following macros are no longer used. They will either issue a
+  warning or an error. Users are encouraged to remove them:
+  \cmd{\currenttitle}, \cmd{\namerefon} (is always on),
+  \cmd{\namerefoff} and \cmd{\theTitleReference}.
+\end{Changed}
+
+
+
+\index{reference!by name|)}
+
+
+%#% extend
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 

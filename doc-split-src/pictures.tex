@@ -1,0 +1,1376 @@
+%#% extstart include pictures.tex
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\LMnote{2010/02/08}{Added this entire chapter from PW sources}
+
+
+\chapter{Pictures}  \label{chap:lpic}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\LMnote{2010/02/08}{Added this intro to show the motivation for adding
+this}
+\LMnote{2010/02/17}{fixed typo from Adriano Pascoletti}
+There are many freely available \ltx\ introductions on \ctan\ and
+other places. One thing that these apparently are not covering is the
+traditional picture environment. It can be very handy in many
+applications, though for more complex drawings the reader might be
+better of with TiKz/pgf or PSTricks. For the benefit of the general
+reader we here provide a lesson in the standard picture environment.
+
+\LMnote{2010/02/08}{Added a writers note as not to change the text too
+much, the most important thing about this note is the mentioning of
+the picture package by Heiko, which enables us to use something like
+\cs{put}(5mm, 5cm)}
+\emph{Writers comment:} There are many extensions to the stock picture
+environment provided by the \ltx\ kernel. We have chosen not to deal
+with them in this chapter but instead concentrate on what you get as
+is from the kernel. But there are a few handy packages that the reader
+might want to explore: picture (by Heiko Oberdiek) which extends the
+\cs{put} syntax to include arbitrary lengths, like 50mm; pict2e which
+is mentioned in \cite{GCOMPANION} but just recently was released;
+eepic. All packages are available from \ctan.
+
+
+
+\fancybreak{}
+
+
+    This chapter describes how to draw diagrams\index{diagram} and 
+pictures\index{picture} using \ltx.
+Pictures are drawn in the \Ie{picture} environment. You can draw\index{draw} 
+straight
+lines, arrows and circles; you can also put text into your pictures.
+
+    Most often pictures are drawn within a \Ie{figure}\index{figure} 
+environment, but
+they may also be drawn as part of the normal text.
+
+
+
+
+\section{Basic principles}
+
+    The positions of picture elements are specified in terms of a 
+two-dimensional cartesian coordinate\index{coordinate system} system. 
+A \emph{coordinate}\index{coordinate} is a
+number, such as \texttt{7}, \texttt{-21} or \texttt{1.78}. In the cartesian coordinate
+system, a pair of coordinates (i.e., a pair of numbers) specifies a
+position relative to the position designated as \texttt{(0,0)}. This special
+position is called the \emph{origin}. 
+The first of the coordinate pair\index{coordinate pair}
+gives the value of the horizontal distance from the origin to the position.
+A positive coordinate is an offset to the right and a negative number is
+an offset to the left. The first value of a coordinate pair is called the
+\emph{x coordinate}\index{coordinate}. 
+The second value of a coordinate pair is called the
+\emph{y coordinate}\index{coordinate} 
+and gives the vertical offset from the origin (positive
+upwards and negative downwards).
+
+\begin{syntax}
+\lnc{\unitlength} \\
+\end{syntax}
+\glossary(unitlength)
+{\cs{unitlength}}{The unit of length in a picture environment. Default 1pt.}
+    To draw a picture we also need to specify the units of measurement.
+By default, \ltx\ takes the printer's point (there are 72.27 points to
+an inch) as the measurement of length. The value of the unit of 
+length\index{unit length} measurement
+within a \Ie{picture} environment is actually given by the value
+of the \lnc{\unitlength} length declaration.
+ This can be changed
+to any length that you like via the \cmd{\setlength} command. For example, \\
+\verb?\setlength{\unitlength}{2mm}? \\
+will make the value of \lnc{\unitlength} to be two millimeters.
+
+    \fref{flpic:coords} shows the positions of some points and their
+coordinate values. Coordinate pairs are typed as a pair of numbers, separated
+by a comma, and enclosed in parentheses.
+
+\begin{figure}
+\setlength{\unitlength}{1mm}
+\centering
+\begin{picture}(80,70)
+  \thicklines
+% x axis
+  \put(10,30){\begin{picture}(60,10)
+    \thicklines \put(-5,0){\vector(1,0){65}}
+    \thinlines  \multiput(0,0)(10,0){6}{\line(0,1){3}}
+    \put(0,-3){\makebox(0,0)[t]{-20}}
+    \put(10,-3){\makebox(0,0)[t]{-10}}
+    \put(23,-3){\makebox(0,0)[t]{0}}
+    \put(30,-3){\makebox(0,0)[t]{10}}
+    \put(40,-3){\makebox(0,0)[t]{20}}
+    \put(50,-3){\makebox(0,0)[t]{30}}
+    \put(63,0){\makebox(0,0){x}}
+    \end{picture}}
+% y axis
+  \put(30,10){\begin{picture}(10,60)
+    \thicklines \put(0,-5){\vector(0,1){60}}
+    \thinlines \multiput(0,0)(0,10){6}{\line(1,0){3}}
+    \put(-3,0){\makebox(0,0)[r]{-20}}
+    \put(-3,10){\makebox(0,0)[r]{-10}}
+    \put(-3,30){\makebox(0,0)[r]{10}}
+    \put(-3,40){\makebox(0,0)[r]{20}}
+    \put(-3,50){\makebox(0,0)[r]{30}}
+    \put(0,58){\makebox(0,0)[b]{y}}
+    \end{picture}}
+
+  \put(50,50){\begin{picture}(10,10)
+    \put(0,0){\circle*{1}}
+    \put(2,2){\makebox(0,0)[bl]{\texttt{(20,20)}}}
+    \end{picture}}
+
+  \put(15,45){\begin{picture}(10,10)
+    \put(0,0){\circle*{1}}
+    \put(-2,2){\makebox(0,0)[br]{\texttt{(-15,15)}}}
+    \end{picture}}
+
+  \put(15,20){\begin{picture}(10,10)
+    \put(0,0){\circle*{1}}
+    \put(-2,-2){\makebox(0,0)[tr]{\texttt{(-15,-10)}}}
+    \end{picture}}
+
+  \put(40,20){\begin{picture}(10,10)
+    \put(0,0){\circle*{1}}
+    \put(2,-2){\makebox(0,0)[tl]{\texttt{(10,-10)}}}
+    \end{picture}}
+
+
+\end{picture}
+\setlength{\unitlength}{1pt}
+\caption{Some points in the cartesian coordinate system}
+\label{flpic:coords}
+\end{figure}
+
+
+\begin{syntax}
+\cmd{\thinlines} \\
+\cmd{\thicklines} \\
+\cmd{\linethickness}\marg{len} \\
+\end{syntax}
+\glossary(thinlines)
+{\cs{thinlines}}{Picture declaration for lines to be thin.}
+\glossary(thicklines)
+{\cs{thicklines}}{Picture declaration for lines to be thick.}
+\glossary(linethickness)
+{\cs{linethickness}\marg{len}}{Picture declaration for vertical and 
+  horizontal lines to be \meta{len} thick.}
+
+   In general, \ltx\ can draw lines of only two 
+thicknesses\indextwo{thickness}{line}, 
+thin and thick. The required
+thickness is specified via either a \cmd{\thicklines} or a \cmd{\thinlines}
+declaration, with the latter being the default. 
+
+There is another declaration, \cmd{\linethickness}, which can be used 
+to change the thickness of horizontal and vertical lines only.
+It sets the thickness of these lines to \meta{len}, but has no effect on
+any sloping lines.
+
+    A \Ie{picture} environment has a required size pair argument that
+specifies the width and height of the picture, in terms of the value
+of \cmd{\unitlength}.
+\begin{syntax}
+\senv{picture}\parg{width, height} 
+\meta{contents} 
+\eenv{picture} \\
+\senv{picture}\parg{width, height}\parg{llx, lly} 
+\meta{contents} 
+\eenv{picture} \\
+\end{syntax}
+\glossary(picture)
+{\senv{picture}\parg{width, height}}{Creates a box of \meta{width} times 
+  \meta{height} (in terms of \cs{unitlength}) in which you can use drawing
+   commands. The origin is at (0,0).}
+\glossary(picturex)
+{\senv{picture}\parg{width, height}\parg{llx,lly}}{Creates a box of \meta{width} times 
+  \meta{height} (in terms of \cs{unitlength}) in which you can use drawing
+  commands. The origin is at (\meta{llx},\meta{lly}).}
+ The environment creates a box\indextwo{box}{picture} 
+of size \meta{width} by \meta{height}, which will not be
+split\index{box!unbreakable} across pages. The default position of
+the origin in this environment is at the lower left hand corner of the box.
+For example,
+\begin{lcode}
+\begin{picture}(80,160)
+\end{lcode}
+creates a picture box of width 80 and height 160 whose lower left hand corner
+is at \texttt{(0,0)}. There is also an optional coordinate pair argument (which
+comes after the required argument) that specifies the coordinates of the
+lower left hand corner of the box if you do not want the default origin.
+\begin{lcode}
+\begin{picture}(80,160)(10,20)
+\end{lcode}
+specifies a picture box of width 80 and height 160, as before, but with
+the bottom left hand corner having coordinates of \texttt{(10,20)}. Thus, the
+top right hand corner will have coordinates \texttt{(90,180)}. Note that the
+optional argument is enclosed in parentheses not square brackets as is 
+ordinarily the case. Typically, the optional argument is used when you
+want to shift everything in the picture. \ltx\ uses the required argument
+to determine the space required for typesetting the result. 
+
+    You are not limited to drawing within the box, but if you do draw 
+outside the box the result might run into other text on the page, or even 
+run off the page altogether. \ltx\ only reserves the space you specify
+for the picture and does not know if anything protrudes. In particular
+\begin{lcode}
+\begin{picture}(0,0)
+\end{lcode}
+creates a zero-sized\index{picture!zero-sized} picture which takes no
+space at all. This can be very useful if you need to position
+things on the page.
+
+
+\LMnote{2010/02/17}{fixed typo from Adriano Pascoletti}
+    Within the \Ie{picture} environment, \ltx\ is in a special \emph{picture}
+mode\indextwo{mode}{picture} (which is a restriced form of LR 
+mode\indextwo{mode}{LR}).
+The only commands that can appear in picture mode are  \cmd{\put}, 
+\cmd{\multiput} and \cmd{\qbezier} commands, and a few
+declarations such as the type style and the thickness declarations.
+By the way,
+you should only change the value of \cmd{\unitlength} outside 
+picture mode\indextwo{mode}{picture}
+otherwise \ltx\ will get confused about its measurements.
+
+\section{Picture objects}
+
+    In a picture everything is placed and drawn by the \cmd{\put} (or
+its \cmd{\multiput} variant) command.
+\begin{syntax}
+\cmd{\put}\parg{x, y}\marg{object} \\
+\end{syntax}
+\glossary(put)
+{\cs{put}\parg{x,y}\marg{object}}{Drawing command to place \meta{object}
+at coordinates (\meta{x,y}). In the simplest case \meta{object} 
+is just text.}
+\cmd{\put} places \meta{object} in the picture with the 
+object's \emph{reference point}\index{reference point}
+ at position \parg{x, y}.
+
+    The following sections describe the various picture 
+objects\index{picture object}.
+
+\subsection{Text}
+
+    Text\index{picture object!text} is the simplest kind of picture object. 
+This is typeset in LR mode\indextwo{mode}{LR} and the 
+reference point\index{reference point!text} is at 
+the lower left hand corner of the text.
+\begin{egsource}{eg:pic1}
+\setlength{\unitlength}{1mm}  % measurements in millimeters
+\begin{picture}(30,10)        % define size of picture
+\put(0,0){\framebox(30,10){}} % draw frame around picture
+\put(10,5){Some text}         % place text 
+\thicklines
+\put(10,5){\vector(1,1){0}}   % mark reference point
+\end{picture}
+\setlength{\unitlength}{1pt}  % reset measurements to default
+\end{egsource}
+
+\begin{egresult}[Picture: text]{eg:pic1}
+\vspace*{0.5\onelineskip}
+\setlength{\unitlength}{1mm}
+\begin{picture}(30,10)
+\put(0,0){\framebox(30,10){}}
+\put(10,5){Some text}
+\thicklines
+\put(10,5){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    In the diagram, and those following, 
+the reference point is indicated by an arrow. Also, a
+box is drawn round the diagram at the same size as the \Ie{picture}
+environment.
+
+\subsection{Boxes} \label{slpic:boxes}
+
+    A box\index{picture object!box} picture object is made with one of 
+the box\index{box} commands. When used
+in picture mode\indextwo{mode}{picture}, the box commands have a slightly 
+different form than when
+in normal text. The first argument of a box command is a size pair
+that specifies the width and height of the box. The last argument is the
+text to be placed in the box. The reference point\indextwo{reference point}{box} 
+of a box is the lower left hand corner.
+\begin{syntax}
+\cmd{\framebox}\parg{width, height}\oarg{pos}\marg{text} \\
+\cmd{\makebox}\parg{width, height}\oarg{pos}\marg{text} \\
+\end{syntax}
+\glossary(framebox)
+{\cs{framebox}\parg{width,height}\oarg{pos}\marg{text}}{A picture
+object framing \meta{text} (at position \meta{pos}) in a box \meta{width} 
+by \meta{height}.}
+\glossary(makebox)
+{\cs{makebox}\parg{width,height}\oarg{pos}\marg{text}}{A picture
+object putting \meta{text} (at position \meta{pos}) in a box \meta{width} 
+by \meta{height}.}
+    The \cmd{\framebox} command draws a 
+framed box\indextwo{box}{framed}\index{picture object!framed box}
+of the specified \parg{width, height} dimensions around
+the text.
+
+\begin{egsource}{eg:pic2}
+\setlength{\unitlength}{1pc}
+\begin{picture}(22,5)
+\put(0,0){\framebox(22,5){}}             % empty box
+\thicklines
+\put(2,1){\framebox(5,2.5){center}}      % centered text
+\put(2,1){\vector(1,1){0}}               % ref point
+\put(9,1){\framebox(5,2)[b]{bottom}}     % bottomed text
+\put(9,1){\vector(1,1){0}}               % ref point
+\put(16,1){\framebox(5,3)[tl]{top left}} % cornered text
+\put(16,1){\vector(1,1){0}}              % ref point
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: text in boxes]{eg:pic2}
+\vspace*{0.5\onelineskip}
+\setlength{\unitlength}{1pc}
+\begin{picture}(22,5)
+\put(0,0){\framebox(22,5){}}
+\thicklines
+\put(2,1){\framebox(5,2.5){center}}
+\put(2,1){\vector(1,1){0}}
+\put(9,1){\framebox(5,2)[b]{bottom}}
+\put(9,1){\vector(1,1){0}}
+\put(16,1){\framebox(5,3)[tl]{top left}}
+\put(16,1){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    The default position\index{picture object!framed box!text position} 
+of the \textit{text} is centered in the box. 
+However, this can
+be changed via an optional argument (which is enclosed in square brackets),
+placed between the coordinate pair and the text argument. This argument 
+consists of either one or two of the following letters.
+\begin{itemize}
+\item[\pixposarg{l}] (left) Places the contents at the left of the box.
+\item[\pixposarg{r}] (right) Places the contents at the right of the box.
+\item[\pixposarg{t}] (top) Places the contents at the top of the box.
+\item[\pixposarg{b}] (bottom) Places the contents at the bottom of the box.
+\end{itemize}
+These place the text in the corresponding position in the box. In a two-letter
+argument the order of the letters is immaterial. For example, \verb?[tr]?
+and \verb?[rt]? will both result in the text being placed at the top right
+hand corner of the box. Unlike the normal \cmd{\framebox} command, a 
+\cmd{\framebox} in a \Ie{picture} environment does not add any extra space
+around the text.
+
+    Corresponding to the \cmd{\framebox} there is a \cmd{\makebox} 
+command\index{picture object!unframed box} which
+does not draw a frame around its contents. The \cmd{\makebox} command takes the
+same arguments as the \cmd{\framebox}. Particularly interesting is when you
+specify a zero sized\index{picture object!unframed box!zero size} 
+\cmd{\makebox}. A \verb?\makebox(0,0){text}?
+command will make the reference point the center of \texttt{text}. Similarly,
+the other positioning arguments\index{picture object!unframed box!text position}
+which will adjust the reference point with respect to
+the box contents. This can be used for fine-tuning the position of text
+in a picture.
+
+\begin{egsource}{eg:pic3}
+\setlength{\unitlength}{1pc}
+\begin{picture}(16,2)
+\put(0,0){\framebox(16,2){}}
+\thicklines
+\put(3.5,1){\makebox(0,0){center}}      % ref at text center
+\put(3.5,1){\vector(0,-1){0}}
+\put(7,1){\makebox(0,0)[b]{bottom}}     % ref at text bottom
+\put(7,1){\vector(0,1){0}}
+\put(11,1){\makebox(0,0)[tl]{top left}} % ref at text top left
+\put(11,1){\vector(1,-1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: positioning text]{eg:pic3}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{1pc}
+\begin{picture}(16,2)
+\put(0,0){\framebox(16,2){}}
+\thicklines
+\put(3.5,1){\makebox(0,0){center}}
+\put(3.5,1){\vector(0,-1){0}}
+\put(7,1){\makebox(0,0)[b]{bottom}}
+\put(7,1){\vector(0,1){0}}
+\put(11,1){\makebox(0,0)[tl]{top left}}
+\put(11,1){\vector(1,-1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    You can draw a dashed box\index{picture object!dashed box} 
+with the \cmd{\dashbox} command.
+\begin{syntax}
+\cmd{\dashbox}\marg{len}\parg{width, height}\oarg{pos}\marg{text} \\
+\end{syntax}
+\glossary(dashbox)
+{\cs{dashbox}\marg{len}\parg{width,height}\oarg{pos}\marg{text}}{A picture
+object framing \meta{text} (at position \meta{pos}) in a dashed box 
+\meta{width} by \meta{height}. The dashes and spaces are each \meta{len} long.}
+ The first argument
+of this command specifies the length of each dash. The following arguments
+are the same as for the other box commands.
+
+\begin{egsource}{eg:pic4}
+\setlength{\unitlength}{4mm}
+\begin{picture}(7,4)
+\put(0,0){\framebox(7,4){}}
+\thicklines
+\put(1,1){\dashbox{0.5}(5,2)[tr]{top right}}
+\put(1,1){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: dashed box]{eg:pic4}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{4mm}
+\begin{picture}(7,4)
+\put(0,0){\framebox(7,4){}}
+\thicklines
+\put(1,1){\dashbox{0.5}(5,2)[tr]{top right}}
+\put(1,1){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    The appearance of the box is best when the width and height of the
+box are integer multiples of the dash length. In the example the dash length
+has been set to \texttt{0.5} with the width and height set as \texttt{(5,2)}; thus 
+the width and height are respectively ten and four times the dash length.
+
+    The \cmd{\frame}\index{picture object!frame} command draws a 
+frame around the contents of the
+box that exactly fits the contents. 
+\begin{syntax}
+\cmd{\frame}\marg{contents} \\
+\end{syntax}
+\glossary(frame)
+{\cs{frame}\marg{contents}}{A picture object drawing a frame about \meta{contents}.}
+It takes a single required argument
+which is the contents.
+
+\begin{egsource}{eg:pic6}
+\setlength{\unitlength}{1pc}
+\begin{picture}(10,3)
+\put(0,0){\framebox(10,3){}}
+\thicklines
+\put(0.5,2){\frame{$\mathcal{FRAME}$ text}}
+\put(0.5,2){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: framing]{eg:pic6}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{1pc}
+\begin{picture}(10,3)
+\put(0,0){\framebox(10,3){}}
+\thicklines
+\put(0.5,2){\frame{$\mathcal{FRAME}$ text}}
+\put(0.5,2){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+
+    The \cmd{\shortstack} command\index{picture object!stack} 
+enables you to stack\index{stacking!text} text vertically. It 
+produces a box with a single column of text. As with the other boxes, the
+reference point\indextwo{reference point}{stack} is at the lower left hand corner,
+although no frame is 
+drawn around the stack. The \cmd{\shortstack} command is an ordinary
+box making command, but it is not often used outside picture 
+mode\indextwo{mode}{picture}.
+\begin{syntax}
+\cmd{\shortstack}\oarg{pos}\marg{text} \\
+\end{syntax}
+\glossary(shortstack)
+{\cs{shortstack}\oarg{pos}\marg{text}}{Vertically stacks each line of 
+\meta{text} into a column, normally centered but can be left or
+ right aligned via \meta{pos}. Usually used as a picture object, 
+but can be used outside the environment.}
+    Each line of \meta{text}, except for the last, is 
+ended\indextwo{end}{line} by a \cmd{\\} command.
+The default is to center each text line within the column. However, there
+is an optional positioning argument.
+ A value of \pixposarg{l} for \meta{pos} will left align the
+text and a value of \pixposarg{r} will right align the text.
+
+\begin{egsource}{eg:pic7}
+\setlength{\unitlength}{1mm}
+\begin{picture}(75,25)
+\put(0,0){\framebox(75,25){}}
+\put(3,3){\shortstack{Default \\ short \\ Stack}}
+\put(3,3){\vector(1,1){0}}
+\put(23,3){\shortstack[l]{Left\\aligned\\short\\Stack}}
+\put(23,3){\vector(1,1){0}}
+\put(43,3){\shortstack[r]{Right\\aligned\\short\\Stack}}
+\put(43,3){\vector(1,1){0}}
+\put(63,3){\shortstack{Extra \\[4ex] spaced \\[2ex] Stack}}
+\put(63,3){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: stacking]{eg:pic7}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{1mm}
+\begin{picture}(75,25)
+\put(0,0){\framebox(75,25){}}
+\put(3,3){\shortstack{Default \\ short \\ Stack}}
+\put(3,3){\vector(1,1){0}}
+
+\put(23,3){\shortstack[l]{Left\\aligned\\short\\Stack}}
+\put(23,3){\vector(1,1){0}}
+
+\put(43,3){\shortstack[r]{Right\\aligned\\short\\Stack}}
+\put(43,3){\vector(1,1){0}}
+
+\put(63,3){\shortstack{Extra \\[4ex] spaced \\[2ex] Stack}}
+\put(63,3){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    The rows in a stack\index{stacking!text!vertical spacing} 
+are not evenly spaced. The spacing between two
+rows can be changed in one of two ways.
+\begin{enumerate}
+\item Add a strut to a row. A strut\index{strut} is a vertical rule with
+      no width.
+\item Use the optional argument to the \cmd{\\} command. This optional
+  argument is a length value.
+  \begin{syntax}
+  \cmd{\\}\oarg{len} \\
+  \end{syntax}
+  It has the effect of adding additional \meta{len}
+  vertical space between the two lines that the \cmd{\\} separates.
+\end{enumerate}
+
+\begin{syntax}
+\cmd{\newsavebox}\marg{box} \\
+\cmd{\savebox}\marg{box}\parg{width, height}\oarg{pos}\marg{text} \\
+\cmd{\sbox}\marg{box}\marg{text} \\
+\cmd{\usebox}\marg{box} \\
+\end{syntax}
+\glossary(savebox)
+{\cs{savebox}\meta{box}\parg{width, height}\oarg{pos}\marg{text}}{Picture
+ command to save 
+ \meta{text} in a (pre-existing) storage box \meta{box} making it
+ size \meta{width} times \meta{height}. The optional 
+  argument controls the position of the \meta{text}.}
+
+\LMnote{2010/02/17}{fixed typo from Adriano Pascoletti}
+    Just as in normal text you can save and reuse boxes. 
+The \cmd{\savebox}\index{box!saved object}
+macro in picture mode\indextwo{mode}{picture} is a variant of the normal
+text version, but the other three commands are the same in both 
+picture\indextwo{mode}{picture} and paragraph\indextwo{mode}{paragraph} modes,
+and are described in \Cref{chap:boxes}. In picture mode you have to
+specify the size of the storage box when saving it, via the 
+\parg{width, height} argument to \cmd{\savebox}.
+
+    A \cmd{\savebox} command can be used within a picture to store a picture
+object. The first argument of \cmd{\savebox} is the name of the
+storage bin to be used. The following arguments are the same as the
+\cmd{\makebox} command.
+The result is stored, not drawn. When you have saved 
+something it can be drawn in either the same or other pictures via the
+\cmd{\usebox}\index{box!using saved object} command. 
+This command takes one argument, which is the name
+of the storage bin.
+
+\begin{egsource}{eg:pic8}
+\setlength{\unitlength}{1pc}
+\begin{picture}(18,5)
+\put(0,0){\framebox(18,5){}}
+\newsavebox{\Mybox}
+\savebox{\Mybox}(6,3)[tr]{$\mathcal{SAVED}$}
+\thicklines
+\put(1,1){\frame{\usebox{\Mybox}}}
+\put(11,1){\frame{\usebox{\Mybox}}}
+\put(1,1){\vector(1,1){0}}
+\put(11,1){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: saved boxes]{eg:pic8}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{1pc}
+\begin{picture}(18,5)
+\put(0,0){\framebox(18,5){}}
+\newsavebox{\Mybox}
+\savebox{\Mybox}(6,3)[tr]{$\mathcal{SAVED}$}
+\thicklines
+\put(1,1){\frame{\usebox{\Mybox}}}
+\put(11,1){\frame{\usebox{\Mybox}}}
+\put(1,1){\vector(1,1){0}}
+\put(11,1){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    It can take \ltx\ a long time to draw something. When a box is saved
+it actually contains the typeset contents, which then just get 
+printed out when the box is
+used. It can save processing time if something which appears several times
+is saved and then used as and where required. On the other hand, a saved
+box can use up a significant amount of \ltx's internal storage space.
+The \cmd{\sbox} command with an empty text argument can be used to delete
+the contents of a bin. For example, 
+\begin{lcode}
+\sbox{\Mybox}{}
+\end{lcode}
+will empty the \verb?\Mybox? box. Note that this does not delete the 
+storage box itself.
+
+\subsection{Lines}
+
+    \ltx\ can draw straight 
+lines\index{picture object!line|seealso{line}}\index{line|seealso{picture object}}, 
+but the range of slopes\index{line!restricted slope} for lines is
+somewhat restricted. Further, very short lines\index{line!short} cannot 
+be drawn.
+\begin{syntax}
+\cmd{\line}\parg{i, j}\marg{distance} \\
+\end{syntax}
+\glossary(line)
+{\cs{line}\parg{dx,dy}\marg{distance}}{Picture object of a line, slope
+  \meta{dx,dy} and coordinate length \meta{distance}.}
+The pair \parg{i, j} specifies the 
+\emph{slope}\index{slope}\indextwo{line}{slope} of the line, and \meta{distance} 
+is a value that controls the length\index{line!length} of the line. The line
+starts at its reference point\indextwo{reference point}{line} 
+(i.e., the place where it is \cmd{\put}).
+The slope\index{slope} of the line is such that if a point on the line is slid along the
+line, then for every $i$ units the point moves in the horizontal direction
+it will also have moved $j$ units in the vertical direction. Negative
+values for $i$ or $j$ have the expected meaning. A move of -3 units in $i$
+means a move of 3 units to the left, and similarly a move of -4 units in
+$j$ means a move of 4 units downwards. So, a line sloping up to the right
+will have positive values for $i$ and $j$, while a line sloping up to the
+left will have a negative value for $i$ and a positive value for~$j$.
+
+    The \meta{distance} argument specifies the length of the line in the
+$x$ (horizontal) direction. One problem with this may have occured to you:
+what if the line is vertical (i.e., $i=0$)? In this case only, \meta{distance}
+specifies the vertical length of the line. The \meta{distance} argument must
+be a non-negative value. For horizontal and vertical lines only, the actual
+length of the line is \meta{distance}. \fref{flpic:spec}, which is
+produced from the code below, diagrams the line 
+specification arguments.
+
+\begin{lcode}
+\begin{figure}
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(70,60)
+\thicklines   % draw line and ref point
+  \put(10,20){\line(2,1){40}}
+  \put(10,20){\vector(1,-1){0}}
+\thinlines    % draw axes
+  \put(0,0){\vector(1,0){60}} \put(63,0){x}
+  \put(0,0){\vector(0,1){50}} \put(0,53){y}
+              % draw i and j vectors
+  \put(20,25){\vector(1,0){20}} 
+  \put(30,22){\makebox(0,0)[t]{$i$}}
+  \put(40,25){\vector(0,1){10}} 
+  \put(42,30){\makebox(0,0)[l]{$j$}}
+              % draw distance vector
+  \put(30,10){\vector(-1,0){20}}
+  \put(30,10){\vector(1,0){20}}
+  \put(30,8){\makebox(0,0)[t]{\textit{distance}}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\caption{Specification of a line or arrow}
+\label{flpic:spec}
+\end{figure}
+\end{lcode}
+
+\begin{figure}
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(70,60)
+\thicklines
+  \put(10,20){\line(2,1){40}}
+  \put(10,20){\vector(1,-1){0}}
+\thinlines
+  \put(0,0){\vector(1,0){60}} \put(63,0){x}
+  \put(0,0){\vector(0,1){50}} \put(0,53){y}
+
+  \put(20,25){\vector(1,0){20}} \put(30,22){\makebox(0,0)[t]{$i$}}
+  \put(40,25){\vector(0,1){10}} \put(42,30){\makebox(0,0)[l]{$j$}}
+
+  \put(30,10){\vector(-1,0){20}}
+  \put(30,10){\vector(1,0){20}}
+  \put(30,8){\makebox(0,0)[t]{\textit{distance}}}
+
+\end{picture}
+\setlength{\unitlength}{1pt}
+\caption{Specification of a line or arrow}
+\label{flpic:spec}
+\end{figure}
+
+    Only a fixed number of slopes\index{line!restricted slope} 
+are available. This is because \ltx\ uses
+a special font for drawing lines --- a line actually consists of little bits
+of angled rules joined together. Thus, there is only a limited number of
+values for $i$ and $j$. They must both be integers and in the range
+$-6 \leq i,j \leq 6$. Also, they must have no common divisor other than 1.
+In other words, the ratio between $i$ and $j$ must be in its simplest form.
+You cannot, for example, have $(3,6)$; instead it would have to be $(1,2)$.
+The shortest line that \ltx\ can draw is about ten points 
+(1/7 inch approximately) in overall length. You can, though, draw lines that
+are too long to fit on the page.
+
+    \fref{flpic:lslope} shows the lines and arrows slanting
+upwards and to the right that can be drawn in \ltx. The slope $(i,j)$
+pair are shown to the right of the first set of lines and arrows, together
+with the $j/i$ ratio which gives the slope of the line as a decimal number.
+
+
+\subsection{Arrows}
+
+    As shown in \fref{flpic:lslope} you can also draw a line with an 
+arrowhead\index{line!arrowhead|see{vector}}\index{arrow|see{vector}} 
+on it. These are specified 
+by the \cmd{\vector}\index{vector|seealso{picture object}}\index{picture object!vector|seealso{vector}}
+command.
+\begin{syntax}
+\cmd{\vector}\parg{i, j}\marg{distance} \\
+\end{syntax}
+\glossary(vector)
+{\cs{vector}\parg{dx,dy}\marg{distance}}{Picture object of a line with an
+arrowhead at the end, slope   \meta{dx,dy} and coordinate 
+length \meta{distance}.}
+ This works exactly
+like the \cmd{\line} command and the arrowhead is put on the line at the
+end away from the reference point\indextwo{reference point}{vector}. 
+That is, the arrow points away from the
+reference point. If the \meta{distance} argument is too small (zero,
+for instance) the arrowhead only is drawn, with its point at the position
+where it is \cmd{\put}.
+
+\begin{figure}
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(70,70)
+% lines and arrows with slopes <= (1,1)
+\thicklines \put(0,0){\vector(1,0){50}}
+\thinlines \put(0,0){\line(6,1){50}}
+           \put(0,0){\line(5,1){50}}
+\thicklines \put(0,0){\vector(4,1){50}}
+            \put(0,0){\vector(3,1){50}}
+\thinlines \put(0,0){\line(5,2){50}}
+\thicklines \put(0,0){\vector(2,1){50}}
+\thinlines \put(0,0){\line(5,3){50}}
+\thicklines \put(0,0){\vector(3,2){50}}
+            \put(0,0){\vector(4,3){50}}
+\thinlines \put(0,0){\line(5,4){50}}
+           \put(0,0){\line(6,5){50}}
+\thicklines \put(0,0){\vector(1,1){50}}
+% label vertically
+\put(53,0){\begin{picture}(20,60)
+  \begin{footnotesize}
+  \put(0,0){$(1,0)=0$}
+  \put(0,7.333){$(6,1)=0.167$}
+  \put(0,10){$(5,1)=0.2$}
+  \put(0,12.5){$(4,1)=0.25$}
+  \put(0,16.667){$(3,1)=0.333$}
+  \put(0,20){$(5,2)=0.4$}
+  \put(0,25){$(2,1)= 0.5$}
+  \put(0,30){$(5,3)= 0.6$}
+  \put(0,33.333){$(3,2)=0.667$}
+  \put(0,37.5){$(4,3)=0.75$}
+  \put(0,40){$(5,4)=0.8$}
+  \put(0,42.667){$(6,5)=0.833$}
+  \put(0,50){$(1,1)=1$}
+  \end{footnotesize}
+  \end{picture}}
+% remaining lines and arrows
+\thinlines \put(0,0){\line(5,6){41.667}}
+           \put(0,0){\line(4,5){40}}
+\thicklines \put(0,0){\vector(3,4){37.5}}
+            \put(0,0){\vector(2,3){33.333}}
+\thinlines \put(0,0){\line(3,5){30}}
+\thicklines \put(0,0){\vector(1,2){25}}
+\thinlines \put(0,0){\line(2,5){20}}
+\thicklines \put(0,0){\vector(1,3){16.667}}
+            \put(0,0){\vector(1,4){12.5}}
+\thinlines \put(0,0){\line(1,5){10}}
+           \put(0,0){\line(1,6){8.333}}
+\thicklines \put(0,0){\vector(0,1){50}}
+% label horizontally
+\put(0,55){\begin{picture}(50,10)
+  \begin{footnotesize}
+%  \put(41.667,5){\makebox(0,0){$(5,6)=1.2$}}
+%  \put(40,0){\makebox(0,0){$(4,5)=1.25$}}
+%  \put(37.5,5){\makebox(0,0){$(3,4)=1.333$}}
+%  \put(33.333,0){\makebox(0,0){$(2,3)=1.5$}}
+%  \put(30,5){\makebox(0,0){$(3,5)=1.667$}}
+  \put(25,0){\makebox(0,0){$(1,2)=2$}}
+%  \put(20,5){\makebox(0,0){$(2,5)=2.5$}}
+%  \put(16.667,0){\makebox(0,0){$(1,3)=3$}}
+%  \put(12.5,5){\makebox(0,0){$(1,4)=4$}}
+%  \put(10,0){\makebox(0,0){$(1,5)=5$}}
+%  \put(8.333,5){\makebox(0,0){$(1,6)=6$}}
+  \put(0,0){\makebox(0,0){$(0,1)= \infty$}}
+  \end{footnotesize}
+  \end{picture}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\caption{Sloping lines and arrows} \label{flpic:lslope}
+\end{figure}
+
+    \ltx\ is even more restrictive in the number of slopes that it can draw
+with arrows\index{vector!restricted slope}\indextwo{slope}{vector} 
+than it is with lines. 
+The $(i,j)$ slope specification pair
+must lie in the range $-4 \leq i,j \leq 4$. Also, as with the \cmd{\line}
+command, they must have no common divisor.
+
+
+
+\subsection{Circles}
+
+    \ltx\ can draw two kinds of circles\index{picture object!circle|seealso{circle}}\index{circle|seealso{picture object}}. 
+One is an open circle\index{circle!open} where only
+the perimeter is drawn, and the other is a solidly filled 
+disk\index{circle!disk}\index{disk|see{circle}}.
+\begin{syntax}
+\cmd{\circle}\marg{diameter} \\
+\cmd{\circle*}\marg{diameter} \\
+\end{syntax}
+\glossary(circle)
+{\cs{circle}\marg{diam}}{Picture object of a open circle 
+diameter \meta{diam}.}
+\glossary(circle*)
+{\cs{circle*}\marg{diam}}{Picture object of a black closed circle 
+diameter \meta{diam}.}
+
+    The reference point\indextwo{reference point}{circle} for the open circle, 
+drawn by the \cmd{\circle}
+command, and the disk, which is drawn by the \cmd{\circle*} command, 
+is at the center
+of the circle. The argument to the commands is the \meta{diameter} 
+of the circle.
+
+\begin{egsource}{eg:pic10}
+\setlength{\unitlength}{1pt}
+\begin{picture}(200,60)
+\put(0,0){\framebox(200,60){}}
+\put(30,30){\circle{40}}
+\put(30,30){\vector(1,1){0}}
+\put(150,50){\circle*{20}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: circles]{eg:pic10}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{1pt}
+\begin{picture}(200,60)
+\put(0,0){\framebox(200,60){}}
+\put(30,30){\circle{40}}
+\put(30,30){\vector(1,1){0}}
+\put(150,50){\circle*{20}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    Just as with the \cmd{\line} and \cmd{\vector} commands, there is only a 
+limited range of circles\index{circle!restricted diameter} that can be drawn.
+Typically, the maximum diamter of a \cmd{\circle} is about 40 points, while
+for a \cmd{\circle*} the maximum diameter is less, being about 15 points. 
+\ltx\ will choose
+the nearest sized circle to the one that you specify. Either consult your
+local guru to find what sized circles you can draw on your system, or
+try some experiments by drawing a range of circles to see what happens.
+
+\subsubsection{Quarter circles and boxes}
+
+    In \ltx\ an \cmd{\oval}\index{picture object!oval|seealso{box, rounded}}%
+\index{oval|seealso{picture object}} is a rectangular 
+box\index{box!rounded|seealso{oval}} with rounded corners.
+\begin{syntax}
+\cmd{\oval}\parg{width, height}\oarg{portion} \\
+\end{syntax}
+\glossary(oval)
+{\cs{oval}\parg{width,height}\oarg{portion}}{Picture object of a rectangular
+box, size \meta{width} by \meta{height}, with rounded corners. The optional
+\meta{portion} argument controls whether and which a quarter or a half of 
+the object will be drawn (default is everything).}
+
+    The \cmd{\oval} command has one required argument which specifies the
+width and height of the box. The normally sharp corners of the box are
+replaced by quarter circles of the maximum possible radius (which \ltx\
+figures out for itself). Unlike the boxes discussed earlier, the reference
+point\indextwo{reference point}{oval} is at the `center' of the oval.
+
+\begin{egsource}{eg:pic11}
+\setlength{\unitlength}{1mm}
+\begin{picture}(75,20)
+\thicklines
+\put(0,0){\framebox(75,20){}}
+\put(15,10){\oval(15,10)}     % complete oval
+\put(15,10){\vector(1,1){0}}
+\put(30,10){\oval(5,5)}       % small oval
+\put(30,10){\vector(1,1){0}}
+\put(45,10){\oval(15,10)[l]}  % left half
+\put(45,10){\vector(1,1){0}}
+\put(60,10){\oval(15,10)[bl]} % bottom left quarter
+\put(60,10){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: ovals]{eg:pic11}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{1mm}
+\begin{picture}(75,20)
+\thicklines
+\put(0,0){\framebox(75,20){}}
+\put(15,10){\oval(15,10)}
+\put(15,10){\vector(1,1){0}}
+
+\put(30,10){\oval(5,5)}
+\put(30,10){\vector(1,1){0}}
+
+\put(45,10){\oval(15,10)[l]}
+\put(45,10){\vector(1,1){0}}
+
+\put(60,10){\oval(15,10)[bl]}
+\put(60,10){\vector(1,1){0}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    The \cmd{\oval} command also has one optional argument, \meta{portion}, 
+which comes after
+the required argument.
+ Use of the optional argument enables either half\index{box!rounded!half} or
+a quarter\index{box!rounded!quarter} of the complete rounded box
+to be drawn. The argument is a one or two
+letter code drawn from the following.
+\begin{itemize}
+\item[\pixposarg{l}] (left) Draw the left of the oval.
+\item[\pixposarg{r}] (right) Draw the right of the oval.
+\item[\pixposarg{t}] (top) Draw the top of the oval.
+\item[\pixposarg{b}] (bottom) Draw the bottom of the oval.
+\end{itemize}
+These are similar to the optional positioning argument in the box commands.
+A one letter code will draw the designated half of the oval, while a two letter
+code results in the designated quarter of the oval being drawn. In all cases
+the reference point is at the center of the `complete' oval.
+
+
+
+\begin{egsource}{eg:pic12}
+\setlength{\unitlength}{1mm}
+\begin{picture}(30,10)
+\thicklines
+\put(15,5){\oval(30,10)}
+\put(15,5){\makebox(0,0){Text in oval}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: text in oval]{eg:pic12}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{1mm}
+\begin{picture}(30,10)
+\thicklines
+\put(15,5){\oval(30,10)}
+\put(15,5){\makebox(0,0){Text in oval}}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+    Unlike the boxes described in \Sref{slpic:boxes} there is no \meta{text}
+argument for an \cmd{\oval}. If you want the rounded box to contain text, 
+then you have to place the text inside the box yourself. 
+The code in \eref{eg:pic12} shows
+one way of doing this; a zero-sized box is used to center the text at
+the center of the oval.
+
+
+\section{Repetitions}
+
+    The \cmd{\multiput} command is a convenient way to place regularly spaced
+copies of an object\index{picture object!regular pattern} 
+in a picture.
+\begin{syntax}
+\cmd{\multiput}\parg{x, y}\parg{dx, dy}\marg{num}\marg{object} \\
+\end{syntax}
+\glossary(multiput)
+{\cs{multiput}\parg{x,y}\parg{dx,dy}\marg{num}\marg{object}}{Drawing
+command to place \meta{num} copies of \meta{object}, starting at coordinates
+\meta{x,y} and stepping \meta{dx,dy} for each copy after the first.}
+As you can see, this is similar to the syntax for the \cmd{\put} command, 
+except that there are two more required arguments, namely \parg{dx, dy} 
+and \textit{num}.
+
+    The \parg{dx, dy} argument is a pair of (decimal) numbers that
+specify the amount that the \meta{object} shall be moved at each repetition.
+The first of this pair specifies the horizontal movement and the second the
+vertical movement. Positive values shift to the right or up, and negative
+numbers shift to the left or down. The \meta{num} argument specifies how many
+times the \meta{object} is to be drawn.
+
+    The code below produces \fref{flpic:scales}. 
+This example
+also shows that a \Ie{picture} can be placed 
+inside\index{picture object!picture} another \Ie{picture}.
+Often it is useful to break a complex diagram up into pieces, with each
+piece being a separate \Ie{picture}. The pieces can then be individually
+positioned within the overall diagram.
+
+\begin{figure}
+\setlength{\unitlength}{1pc}
+\centering
+%\begin{picture}(21,35)
+\begin{picture}(21,26)
+%  Draw Pica scale
+%\put(2,2){\begin{picture}(5,33)
+\put(2,2){\begin{picture}(5,24)
+  \put(0,-0.5){\makebox(0,0)[t]{\textbf{Picas}}}
+%  \thicklines \put(0,0){\line(0,1){35}}
+  \thicklines \put(0,0){\line(0,1){24.0}}
+%  \thinlines \multiput(0,0)(0,1){36}{\line(1,0){1}}
+%             \multiput(0,0)(0,10){4}{\line(1,0){2}}
+  \thinlines \multiput(0,0)(0,1){25}{\line(1,0){1}}
+             \multiput(0,0)(0,10){3}{\line(1,0){2}}
+  \put(-1,0){\makebox(0,0)[br]{0}}
+  \put(-1,10){\makebox(0,0)[br]{10}}
+  \put(-1,20){\makebox(0,0)[br]{20}}
+%  \put(-1,30){\makebox(0,0)[br]{30}}
+  \end{picture}}
+%  Draw Points scale
+%\put(7,2){\begin{picture}(5,33)
+\put(7,2){\begin{picture}(5,24)
+  \put(0,-0.5){\makebox(0,0)[t]{\textbf{Points}}}
+%  \thicklines \put(0,0){\line(0,1){35}}
+%  \thinlines \multiput(0,0)(0,0.8333){42}{\line(1,0){1}}
+%             \multiput(0,0)(0,8.333){5}{\line(1,0){2}}
+  \thicklines \put(0,0){\line(0,1){24.2}}
+  \thinlines \multiput(0,0)(0,0.8333){30}{\line(1,0){1}}
+             \multiput(0,0)(0,8.333){3}{\line(1,0){2}}
+  \put(-1,0){\makebox(0,0)[br]{0}}
+  \put(-1,8.333){\makebox(0,0)[br]{100}}
+  \put(-1,16.667){\makebox(0,0)[br]{200}}
+%  \put(-1,25){\makebox(0,0)[br]{300}}
+%  \put(-1,33.333){\makebox(0,0)[br]{400}}
+  \end{picture}}
+%  Draw Millimeter scale
+%\put(12,2){\begin{picture}(5,33)
+\put(12,2){\begin{picture}(5,24)
+  \put(0,-0.5){\makebox(0,0)[t]{\textbf{Millimeters}}}
+%  \thicklines \put(0,0){\line(0,1){35}}
+%  \thinlines \multiput(0,0)(0,0.4742){74}{\line(1,0){1}}
+%             \multiput(0,0)(0,2.3711){15}{\line(1,0){2}}
+  \thicklines \put(0,0){\line(0,1){24.2}}
+  \thinlines \multiput(0,0)(0,0.4742){52}{\line(1,0){1}}
+             \multiput(0,0)(0,2.3711){11}{\line(1,0){2}}
+  \put(-1,0){\makebox(0,0)[br]{0}}
+%  \put(-1,2.371){\makebox(0,0)[br]{10}}
+  \put(-1,4.742){\makebox(0,0)[br]{20}}
+%  \put(-1,7.113){\makebox(0,0)[br]{30}}
+  \put(-1,9.484){\makebox(0,0)[br]{40}}
+%  \put(-1,11.855){\makebox(0,0)[br]{50}}
+  \put(-1,14,226){\makebox(0,0)[br]{60}}
+%  \put(-1,16.597){\makebox(0,0)[br]{70}}
+  \put(-1,18.968){\makebox(0,0)[br]{80}}
+%  \put(-1,21.339){\makebox(0,0)[br]{90}}
+  \put(-1,23.71){\makebox(0,0)[br]{100}}
+%  \put(-1,26.081){\makebox(0,0)[br]{110}}
+%  \put(-1,28.452){\makebox(0,0)[br]{120}}
+%  \put(-1,30.823){\makebox(0,0)[br]{130}}
+%  \put(-1,33.194){\makebox(0,0)[br]{140}}
+  \end{picture}}
+%  Draw Inch scale
+%\put(17,2){\begin{picture}(5,33)
+\put(17,2){\begin{picture}(5,24)
+  \put(0,-0.5){\makebox(0,0)[t]{\textbf{Inches}}}
+%  \thicklines \put(0,0){\line(0,1){35}}
+%  \thinlines \multiput(0,0)(0,0.60225){59}{\line(1,0){1}}
+%             \multiput(0,0)(0,6.0225){6}{\line(1,0){2}}
+  \thicklines \put(0,0){\line(0,1){24.1}}
+  \thinlines \multiput(0,0)(0,0.60225){41}{\line(1,0){1}}
+             \multiput(0,0)(0,6.0225){5}{\line(1,0){2}}
+  \put(-1,0){\makebox(0,0)[br]{0}}
+  \put(-1,6.0225){\makebox(0,0)[br]{1}}
+  \put(-1,12.045){\makebox(0,0)[br]{2}}
+  \put(-1,18.0675){\makebox(0,0)[br]{3}}
+  \put(-1,24.09){\makebox(0,0)[br]{4}}
+%  \put(-1,30.1125){\makebox(0,0)[br]{5}}
+  \end{picture}}
+
+\end{picture}
+\setlength{\unitlength}{1pt}
+\caption{Some measuring scales} \label{flpic:scales}
+\end{figure}
+
+\begin{lcode}
+\begin{figure}
+\setlength{\unitlength}{1pc}
+\centering
+\begin{picture}(21,26)
+%  Draw Pica scale
+\put(2,2){\begin{picture}(5,24)
+  \put(0,-0.5){\makebox(0,0)[t]{\textbf{Picas}}}
+  \thicklines \put(0,0){\line(0,1){24.0}}
+  \thinlines \multiput(0,0)(0,1){25}{\line(1,0){1}}
+             \multiput(0,0)(0,10){3}{\line(1,0){2}}
+  \put(-1,0){\makebox(0,0)[br]{0}}
+  \put(-1,10){\makebox(0,0)[br]{10}}
+  \put(-1,20){\makebox(0,0)[br]{20}}
+  \end{picture}}
+%  Draw Points scale
+\put(7,2){\begin{picture}(5,24)
+  \put(0,-0.5){\makebox(0,0)[t]{\textbf{Points}}}
+  \thicklines \put(0,0){\line(0,1){24.2}}
+  \thinlines \multiput(0,0)(0,0.8333){30}{\line(1,0){1}}
+             \multiput(0,0)(0,8.333){3}{\line(1,0){2}}
+  \put(-1,0){\makebox(0,0)[br]{0}}
+  \put(-1,8.333){\makebox(0,0)[br]{100}}
+  \put(-1,16.667){\makebox(0,0)[br]{200}}
+  \end{picture}}
+%  Draw Millimeter scale
+\put(12,2){\begin{picture}(5,24)
+  \put(0,-0.5){\makebox(0,0)[t]{\textbf{Millimeters}}}
+  \thicklines \put(0,0){\line(0,1){24.2}}
+  \thinlines \multiput(0,0)(0,0.4742){15}{\line(1,0){1}}
+             \multiput(0,0)(0,2.3711){11}{\line(1,0){2}}
+  \put(-1,0){\makebox(0,0)[br]{0}}
+  \put(-1,4.742){\makebox(0,0)[br]{20}}
+  \put(-1,9.484){\makebox(0,0)[br]{40}}
+  \put(-1,14,226){\makebox(0,0)[br]{60}}
+  \put(-1,18.968){\makebox(0,0)[br]{80}}
+  \put(-1,23.71){\makebox(0,0)[br]{100}}
+  \end{picture}}
+%  Draw Inch scale
+\put(17,2){\begin{picture}(5,24)
+  \put(0,-0.5){\makebox(0,0)[t]{\textbf{Inches}}}
+  \thicklines \put(0,0){\line(0,1){24.1}}
+  \thinlines \multiput(0,0)(0,0.60225){41}{\line(1,0){1}}
+             \multiput(0,0)(0,6.0225){5}{\line(1,0){2}}
+  \put(-1,0){\makebox(0,0)[br]{0}}
+  \put(-1,6.0225){\makebox(0,0)[br]{1}}
+  \put(-1,12.045){\makebox(0,0)[br]{2}}
+  \put(-1,18.0675){\makebox(0,0)[br]{3}}
+  \put(-1,24.09){\makebox(0,0)[br]{4}}
+  \end{picture}}
+
+\end{picture}
+\setlength{\unitlength}{1pt}
+\caption{Some measuring scales} \label{flpic:scales}
+\end{figure}
+\end{lcode}
+
+
+    You can also make regular
+two-dimensional\index{picture object!two-dimensional pattern} patterns 
+by using a 
+\cmd{\multiput} pattern inside another \cmd{\multiput}. As \ltx\ will
+process each \cmd{\multiput} every time it is repeated it is often more
+convenient to store the results of the first \cmd{\multiput} in a bin
+and then use this as the argument to the second \cmd{\multiput}.
+
+\begin{egsource}{eg:pic14}
+\setlength{\unitlength}{1mm}
+\begin{picture}(32,14)
+\put(0,0){\framebox(32,14){}}
+\savebox{\Mybox}(8,8){\multiput(0,0)(4,4){3}{\circle*{1}}}
+\multiput(4,4)(6,0){4}{\usebox{\Mybox}}
+\sbox{\Mybox}{}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egsource}
+
+\begin{egresult}[Picture: repetitions]{eg:pic14}
+\vspace{0.5\onelineskip}
+\setlength{\unitlength}{1mm}
+\begin{picture}(32,14)
+\put(0,0){\framebox(32,14){}}
+\savebox{\Mybox}(8,8){\multiput(0,0)(4,4){3}{\circle*{1}}}
+\multiput(4,4)(6,0){4}{\usebox{\Mybox}}
+\sbox{\Mybox}{}
+\end{picture}
+\setlength{\unitlength}{1pt}
+\end{egresult}
+
+   Remember that
+a storage bin must have been declared via a \cmd{\newsavebox} command before
+it can be used. I originally declared and used
+the \cs{Mybox} bin in \Sref{slpic:boxes}.
+As the above example shows, you can change the contents of a storage bin
+by utilising it in another \cmd{\savebox}. Storage bins can use up a 
+lot of \ltx's memory. After
+you have finished with a storage bin empty it via the \cmd{\sbox}
+command with an empty last argument, as shown in the example.
+
+\section{Bezier curves}
+
+    Standard \ltx\ provides one further drawing command ---
+the \cmd{\qbezier}\index{picture object!Bezier curve|seealso{Bezier curve}} 
+command. 
+This can be used for drawing fairly arbitrary curves.
+\begin{syntax}
+\cmd{\qbezier}\oarg{num}\parg{Xs, Ys}\parg{Xm, Ym}\parg{Xe, Ye} \\
+\end{syntax}
+\glossary(qbezier)
+{\cs{qbezier}\oarg{num}\parg{Xs,Ys}\parg{Xm,Ym}\parg{Xe,Ye}}{Picture
+command to draw a quadratic Bezier curve from \meta{Xs,Ys} to \meta{Xe,Ye}
+passing near \meta{Xm,Ym}. If the optional argument is present exactly
+\meta{num} segments will be used in drawing the curve.}
+    The command will draw what geometers call a \emph{quadratic Bezier
+curve}\index{Bezier curve|seealso{picture object}} from the 
+point \parg{Xs, Ys} to the point \parg{Xe, Ye}. The
+curve will pass somewhere near to the point \parg{Xm, Ym}. 
+
+    Bezier curves are named after Pierre Bezier\index{Bezier, Pierre}
+who first used them in 1962. They are widely used in Computer Aided 
+Design (CAD)
+programs and other graphics and font design systems. Descriptions, with
+varying degrees of mathematical complexity, can be found in many places:
+when I was a practicing geometer these included \cite{FAUX80},
+\cite{MORTENSON85} and \cite{FARIN90}; no doubt there are more recent 
+sources available and there is a brief review in~\cite{BEZ123}.
+
+\fref{lpicf:bez} shows two of these curves. The figure was
+produced by the code below.
+
+%\begin{egsource}{eg11.15}
+\begin{lcode}
+\begin{figure}
+\setlength{\unitlength}{1mm}
+\centering
+\begin{picture}(100,100)
+
+\thicklines % first curve
+\qbezier(10,50)(50,90)(50,50)
+\thinlines % draw lines joining control points
+\put(10,50){\line(1,1){40}}
+\put(50,90){\line(0,-1){40}}
+% label control points
+\put(10,45){\makebox(0,0)[t]{\texttt{(10,50)}}}
+\put(50,95){\makebox(0,0)[b]{\texttt{(50,90)}}}
+\put(55,50){\makebox(0,0)[l]{\texttt{(50,50)}}}
+
+\thicklines % second curve
+\qbezier[25](50,50)(50,10)(90,50)
+\thinlines % draw lines joining control points
+% \put(50,50){\line(0,-1){40}}
+% \put(50,10){\line(1,1){40}}
+% label control points
+\put(50,5){\makebox(0,0)[t]{\texttt{(50,10)}}}
+\put(90,55){\makebox(0,0)[b]{\texttt{(90,50)}}}
+
+\end{picture}
+\setlength{\unitlength}{1pt}
+\caption{Two Bezier curves}
+\label{lpicf:bez}
+\end{figure}
+\end{lcode}
+%\end{egsource}
+
+\begin{figure}
+\setlength{\unitlength}{1mm}
+\centering
+\begin{picture}(100,100)
+
+\thicklines % first curve
+\qbezier(10,50)(50,90)(50,50)
+\thinlines % draw lines joining control points
+\put(10,50){\line(1,1){40}}
+\put(50,90){\line(0,-1){40}}
+% label control points
+\put(10,45){\makebox(0,0)[t]{\texttt{(10,50)}}}
+\put(50,95){\makebox(0,0)[b]{\texttt{(50,90)}}}
+\put(55,50){\makebox(0,0)[l]{\texttt{(50,50)}}}
+
+\thicklines % second curve
+\qbezier[25](50,50)(50,10)(90,50)
+\thinlines % draw lines joining control points
+% \put(50,50){\line(0,-1){40}}
+% \put(50,10){\line(1,1){40}}
+% label control points
+\put(50,5){\makebox(0,0)[t]{\texttt{(50,10)}}}
+\put(90,55){\makebox(0,0)[b]{\texttt{(90,50)}}}
+
+\end{picture}
+\setlength{\unitlength}{1pt}
+\caption{Two Bezier curves}
+\label{lpicf:bez}
+\end{figure}
+
+    The three points used to specify the position and shape of the
+Bezier curve are called 
+\emph{control points}\index{Bezier curve!control points}. 
+The curve starts at
+the first control point and is tangent to the line joining the first
+and second control points. The curve stops at the last control point
+and is tangent to the line joining the last two control points.
+
+    In \fref{lpicf:bez} the lines joining the control points for the
+first curve have been drawn in. The locations of all the control points
+for the two curves are labeled. 
+
+The second Bezier curve is the same shape
+as the first one, but rotated 180 degrees. The first control point
+of this curve is the same as the last control point of the first curve.
+This means that the two curves are joind at this point. The line, 
+although it is not drawn,
+connecting the first two control points of the second curve is in the
+same direction as the line joining the last two control points of the
+first curve. This means that the two curves are also tangent at the
+point where they join. By stringing together several Bezier curves
+you can draw quite complex curved shapes.
+
+\begin{syntax}
+\cmd{\qbeziermax} \\
+\end{syntax}
+\glossary(qbeziermax)
+{\cs{qbeziermax}}{The maximum number of segments for drawing a Bezier curve.}
+    The Bezier curves are actually drawn as a 
+linearized\index{Bezier curve!linearized rendition} form
+using a series of rectangular
+blobs of ink. Left to itself, \ltx\ will attempt to pick the number
+of blobs to give the smoothest looking curve, up to a maximum number.
+(Each blob takes up space in \ltx 's internal memory, and it may run
+out of space if too many are used in one picture.) The maximum number
+of blobs per Bezier curve is set by the \cmd{\qbeziermax} command. This
+can be adjusted with the \cmd{\renewcommand} command. For example: 
+\begin{lcode}
+\renewcommand{\qbeziermax}{250}
+\end{lcode}
+will set the maximum number of blobs to be 250.
+
+    Another method of controlling the number of blobs is by
+the optional \meta{num} argument to the \cmd{\qbezier} command.
+If used, it must be a positive integer number which tells \ltx\
+exactly how many blobs to use for the curve.
+
+
+%#% extend
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 

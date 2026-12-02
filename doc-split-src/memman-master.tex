@@ -1,0 +1,185 @@
+%#% extstart input preamble2.tex
+
+\input{preamble}
+
+
+%\hfuzz=10pt
+
+\usepackage[draft]{fixme}
+\fxsetup{
+  multiuser,
+  marginface=\normalfont\tiny,
+  innerlayout=noinline,
+  layout=marginnote,
+  final,
+}
+\usepackage{tikz,ragged2e}
+\makeatletter
+% extra feature, vadj=length kan flytte på fxnotes hvis de overlapper
+\@fxdefinekey{layout}{vadj}{\def\marginnotevadjust{#1}}
+
+% endnu mere ekstra feature, kræver tikz og calc tikz lib
+
+%\usepackage{morewrites}
+
+\renewcommand*\FXLayoutMarginNote[3]{%
+  \tikz[overlay,remember picture]\coordinate (A) at (0,0);%
+  \marginnote[%
+    \RaggedLeft%
+    \rlap{\tikz[overlay,remember picture]\coordinate(C) at (0,0);}%
+    \@fxuseface{margin}%
+    \@fxtextstd{#1}{#2}{#3}%
+    {\tikz[overlay,remember picture,ultra thin,cyan]\draw(A) -| ++(0,-2pt) -|(C);}%
+  ]{%
+    \RaggedRight%
+    \tikz[overlay,remember picture]\coordinate(B) at (0,0);%
+    \@fxuseface{margin}%
+    \@fxtextstd{#1}{#2}{#3}%
+    \tikz[overlay,remember picture,ultra thin,cyan]\draw(A) -| ++(0,-2pt) -|(B);%
+  }%
+}
+\makeatother
+
+%\AtEndDocument{
+%  \clearpage
+%  \listoffixmes
+%}
+
+
+
+%#% excludestart
+\includeonly{
+   maintainer-remarks,
+  preface,
+  intro-8, 
+  terminology,
+  start-off,
+  laying-out-page,
+  text-and-fonts,
+  titles,
+  abstracts,
+  document-divisions,
+  pagination-and-headers,
+  paragraphs-and-lists,
+  content-lists,
+   flosts-and-captions,
+  rows-and-columns,
+  page-notes,
+  decorative-text,
+  poetry,
+  boxes-verbatims-and-files,
+   cross-referencing,
+  backmatter,
+  miscellaneous,
+  for-package-users,
+  an-example-book-design,
+  an-example-thesis-design,
+  packages-and-maros,
+  showcases,
+  sniplets,
+  pictures,
+  latex-and-tex,
+  the-terrors-of-errors,
+  comments
+}
+%#% excludeend 
+
+\IfFileExists{trims-example.pdf}{}
+{\ClassError{memoir}{For the manual we are missing "trims-example.pdf", please run pdflatex on "trims-example.tex" before proceeding}{}}
+
+
+\begin{document}
+
+
+\input{intro}
+
+
+\include{maintainer-remarks}
+\include{preface}
+
+\include{intro-8}
+
+
+\include{terminology}
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+% body
+\mainmatter
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%\part{Practice} \label{part:practice}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\include{start-off}
+
+\clearpage
+\pagestyle{ruled}
+
+\include{laying-out-page}
+\include{text-and-fonts}
+\include{titles}
+\include{abstracts}
+\include{document-divisions}
+\include{pagination-and-headers}
+\include{paragraphs-and-lists}
+\include{content-lists}
+\include{flosts-and-captions}
+\include{rows-and-columns}
+\include{page-notes}
+\include{decorative-text}
+\include{poetry}
+\include{boxes-verbatims-and-files}
+\include{cross-referencing}
+\include{backmatter}
+\include{miscellaneous}
+\include{for-package-users}
+\include{an-example-book-design}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%% revert to the regular styles
+\clearpage
+%%%\memmansecheads
+%%%\chapterstyle{demo3}
+\headstyles{memman}
+\pagestyle{ruled}
+
+\include{an-example-thesis-design}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%% appendices
+\appendix
+\appendixpage*
+%%\pagestyle{ruled}
+
+%%\chapterstyle{normal}
+%%\chapterstyle{section}
+%%\chapterstyle{demo3}
+
+\include{packages-and-maros}
+\include{showcases}
+\include{sniplets}
+\include{pictures}
+\include{latex-and-tex}
+\include{the-terrors-of-errors}
+\include{comments}
+
+\input{backend}
+
+
+\end{document}
+
+%#% extend
+
+\endinput
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 

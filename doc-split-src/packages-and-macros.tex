@@ -1,0 +1,258 @@
+%#% extstart include packages-and-macros.tex
+
+
+\chapter{Packages and macros}
+
+    The \Mname\ class does not provide for everything that you
+have seen in the manual. We have used some packages that you are very likely
+to have in your \ltx\ distribution, and have supplemented these with some
+additional macros, some of which we will show you.\fxnote[author=dlf,vadj=0em]{need to be rewritten}
+
+\section{Packages}
+
+    The packages that we have used that you are likely to have, and if
+you do  not have them please consider getting them,
+are:
+\begin{itemize}
+% \item \Lpack{etex} lets you take advantage of e\tx's extended support
+%       for counters and such.
+
+%       Note that from 2015 and onwards, the allocation of extra
+%       registers have now been build into the LaTeX kernel. Thus in
+%       most cases the \Lpack{etex} package is no longer
+%       necessary. There are how ever extra very special features left
+%       in \Lpack{etex} that \emph{some} users may need. In that case
+%       please remember to load \Lpack{etex} by placing
+%       \verb|\RequirePackage{etex}| \emph{before} \cs{documentclass}! 
+\item \Lpack{url}~\cite{URL} is for typesetting URL's without worrying
+  about special characters or line breaking.
+
+  Nowadays \Lpack{xurl}~\cite{XURL} is probably better as it allows
+  more preak points.
+
+  
+% \item \Lpack{fixltx2e}~\cite{FIXLTX2E} eliminates some infelicities
+%       of the original LaTeX kernel. In particular it maintains the order
+%       of floats\index{float} on a twocolumn\index{column!double} page 
+%       and ensures the correct marking
+%       on a twocolumn\index{column!double} page.
+
+%       Note that as of 2015, the functionality of this package has been
+%       merged into the \LaTeX{} kernel. Loading this package does nothing.
+
+      
+\item \Lpack{alltt}~\cite{ALLTT} is a basic package which provides a 
+      verbatim-like environment but \verb?\?, \verb?{?, and \verb?}? have their
+      usual meanings (i.e., \ltx\ commands are not disabled).
+\item \Lpack{graphicx}~\cite{GRAPHICX} is a required package for
+      performing various kinds of graphical functions. 
+\item \Lpack{color}~\cite{COLOR} is a required package for using color,
+       or \Lpack{xcolor}~\cite{XCOLOR} is an enhanced version of \Lpack{color}.
+\item \Lpack{latexsym} gives access to some extra symbols.
+\item \Lpack{amsmath} for when you are doing anything except the
+       simplest kind of maths typeseting.
+\item \Lpack{fontenc} for using fonts with anything other than the
+      original \texttt{OT1} encoding (i.e., for practically any font).
+\item \Lpack{pifont} for typesetting Pifonts 
+       (i.e., Symbol\facesubseeidx{Symbol} and 
+               Zapf Dingbats\facesubseeidx{Zapf Dingbats})
+\end{itemize}
+
+    Apart from the packages that are supplied as part of the \Mname\ 
+distribution, the packages that I used and you most likely do not have are:
+\begin{itemize}
+\item \Lpack{layouts}~\cite{LAYOUTS}. I used it for all the layout diagrams. 
+For example, \fref{fig:displaysechead} and \fref{fig:runsechead} 
+were drawn simply by:
+\begin{lcode}
+\begin{figure}
+\centering
+\setlayoutscale{1}
+\drawparameterstrue
+\drawheading{}
+\caption{Displayed sectional headings} \label{fig:displaysechead}
+\end{figure}
+
+\begin{figure}
+\centering
+\setlayoutscale{1}
+\drawparameterstrue
+\runinheadtrue
+\drawheading{}
+\caption{Run-in sectional headings} \label{fig:runsechead}
+\end{figure}
+\end{lcode}
+The package also lets you try experimenting with different layout 
+parameters and draw diagrams showing what the results would be in a document.
+
+    The version of \Lpack{layouts} used for this manual is 
+v2.4 dated 2001/04/30. Earlier versions will fail when attempting
+to draw some figures 
+( e.g., to draw \fref{fig:oddstock}).
+
+\item \Lpack{fonttable}~\cite{FONTTABLE}. I used this for the font tables 
+(e.g., \tref{tab:symbolglyphs}). 
+You must have at least version 1.3 dated April 2009
+for processing the manual (earlier versions are likely to produce errors
+in the number formatting area with minor, but odd looking, effect on 
+the printed result).
+
+\end{itemize}
+
+
+\section{Macros}
+
+    Originally the preamble\index{preamble} of the manual contained many macro 
+definitions, probably more than most documents would because:
+\begin{itemize}
+\item I am having to typeset many \ltx\ commands, which require
+      some sort of special processing;
+\item I have tried to minimize the number of external packages needed
+      to \ltx\ this manual satisfactorily, and so have copied various
+      macros from elsewhere;
+\item I wanted to do some automatic indexing\index{index};
+\item I wanted to set off the syntax specifications and the code examples
+      from the main text.
+\end{itemize}
+I have since put the majority of these into a package file called 
+\file{memsty.sty}. 
+To get the whole glory you will have to read the preamble\index{preamble}, 
+and the \Lpack{memsty} package file but I show a few of the macros below 
+as they may be of more general interest.
+
+\begin{syntax}
+\cmd{\Ppstyle}\marg{pagestyle} \cmd{\pstyle}\marg{pagestyle} \\
+\end{syntax}
+The command \cmd{\Ppstyle} prints its argument in the font used to indicate
+pagestyles and the command \cmd{\pstyle} prints its pagestyle argument and also
+makes a pagestyle entry in the index\index{index}. Its definition is
+\begin{lcode}
+\newcommand*{\pstyle}[1]{\Ppstyle{#1}%
+  \index{#1 pages?\Ppstyle{#1} (pagestyle)}%
+  \index{pagestyle!#1?\Ppstyle{#1}}}
+\end{lcode}
+The first part prints the argument in the text and the second adds two
+entries to the \file{idx} file. The fragment \verb?#1 pages? is what 
+the \Lmakeindex\ program will use for sorting entries, and the 
+fragment following the \texttt{?} character is what will be put into the 
+index\index{index}.
+
+\begin{syntax}
+\cmd{\Pcstyle}\marg{chapterstyle} \cmd{\cstyle}\marg{chapterstyle} \\
+\end{syntax}
+The command \cmd{\Pcstyle} prints its argument in the font used to indicate
+chapterstyles and \cmd{\cstyle} prints its chapterstyle argument 
+and also makes a chapterstyle entry in the 
+index\index{index}. Its definition is
+\begin{lcode}
+\newcommand*{\cstyle}[1]{\Pcstyle{#1}%
+  \index{#1 chaps?\Pcstyle{#1} (chapterstyle)}%
+  \index{chapterstyle!#1?\Pcstyle{#1}}}
+\end{lcode}
+which is almost identical to \cmd{\pstyle}. 
+
+    There is both a \cstyle{companion} chapterstyle and a \pstyle{companion}
+pagestyle. The strings used for sorting the index\index{index} entries for 
+these are
+\texttt{companion chaps} and \texttt{companion pages} respectively, so 
+the chapterstyle will come before the pagestyle in the index\index{index}. 
+The reason for distinguishing between the string used for sorting and the 
+actual entry is
+partly to distinguish between different kinds of entries for a single name
+and partly to avoid any formatting commands messing up the sorted order.
+
+\begin{syntax}
+\senv{syntax} syntax \eenv{syntax} \\
+\end{syntax}
+The \Ie{syntax} environment is for specifying command and environment
+syntax. Its definition is
+\begin{lcode}
+\newcommand*{\tightcenter}{%
+  \topsep=0.25\onelineskip\trivlist \centering\item\relax}
+\def\endtigthcenter{\endtrivlist}
+\newenvironment{syntax}{\begin{tightcenter}
+                        \begin{tabular}{|p{0.9\linewidth}|} \hline}%
+                       {\hline
+                        \end{tabular}
+                        \end{tightcenter}}
+\end{lcode}
+It is implemented in terms of the \Ie{tabular} environment, centered within
+the typeblock, which forms
+a box that will not be broken across a pagebreak. The box frame
+is just the normal horizontal and vertical lines that you can use with
+a \Ie{tabular}. The width is fixed at 90\% of the text width. As it
+is a \Ie{tabular} environment, each line of syntax must be ended with
+\cmd{\\}. Note that normal \ltx\ processing occurs within the \Ie{syntax}
+environment, so you can effectively put what you like inside it.
+The \Ie{center} environment is defined in terms of a \Ie{trivlist} and
+\cmd{\centering}. I wanted to be able to control the space before and
+after the `\cmd{\centering}' so I defined the \Ie{tightcenter} environment 
+which enabled me to do this.
+
+
+\begin{syntax}
+\senv{lcode} LaTeX code \eenv{lcode} \\
+\end{syntax}
+I use the \Ie{lcode} environment for showing examples of \ltx\ code. It
+is a special kind of \Ie{verbatim} environment where the font size is
+\cmd{\small} but the normal \lnc{\baselineskip} is used, and each line
+is indented. 
+
+    At the bottom the environment is defined in terms of a \Ie{list}, 
+although that is not obvious from the code; for details see the 
+class code~\cite{MEMCODE}. I wanted the environment to be a tight list 
+and started off by defining two helper items.
+\begin{lcode}
+% \@zeroseps sets list before/after skips to minimum values
+\newcommand*{\@zeroseps}{\setlength{\topsep}{\z@}
+                         \setlength{\partopsep}{\z@}
+                         \setlength{\parskip}{\z@}}
+% \gparindent is relative to the \parindent for the body text
+\newlength{\gparindent} \setlength{\gparindent}{0.5\parindent}
+\end{lcode}
+The macro \cmd{\@zeroseps} sets the before, after and middle skips in
+a list to 0pt (\cmd{\z@} is shorthand for 0pt). The length \lnc{\gparindent}
+will be the line indentation in the environment.
+\begin{lcode}
+% Now we can do the new lcode verbatim environment. 
+% This has no extra before/after spacing.
+\newenvironment{lcode}{\@zeroseps
+  \renewcommand{\verbatim@startline}%
+    {\verbatim@line{\hskip\gparindent}}
+  \small\setlength{\baselineskip}{\onelineskip}\verbatim}%
+  {\endverbatim
+   \vspace{-\baselineskip}\noindent}
+\end{lcode}
+
+    The fragment \verb?{\hskip\gparindent}? puts \lnc{\gparindent} space at 
+the start of each line.
+
+    The fragment \verb?\small\setlength{\baselineskip}{\onelineskip}? sets the
+font size to be \cmd{\small}, which has a smaller \lnc{\baselineskip}
+than the normal font, but this is corrected for by changing the local
+\lnc{\baselineskip} to the normal skip, \lnc{\onelineskip}. At the end
+of the environment there is a negative space of one line to compensate
+for a one line space that LaTeX inserts.
+
+%%% \Sref{sec:versal} is in the design manual
+% \begin{comment}
+%     The two versals in \Sref{sec:versal} were typeset with macros defined
+% in \Lpack{memsty}. The poorer of the two used the \cmd{\drop}
+% macro which was written for \ltx\ v2.09 by David Cantor and Dominik Wujastyk 
+% in 1998. The better used the \cmd{\versal} macro. Now, if you want
+% to try your hand at this sort of thing there are some more packages
+% on CTAN. I have found that the \Lpack{lettrine} package~\cite{LETTRINE} 
+% serves my needs.
+% \end{comment}
+
+
+%#% extend
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 

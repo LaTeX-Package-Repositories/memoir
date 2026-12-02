@@ -1,0 +1,235 @@
+%#% extstart include maintainer-remarks.tex
+
+\chapter{Remarks from the maintainer}
+\label{cha:remarks-from-maint}
+
+
+When Peter Wilson released the first version of \theclass{} (back in
+2001), \LaTeX{} land was very different. Updating packages outside of
+the yearly release (TeXLive) had to be done by hand. Manuals for
+packages was \emph{not} even a requirement for CTAN. Thus it made
+sense to embed the functionality from several packages and provide
+usage information about them in this very manual. Peter even added a
+lot of historical notes as well, that was later spun of as a separate
+document of its own (see \cite{MEMDESIGN}).  As time progressed
+methods were set in place to make it easier to update packages during
+a release cycle and later packages and classes were required to always
+provide a suitable manual.
+
+Over the past five years I have moved several packages out from being
+embedded copies over to simply loading them as packages.\footnote{One
+  of the main reasons to do so was maintance, it is not feasible to
+  keep track of changes to an embedded package and then applying those
+  to \theclass.} As it is useful to have usage description in one
+place, we have kept that in the manual, but users should always refer
+back to the packages original manuals.  Summer 2023, I moved
+\Lpack{booktabs} from embedding to loading.
+
+\fancybreak{}
+
+As of Summer 2023 (begining with \theclass\ version 3.8) things are
+changing a for \theclass. In the past 4 years (begining in 2019) the
+\LaTeX\ Team have added lot of new functionality into the \LaTeX{}
+format.\footnote{Most notably most of the \Lpack{xparse} package, plus
+  the entire \LaTeX3 programming layer.} They will continue to add
+extra features to the kernel that are going to be very useful in the
+future, both at the level of class and package writers, but also at
+user level. As such we would like to begin using these new features
+without having to also provide backwards compatibility for those (few)
+users who manually update \theclass.\footnote{Overleaf users should be
+  aware that Overleaf does not update packages or kernels on their
+  \LaTeX\ images. So if we say the cut off is summer 2021, Overleaf
+  might not have the correct kernel update in their version of TeXLive
+  2021.}
+
+Counting from version 3.8 we will therefore now require users to have
+a modern \LaTeX{} kernel installed. For \theclass\ version 3.8 a user
+who manually updates \theclass\ will need to have a \LaTeX\ format
+released by 2021/06/01 or later. If the version is too old \theclass\
+will halt the compilatiion to force users to react to the error and
+not just ignore it.\footnote{Most \LaTeX\ editors incuding OverLeaf
+  use \texttt{-interaction=nonstopmode}, aka try do make a PDF even if
+  there are compilation errors. On old kernels, \theclass\ will end
+  even this!  } In case we would like to use functionality that are in
+a even newer formats, we will make sure that these macros are provided
+by the class (eventhough they may do nothing unless you have the
+proper kernel).
+
+Going forward a main goal of the \LaTeX\ Team is the ability to tag
+PDF files. The \theclass~class will also have to be adapted to become
+compatible with this feature. For version~3.8 this required us to
+rework how \cmd{\titleref} was implemented as we should no longer
+redefine \cmd{\label}.\footnote{\cmd{\titleref} is now an alias for
+  \cmd{\nameref} (from the \Lpack{nameref} package), a package which
+  is maintained in close relation with \Lpack{hyperref}.}
+
+\fancybreak{}
+
+Additionally, going forward I will additionally be starting to look at
+removing certain functionality from \theclass. This will be things
+that does not really belong in \theclass. Things that users ought to
+get from somewhere else (some additional package). Unless it is clear
+that the macro has to go due to reimplemantation of a feature or that
+the feature probably is not used by that many people, the removal will
+be announced in advance (say 12--18 months), by adding a warning to
+the macro (especially if we would like the user to use a different
+macro). It will also be marked in the manual that the
+macro/environment will be removed in a future release.
+\begin{maintainersig}
+  Summer 2023
+\end{maintainersig}
+
+\fancybreak{}
+
+In this over due update we fixed several things. Details are listed in
+the README, which can be found in the \README. As listed below, some
+macros are not marked for removal. For existing documents the
+redefinition of \cs{cftchapterbreak}, might be of interest as it will
+affect the look of documents that have changed this macro. See
+pages~\pageref{cftbreak-start}--\pageref{cftbreak-end} for details,
+where it is also listed the the most frequent reason to redefine
+\cs{cftchapterbreak} (chanding the penalty) has now neen factored out
+so the penalty can be changed directly. We have also started adding
+warnings against packages that should not be used with memoir.
+\begin{maintainersig}
+  March 2025
+\end{maintainersig}
+
+
+\fancybreak{}
+
+This maintenance update that fixes several bugs and marks more macros
+for deletion.  Details are as usual listed in the \README.  As for the
+tagging project, we do not have anything concrete yet, but have been
+doing some promising experiments. The required kernel version is now
+set at 2023/06/01.
+\begin{maintainersig}
+  Summer 2025
+\end{maintainersig}
+
+
+\fancybreak{}
+
+This is just a small maintenance update. It primarily removes the
+macros listed below (for v3.8.5).
+
+\goodbreak
+
+The required kernel version is now 2025/06/01. Changed from kernel 2
+years back to the kernel from June the year before.
+\begin{maintainersig}
+  June 2026
+\end{maintainersig}
+
+\fancybreak{}
+
+For personal reasons, in November 2026 Lars 'daleif' Madsen chose to
+step away from \LaTeX\ management. The LaTeX-Team have gracefully
+offered to take over maintenance.
+\begin{maintainersig}
+  November 2026
+\end{maintainersig}
+
+
+
+
+\begingroup
+\renewcommand\descriptionlabel[1]{\hspace\labelsep\parbox[t]{\dimexpr\textwidth-5pt\relax}{#1}}
+
+\section*{Public interfaces removed in v.3.8.5}
+
+\begin{description}
+\item[\cmd{\addtodef}, \cmd{\addtodef*}, \cmd{\addtoiargdef}, \cmd{\addtoiargdef*}, \cmd{\patchcommand}]
+
+  Their effect can be achived using tools from \Lpack{etoolbox} and
+  \Lpack{xpatch} (both autoloaded by the class).
+\item[\cmd{\newloglike}, \cmd{\provideloglike}] Users should really
+  use \cs{DeclareMathOperator} from \Lpack{amsopn} (autoloaded by
+  \Lpack{amsmath}). Note there is currently no equivalent for
+  \cs{provideloglike}.
+
+\item[\cmd{\fref}, \cmd{\tref}, \cmd{\pref}, \cmd{\Aref}, \cmd{\Bref}, \cmd{\Pref}, \cmd{\Cref}, \cmd{\Sref}]
+
+  These are all convenience reference macros from when Peter W created
+  the class. With \Lpack{hyperref} and modern reference packages,
+  users should make their own macros, instead of having to redefine
+  these class macros.
+
+  Users can just add the following to their preamble:
+\begin{verbatim}
+\newcommand*{\fref}[1]{\figurerefname~\ref{#1}}
+\newcommand*{\tref}[1]{\tablerefname~\ref{#1}}
+\newcommand*{\pref}[1]{\pagerefname~\pageref{#1}}
+\newcommand*{\Aref}[1]{\appendixrefname~\ref{#1}}
+\newcommand*{\Bref}[1]{\bookrefname~\ref{#1}}
+\newcommand*{\Pref}[1]{\partrefname~\ref{#1}}
+\newcommand*{\Cref}[1]{\chapterrefname~\ref{#1}}
+\newcommand*{\Sref}[1]{\sectionrefname\ref{#1}}
+\end{verbatim}
+
+\item[\cmd{\settocpreprocessor}] It was added in order to fix the
+  problem of using, say, \cs{MakeUppercase} on toc
+  entried. \Lpack{hyperref} did not like that. This has now beed fixed
+  in the kernel/\Lpack{hyperref} so there is no need for it anymore.
+    
+\end{description}
+
+
+\section*{Public interfaces removed/disabled in v3.8.4}
+
+\begin{description}
+\item[\cs{label}\parg{bookmark}\marg{labstr}] inside \cs{subcaption}
+  and friends. This ``\parg{bookmark}'' part is a non-standard syntax
+  and is too hard to keep working. The standard
+  \cs{label}\marg{labstr} continues to work of course.
+\end{description}
+
+
+\section*{Public interfaces removed/disabled in v3.8.2}
+The following macros were discontinued due to the un-embedding of the \Lpack{verbatim package}
+\begin{description}
+\item[\cmd{\tabson}, \cmd{\tabsoff}] Used to be able to enable/disable 
+  tab marking support in verbatim texts. \cs{tabson} issues a warning and does nothing.
+\item[\cmd{\wrappingon}, \cmd{\wrappingoff}] Used to be able to enable
+  automatic line breaking at white space in verbatim
+  texts.\footnote{The implementation had bugs which were never
+    reported, thus probably not used that much.} \cs{wrappingon}
+  issues a warning and does nothing.
+\item[\cmd{\verbatimbreakchar}] Left on a verbatim line broken at
+  white space.
+\end{description}
+
+
+\section*{Public interfaces removed/disabled in v3.8}
+
+The four title macros was disabled due to the \cmd{\titleref} reimplementation.
+\begin{description}
+\item[\cmd{\currenttitle}] Would have given the title of the current
+  sectional devide. Too risky to rely on, use
+  \cmd{\label}+\cmd{\titleref} instead. Throws an error if used.
+\item[\cmd{\namerefon}, \cmd{\namerefoff}] 
+  These could turn sectional title referencing on/off. As we now load
+  \Lpack{nameref} by default, the value is always on. Both macros now
+  just give a warning.
+\item[\cmd{\theTitleReference}]
+  Could control the look of \cmd{\titleref}. Does nothing but issue a warning.
+\item[\texttt{noetex} (class option)] We only loaded \Lpack{etex} for
+  formats before 2015. The package loading and the class option have
+  been removed.
+\end{description}
+
+
+
+\endgroup
+
+
+
+
+
+%#% extend
+
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% End:

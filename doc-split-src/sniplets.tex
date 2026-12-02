@@ -1,0 +1,460 @@
+%#% extstart include sniplets.tex
+
+
+\defaultlists
+
+
+\LMnote{2010/02/09}{Started the sniplet chapter}
+\chapter{Sniplets}
+\label{cha:sniplets}
+
+\cftinserthook{toc}{start-sniplets}
+
+
+This chapter is (over time) meant to hold various pieces of code for
+\theclass\ that we have gathered over the years or others have
+contributed, and which we think might be useful for others.  In some
+cases they will have been moved from the text to this place, in order
+to make the manual less cluttered.
+
+
+If you have some \theclass\ related code you would like to share, feel
+free to send it to \verb?daleif@math.au.dk?.
+
+
+
+\sniplettoc
+
+
+% \begin{sniplet}[Mirroring the output]\label{snip:1}
+%   The \theclass\ class is not quite compatible with the \Lpack{crop}
+%   package. This is usually not a problem as we provide our own
+%   crop marks. But \Lpack{crop} provide one feature that we do not:
+%   mirroring of the output. The following sniplet was posted on
+%   \textsc{ctt} by Heiko Oberdiek (2009/12/05, thread \textit{
+%     Memoir and mirrored pdf output })\fxnote[author=dlf,vadj=0em]{This is probably not compatible with current kernel, needs testing}
+%   \begin{lcode}
+%     \usepackage{atbegshi} 
+%     \usepackage{graphicx}
+%     \AtBeginShipout{%
+%       \sbox\AtBeginShipoutBox{%
+%         \kern-1in\relax
+%         \reflectbox{%
+%           \rlap{\kern1in\copy\AtBeginShipoutBox}%
+%           \kern\stockwidth
+%         }%
+%       }%
+%     } 
+%   \end{lcode}
+% \end{sniplet}
+
+\begin{sniplet}[Remove pagenumber if only one page]\label{snip:2}
+  Memoir counts all the pages used. You can use this information
+  in various ways. For example, say you are preparing a setup to write
+  small assignments in, these may or may not be just one page. How do
+  we remove the footer automatically if there is only one page?
+
+  Easy, place the following in the preamble (compile at least twice):
+  \begin{lcode}
+    \AddToHook{begindocument/end}
+    {\ifnum\value{lastsheet}=1\thispagestyle{empty}\fi} 
+  \end{lcode}
+  This version does not crumble if the contents ends with
+  \cs{clearpage} or \cs{newpage}.
+\end{sniplet}
+
+\begin{sniplet}[A kind of draft note]\label{snip:veelo}
+  Bastiaan Veelo\index{Veelo, Bastiaan} has kindly provided example code 
+  for another form of a side note, as follows.
+\begin{lcode}
+%% A new command that allows you to note down ideas or annotations in
+%% the margin of the draft. If you are printing on a stock that is wider
+%% than the final page width, we will go to some length to utilise the
+%% paper that would otherwise be trimmed away, assuming you will not be
+%% trimming the draft. These notes will not be printed when we are not
+%% in draft mode.
+\makeatletter
+   \ifdraftdoc
+     \newlength{\draftnotewidth}
+     \newlength{\draftnotesignwidth}
+     \newcommand{\draftnote}[1]{\@bsphack%
+       {%% do not interfere with settings for other marginal notes
+         \strictpagecheck%
+         \checkoddpage%
+         \setlength{\draftnotewidth}{\foremargin}%
+         \addtolength{\draftnotewidth}{\trimedge}%
+         \addtolength{\draftnotewidth}{-3\marginparsep}%
+         \ifoddpage
+           \setlength{\marginparwidth}{\draftnotewidth}%
+           \marginpar{\flushleft\textbf{\textit{\HUGE !\ }}\small #1}%
+         \else
+           \settowidth{\draftnotesignwidth}{\textbf{\textit{\HUGE\ !}}}%
+           \addtolength{\draftnotewidth}{-\draftnotesignwidth}%
+           \marginpar{\raggedleft\makebox[0pt][r]{%% hack around
+               \parbox[t]{\draftnotewidth}{%%%%%%%%% funny behaviour
+                 \raggedleft\small\hspace{0pt}#1%
+               }}\textbf{\textit{\HUGE\ !}}%
+           }%
+         \fi
+       }\@esphack}
+   \else
+     \newcommand{\draftnote}[1]{\@bsphack\@esphack}
+   \fi
+\makeatother
+\end{lcode}
+Bastiaan also noted that it provided an example of using the
+\lnc{\foremargin} length.  If you want to try it out, either put the
+code in your preamble, or put it into a package (i.e., \file{.sty}
+file) without the \cs{makeat...} commands.
+\end{sniplet}
+
+
+\LMnote{2010/03/12}{Added this sniplet inspired by a thread on ctt}
+\begin{sniplet}[Adding indentation to footnotes]
+
+At times a document design calls for a footnote configuration equal to
+the default but everything indented more to the right. This can be
+achieved via
+\begin{lcode}
+  \newlength\myextrafootnoteindent
+  \setlength\myextrafootnoteindent{\parindent}
+  \renewcommand\makefootmarkhook{%
+    \addtolength{\leftskip}{\myextrafootnoteindent}} 
+\end{lcode}
+In this example we indent the footnotes to match the overall paragraph
+indentation. We need to save the current value of \verb?\parindent?
+since it is reset in the footnotes.
+  
+\end{sniplet}
+
+
+% \LMnote{2010/03/12}{Added this sniplet inspired by a thread on ctt}
+% \begin{sniplet}[Background image and trimmarks]
+%   This sniplet comes from another problem described in
+%   \textsc{ctt}. If one use the \Lpack{eso-pic} package to add a
+%   background image, this image ends up on top of the trim marks. To
+%   get it \emph{under} the trim marks Rolf Niepraschk suggested the
+%   following trick\fxnote[author=dlf,vadj=0em]{not sure if this is
+%     relevant anyone, at least things are not using the output hooks
+%     and can be reordered}
+% \begin{lcode}
+% \RequirePackage{atbegshi}\AtBeginShipoutInit
+% \documentclass[...,showtrims]{memoir}
+% ...
+% \usepackage{eso-pic}
+% ...
+% \end{lcode}
+  
+% \end{sniplet}
+
+
+\LMnote{2012/09/21}{Sniplet showcasing autoadjusting numwidths in the toc}
+\begin{sniplet}[Autoadjusted number widths in the ToC]
+  \label{snip:autotoc}
+
+  When the \toc{} is typeset the chapter, section etc. number is
+  typeset within a box of a certain fixed with (one width for each
+  sectional type).  If this width is too small for the current
+  document, the user have to manually adjust this width.
+
+  In this sniplet we present a method where we automatically record
+  the widest.
+
+  It a later \theclass\ version, we may add similar code to the core.
+
+  There are two ways to record the widest entries of the various
+  types, either preprocess the entire \toc{} or measure it as a part
+  of the \toc{} typesetting, store it in the \texttt{.aux} and reuse
+  it on the next run. We will use the later approach. There is one
+  caveat: The \texttt{.aux} file is read at \verb|\begin{document}|,
+    so we need to postpone our adjustments via \verb|\AtBeginDocument|.
+
+  The following solution use some \toc{} related hooks within the
+  class, plus the \Lpack{etoolbox} and \Lpack{calc} packages.
+
+  First we create some macros to store information within the
+  \texttt{.aux} file, and retrieve it again.
+
+  \begin{lcode}
+    \makeatletter
+    \newcommand\mem@auxrestore[2]{\csgdef{stored@value@#1}{#2}}
+    \newcommand\memstorevalue[2]{%
+      \@bsphack%
+      \immediate\write\@mainaux{\string\mem@auxrestore{#1}{#2}}%
+      \@esphack}
+    \newcommand\RetrieveStoredLength[1]{%
+      \ifcsdef{stored@value@#1}{\csuse{stored@value@#1}}{0pt}}%
+    \makeatletter
+  \end{lcode}
+  Here \cs{RetrieveStoredLength} can be used in most \cmd{\setlength}
+  cases, at least when the \Lpack{calc} package is loaded. The
+  argument will be the name of the variable one asked to be stored. If
+  no corresponding value has been found for a given name, 0\,pt is returned.
+
+  Next we need to prepare the hooks. In this case we will show how to
+  take care of \cmd{\chapter}, \cmd{\section} and \cmd{\subsection}.
+  \cmd{\chapter} is relatively easy:\footnote{In some cases you may
+    want to use \texttt{%
+      \{%
+      \cs{@chapapp@head}%
+      \cs{@cftbsnum} 
+      \#1%
+      \cs{@cftasnum}%
+      \}%
+    }}
+  \begin{lcode}
+    \newlength\tmplen        % scratch length
+    \newlength\widestchapter % guess, they are zero by default
+    \renewcommand\chapternumberlinehook[1]{%
+      \settowidth\tmplen{\hbox{\cftchapterfont#1}}%
+      \ifdimgreater\tmplen\widestchapter{%
+        \global\widestchapter=\tmplen}{}}
+  \end{lcode}
+  We use an alternative syntax to make the \cs{widestchapter} global.
+
+  Handling \cmd{\section} and \cmd{\subsection} is slightly more
+  tricky, as they both use \cmd{numberline}. Instead we rely on the
+  local value of the magic macro \cmd{\cftwhatismyname}. 
+  \begin{lcode}
+    \newlength\widestsection
+    \newlength\widestsubsection
+    \renewcommand\numberlinehook[1]{%
+      % use a loop handler to loop over a list of possible
+      % types. \forcsvlist comes from etoolbox
+      \forcsvlist{\ToCHookListHandler{#1}}{section,subsection,subsubsection,%
+        paragraph,subparagraph,figure,table}}
+    % the actual handler.
+    \newcommand\ToCHookListHandler[2]{%
+      \edef\tmpstr{#2}%
+      \ifdefstrequal{\cftwhatismyname}{\tmpstr}{%
+        \settowidth\tmplen{\hbox{\csuse{cft\cftwhatismyname font}#1}}%
+        \ifcslength{widest#2}{% is this length defined?
+          \ifdimgreater\tmplen{\csuse{widest#2}}{%
+            \global\csuse{widest#2}=\tmplen}{}}{}}{}}
+  \end{lcode}
+  Even though the list mention more macros, we only use those we have
+  added corresponding lengths for.
+
+  Next we need to store the values at the end of the document
+  \begin{lcode}
+    \AtBeginDocument{\AtEndDocument{
+        \memstorevalue{widestchapter}{\the\widestchapter}
+        \memstorevalue{widestsection}{\the\widestsection}
+        \memstorevalue{widestsubsection}{\the\widestsubsection}
+      }}
+  \end{lcode}
+
+  Here is how to get the standard class setup for a three level
+  TOC. We also add a little extra padding to the boxes. Remember that
+  it may take a few compilations before the \toc{} settles down.
+  \begin{lcode}
+    \newlength\cftnumpad         % padding
+    \setlength\cftnumpad{0.5em}
+    \AtBeginDocument{
+      \cftsetindents{chapter}{0pt}{%
+        \RetrieveStoredLength{widestchapter}+\cftnumpad}
+      \cftsetindents{section}{%
+        \cftchapterindent+\cftchapternumwidth}{%
+        \RetrieveStoredLength{widestsection}+\cftnumpad}
+      \cftsetindents{subsection}{%
+        \cftsectionindent+\cftsectionnumwidth}{%
+        \RetrieveStoredLength{widestsubsection}+\cftnumpad}
+    }
+  \end{lcode}
+\end{sniplet}
+
+
+\begin{sniplet}[Using class tools to make a chapter ToC]
+  \label{snip:chaptertoc}
+
+  By using a few hooks, we will be able to create a simple chapter
+  toc. First a few notes:\fxnote[author=dlf,vadj=0em]{this can probably be simplified using the kernel hooks}
+  \begin{enumerate}[(a)]
+    \setlength\itemsep{0.5em}
+  \item In this class, the ToC data can be reused, thus we can load
+    the ToC data as many times as we would like.
+  \item Data in the ToC is stored as arguments the \cs{contentsline}
+    macro, say (see also \fref{fig:tocloflotfiles} on
+    page~\pageref{fig:tocloflotfiles})
+\begin{verbatim}
+\contentsline{chapter}{\chapternumberline {1}Test}{3}{...}
+\end{verbatim}
+   where the first argument determins which macro is used to process
+   the data. Each of these macros look at the value of the \Pcn{tocdepth}
+   counter to know whether to typeset or not. 
+ \item Using some hooks we can insert local changes to \Pcn{tocdepth}
+   in order to only typeset the sections from the current chapter.
+ \end{enumerate}
+ 
+The idea is to be able to add hooks at key points in the \toc{} data,
+and then use these hooks to enable and disable typesetting.
+
+We will need to add hooks just after a chapter line (like the one
+above), and we will need to be able to insert hooks just before items
+that mark the end of a chapter, that is the next \cmd{\chapter},
+\cmd{\part}, \cmd{\book}, plus a macro like \cmd{\appendixpage} which
+also write to the \toc{}.
+
+
+
+
+
+ 
+  First we define hooks that add hooks into the TOC. We use a counter
+  to make each start and end hook unique. We add \emph{end markers}
+  above the \toc{} entries for \cs{chapter}, \cs{part} and
+  \cs{book}.
+\begin{lcode}
+\newcounter{tocmarker}
+\renewcommand\mempreaddchaptertotochook{\cftinserthook{toc}{end-\thetocmarker}}
+\renewcommand\mempreaddparttotochook   {\cftinserthook{toc}{end-\thetocmarker}}
+\renewcommand\mempreaddbooktotochook   {\cftinserthook{toc}{end-\thetocmarker}}
+\renewcommand\mempreaddapppagetotochook{\cftinserthook{toc}{end-\thetocmarker}}
+% start marker
+\renewcommand\mempostaddchaptertotochook{%
+  \stepcounter{tocmarker}\cftinserthook{toc}{start-\thetocmarker}}
+\let\normalchangetocdepth\changetocdepth % for later
+\end{lcode}
+The hooks inserted into the TOC file, does nothing by default. You
+will notice that the line above will now look like:
+\begin{verbatim}
+\cftinsert {end-0}
+\contentsline{chapter}{\chapternumberline {1}Test}{3}
+\cftinsert {start-1}
+...
+\cftinsert {end-1}
+\contentsline{chapter}{\chapternumberline {2}Test}{5}
+\end{verbatim}
+Thus to get a chapter toc command we need to make sure that (1) all
+entries are disabled, (2) at \texttt{start-1} we reenable TOC entries,
+and (3) at \texttt{end-1} disable TOC entries again. Here is the rest
+of the code, explained via comments.
+\begin{lcode}
+\makeatletter
+\newcommand\chaptertoc{
+  % make changes local, remember counters a global
+  \begingroup
+  % store current value, to be restored later
+  \setcounter{@memmarkcntra}{\value{tocdepth}}
+  % when ever \settocdepth is used, it adds the new value to the 
+  % ToC data. This cause problems when we want to disable all
+  % entries. Luckily the data is added via a special macro, we we
+  % redefine it, remember we stored the original value earlier.
+  \let\changetocdepth\@gobble
+  % disable all entries (using our copy from above)
+  \normalchangetocdepth{-10}
+  % enable toc data within our block, we go as far as subsubsection
+  \cftinsertcode{start-\thetocmarker}{\normalchangetocdepth{3}}
+  % when the block is done, disable the remaining
+  \cftinsertcode{end-\thetocmarker}{\normalchangetocdepth{-10}}
+  % remove the spacing above the toc title
+  \let\tocheadstart\relax
+  % remove the toc title itself
+  \let\printtoctitle\@gobble
+  % remove space below title
+  \let\aftertoctitle\relax
+  % reformat TOC entries:
+  \setlength{\cftsectionindent}{0pt}
+  \setlength{\cftsubsectionindent}{\cftsectionnumwidth}
+  \setlength{\cftsubsubsectionindent}{\cftsubsectionindent}
+  \addtolength{\cftsubsubsectionindent}{\cftsubsectionnumwidth}
+  \renewcommand\cftsectionfont{\small}
+  \renewcommand\cftsectionpagefont{\small}
+  \renewcommand\cftsubsectionfont{\small}
+  \renewcommand\cftsubsectionpagefont{\small}
+  \renewcommand\cftsubsubsectionfont{\small}
+  \renewcommand\cftsubsubsectionpagefont{\small}
+  % include the actual ToC data
+  \tableofcontents*
+  \endgroup
+  % restore tocdepth
+  \setcounter{tocdepth}{\value{@memmarkcntra}}
+  % to indent or not after the chapter toc
+  \m@mindentafterchapter
+  % space between chapter toc and text
+  \par\bigskip
+  % handles indentation after the macro
+  \@afterheading}
+\makeatother
+\end{lcode}
+\end{sniplet}
+
+Note that if the \cmd{\chapterprecistoc} or \cmd{\chapterprecis} has
+been used then that data is also added to the \toc{} data, and we will
+need to locally disable it in the chapter \toc{}. This can be done by
+adding
+\begin{lcode}
+  \let\precistoctext\@gobble
+\end{lcode}
+to the \cmd{\chaptertoc} definition above, just make sure it is added
+before calling
+before \cmd{\tableofcontents*}.
+
+
+%%%%%
+%%  Appendix ToC
+%%%%
+
+
+\begin{sniplet}[An appendix ToC]
+  \label{snip:apptoc}
+  Here we assume a structure like
+\begin{verbatim}
+\tableofcontents*
+\chapter
+\chapter
+\chapter
+\appendix
+\appendixpage
+\appendixtableofcontents
+\chapter
+\chapter
+\chapter
+\end{verbatim}
+where the first \toc{} should just show until (and including) 
+\cmd{\appendixpage}, and \cmd{\appendixtableofcontents} should only
+list the appendices. 
+
+We also assume that no \cmd{\settocdepth}'s have been issued after
+\cmd{\appendixpage}.
+
+
+We only need a single hook after \cmd{\appendixpage}.
+\begin{lcode}
+\renewcommand\mempostaddapppagetotochook{\cftinserthook{toc}{BREAK}}
+\cftinsertcode{BREAK}{\changetocdepth{-10}}
+\let\normalchangetocdepth\changetocdepth     % needed for later
+\end{lcode}
+Then the definition of the actual appendix \toc{}:
+\begin{lcode}
+\makeatletter
+\newcommand\appendixtableofcontents{
+  \begingroup
+  \let\changetocdepth\@gobble
+  \normalchangetocdepth{-10}
+  \cftinsertcode{BREAK}{\normalchangetocdepth{3}}
+  \renewcommand\contentsname{Appendices overview}
+  \tableofcontents*
+  \endgroup
+}
+\makeatother
+\end{lcode}
+
+
+\end{sniplet}
+
+
+
+
+\cftinserthook{toc}{end-sniplets}
+
+%#% extend
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 

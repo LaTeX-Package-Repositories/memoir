@@ -1,0 +1,61 @@
+%#% extstart include comments.tex
+
+\chapter{Comments}
+\label{cha:comments}
+
+\section{Algorithms}
+\label{sec:algorithms}
+
+Over time we may use this section to explain, or list some of the
+algorithms for some of the macros in the class. The information may be
+useful to some.
+
+\subsection{Autoadjusting
+  \texorpdfstring{\cs{marginparwidth}}{\textbackslash marginparwidth}}
+\label{sec:auto-csmarg}
+
+This algorithm is used within \cmd{\fixthelayout} unless the user have
+used \cmd{\setmarginnotes}.
+
+\noindent
+\begin{framed}
+  \vskip-2\baselineskip
+  \begin{small}
+\begin{verbatim}
+IF twocolumn THEN:
+  marginparwidth = min{inner margin,outer margin}
+ELSE
+  IF twoside THEN:
+    IF marginpar always left or always right THEN:
+      marginparwidth = min{inner margin,outer margin}
+    ELSE IF marginpar in outer margin THEN:
+      marginparwidth = outer margin
+    ELSE IF marginpar in inner margin THEN:
+      marginparmargin = inner margin
+    END IF
+  ELSE
+    IF marginpar in left margin THEN:
+      marginparwidth = inner margin
+    ELSE
+      marginparwidth = outer margin
+    END IF
+  END IF
+END IF
+marginparwidth = marginparwidth - 2marginparsep
+IF marginparwidth < 1pt THEN:
+  marginparwidth = 1pt
+END IF
+\end{verbatim}
+  \end{small}
+\end{framed}
+
+
+%#% extend
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 

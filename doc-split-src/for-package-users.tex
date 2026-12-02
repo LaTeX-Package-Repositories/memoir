@@ -1,0 +1,163 @@
+%#% extstart include for-package-users.tex
+
+\chapter{For package users} \label{chap:packageusers}
+
+    Many packages work just as well with \Pclass{memoir} as with any of the
+standard classes. In some instances, though, there may be a problem. In other
+instances the class and package have been designed to work together but
+you have to be careful about any code that you might write.\fxnote[author=dlf,vadj=0em]{this needs going over}
+
+\section{Class/package name clash} \label{sec:nameclash}
+
+    A typical indication of a problem is an error message saying that a 
+command has already been defined\index{Command \cs{...} already defined ...} 
+(see \pref{alreadydefined}).
+
+When the class and a package both use the same name for a macro that
+they define something has to give. For the sake of an example, assume
+that memoir has defined a macro called \cs{foo} and a package
+\Ppack{pack} that is used in the document also defines \cs{foo}. There
+are several options that you can choose which might resolve the
+difficulty.%\footnote{In many places one would see the command copying
+%  done via \cs{let}, e.g. \cs{let}\cs{classfoo}\cs{foo}, as many
+%  macros are moving to be robust, this can fail, or does not maintain robustness. See \cite{USRGUIDE}.}
+\nocite{USRGUIDE}
+
+
+\begin{enumerate}
+
+\item Just keep the class definition:
+\begin{lcode}
+\documentclass{...}
+\let\classfoo\foo   % save the class' definition
+\let\foo\relax      % `undefine' \foo
+\usepackage{pack}   % defines \foo
+\let\foo\classfoo   % restore \foo to the class definition
+...
+\foo...             % the class \foo
+\end{lcode}
+
+\item Just keep the package definition:
+\begin{lcode}
+\documentclass{...}
+\let\foo\relax      % `undefine' \foo
+\usepackage{pack}   % defines \foo
+...
+\foo...             % the package \foo
+\end{lcode}
+
+\item Keep the class definition and rename the package definition:
+\begin{lcode}
+\documentclass{...}
+\let\classfoo\foo   % save the class' definition
+\let\foo\relax      % `undefine' \foo
+\usepackage{pack}   % defines \foo
+\let\packfoo\foo    % rename pack's \foo 
+\let\foo\classfoo   % restore \foo to the class definition
+...
+\foo...             % the class \foo
+\packfoo            % the package \foo
+\end{lcode}
+
+\item Keep the package definition and rename the class definition:
+\begin{lcode}
+\documentclass{...}
+\let\classfoo\foo   % save the class' definition
+\let\foo\relax      % `undefine' \foo
+\usepackage{pack}   % defines \foo
+...
+\foo...             % the package \foo
+\classfoo...        % the class \foo
+\end{lcode}
+
+\end{enumerate}
+
+    A potential problem with these options can occur after the package is
+loaded and there are class or package commands that you use that, 
+knowingly or not, 
+call \cs{foo} expecting to get the class or the package definition, one of
+which is now not available (except under a different name).
+
+    The \Ppack{memoir} class has been available since 2001. It seems likely
+that if older packages clash with \Ppack{memoir} then, as eight years have
+gone by, the authors are unlikely to do anything about it. If a newer 
+package clashes then contact the author of the package. 
+
+    If all else fails, ask for help on the \pixctt\ newsgroup.
+
+\section{Support for bididirectional typesetting}
+
+    The \Lpack{bidi} system~\cite{BIDI} provides means of bidirectional 
+typesetting. The class has built in support for \Lpack{bidi} but this means 
+that if you are defining your own macros there are some things you need 
+to be aware of.
+
+    When dealing with bidirectional texts the left-to-right\index{LTR} 
+(LTR) direction
+is the familiar one and \ltx\ is set up for this. When typesetting
+right-to-left (RTL)\index{RTL} \Lpack{bidi} interchanges left and right. 
+The support in \Ppack{memoir} consists of replacing many, but not all, of 
+the right- and left-specific constructs. The replacement macros are:
+
+\begin{syntax}
+\cmd{\memRTLleftskip} \cmd{\memRTLrightskip} \\
+\cmd{\memRTLvleftskip} \cmd{\memRTLvrightskip} \\
+\cmd{\memRTLraggedright} \cmd{\memRTLraggedleft} \\
+\end{syntax}
+\glossary(memRTLleftskip)%
+  {\cs{memRTLleftskip}}%
+  {RTL (bidi) replacement for \cs{leftskip}}
+\glossary(memRTLrightskip)%
+  {\cs{memRTLrightskip}}%
+  {RTL (bidi) replacement for \cs{rightskip}}
+\glossary(memRTLvleftskip)%
+  {\cs{memRTLvleftskip}}%
+  {RTL (bidi) replacement for \cs{vleftskip}}
+\glossary(memRTLrightskip)%
+  {\cs{memRTLvrightskip}}%
+  {RTL (bidi) replacement for \cs{vrightskip}}
+\glossary(memRTLraggedleft)%
+  {\cs{memRTLraggedleft}}%
+  {RTL (bidi) replacement for \cs{raggedleft}}
+\glossary(memRTLraggedright)%
+  {\cs{memRTLraggedright}}%
+  {RTL (bidi) replacement for \cs{raggedright}}
+
+    In certain places, but not everywhere: \\
+\cmd{\memRTLleftskip} is used instead of \cmd{\leftskip} \\
+\cmd{\memRTLrightskip} is used instead of \cmd{\rightskip} \\
+\cmd{\memRTLvleftskip} is used instead of \cmd{\vleftskip} \\
+\cmd{\memRTLvrightskip} is used instead of \cmd{\vrightskip} \\
+\cmd{\memRTLraggedleft} is used instead of \cmd{\raggedleft} \\
+\cmd{\memRTLraggedright} is used instead of \cmd{\raggedright} \\
+
+    So, if you are defining any macros that use the \cs{...skip} or
+\cs{ragged...} macros you may have to use the \cs{memRTL...} version
+instead. The \Ppack{memoir} definitions of these macros are simply:
+\begin{lcode}
+\newcommand*{\memRTLleftskip}{\leftskip}
+\newcommand*{\memRTLrightskip}{\rightskip}
+...
+\newcommand*{\memRTLraggedleft}{\raggedleft}
+\end{lcode}
+The \Lpack{bidi} system redefines them to suit its purposes. If your
+work will only be set LTR there is no need to use the \cs{memRTL...}
+macros in any of your code. If you might ever be producing a bidirectional
+document then you may have to use the \cs{memRTL...} versions of the standard
+commands in your code. To determine where you might have to use them
+you will have to consult the \Lpack{bidi} documentation as not every use
+of the standard commands needs to be replaced. 
+
+
+
+
+%#% extend
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "memman-master"
+%%% TeX-source-specials-mode: t
+%%% TeX-PDF-mode: t
+%%% End: 
