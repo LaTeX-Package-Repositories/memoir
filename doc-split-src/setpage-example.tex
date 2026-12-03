@@ -1,0 +1,24 @@
+% The original memoir example used the pdftk commandline tool to combine
+% PDF. That is no longer distributed by default. This combines in TeX.
+% Probably it could be done as a single run rather than combining PDF.
+% But keep close to the original workflow for now.
+\documentclass{memoir}
+\setstocksize{18cm}{15cm}
+\usepackage{graphicx}
+
+\begin{document}
+
+\hoffset=-1in
+\voffset=-1in
+
+\shipout\hbox{\includegraphics{setpagebl-ex.pdf}}
+\shipout\hbox{\includegraphics{setpageml-ex.pdf}}
+\shipout\hbox{\includegraphics{setpagetl-ex.pdf}}
+\shipout\hbox{\includegraphics{setpagetm-ex.pdf}}
+\shipout\hbox{\includegraphics{setpagetr-ex.pdf}}
+\shipout\hbox{\includegraphics{setpagemr-ex.pdf}}
+\shipout\hbox{\includegraphics{setpagebr-ex.pdf}}
+\shipout\hbox{\includegraphics{setpagebm-ex.pdf}}
+\shipout\hbox{\includegraphics{setpagecc-ex.pdf}}
+
+\end{document}
