@@ -1,0 +1,444 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+Completed box being shipped out [1]
+\vbox(630.8738+4.35004)x403.0
+.\glue 18.0
+.\vbox(612.8738+4.35004)x383.0, shifted 20.0
+..\vbox(14.5+0.0)x383.0, glue set 0.00002fil
+...\glue 0.0 plus 1.0fil
+...\hbox(14.49998+0.0)x383.0
+....\hbox(14.49998+0.0)x383.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\hbox(14.49998+0.0)x383.0
+......\vbox(14.49998+0.0)x383.0
+.......\hbox(10.14995+4.35004)x383.0
+........\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil
+.........\vbox(10.14995+4.35004)x383.0
+..........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil
+...........\hbox(0.0+0.0)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0 plus 1.0fil
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\vbox(10.14995+4.35004)x383.0
+.........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil
+..........\glue(\leftskip) 0.0 plus 1.0fil
+..........\hbox(0.0+0.0)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0
+..........\glue(\rightskip) 0.0 plus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(10.14995+4.35004)x383.0
+..........\hbox(10.14995+4.35004)x383.0, glue set 383.0fil
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\hbox(0.0+0.0)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0
+.......\rule(0.0+0.0)x383.0
+.......\glue 0.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+..\glue 19.8738
+..\glue(\lineskip) 0.0
+..\vbox(548.5+0.0)x383.0, glue set 371.53981fil
+...\vbox(0.0+0.0)x0.0
+....\hbox(0.0+0.0)x0.0, glue set - 390.0fil
+.....\glue 383.0
+.....\glue 7.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\write-{}
+...\glue(\topskip) 12.0
+...\hbox(0.0+0.0)x0.0
+...\glue 23.49976
+...\rule(0.0+0.0)x*
+...\penalty 10000
+...\glue 0.0
+...\glue 0.0
+...\penalty -51
+...\glue 12.56712 plus 7.2829 minus 4.35004
+...\glue(\parskip) 0.0 plus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 10.8306
+...\hbox(14.1694+0.0)x383.0, glue set 116.63882fil
+....\glue(\leftskip) 0.0 plus 1.0fil
+....\hbox(0.0+0.0)x0.0
+.....\glue 0.0
+.....\glue 0.0
+.....\glue -5.87494
+.....\hbox(0.0+0.0)x0.0
+.....\glue 5.87494
+....\penalty 0
+....\OT1/cmr/m/n/20.74 B
+....\OT1/cmr/m/n/20.74 a
+....\OT1/cmr/m/n/20.74 s
+....\OT1/cmr/m/n/20.74 i
+....\OT1/cmr/m/n/20.74 c
+....\glue 6.26114 plus 3.25058 minus 2.16707
+....\OT1/cmr/m/n/20.74 m
+....\OT1/cmr/m/n/20.74 e
+....\OT1/cmr/m/n/20.74 m
+....\OT1/cmr/m/n/20.74 o
+....\OT1/cmr/m/n/20.74 i
+....\OT1/cmr/m/n/20.74 r
+....\glue 6.26114 plus 3.25058 minus 2.16707
+....\OT1/cmr/m/n/20.74 t
+....\OT1/cmr/m/n/20.74 e
+....\OT1/cmr/m/n/20.74 s
+....\OT1/cmr/m/n/20.74 t
+....\penalty 10000
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty -51
+...\glue 12.56712 plus 6.2829 minus 4.35004
+...\glue 5.87494
+...\glue -5.87494
+...\penalty -51
+...\glue 5.87494
+...\glue -5.87494
+...\glue 12.56712 plus 7.2829 minus 4.35004
+...\glue(\parskip) 0.0 plus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 5.40005
+...\hbox(12.59995+5.40005)x383.0, glue set 168.4627fil
+....\glue(\leftskip) 0.0 plus 1.0fil
+....\hbox(0.0+0.0)x0.0
+.....\glue 0.0
+.....\glue 0.0
+.....\glue -5.87494
+.....\hbox(0.0+0.0)x0.0
+.....\glue 5.87494
+....\penalty 0
+....\hbox(12.59995+5.40005)x46.0746
+.....\vbox(12.59995+5.40005)x46.0746
+......\hbox(12.59995+5.40005)x46.0746
+.......\glue(\tabskip) 0.0
+.......\hbox(12.59995+5.40005)x46.0746
+........\rule(12.59995+5.40005)x0.0
+........\glue 6.0
+........\glue 0.0 plus 1.0fil
+........\glue 0.00002
+........\OT1/cmr/m/n/14.4 T
+........\kern-1.17499
+........\OT1/cmr/m/n/14.4 e
+........\OT1/cmr/m/n/14.4 a
+........\OT1/cmr/m/n/14.4 m
+........\glue 0.0 plus 1.0fil
+........\glue 6.0
+.......\glue(\tabskip) 0.0
+....\penalty 10000
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty -51
+...\glue 12.56712 plus 6.2829 minus 4.35004
+...\glue -17.96718 plus -6.2829 minus -4.35004
+...\penalty -51
+...\glue 5.40005
+...\glue 12.56712 plus 6.2829 minus 4.35004
+...\glue(\parskip) 0.0 plus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 3.31996
+...\hbox(9.27998+0.0)x383.0, glue set 158.60042fil
+....\glue(\leftskip) 0.0 plus 1.0fil
+....\hbox(0.0+0.0)x0.0
+.....\glue 0.0
+.....\glue 0.0
+.....\glue -5.87494
+.....\hbox(0.0+0.0)x0.0
+.....\glue 5.87494
+....\penalty 0
+....\OT1/cmr/m/n/14.4 2
+....\OT1/cmr/m/n/14.4 0
+....\OT1/cmr/m/n/14.4 2
+....\OT1/cmr/m/n/14.4 6
+....\OT1/cmr/m/n/14.4 -
+....\discretionary
+....\OT1/cmr/m/n/14.4 1
+....\OT1/cmr/m/n/14.4 2
+....\OT1/cmr/m/n/14.4 -
+....\discretionary
+....\OT1/cmr/m/n/14.4 0
+....\OT1/cmr/m/n/14.4 3
+....\penalty 10000
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty -51
+...\glue 12.56712 plus 6.2829 minus 4.35004
+...\glue 17.62482
+...\glue 0.0 plus 1.0fil
+...\glue 0.0
+..\glue(\baselineskip) 19.85005
+..\hbox(10.14995+4.35004)x383.0
+...\hbox(10.14995+4.35004)x383.0
+....\glue 0.0 plus 1.0fil minus 1.0fil
+....\hbox(10.14995+4.35004)x383.0
+.....\vbox(10.14995+4.35004)x383.0
+......\glue -4.35004
+......\glue 0.0
+......\rule(0.0+0.0)x383.0
+......\glue 4.35004
+......\hbox(10.14995+4.35004)x383.0
+.......\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil
+........\vbox(10.14995+4.35004)x383.0
+.........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil
+..........\hbox(0.0+0.0)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0 plus 1.0fil
+..........\glue(\rightskip) 0.0 plus 1.0fil
+........\glue 0.0 plus 1.0fil minus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\vbox(10.14995+4.35004)x383.0
+........\hbox(10.14995+4.35004)x383.0, glue set 188.56253fil
+.........\glue(\leftskip) 0.0 plus 1.0fil
+.........\hbox(0.0+0.0)x0.0
+.........\rule(10.14995+4.35004)x0.0
+.........\OT1/cmr/m/n/12 1
+.........\rule(10.14995+4.35004)x0.0
+.........\penalty 10000
+.........\glue(\parfillskip) 0.0
+.........\glue(\rightskip) 0.0 plus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\vbox(10.14995+4.35004)x383.0
+.........\hbox(10.14995+4.35004)x383.0, glue set 383.0fil
+..........\glue(\leftskip) 0.0 plus 1.0fil
+..........\hbox(0.0+0.0)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0
+..........\glue(\rightskip) 0.0
+....\glue 0.0 plus 1.0fil minus 1.0fil
+Completed box being shipped out [2]
+\vbox(630.8738+0.0)x449.0
+.\glue 18.0
+.\vbox(612.8738+0.0)x383.0, shifted 66.0
+..\vbox(14.5+0.0)x383.0, glue set 14.5fil
+...\glue 0.0 plus 1.0fil
+...\hbox(0.0+0.0)x383.0
+....\hbox(0.0+0.0)x383.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\hbox(0.0+0.0)x383.0
+......\vbox(0.0+0.0)x383.0
+.......\hbox(0.0+0.0)x0.0
+........\hbox(0.0+0.0)x0.0
+.........\vbox(0.0+0.0)x0.0
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\vbox(0.0+0.0)x0.0
+........\glue 0.0 plus 1.0fill
+........\hbox(0.0+0.0)x0.0
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(0.0+0.0)x0.0
+.......\rule(0.0+0.0)x383.0
+.......\glue 0.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+..\glue 19.8738
+..\glue(\lineskip) 0.0
+..\vbox(548.5+0.0)x0.0, glue set 536.5fil
+...\vbox(0.0+0.0)x0.0
+....\hbox(0.0+0.0)x0.0, glue set 109.0fil
+.....\glue -7.0
+.....\glue -102.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\write-{}
+...\glue(\topskip) 12.0
+...\hbox(0.0+0.0)x0.0
+...\glue 0.0 plus 1.0fil
+...\glue 0.0
+..\glue(\baselineskip) 30.0
+..\hbox(0.0+0.0)x383.0
+...\hbox(0.0+0.0)x383.0
+....\glue 0.0 plus 1.0fil minus 1.0fil
+....\hbox(0.0+0.0)x383.0
+.....\vbox(0.0+0.0)x383.0
+......\glue -4.35004
+......\glue 0.0
+......\rule(0.0+0.0)x383.0
+......\glue 4.35004
+......\hbox(0.0+0.0)x0.0
+.......\hbox(0.0+0.0)x0.0
+........\vbox(0.0+0.0)x0.0
+........\glue 0.0 plus 1.0fil minus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\vbox(0.0+0.0)x0.0
+.......\glue 0.0 plus 1.0fill
+.......\hbox(0.0+0.0)x0.0
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\vbox(0.0+0.0)x0.0
+....\glue 0.0 plus 1.0fil minus 1.0fil
+Chapter 1.
+Completed box being shipped out [3]
+\vbox(630.8738+4.35004)x403.0
+.\glue 18.0
+.\vbox(612.8738+4.35004)x383.0, shifted 20.0
+..\vbox(14.5+0.0)x383.0, glue set 0.00002fil
+...\glue 0.0 plus 1.0fil
+...\hbox(14.49998+0.0)x383.0
+....\hbox(14.49998+0.0)x383.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\hbox(14.49998+0.0)x383.0
+......\vbox(14.49998+0.0)x383.0
+.......\hbox(10.14995+4.35004)x383.0
+........\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil
+.........\vbox(10.14995+4.35004)x383.0
+..........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil
+...........\hbox(0.0+0.0)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0 plus 1.0fil
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\vbox(10.14995+4.35004)x383.0
+.........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil
+..........\glue(\leftskip) 0.0 plus 1.0fil
+..........\hbox(0.0+0.0)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0
+..........\glue(\rightskip) 0.0 plus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(10.14995+4.35004)x383.0
+..........\hbox(10.14995+4.35004)x383.0, glue set 383.0fil
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\hbox(0.0+0.0)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0
+.......\rule(0.0+0.0)x383.0
+.......\glue 0.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+..\glue 19.8738
+..\glue(\lineskip) 0.0
+..\vbox(548.5+0.0)x383.0, glue set 352.0fil
+...\vbox(0.0+0.0)x0.0
+....\hbox(0.0+0.0)x0.0, glue set - 390.0fil
+.....\glue 383.0
+.....\glue 7.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\marks1{\__mark_value:nn {1}{\MakeUppercase    []{Chapter\ 1. \ Intro}}}
+...\marks2{\__mark_value:nn {2}{}}
+...\write1{\@writefile{lof}{\protect \addvspace {10pt}}}
+...\write1{\@writefile{lot}{\protect \addvspace {10pt}}}
+...\glue(\topskip) 12.0
+...\rule(0.0+0.0)x*
+...\penalty 10000
+...\glue 50.0
+...\glue 0.0
+...\glue(\parskip) 0.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 12.72224
+...\hbox(17.27776+4.83775)x383.0, glue set 129.83273fil
+....\hbox(0.0+0.0)x0.0
+....\OT1/cmr/bx/n/24.88 C
+....\OT1/cmr/bx/n/24.88 h
+....\OT1/cmr/bx/n/24.88 a
+....\OT1/cmr/bx/n/24.88 p
+....\OT1/cmr/bx/n/24.88 t
+....\OT1/cmr/bx/n/24.88 e
+....\OT1/cmr/bx/n/24.88 r
+....\glue 9.33 plus 4.665 minus 3.11
+....\OT1/cmr/bx/n/24.88 1
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty 10000
+...\glue 20.0
+...\glue(\parskip) 0.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 8.0918
+...\hbox(17.07045+0.0)x383.0, glue set 160.74554fil
+....\hbox(0.0+0.0)x0.0
+....\OT1/cmr/bx/n/24.88 I
+....\OT1/cmr/bx/n/24.88 n
+....\kern-0.77751
+....\OT1/cmr/bx/n/24.88 t
+....\OT1/cmr/bx/n/24.88 r
+....\OT1/cmr/bx/n/24.88 o
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty 10000
+...\glue 40.0
+...\write1{\@writefile{toc}{\protect \contentsline {chapter}{\protect \chapternumberline {1}Intro}{\thepage }{}\protected@file@percent }}
+...\penalty 10000
+...\glue(\parskip) 0.0 plus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 7.11903
+...\hbox(7.38097+0.0)x383.0, glue set 362.43771fil
+....\OT1/cmr/m/n/12 t
+....\OT1/cmr/m/n/12 e
+....\OT1/cmr/m/n/12 x
+....\OT1/cmr/m/n/12 t
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0
+...\glue 0.0 plus 1.0fil
+...\glue 0.0
+..\glue(\baselineskip) 19.85005
+..\hbox(10.14995+4.35004)x383.0
+...\hbox(10.14995+4.35004)x383.0
+....\glue 0.0 plus 1.0fil minus 1.0fil
+....\hbox(10.14995+4.35004)x383.0
+.....\vbox(10.14995+4.35004)x383.0
+......\glue -4.35004
+......\glue 0.0
+......\rule(0.0+0.0)x383.0
+......\glue 4.35004
+......\hbox(10.14995+4.35004)x383.0
+.......\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil
+........\vbox(10.14995+4.35004)x383.0
+.........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil
+..........\hbox(0.0+0.0)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0 plus 1.0fil
+..........\glue(\rightskip) 0.0 plus 1.0fil
+........\glue 0.0 plus 1.0fil minus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\vbox(10.14995+4.35004)x383.0
+........\hbox(10.14995+4.35004)x383.0, glue set 188.56253fil
+.........\glue(\leftskip) 0.0 plus 1.0fil
+.........\hbox(0.0+0.0)x0.0
+.........\rule(10.14995+4.35004)x0.0
+.........\OT1/cmr/m/n/12 3
+.........\rule(10.14995+4.35004)x0.0
+.........\penalty 10000
+.........\glue(\parfillskip) 0.0
+.........\glue(\rightskip) 0.0 plus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\vbox(10.14995+4.35004)x383.0
+.........\hbox(10.14995+4.35004)x383.0, glue set 383.0fil
+..........\glue(\leftskip) 0.0 plus 1.0fil
+..........\hbox(0.0+0.0)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0
+..........\glue(\rightskip) 0.0
+....\glue 0.0 plus 1.0fil minus 1.0fil
+(memoir-01.aux)

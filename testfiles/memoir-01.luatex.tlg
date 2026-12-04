@@ -1,0 +1,545 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+Completed box being shipped out [1]
+\vbox(630.8738+4.35004)x403.0, direction TLT
+.\glue 18.0
+.\vbox(612.8738+4.35004)x383.0, shifted 20.0, direction TLT
+..\vbox(14.5+0.0)x383.0, glue set 0.00002fil, direction TLT
+...\glue 0.0 plus 1.0fil
+...\hbox(14.49998+0.0)x383.0, direction TLT
+....\hbox(14.49998+0.0)x383.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\hbox(14.49998+0.0)x383.0, direction TLT
+......\vbox(14.49998+0.0)x383.0, direction TLT
+.......\hbox(10.14995+4.35004)x383.0, direction TLT
+........\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil, direction TLT
+.........\vbox(10.14995+4.35004)x383.0, direction TLT
+..........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil, direction TLT
+...........\localpar
+............\localinterlinepenalty=0
+............\localbrokenpenalty=0
+............\localleftbox=null
+............\localrightbox=null
+...........\hbox(0.0+0.0)x0.0, direction TLT
+...........\rule(10.14995+4.35004)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0 plus 1.0fil
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\vbox(10.14995+4.35004)x383.0, direction TLT
+.........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil, direction TLT
+..........\glue(\leftskip) 0.0 plus 1.0fil
+..........\localpar
+...........\localinterlinepenalty=0
+...........\localbrokenpenalty=0
+...........\localleftbox=null
+...........\localrightbox=null
+..........\hbox(0.0+0.0)x0.0, direction TLT
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0
+..........\glue(\rightskip) 0.0 plus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil, direction TLT
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(10.14995+4.35004)x383.0, direction TLT
+..........\hbox(10.14995+4.35004)x383.0, glue set 383.0fil, direction TLT
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\localpar
+............\localinterlinepenalty=0
+............\localbrokenpenalty=0
+............\localleftbox=null
+............\localrightbox=null
+...........\hbox(0.0+0.0)x0.0, direction TLT
+...........\rule(10.14995+4.35004)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0
+.......\rule(0.0+0.0)x383.0
+.......\glue 0.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+..\glue 19.8738
+..\glue(\lineskip) 0.0
+..\vbox(548.5+0.0)x383.0, glue set 370.362fil, direction TLT
+...\vbox(0.0+0.0)x0.0, direction TLT
+....\hbox(0.0+0.0)x0.0, glue set - 390.0fil, direction TLT
+.....\glue 383.0
+.....\glue 7.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\write-{}
+...\glue(\topskip) 12.0
+...\hbox(0.0+0.0)x0.0, direction TLT
+...\glue 24.0
+...\rule(0.0+0.0)x*
+...\penalty 10000
+...\glue 0.0
+...\glue 0.0
+...\penalty -51
+...\glue 12.56712 plus 7.2829 minus 4.35004
+...\glue(\parskip) 0.0 plus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 10.83458
+...\hbox(14.16542+0.16592)x383.0, glue set 116.6493fil, direction TLT
+....\glue(\leftskip) 0.0 plus 1.0fil
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\glue 0.0
+.....\glue -6.0
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 6.0
+....\penalty 0
+....\TU/lmr/m/n/20.74 B
+....\TU/lmr/m/n/20.74 a
+....\discretionary (penalty 50)
+.....< \TU/lmr/m/n/20.74 -
+....\TU/lmr/m/n/20.74 s
+....\TU/lmr/m/n/20.74 i
+....\TU/lmr/m/n/20.74 c
+....\glue(\spaceskip) 6.26349 plus 3.13174 minus 2.08783
+....\TU/lmr/m/n/20.74 m
+....\TU/lmr/m/n/20.74 e
+....\TU/lmr/m/n/20.74 m
+....\discretionary (penalty 50)
+.....< \TU/lmr/m/n/20.74 -
+....\TU/lmr/m/n/20.74 o
+....\TU/lmr/m/n/20.74 i
+....\TU/lmr/m/n/20.74 r
+....\glue(\spaceskip) 6.26349 plus 3.13174 minus 2.08783
+....\TU/lmr/m/n/20.74 t
+....\TU/lmr/m/n/20.74 e
+....\TU/lmr/m/n/20.74 s
+....\TU/lmr/m/n/20.74 t
+....\penalty 10000
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty -51
+...\glue 12.56712 plus 6.2829 minus 4.35004
+...\glue 6.0
+...\glue -6.16592
+...\penalty -51
+...\glue 0.16592
+...\glue 6.0
+...\glue -6.0
+...\glue 12.56712 plus 7.2829 minus 4.35004
+...\glue(\parskip) 0.0 plus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 5.23413
+...\hbox(12.59995+5.40005)x383.0, glue set 168.4648fil, direction TLT
+....\glue(\leftskip) 0.0 plus 1.0fil
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\glue 0.0
+.....\glue -6.0
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 6.0
+....\penalty 0
+....\hbox(12.59995+5.40005)x46.0704, direction TLT
+.....\vbox(12.59995+5.40005)x46.0704, direction TLT
+......\hbox(12.59995+5.40005)x46.0704, direction TLT
+.......\glue(\tabskip) 0.0
+.......\hbox(12.59995+5.40005)x46.0704, direction TLT
+........\rule(12.59995+5.40005)x0.0
+........\glue 6.0
+........\glue 0.0 plus 1.0fil
+........\glue 0.00002
+........\TU/lmr/m/n/14.4 T
+........\kern-1.1808 (font)
+........\TU/lmr/m/n/14.4 e
+........\TU/lmr/m/n/14.4 a
+........\TU/lmr/m/n/14.4 m
+........\glue 0.0 plus 1.0fil
+........\glue 6.0
+.......\glue(\tabskip) 0.0
+....\penalty 10000
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty -51
+...\glue 12.56712 plus 6.2829 minus 4.35004
+...\glue -17.96718 plus -6.2829 minus -4.35004
+...\penalty -51
+...\glue 5.40005
+...\glue 12.56712 plus 6.2829 minus 4.35004
+...\glue(\parskip) 0.0 plus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 3.02396
+...\hbox(9.57599+0.3024)x383.0, glue set 158.5816fil, direction TLT
+....\glue(\leftskip) 0.0 plus 1.0fil
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 0.0
+.....\glue 0.0
+.....\glue -6.0
+.....\hbox(0.0+0.0)x0.0, direction TLT
+.....\glue 6.0
+....\penalty 0
+....\TU/lmr/m/n/14.4 2
+....\TU/lmr/m/n/14.4 0
+....\TU/lmr/m/n/14.4 2
+....\TU/lmr/m/n/14.4 6
+....\discretionary (penalty 50)
+.....< \TU/lmr/m/n/14.4 -
+.....= \TU/lmr/m/n/14.4 -
+....\TU/lmr/m/n/14.4 1
+....\TU/lmr/m/n/14.4 2
+....\discretionary (penalty 50)
+.....< \TU/lmr/m/n/14.4 -
+.....= \TU/lmr/m/n/14.4 -
+....\TU/lmr/m/n/14.4 0
+....\TU/lmr/m/n/14.4 3
+....\penalty 10000
+....\glue(\parfillskip) 0.0
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty -51
+...\glue 12.56712 plus 6.2829 minus 4.35004
+...\glue 18.0
+...\glue 0.0 plus 1.0fil
+...\glue 0.0
+..\glue(\baselineskip) 19.85005
+..\hbox(10.14995+4.35004)x383.0, direction TLT
+...\hbox(10.14995+4.35004)x383.0, direction TLT
+....\glue 0.0 plus 1.0fil minus 1.0fil
+....\hbox(10.14995+4.35004)x383.0, direction TLT
+.....\vbox(10.14995+4.35004)x383.0, direction TLT
+......\glue -4.35004
+......\glue 0.0
+......\rule(0.0+0.0)x383.0
+......\glue 4.35004
+......\hbox(10.14995+4.35004)x383.0, direction TLT
+.......\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil, direction TLT
+........\vbox(10.14995+4.35004)x383.0, direction TLT
+.........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil, direction TLT
+..........\localpar
+...........\localinterlinepenalty=0
+...........\localbrokenpenalty=0
+...........\localleftbox=null
+...........\localrightbox=null
+..........\hbox(0.0+0.0)x0.0, direction TLT
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0 plus 1.0fil
+..........\glue(\rightskip) 0.0 plus 1.0fil
+........\glue 0.0 plus 1.0fil minus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\vbox(10.14995+4.35004)x383.0, direction TLT
+........\hbox(10.14995+4.35004)x383.0, glue set 188.56fil, direction TLT
+.........\glue(\leftskip) 0.0 plus 1.0fil
+.........\localpar
+..........\localinterlinepenalty=0
+..........\localbrokenpenalty=0
+..........\localleftbox=null
+..........\localrightbox=null
+.........\hbox(0.0+0.0)x0.0, direction TLT
+.........\rule(10.14995+4.35004)x0.0
+.........\TU/lmr/m/n/12 1
+.........\rule(10.14995+4.35004)x0.0
+.........\penalty 10000
+.........\glue(\parfillskip) 0.0
+.........\glue(\rightskip) 0.0 plus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil, direction TLT
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\vbox(10.14995+4.35004)x383.0, direction TLT
+.........\hbox(10.14995+4.35004)x383.0, glue set 383.0fil, direction TLT
+..........\glue(\leftskip) 0.0 plus 1.0fil
+..........\localpar
+...........\localinterlinepenalty=0
+...........\localbrokenpenalty=0
+...........\localleftbox=null
+...........\localrightbox=null
+..........\hbox(0.0+0.0)x0.0, direction TLT
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0
+..........\glue(\rightskip) 0.0
+....\glue 0.0 plus 1.0fil minus 1.0fil
+Completed box being shipped out [2]
+\vbox(630.8738+0.0)x449.0, direction TLT
+.\glue 18.0
+.\vbox(612.8738+0.0)x383.0, shifted 66.0, direction TLT
+..\vbox(14.5+0.0)x383.0, glue set 14.5fil, direction TLT
+...\glue 0.0 plus 1.0fil
+...\hbox(0.0+0.0)x383.0, direction TLT
+....\hbox(0.0+0.0)x383.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\hbox(0.0+0.0)x383.0, direction TLT
+......\vbox(0.0+0.0)x383.0, direction TLT
+.......\hbox(0.0+0.0)x0.0, direction TLT
+........\hbox(0.0+0.0)x0.0, direction TLT
+.........\vbox(0.0+0.0)x0.0, direction TLT
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\vbox(0.0+0.0)x0.0, direction TLT
+........\glue 0.0 plus 1.0fill
+........\hbox(0.0+0.0)x0.0, direction TLT
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(0.0+0.0)x0.0, direction TLT
+.......\rule(0.0+0.0)x383.0
+.......\glue 0.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+..\glue 19.8738
+..\glue(\lineskip) 0.0
+..\vbox(548.5+0.0)x0.0, glue set 536.5fil, direction TLT
+...\vbox(0.0+0.0)x0.0, direction TLT
+....\hbox(0.0+0.0)x0.0, glue set 109.0fil, direction TLT
+.....\glue -7.0
+.....\glue -102.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\write-{}
+...\glue(\topskip) 12.0
+...\hbox(0.0+0.0)x0.0, direction TLT
+...\glue 0.0 plus 1.0fil
+...\glue 0.0
+..\glue(\baselineskip) 30.0
+..\hbox(0.0+0.0)x383.0, direction TLT
+...\hbox(0.0+0.0)x383.0, direction TLT
+....\glue 0.0 plus 1.0fil minus 1.0fil
+....\hbox(0.0+0.0)x383.0, direction TLT
+.....\vbox(0.0+0.0)x383.0, direction TLT
+......\glue -4.35004
+......\glue 0.0
+......\rule(0.0+0.0)x383.0
+......\glue 4.35004
+......\hbox(0.0+0.0)x0.0, direction TLT
+.......\hbox(0.0+0.0)x0.0, direction TLT
+........\vbox(0.0+0.0)x0.0, direction TLT
+........\glue 0.0 plus 1.0fil minus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\vbox(0.0+0.0)x0.0, direction TLT
+.......\glue 0.0 plus 1.0fill
+.......\hbox(0.0+0.0)x0.0, direction TLT
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\vbox(0.0+0.0)x0.0, direction TLT
+....\glue 0.0 plus 1.0fil minus 1.0fil
+Chapter 1.
+Completed box being shipped out [3]
+\vbox(630.8738+4.35004)x403.0, direction TLT
+.\glue 18.0
+.\vbox(612.8738+4.35004)x383.0, shifted 20.0, direction TLT
+..\vbox(14.5+0.0)x383.0, glue set 0.00002fil, direction TLT
+...\glue 0.0 plus 1.0fil
+...\hbox(14.49998+0.0)x383.0, direction TLT
+....\hbox(14.49998+0.0)x383.0, direction TLT
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+.....\hbox(14.49998+0.0)x383.0, direction TLT
+......\vbox(14.49998+0.0)x383.0, direction TLT
+.......\hbox(10.14995+4.35004)x383.0, direction TLT
+........\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil, direction TLT
+.........\vbox(10.14995+4.35004)x383.0, direction TLT
+..........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil, direction TLT
+...........\localpar
+............\localinterlinepenalty=0
+............\localbrokenpenalty=0
+............\localleftbox=null
+............\localrightbox=null
+...........\hbox(0.0+0.0)x0.0, direction TLT
+...........\rule(10.14995+4.35004)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0 plus 1.0fil
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\vbox(10.14995+4.35004)x383.0, direction TLT
+.........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil, direction TLT
+..........\glue(\leftskip) 0.0 plus 1.0fil
+..........\localpar
+...........\localinterlinepenalty=0
+...........\localbrokenpenalty=0
+...........\localleftbox=null
+...........\localrightbox=null
+..........\hbox(0.0+0.0)x0.0, direction TLT
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0
+..........\glue(\rightskip) 0.0 plus 1.0fil
+........\glue 0.0 plus 1.0fill
+........\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil, direction TLT
+.........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(10.14995+4.35004)x383.0, direction TLT
+..........\hbox(10.14995+4.35004)x383.0, glue set 383.0fil, direction TLT
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\localpar
+............\localinterlinepenalty=0
+............\localbrokenpenalty=0
+............\localleftbox=null
+............\localrightbox=null
+...........\hbox(0.0+0.0)x0.0, direction TLT
+...........\rule(10.14995+4.35004)x0.0
+...........\rule(10.14995+4.35004)x0.0
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0
+.......\rule(0.0+0.0)x383.0
+.......\glue 0.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+..\glue 19.8738
+..\glue(\lineskip) 0.0
+..\vbox(548.5+0.0)x383.0, glue set 351.88fil, direction TLT
+...\vbox(0.0+0.0)x0.0, direction TLT
+....\hbox(0.0+0.0)x0.0, glue set - 390.0fil, direction TLT
+.....\glue 383.0
+.....\glue 7.0
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\marks1{\__mark_value:nn {1}{\MakeUppercase    []{Chapter\ 1. \ Intro}}}
+...\marks2{\__mark_value:nn {2}{}}
+...\write1{\@writefile{lof}{\protect \addvspace {10pt}}}
+...\write1{\@writefile{lot}{\protect \addvspace {10pt}}}
+...\glue(\topskip) 12.0
+...\rule(0.0+0.0)x*
+...\penalty 10000
+...\glue 50.0
+...\glue 0.0
+...\glue(\parskip) 0.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 12.63376
+...\hbox(17.36624+4.82672)x383.0, glue set 129.81003fil, direction TLT
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x0.0, direction TLT
+....\TU/lmr/bx/n/24.88 C
+....\TU/lmr/bx/n/24.88 h
+....\TU/lmr/bx/n/24.88 a
+....\TU/lmr/bx/n/24.88 p
+....\discretionary (penalty 50)
+.....< \TU/lmr/bx/n/24.88 -
+....\TU/lmr/bx/n/24.88 t
+....\TU/lmr/bx/n/24.88 e
+....\TU/lmr/bx/n/24.88 r
+....\glue(\spaceskip) 9.33 plus 4.66501 minus 3.11
+....\TU/lmr/bx/n/24.88 1
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty 10000
+...\glue 20.0
+...\glue(\parskip) 0.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 8.10559
+...\hbox(17.06769+0.14928)x383.0, glue set 160.72342fil, direction TLT
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\hbox(0.0+0.0)x0.0, direction TLT
+....\TU/lmr/bx/n/24.88 I
+....\TU/lmr/bx/n/24.88 n
+....\discretionary (penalty 50)
+.....< \TU/lmr/bx/n/24.88 -
+.....= \kern-0.77129 (font)
+....\TU/lmr/bx/n/24.88 t
+....\TU/lmr/bx/n/24.88 r
+....\TU/lmr/bx/n/24.88 o
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0 plus 1.0fil
+...\penalty 10000
+...\glue 40.0
+...\write1{\@writefile{toc}{\protect \contentsline {chapter}{\protect \chapternumberline {1}Intro}{\thepage }{}\protected@file@percent }}
+...\penalty 10000
+...\glue(\parskip) 0.0 plus 1.0
+...\glue(\parskip) 0.0
+...\glue(\baselineskip) 6.97072
+...\hbox(7.38+0.12)x383.0, glue set 362.432fil, direction TLT
+....\localpar
+.....\localinterlinepenalty=0
+.....\localbrokenpenalty=0
+.....\localleftbox=null
+.....\localrightbox=null
+....\TU/lmr/m/n/12 t
+....\TU/lmr/m/n/12 e
+....\TU/lmr/m/n/12 x
+....\TU/lmr/m/n/12 t
+....\penalty 10000
+....\glue(\parfillskip) 0.0 plus 1.0fil
+....\glue(\rightskip) 0.0
+...\glue 0.0 plus 1.0fil
+...\glue 0.0
+..\glue(\baselineskip) 19.85005
+..\hbox(10.14995+4.35004)x383.0, direction TLT
+...\hbox(10.14995+4.35004)x383.0, direction TLT
+....\glue 0.0 plus 1.0fil minus 1.0fil
+....\hbox(10.14995+4.35004)x383.0, direction TLT
+.....\vbox(10.14995+4.35004)x383.0, direction TLT
+......\glue -4.35004
+......\glue 0.0
+......\rule(0.0+0.0)x383.0
+......\glue 4.35004
+......\hbox(10.14995+4.35004)x383.0, direction TLT
+.......\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil, direction TLT
+........\vbox(10.14995+4.35004)x383.0, direction TLT
+.........\hbox(10.14995+4.35004)x383.0, glue set 191.5fil, direction TLT
+..........\localpar
+...........\localinterlinepenalty=0
+...........\localbrokenpenalty=0
+...........\localleftbox=null
+...........\localrightbox=null
+..........\hbox(0.0+0.0)x0.0, direction TLT
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0 plus 1.0fil
+..........\glue(\rightskip) 0.0 plus 1.0fil
+........\glue 0.0 plus 1.0fil minus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\vbox(10.14995+4.35004)x383.0, direction TLT
+........\hbox(10.14995+4.35004)x383.0, glue set 188.56fil, direction TLT
+.........\glue(\leftskip) 0.0 plus 1.0fil
+.........\localpar
+..........\localinterlinepenalty=0
+..........\localbrokenpenalty=0
+..........\localleftbox=null
+..........\localrightbox=null
+.........\hbox(0.0+0.0)x0.0, direction TLT
+.........\rule(10.14995+4.35004)x0.0
+.........\TU/lmr/m/n/12 3
+.........\rule(10.14995+4.35004)x0.0
+.........\penalty 10000
+.........\glue(\parfillskip) 0.0
+.........\glue(\rightskip) 0.0 plus 1.0fil
+.......\glue 0.0 plus 1.0fill
+.......\hbox(10.14995+4.35004)x0.0, glue set - 383.0fil, direction TLT
+........\glue 0.0 plus 1.0fil minus 1.0fil
+........\vbox(10.14995+4.35004)x383.0, direction TLT
+.........\hbox(10.14995+4.35004)x383.0, glue set 383.0fil, direction TLT
+..........\glue(\leftskip) 0.0 plus 1.0fil
+..........\localpar
+...........\localinterlinepenalty=0
+...........\localbrokenpenalty=0
+...........\localleftbox=null
+...........\localrightbox=null
+..........\hbox(0.0+0.0)x0.0, direction TLT
+..........\rule(10.14995+4.35004)x0.0
+..........\rule(10.14995+4.35004)x0.0
+..........\penalty 10000
+..........\glue(\parfillskip) 0.0
+..........\glue(\rightskip) 0.0
+....\glue 0.0 plus 1.0fil minus 1.0fil
+(memoir-01.aux)

@@ -1,0 +1,19 @@
+% Minimal memoir regression test
+
+\documentclass[12pt]{memoir}
+\title{Basic memoir test}
+\date{2026-12-03}
+\author{Team}
+\input{regression-test}
+
+\showoutput
+\begin{document}
+
+\START
+
+\maketitle
+
+\chapter{Intro}
+
+text
+\end{document}

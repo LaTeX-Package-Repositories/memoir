@@ -1,0 +1,34 @@
+% Minimal memoir regression test
+
+\documentclass[12pt,openany,showtrims]{memoir}
+
+\setstocksize{250mm}{150mm}
+
+\setpagecc{215.9mm}{139.7mm}{*}
+
+\setlrmarginsandblock{15mm}{15mm}{*}
+\setulmarginsandblock{15mm}{17mm}{*}
+
+% required if you have changed the settings!
+\checkandfixthelayout
+
+\input{regression-test}
+\ExpandArgs{Nc}\let\REPEAT{prg_replicate:nn}
+
+\showoutput
+\showboxdepth3
+\begin{document}
+
+\START
+
+\trimLmarks
+
+\REPEAT{3}{
+
+\REPEAT{20}{ Red yellow blue green black white brown.}
+
+\REPEAT{20}{ The quick brown fox jumps over the lazy dog.}
+
+}
+
+\end{document}
