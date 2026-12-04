@@ -15,6 +15,127 @@ un-updated LaTeX systems and we often make no attempt to be backwards
 compatible. Instead we assume that users use updated memoir with an
 updated LaTeX installation.
 
+
+  
+  -------------------------------------------------------------------
+
+```
+    Author: Peter Wilson (Herries Press)
+    Copyright 2001--2010 Peter R. Wilson
+    Copyright 2011--2026 Lars Madsen
+    Copyright 2026--     LaTeX Team
+    Maintainer:LaTeX Team  https://github.com/LaTeX-Package-Repositories/memoir/issues
+   
+    This work may be distributed and/or modified under the
+    conditions of the LaTeX Project Public License, either
+    version 1.3c of this license or (at your option) any 
+    later version.
+    The latest version of the license is in
+       http://www.latex-project.org/lppl.txt
+    and version 1.3c or later is part of all distributions of
+    LaTeX version 2008/05/04 or later.
+   
+    This work has the LPPL maintenance status "maintained".
+   
+  
+    This work consists of the files:
+  README (this file) 
+  memoir.dtx
+  memoir.ins
+  mempatch.dtx
+  mempatch.ins
+    and the derived files 
+  memoir.cls 
+  mem9.clo
+  mem10.clo
+  mem11.clo
+  mem12.clo
+  mem14.clo 
+  mem17.clo
+  mem20.clo
+  mem25.clo
+  mem30.clo
+  mem36.clo
+  mem48.clo
+  mem60.clo
+  memhfixc.sty
+  basic.gst.
+```
+
+------------------------------------------------------------------- 
+  
+  
+The distribution consists of the following files:
+
+```
+  README           (this file)
+  memoir.(dtx|ins)   Class source and installation files
+  mempatch.(dtx|ins) Source and installation for patch files
+  memhfixc.sty       Patch file for hyperref package
+  memman.tex         LaTeX source for the user manual
+                      (requires the memoir class and the alltt,
+                       fixltx2e, layouts, graphicx, and url packages for 
+                       processing)
+  memman.pdf         User manual in PDF
+  memmanadd.pdf      Addendum (in PDF) to the User Manual (if required)
+  memsty.sty         Style file for (memman|memmanadd).tex
+  memnoidxnum.tex    Some default indexed elements for memman.tex
+  memfonts.sty       Palatino/CMR(lmodern) font mix
+  memlays.sty        Additional diagrammatic layouts
+  titlepages.sty     Assorted title page definitions
+  anvil2.mps         Herries Press logo
+  memman.ist         MakeIndex style file for (memman|memmanadd).tex
+  memman.gst         MakeIndex style file for (memman|memmanadd) glossary
+  trims-example.tex  Example file showcasing the four types of trimmarks 
+                     supported by memoir, a PDF version of this is needed 
+                     to build the manual
+ ```
+ 
+To  manually install the package:
+
+* run: latex memoir.ins (which will generate memoir.cls, 
+                           a set of mem*.clo files,
+                           and basic.gst for MakeIndex glossary files)
+    run: latex mempatch.ins (which will generate memhfixc.sty and mempatch.sty)			 
+* Move memoir.cls, the mem*.clo files and any mem*.sty file to locations 
+    where LaTeX will find them (typically in a local texmf tree at 
+    /tex/latex/memoir) and refresh the file database. 
+    See the https://texfaq.org/ for more information on this.
+  
+  However, it is alway recommended that you update your LaTeX
+  installation, instead of attempting to manually install a Package or
+  Class. Nowadays both MikTeX and TeXLive based systems provide update
+  facilities. (Though, note that LaTeX provided by a Linux distribution
+  does not).
+  
+  To read the commented source code
+  
+* run: (pdf)latex memoir.dtx
+         For an index run: makeindex -s gind.ist memoir
+* run: (pdf)latex memoir.dtx
+* Print the result for a hardcopy of the documented code (which consists
+    of nearly 500 pages)
+  
+  To process memman.tex (if you really want to do this and not just use 
+  memman.pdf as supplied)
+* Make sure you can use the memoir class and the alltt, fixltx2e,
+    layouts, graphicx, comment, and url (and perhaps some more) packages.
+* Make sure you have memman.ist, and memman.gst, they are a part of the 
+    memoir documentation files
+  
+* Run: pdflatex trims-example.tex
+* Run (pdf)latex twice on memman.tex
+* For an index run: makeindex -s memman.ist memman
+* For an index of first lines run: makeindex lines
+* For a glossary run: makeindex -s memman.gst -o memman.gls memman.glo
+* Run (pdf)latex twice more on memman.tex
+* Print the manual
+    
+  (it is preferable to use pdflatex as the graphics from 
+  trims-example.tex will otherwise be ignored)
+  
+  -------------------------------------------------------------------
+
 ### Changes (2026-11-25)
 
 * memoir v3.8.5
@@ -497,7 +618,7 @@ updated LaTeX installation.
   
   
   
-### Changed (2022/02/20)
+### Changes (2022/02/20)
   
 * memoir v3.7q
   
@@ -518,7 +639,7 @@ updated LaTeX installation.
      into a more precise scheme. \AtBegin/EndFile, \AtBegin/EndPackage,
      \AtBegin/EndClass changed accordingly
   
-### Changed (2021/06/16)
+### Changes (2021/06/16)
   
 * memoir v3.7p
   
@@ -531,7 +652,7 @@ updated LaTeX installation.
   -  moved several hyperref related additions from memhfixc to memoir
   
   
-### Changed (2021/03/23)
+### Changes (2021/03/23)
   
 * memoir v3.7o
   
@@ -548,7 +669,7 @@ updated LaTeX installation.
   
   
   
-### Changed (2020/10/04)
+### Changes (2020/10/04)
   
 * memoir v3.7n
   
@@ -558,7 +679,7 @@ updated LaTeX installation.
      implementation as well.
   
   
-### Changed (2020/09/10)
+### Changes (2020/09/10)
   
 * memoir v3.7m
   
@@ -609,7 +730,7 @@ updated LaTeX installation.
   
   
   
-### Changed (2020/06/02)
+### Changes (2020/06/02)
   
 * memoir v3.7l
   
@@ -618,7 +739,7 @@ updated LaTeX installation.
      versions of these also usable in the text, so will the kernel).
   
   
-### Changed (2020/03/25)
+### Changes (2020/03/25)
   
 * memoir v3.7k
   
@@ -640,14 +761,14 @@ updated LaTeX installation.
   -  various typos
   
   
-### Changed (2019/11/21)
+### Changes (2019/11/21)
   
 * memoir v3.7j
   
   -  Typo when textcase.sty is not found. The embedded fallback
      (textcase v0.07, 2004) nedded # doubling, now fixed.
   
-### Changed (2019/11/15)
+### Changes (2019/11/15)
   
 * memoir v3.7i
   
@@ -713,7 +834,7 @@ updated LaTeX installation.
   
   
   
-### Changed (2018/12/12)
+### Changes (2018/12/12)
   
 * memoir v3.7h
   
@@ -755,7 +876,7 @@ updated LaTeX installation.
      <https://tex.stackexchange.com/q/298904/3929> 
   
   
-### Changed (2018/04/04)
+### Changes (2018/04/04)
   
 * memoir v3.7g
   
@@ -811,7 +932,7 @@ updated LaTeX installation.
      come through
   
   
-### Changed (2016/05/16)
+### Changes (2016/05/16)
   
 * memoir v3.7f
   
@@ -824,7 +945,7 @@ updated LaTeX installation.
      latest booktabs version.
   
   
-### Changed (2015/07/08)
+### Changes (2015/07/08)
   
 * memoir v3.7e
   
@@ -832,7 +953,7 @@ updated LaTeX installation.
      kernels (as the 2015+ kernels auto allocate the extra registers)
   
   
-### Changed (2015/04/23)
+### Changes (2015/04/23)
   
 * memoir v3.7d
   
@@ -856,7 +977,7 @@ updated LaTeX installation.
      placement in a twocolumn doc (for the better)
   
   
-### Changed (2015/03/05)
+### Changes (2015/03/05)
   
 * memoir v3.7c
   
@@ -883,7 +1004,7 @@ updated LaTeX installation.
   
   
   
-### Changed (2013/05/30)
+### Changes (2013/05/30)
   
 * memoir v3.7b
   
@@ -894,7 +1015,7 @@ updated LaTeX installation.
   -  bugfix sidecaption and sidecontcaption
   
   
-### Changed (2013/05/22)
+### Changes (2013/05/22)
   
 * memoir v3.7
   
@@ -972,7 +1093,7 @@ updated LaTeX installation.
   -  make sure \@starttoc behave like ours, when running under hyperref
   
   
-### Changed (2011/03/06)
+### Changes (2011/03/06)
   
 * memoir v3.6j
   
@@ -985,7 +1106,7 @@ updated LaTeX installation.
   
   
   
-### Changed (2011/02/18)
+### Changes (2011/02/18)
   
 * memoir v3.6i
   
@@ -1078,125 +1199,6 @@ updated LaTeX installation.
   
   
   
-  Earlier changes are noted at the end.
-  
-  -------------------------------------------------------------------
-
-```
-    Author: Peter Wilson (Herries Press) herries dot press at earthlink dot net
-    Copyright 2001--2010 Peter R. Wilson
-    Copyright 2011--     Lars Madsen
-    Maintainer: Lars Madsen daleif at math dot au dot dk
-   
-    This work may be distributed and/or modified under the
-    conditions of the LaTeX Project Public License, either
-    version 1.3c of this license or (at your option) any 
-    later version.
-    The latest version of the license is in
-       http://www.latex-project.org/lppl.txt
-    and version 1.3c or later is part of all distributions of
-    LaTeX version 2008/05/04 or later.
-   
-    This work has the LPPL maintenance status "maintained".
-   
-  
-    This work consists of the files:
-  README (this file) 
-  memoir.dtx
-  memoir.ins
-  mempatch.dtx
-  mempatch.ins
-    and the derived files 
-  memoir.cls 
-  mem9.clo
-  mem10.clo
-  mem11.clo
-  mem12.clo
-  mem14.clo 
-  mem17.clo
-  mem20.clo
-  mem25.clo
-  mem30.clo
-  mem36.clo
-  mem48.clo
-  mem60.clo
-  memhfixc.sty
-  basic.gst.
-```
-
-------------------------------------------------------------------- 
-  
-  
-The distribution consists of the following files:
-
-```
-  README           (this file)
-  memoir.(dtx|ins)   Class source and installation files
-  mempatch.(dtx|ins) Source and installation for patch files
-  memhfixc.sty       Patch file for hyperref package
-  memman.tex         LaTeX source for the user manual
-                      (requires the memoir class and the alltt,
-                       fixltx2e, layouts, graphicx, and url packages for 
-                       processing)
-  memman.pdf         User manual in PDF
-  memmanadd.pdf      Addendum (in PDF) to the User Manual (if required)
-  memsty.sty         Style file for (memman|memmanadd).tex
-  memnoidxnum.tex    Some default indexed elements for memman.tex
-  memfonts.sty       Palatino/CMR(lmodern) font mix
-  memlays.sty        Additional diagrammatic layouts
-  titlepages.sty     Assorted title page definitions
-  anvil2.mps         Herries Press logo
-  memman.ist         MakeIndex style file for (memman|memmanadd).tex
-  memman.gst         MakeIndex style file for (memman|memmanadd) glossary
-  trims-example.tex  Example file showcasing the four types of trimmarks 
-                     supported by memoir, a PDF version of this is needed 
-                     to build the manual
- ```
- 
-To  manually install the package:
-
-* run: latex memoir.ins (which will generate memoir.cls, 
-                           a set of mem*.clo files,
-                           and basic.gst for MakeIndex glossary files)
-    run: latex mempatch.ins (which will generate memhfixc.sty and mempatch.sty)			 
-* Move memoir.cls, the mem*.clo files and any mem*.sty file to locations 
-    where LaTeX will find them (typically in a local texmf tree at 
-    /tex/latex/memoir) and refresh the file database. 
-    See the https://texfaq.org/ for more information on this.
-  
-  However, it is alway recommended that you update your LaTeX
-  installation, instead of attempting to manually install a Package or
-  Class. Nowadays both MikTeX and TeXLive based systems provide update
-  facilities. (Though, note that LaTeX provided by a Linux distribution
-  does not).
-  
-  To read the commented source code
-  
-* run: (pdf)latex memoir.dtx
-         For an index run: makeindex -s gind.ist memoir
-* run: (pdf)latex memoir.dtx
-* Print the result for a hardcopy of the documented code (which consists
-    of nearly 500 pages)
-  
-  To process memman.tex (if you really want to do this and not just use 
-  memman.pdf as supplied)
-* Make sure you can use the memoir class and the alltt, fixltx2e,
-    layouts, graphicx, comment, and url (and perhaps some more) packages.
-* Make sure you have memman.ist, and memman.gst, they are a part of the 
-    memoir documentation files
-  
-* Run: pdflatex trims-example.tex
-* Run (pdf)latex twice on memman.tex
-* For an index run: makeindex -s memman.ist memman
-* For an index of first lines run: makeindex lines
-* For a glossary run: makeindex -s memman.gst -o memman.gls memman.glo
-* Run (pdf)latex twice more on memman.tex
-* Print the manual
-    
-  (it is preferable to use pdflatex as the graphics from 
-  trims-example.tex will otherwise be ignored)
-  
-  -------------------------------------------------------------------
   
   
 ### Changes (2010/07/01)
