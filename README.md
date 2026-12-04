@@ -15,7 +15,7 @@ un-updated LaTeX systems and we often make no attempt to be backwards
 compatible. Instead we assume that users use updated memoir with an
 updated LaTeX installation.
 
-### Changes (2026/11/25)
+### Changes (2026-11-25)
 
 * memoir v3.8.5
 

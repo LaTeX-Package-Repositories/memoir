@@ -1,6 +1,8 @@
 
 module = "memoir"
 
+version = "v3.8.5"
+versiondate = "2026-11-25"
 
 textfiles = {"README.md"}
 installfiles={"*.clo","*.cls","*.sty"}
@@ -123,8 +125,8 @@ cp("*.gst",             "doc-split-src", "build/doc")
 cp("memrefs.bib",       "doc-split-src", "build/doc")
 
 -- New build for setpage-example without Make and pdftk
-cp("setpage-example.tex",      "doc-split-src", "build/doc") 
-cp("setpage-example-base.tex", "doc-split-src", "build/doc") 
+cp("setpage-example.tex",      "doc-split-src", "build/doc")
+cp("setpage-example-base.tex", "doc-split-src", "build/doc")
 
 lfs.chdir("build/doc")
 
@@ -172,14 +174,9 @@ end
 
 -- upload
 
-announce = {}
-announce["2026-11-25 v3.8.5"] = [[
-Final release from Lars.
-]]
-
 uploadconfig = {
  pkg = "memoir",
- version = "2026-11-25 v3.8.5",
+ version = version .. " " .. versiondate,
  author = "LaTeX Project",
  license = "lppl1.3c",
  summary = "Typeset fiction, non-fiction and mathematical books",
@@ -189,7 +186,6 @@ uploadconfig = {
  uploader = "LaTeX Project",
  email = "latex-team@latex-project.org",
  update = true ,
- announcement = announce[version],
  description = [[
 The memoir class is for typesetting poetry, fiction, non-fiction, and
 mathematical works.
@@ -211,4 +207,42 @@ memoir.
 if options["target"] == "upload" then
   uname=shell('git config --get user.name')
   uploadconfig.note="Uploaded by " .. uname
+
+  local readme = file_contents("README.md")
+  if readme:find("### Changes (" .. versiondate ..")",0,"plain") then
+  local _,_,thisann = readme:find("\n(### Changes.-)\n### Changes")
+  uploadconfig.announcement = "Update to "  .. module .. ":\n" .. thisann
+  else
+  print("no change entry")
+  error()
+  end
+end
+
+
+
+---
+
+tagfiles = {
+            "memoir.dtx",
+            "build.lua"
+           }
+
+
+function update_tag (file,content,tagname,tagdate)
+ if string.match (file, "memoir%.dtx$" ) then
+  content = string.gsub (content,
+                         "%% \\title{The LaTeX \\Lpack{memoir} class",
+                         "%% \\def\\fileversion{" .. tagname .. "}          \\def\\filedate{" .. tagdate .. "}" ..
+			  "\n%% \\title{The LaTeX \\Lpack{memoir} class"
+			 )
+  content = string.gsub(content,
+              "%%<class>  %[%d%d%d%d.%d%d.%d%d v[%S]*",
+              "%%<class>  [" .. tagdate .. " " .. tagname
+	      )
+  content = string.gsub(content,
+              "%%<class>\\newcommand\\memversion{.-}",
+              "%%<class>\\newcommand\\memversion{" .. tagname .. ", " .. tagdate .. "}"
+	      )
+  end
+ return content
 end
