@@ -1,5 +1,14 @@
 # memoir Change Log
 
+### Changes (2026-12-02)
+
+* memoir v3.9.0
+
+  -  New maintainers: LaTeX Team
+  -  New reporting address: https://github.com/LaTeX-Package-Repositories/memoir/issues
+  -  New l3build build setup.
+
+
 ### Changes (2026-11-25)
 
 * memoir v3.8.5
