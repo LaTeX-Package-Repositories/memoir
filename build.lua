@@ -4,7 +4,7 @@ module = "memoir"
 version = "v3.8.5"
 versiondate = "2026-11-25"
 
-textfiles = {"README.md"}
+textfiles = {"README.md","CHANGELOG.md"}
 installfiles={"*.clo","*.cls","*.sty"}
 
 checkruns=2
