@@ -514,12 +514,12 @@
 \providecommand*{\memfontpack}{lmodern}
 
 \if@nyptsizeopt
-  \newcommand*{\@nyptclofile}{\anyptfilebase\anyptsize.clo}
+  \newcommand*{\@nyptclofile}{\anyptfilebase\anyptsize-v3.8.5.clo}
   \IfFileExists{\@nyptclofile}{\def\@memptsize{\anyptsize}}{%
     \@memerror{You have used the `*pt' option but \MessageBreak
                file \@nyptclofile\space can't be found}%
-              {I'll use mem10.clo instead}
-    \renewcommand*{\@nyptclofile}{mem10.clo}%
+              {I'll use mem10-v3.8.5.clo instead}
+    \renewcommand*{\@nyptclofile}{mem10-v3.8.5.clo}%
     \def\@memptsize{10}%
   }
   \renewcommand*{\@ptsize}{\@memptsize}
@@ -532,7 +532,7 @@
 \else
   \ifextrafontsizes
     \usefont{\memfontenc}{\memfontfamily}{m}{n}
-    \input{mem\@memptsize.clo}
+    \input{mem\@memptsize-v3.8.5.clo}
     \RequirePackage{\memfontpack}
     \iftutex\else
       \RequirePackage[\memfontenc]{fontenc}
@@ -542,12 +542,12 @@
       \@memerror{The `extrafontsizes' option is required to use \MessageBreak
                  the `\@memptsize pt' option}%
                 {The 17pt option will be used instead}
-      \input{mem17.clo}
+      \input{mem17-v3.8.5.clo}
     \else
       \ifnum\@ptsize = 9\relax
-        \input{mem\@ptsize.clo}
+        \input{mem\@ptsize-v3.8.5.clo}
       \else
-        \input{mem1\@ptsize.clo}
+        \input{mem1\@ptsize-v3.8.5.clo}
       \fi
     \fi
   \fi
@@ -12089,7 +12089,7 @@
 
 \AtBeginPackage{float}{\let\newfloat\relax}
 
-\AtEndPackage{hyperref}{\RequirePackage{memhfixc}}
+\AtEndPackage{hyperref}{\RequirePackage{memhfixc-v1.24}}
 \AtBeginPackage{fancyhdr}{
   \@memwarn{The fancyhdr package is not
     recommended with memoir.\MessageBreak
