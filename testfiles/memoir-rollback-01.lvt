@@ -1,0 +1,23 @@
+% Minimal memoir regression test
+
+\input{regression-test}
+\START
+
+%should load rollback versions
+\documentclass[12pt]{memoir}[=2026-11-01]
+\title{Basic memoir test}
+\date{2026-12-03}
+\author{Team}
+
+
+
+\begin{document}
+
+
+
+\maketitle
+
+\chapter{Intro}
+
+text
+\end{document}

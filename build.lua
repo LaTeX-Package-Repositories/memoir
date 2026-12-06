@@ -5,7 +5,8 @@ version = "v3.8.5"
 versiondate = "2026-11-25"
 
 textfiles = {"README.md","CHANGELOG.md"}
-installfiles={"*.clo","*.cls","*.sty"}
+installfiles={"*.clo","*.cls","*.sty","rollback/*.clo"}
+sourcefiles={"*.dtx", "*.ins","rollback/*.*"}
 
 checkruns=2
 

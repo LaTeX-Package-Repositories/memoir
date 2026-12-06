@@ -31,6 +31,7 @@
 \NeedsTeXFormat{LaTeX2e}[\mem@atleast@kernel]
 \ProvidesClass{memoir}%
   [2026/11/25 v3.8.5 configurable book, report, article document class]
+\let\memversion\relax
 \newcommand\memversion{v3.8.5, 2026/11/25}
 \providecommand\IfFormatAtLeastTF{\@ifl@t@r\fmtversion}
 \IfFormatAtLeastTF{\mem@atleast@kernel}{}{
