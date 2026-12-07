@@ -1,32 +1,4 @@
-%%
-%% This is file `memoir.cls',
-%% generated with the docstrip utility.
-%%
-%% The original source files were:
-%%
-%% memoir.dtx  (with options: `class')
-%% 
-%%   Author: Peter Wilson  (herries dot press at earthlink dot net)
-%%           Herries Press
-%%   Copyright 2001--2011 Peter R. Wilson
-%%   Copyright 2013--2026 Lars Madsen
-%%   Copyright 2026--     The LaTeX Team
-%%   Maintainer: Lars Madsen (daleif at math dot au dot dk)
-%% 
-%% 
-%%   This work may be distributed and/or modified under the
-%%   conditions of the LaTeX Project Public License, either
-%%   version 1.3 of this license or (at your option) any
-%%   later version.
-%%   The latest version of the license is in
-%%      http://www.latex-project.org/lppl.txt
-%%   and version 1.3 or later is part of all distributions of
-%%   LaTeX version 2003/06/01 or later.
-%% 
-%%   This work has the LPPL maintenance status "maintained".
-%% 
-%%   This work consists of the files listed in the README file.
-%% 
+%<*class>
 \def\mem@atleast@kernel{2025/06/01}
 \NeedsTeXFormat{LaTeX2e}[\mem@atleast@kernel]
 \ProvidesClass{memoir}%
@@ -12145,7 +12117,1266 @@
 \fi
 \pagenumbering{arabic}
 
-
-\endinput
+%</class>
+%<*mem9>
+ \ProvidesFile{mem9.clo}%
+              [2022/07/29 v0.5 memoir class 9pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@ixpt\@xpt
+   \abovedisplayskip 9\p@ \@plus 2\p@ \@minus 4.5\p@
+   \abovedisplayshortskip \z@ \@plus 3\p@
+   \belowdisplayshortskip 5.5\p@ \@plus 2.5\p@ \@minus 3\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+    \@setfontsize\small\@viiipt{9.5}%
+    \abovedisplayskip 6\p@ \@plus 2\p@ \@minus 4\p@
+    \abovedisplayshortskip \z@ \@plus 2\p@
+    \belowdisplayshortskip 4\p@ \@plus 2\p@ \@minus 2\p@
+    \def\@listi{\leftmargin\leftmargini
+                \topsep 2\p@ \@plus 2\p@ \@minus 2\p@
+                \parsep 1\p@ \@plus\p@ \@minus\p@
+                \itemsep \parsep
+%%                \itemindent\z@
+                }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+    \@setfontsize\footnotesize\@viipt{8}%
+    \abovedisplayskip 6\p@ \@plus 2\p@ \@minus 4\p@
+    \abovedisplayshortskip \z@ \@plus 2\p@
+    \belowdisplayshortskip 4\p@ \@plus 2\p@ \@minus 2\p@
+    \def\@listi{\leftmargin\leftmargini
+                \topsep 2\p@ \@plus 2\p@ \@minus 2\p@
+                \parsep 1\p@ \@plus\p@ \@minus\p@
+                \itemsep \parsep
+%%                \itemindent\z@
+               }%
+   \belowdisplayskip \abovedisplayskip
+}
+\ifextrafontsizes
+  \DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@ivpt{5}}
+\else
+  \DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@vpt{6}}
+\fi
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@vpt{6}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@vipt{7}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xpt{12}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xipt{13.6}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xiipt{14.5}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@xivpt{18}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@xviipt{22}}
+\DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@xxpt{25}}
+\setlength{\onelineskip}{\@xpt\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{12\p@}
+\fi
+\setlength\smallskipamount{3\p@ \@plus 1\p@ \@minus 1\p@}
+\setlength\medskipamount{6\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\bigskipamount{12\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\headheight{11\p@}
+\setlength\headsep{.225in}
+\setlength\topskip{9\p@}
+\setlength\footskip{.33in}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{5.6\p@}
+\setlength{\skip\footins}{8\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\floatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\textfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\intextsep   {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dblfloatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dbltextfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{9\p@ \@plus 2fil}
+\setlength\@fpbot{0\p@ \@plus 1fil}
+\setlength\@dblfptop{0\p@ \@plus 1fil}
+\setlength\@dblfpsep{7\p@ \@plus 2fil}
+\setlength\@dblfpbot{0\p@ \@plus 1fil}
+\setlength\lxvchars{276\p@}  %
+\setlength\xlvchars{192\p@}  %
+\if@twocolumn
+  \setlength\marginparsep{10\p@}
+\else
+  \setlength\marginparsep{7\p@}
+\fi
+\setlength{\marginparpush}{5\p@}
+%</mem9>
+%<*mem10>
+\ProvidesFile{mem10.clo}%
+             [2022/07/29 v0.5 memoir class 10pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xpt\@xiipt
+   \abovedisplayskip 10\p@ \@plus2\p@ \@minus5\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6\p@ \@plus3\p@ \@minus3\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@ixpt{11}%
+   \abovedisplayskip 8.5\p@ \@plus3\p@ \@minus4\p@
+   \abovedisplayshortskip \z@ \@plus2\p@
+   \belowdisplayshortskip 4\p@ \@plus2\p@ \@minus2\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 4\p@ \@plus2\p@ \@minus2\p@
+               \parsep 2\p@ \@plus\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@viiipt{9.5}%
+   \abovedisplayskip 6\p@ \@plus2\p@ \@minus4\p@
+   \abovedisplayshortskip \z@ \@plus\p@
+   \belowdisplayshortskip 3\p@ \@plus\p@ \@minus2\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 3\p@ \@plus\p@ \@minus\p@
+               \parsep 2\p@ \@plus\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@vpt{6}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@vipt{7}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@viipt{8}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xipt{13.6}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xiipt{14.5}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xivpt{18}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@xviipt{22}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@xxpt{25}}
+\DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@xxvpt{30}}
+\setlength{\onelineskip}{\@xiipt\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{15\p@}
+\fi
+\setlength\smallskipamount{3\p@ \@plus 1\p@ \@minus 1\p@}
+\setlength\medskipamount{6\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\bigskipamount{12\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\headheight{12\p@}
+\setlength\headsep{.25in}
+\setlength\topskip{10\p@}
+\setlength\footskip{.35in}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{6.65\p@}
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\setlength\floatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\textfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\intextsep   {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dblfloatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dbltextfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{8\p@ \@plus 2fil}
+\setlength\@fpbot{0\p@ \@plus 1fil}
+\setlength\@dblfptop{0\p@ \@plus 1fil}
+\setlength\@dblfpsep{8\p@ \@plus 2fil}
+\setlength\@dblfpbot{0\p@ \@plus 1fil}
+\setlength\lxvchars{300\p@} % standard 345pt
+\setlength\xlvchars{204\p@} %
+\if@twocolumn
+  \setlength\marginparsep{10\p@}
+\else
+  \setlength\marginparsep{7\p@}
+\fi
+\setlength{\marginparpush}{5\p@}
+%</mem10>
+%<*mem11>
+\ProvidesFile{mem11.clo}%
+             [2022/07/29 v0.5 memoir class 11pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xipt{13.6}%
+   \abovedisplayskip 11\p@ \@plus3\p@ \@minus6\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xpt\@xiipt
+   \abovedisplayskip 10\p@ \@plus2\p@ \@minus5\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6\p@ \@plus3\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 6\p@ \@plus2\p@ \@minus2\p@
+               \parsep 3\p@ \@plus2\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@ixpt{11}%
+   \abovedisplayskip 8\p@ \@plus2\p@ \@minus4\p@
+   \abovedisplayshortskip \z@ \@plus\p@
+   \belowdisplayshortskip 4\p@ \@plus2\p@ \@minus2\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 4\p@ \@plus2\p@ \@minus2\p@
+               \parsep 2\p@ \@plus\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@vipt{7}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@viipt{8}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@viiipt{9.5}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xiipt{14.5}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xivpt{18}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xviipt{22}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@xxpt{25}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@xxvpt{30}}
+\ifextrafontsizes
+  \DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@xxxpt{37}}
+\else
+  \let\HUGE=\Huge
+\fi
+\setlength{\onelineskip}{13.6\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{17\p@}
+\fi
+\setlength\smallskipamount{3\p@ \@plus 1\p@ \@minus 1\p@}
+\setlength\medskipamount{6\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\bigskipamount{12\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\headheight{13.6\p@}
+\setlength\headsep{.275in}
+\setlength\topskip{11\p@}
+\setlength\footskip{.38in}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{7.7\p@}
+\setlength{\skip\footins}{10\p@ \@plus 4\p@ \@minus 2\p@}
+\setlength\floatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\textfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\intextsep   {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dblfloatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dbltextfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{8\p@ \@plus 2fil}
+\setlength\@fpbot{0\p@ \@plus 1fil}
+\setlength\@dblfptop{0\p@ \@plus 1fil}
+\setlength\@dblfpsep{8\p@ \@plus 2fil}
+\setlength\@dblfpbot{0\p@ \@plus 1fil}
+\setlength\lxvchars{324\p@} % standard 360pt
+\setlength\xlvchars{216\p@} %
+\if@twocolumn
+  \setlength\marginparsep{10\p@}
+\else
+  \setlength\marginparsep{7\p@}
+\fi
+\setlength{\marginparpush}{5\p@}
+%</mem11>
+%<*mem12>
+\ProvidesFile{mem12.clo}%
+             [2022/07/29 v0.5 memoir class 12pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xiipt{14.5}%
+   \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xipt{13.6}%
+   \abovedisplayskip 11\p@ \@plus3\p@ \@minus6\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 9\p@ \@plus3\p@ \@minus5\p@
+               \parsep 4.5\p@ \@plus2\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xpt\@xiipt
+   \abovedisplayskip 10\p@ \@plus2\p@ \@minus5\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6\p@ \@plus3\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 6\p@ \@plus2\p@ \@minus2\p@
+               \parsep 3\p@ \@plus2\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@viipt{8}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@viiipt{9.5}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@ixpt\@xpt}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xivpt{18}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xviipt{22}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xxpt{25}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@xxvpt{30}}
+\ifextrafontsizes
+  \DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@xxxpt{37}}
+  \DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@xxxvipt{45}}
+\else
+  \let\Huge=\huge
+  \let\HUGE=\huge
+\fi
+\setlength{\onelineskip}{14.5\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{3\p@ \@plus 1\p@ \@minus 1\p@}
+\setlength\medskipamount{6\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\bigskipamount{12\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\headheight{14.5\p@}
+\setlength\headsep{.275in}
+\setlength\topskip{12\p@}
+\setlength\footskip{30\p@}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{8.4\p@}
+\setlength{\skip\footins}{10.8\p@ \@plus 4\p@ \@minus 2\p@}
+\setlength\floatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\textfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\intextsep   {14\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\dblfloatsep    {14\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\dbltextfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{10\p@ \@plus 2fil}
+\setlength\@fpbot{0\p@ \@plus 1fil}
+\setlength\@dblfptop{0\p@ \@plus 1fil}
+\setlength\@dblfpsep{10\p@ \@plus 2fil}
+\setlength\@dblfpbot{0\p@ \@plus 1fil}
+\setlength\lxvchars{336\p@} % standard 390pt
+\setlength\xlvchars{240\p@} %
+\if@twocolumn
+  \setlength\marginparsep{10\p@}
+\else
+  \setlength\marginparsep{7\p@}
+\fi
+\setlength{\marginparpush}{7\p@}
+%</mem12>
+%<*mem14>
+\ProvidesFile{mem14.clo}%
+             [2022/07/29 v0.5 memoir class 14pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xivpt{17.5}%
+   \abovedisplayskip 14\p@ \@plus3\p@ \@minus8\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 7\p@ \@plus3.5\p@ \@minus3\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xiipt{14.5}%
+   \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 11\p@ \@plus4\p@ \@minus6\p@
+               \parsep 6\p@ \@plus3\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xipt{13.6}%
+   \abovedisplayskip 11\p@ \@plus3\p@ \@minus6\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 6.5\p@ \@plus3.5\p@ \@minus3\p@
+               \parsep 4\p@ \@plus3\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@viiipt{9.5}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@ixpt{10}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xpt{12}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xviipt{22}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xxpt{25}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xxvpt{30}}
+\ifextrafontsizes
+  \DeclareRobustCommand{\huge}{\@setfontsize\Huge\@xxxpt{37}}
+  \DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@xxxvipt{45}}
+  \DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@xlviiipt{60}}
+\else
+  \let\huge=\LARGE
+  \let\Huge=\LARGE
+  \let\HUGE=\LARGE
+\fi
+\setlength{\onelineskip}{17.5\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{3\p@ \@plus 1\p@ \@minus 1\p@}
+\setlength\medskipamount{6\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\bigskipamount{12\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\headheight{17.5\p@}
+\setlength\headsep{.30in}
+\setlength\topskip{14.4\p@}
+\setlength\footskip{.4in}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{9.5\p@}
+\setlength{\skip\footins}{13\p@ \@plus 4\p@ \@minus 2\p@}
+\setlength\floatsep    {14\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\textfloatsep{20\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\intextsep   {14\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\dblfloatsep    {14\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\dbltextfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{10\p@ \@plus 2fil}
+\setlength\@fpbot{0\p@ \@plus 1fil}
+\setlength\@dblfptop{0\p@ \@plus 1fil}
+\setlength\@dblfpsep{12\p@ \@plus 2fil}
+\setlength\@dblfpbot{0\p@ \@plus 1fil}
+\setlength\lxvchars{408\p@} %
+\setlength\xlvchars{288\p@} %
+\if@twocolumn
+  \setlength\marginparsep{10\p@}
+\else
+  \setlength\marginparsep{7\p@}
+\fi
+\setlength{\marginparpush}{7\p@}
+%</mem14>
+%<*mem17>
+\ProvidesFile{mem17.clo}%
+             [2022/07/29 v0.5 memoir class 17pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xviipt{22}%
+   \abovedisplayskip 15\p@ \@plus4\p@ \@minus8\p@
+   \abovedisplayshortskip \z@ \@plus4\p@
+   \belowdisplayshortskip 8\p@ \@plus4\p@ \@minus3\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xivpt{17}%
+   \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 7\p@ \@plus4\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 11\p@ \@plus4\p@ \@minus6\p@
+               \parsep 6\p@ \@plus3\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xiipt{14}%
+   \abovedisplayskip 12\p@ \@plus3\p@ \@minus7\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 6.5\p@ \@plus3.5\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 6.5\p@ \@plus3.5\p@ \@minus3\p@
+               \parsep 4\p@ \@plus3\p@ \@minus\p@
+               \itemsep \parsep
+%%               \itemindent\z@
+              }%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@ixpt{10}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@xpt{12}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xipt{13.6}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xxpt{25}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xxvpt{30}}
+\ifextrafontsizes
+  \DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xxxpt{37}}
+  \DeclareRobustCommand{\huge}{\@setfontsize\huge\@xxxvipt{45}}
+  \DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@xlviiipt{60}}
+  \DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@lxpt{72}}
+\else
+  \let\LARGE=\Large
+  \let\huge=\Large
+  \let\Huge=\Large
+  \let\HUGE=\Large
+\fi
+\setlength{\onelineskip}{22\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{4\p@ \@plus1\p@ \@minus1\p@}
+\setlength\medskipamount{8\p@ \@plus2\p@ \@minus2\p@}
+\setlength\bigskipamount{17\p@ \@plus4\p@ \@minus4\p@}
+\setlength\headheight{22\p@}
+\setlength\headsep{.30in}
+\setlength\topskip{14.4\p@}
+\setlength\footskip{.4in}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{10.15\p@}
+\setlength{\skip\footins}{16\p@ \@plus 5\p@ \@minus 3\p@}
+\setlength\floatsep    {15\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\textfloatsep{25\p@ \@plus 4\p@ \@minus 5\p@}
+\intextsep \floatsep
+\setlength\dblfloatsep    {15\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\dbltextfloatsep{25\p@ \@plus 5\p@ \@minus 5\p@}
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{12\p@ \@plus 2fil}
+\setlength\@fpbot{0\p@ \@plus 1fil}
+\setlength\@dblfptop{0\p@ \@plus 1fil}
+\setlength\@dblfpsep{12\p@ \@plus 2fil}
+\setlength\@dblfpbot{0\p@ \@plus 1fil}
+\setlength\lxvchars{444\p@} %
+\setlength\xlvchars{312\p@} %
+\if@twocolumn
+  \setlength\marginparsep{1em}
+\else
+  \setlength\marginparsep{0.7em}
+\fi
+  \setlength\marginparpush{0.5em}
+%</mem17>
+%<*mem20>
+\ProvidesFile{mem20.clo}%
+             [2022/07/29 v0.5 memoir class 20pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xxpt{25}%
+   \abovedisplayskip 20\p@ \@plus5\p@ \@minus9\p@
+   \abovedisplayshortskip \z@ \@plus5\p@
+   \belowdisplayshortskip 12.5\p@ \@plus6\p@ \@minus3\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xviipt{22}%
+   \abovedisplayskip 17\p@ \@plus4\p@ \@minus8\p@
+   \abovedisplayshortskip \z@ \@plus4\p@
+   \belowdisplayshortskip 11\p@ \@plus4\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 14\p@ \@plus5\p@ \@minus7\p@
+               \parsep 7\p@ \@plus2\p@ \@minus3\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xivpt{17.5}%
+   \abovedisplayskip 14\p@ \@plus3\p@ \@minus8\p@
+   \abovedisplayshortskip \z@ \@plus3\p@
+   \belowdisplayshortskip 7\p@ \@plus3.5\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 12\p@ \@plus4\p@ \@minus6\p@
+               \parsep 6\p@ \@plus2\p@ \@minus3\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@xpt{12}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@xipt{13.6}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xiipt{14.5}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xxvpt{30}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xxxpt{37}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xxxvipt{45}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@xlviiipt{60}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@lxpt{72}}
+\DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@lxxiipt{86}}
+\setlength{\onelineskip}{25\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{5\p@ \@plus1\p@ \@minus1\p@}
+\setlength\medskipamount{10\p@ \@plus2\p@ \@minus2\p@}
+\setlength\bigskipamount{20\p@ \@plus4\p@ \@minus4\p@}
+\setlength\headheight{25\p@}
+\setlength\headsep{36\p@}
+\setlength\topskip{20\p@}
+\setlength\footskip{50\p@}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{12.6\p@}
+\setlength{\skip\footins}{19\p@ \@plus 7\p@ \@minus 3\p@}
+\setlength\floatsep    {20\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\textfloatsep{36\p@ \@plus 4\p@ \@minus 8\p@}
+\intextsep \floatsep
+\dblfloatsep \floatsep
+\dbltextfloatsep \textfloatsep
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{17\p@ \@plus 2fil}
+\@fpbot \@fptop
+\@dblfptop \@fptop
+\@dblfpsep \@fpsep
+\@dblfpbot \@dblfptop
+\setlength\lxvchars{528\p@} %
+\setlength\xlvchars{365\p@} %
+\if@twocolumn
+  \setlength\marginparsep{1em}
+\else
+  \setlength\marginparsep{0.7em}
+\fi
+  \setlength\marginparpush{0.5em}
+%</mem20>
+%<*mem25>
+\ProvidesFile{mem25.clo}%
+             [2022/07/29 v0.5 memoir class 25pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xxvpt{30}%
+   \abovedisplayskip 25\p@ \@plus6\p@ \@minus10\p@
+   \abovedisplayshortskip \z@ \@plus6\p@
+   \belowdisplayshortskip 15\p@ \@plus7.5\p@ \@minus4\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xxpt{25}%
+   \abovedisplayskip 20\p@ \@plus5\p@ \@minus9\p@
+   \abovedisplayshortskip \z@ \@plus5\p@
+   \belowdisplayshortskip 12.5\p@ \@plus6\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 16\p@ \@plus5\p@ \@minus8\p@
+               \parsep 8\p@ \@plus3\p@ \@minus4\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xviipt{22}%
+   \abovedisplayskip 17\p@ \@plus4\p@ \@minus8\p@
+   \abovedisplayshortskip \z@ \@plus4\p@
+   \belowdisplayshortskip 11\p@ \@plus4\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 14\p@ \@plus5\p@ \@minus7\p@
+               \parsep 7\p@ \@plus2\p@ \@minus3\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@xipt{13.6}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@xiipt{14.5}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xivpt{17.5}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xxxpt{37}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xxxvipt{45}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xlviiipt{60}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@lxpt{72}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@lxxiipt{86}}
+\DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@lxxxivpt{100}}
+\setlength{\onelineskip}{30\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{6\p@ \@plus1\p@ \@minus1\p@}
+\setlength\medskipamount{12\p@ \@plus2\p@ \@minus2\p@}
+\setlength\bigskipamount{24\p@ \@plus4\p@ \@minus4\p@}
+\setlength\headheight{30\p@}
+\setlength\headsep{45\p@}
+\setlength\topskip{25\p@}
+\setlength\footskip{62\p@}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{15.4\p@}
+\setlength{\skip\footins}{24\p@ \@plus 8\p@ \@minus 4\p@}
+\setlength\floatsep    {24\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\textfloatsep{43\p@ \@plus 4\p@ \@minus 8\p@}
+\intextsep \floatsep
+\dblfloatsep \floatsep
+\dbltextfloatsep \textfloatsep
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{21\p@ \@plus 2fil}
+\@fpbot \@fptop
+\@dblfptop \@fptop
+\@dblfpsep \@fpsep
+\@dblfpbot \@dblfptop
+\setlength\lxvchars{626\p@} %
+\setlength\xlvchars{438\p@} %
+\if@twocolumn
+  \setlength\marginparsep{1em}
+\else
+  \setlength\marginparsep{0.7em}
+\fi
+  \setlength\marginparpush{0.5em}
+%</mem25>
+%<*mem30>
+\ProvidesFile{mem30.clo}%
+             [2022/07/29 v0.5 memoir class 30pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xxxpt{37}%
+   \abovedisplayskip 30\p@ \@plus7\p@ \@minus11\p@
+   \abovedisplayshortskip \z@ \@plus7\p@
+   \belowdisplayshortskip 18\p@ \@plus9\p@ \@minus4\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xxvpt{30}%
+   \abovedisplayskip 25\p@ \@plus6\p@ \@minus10\p@
+   \abovedisplayshortskip \z@ \@plus6\p@
+   \belowdisplayshortskip 15\p@ \@plus7.5\p@ \@minus4\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 20\p@ \@plus7\p@ \@minus10\p@
+               \parsep 10\p@ \@plus4\p@ \@minus5\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xxpt{25}%
+   \abovedisplayskip 20\p@ \@plus5\p@ \@minus9\p@
+   \abovedisplayshortskip \z@ \@plus5\p@
+   \belowdisplayshortskip 12.5\p@ \@plus6\p@ \@minus3\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 16\p@ \@plus5\p@ \@minus8\p@
+               \parsep 8\p@ \@plus3\p@ \@minus4\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@xiipt{14.5}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@xivpt{17.5}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xviipt{22}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xxxvipt{45}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@xlviiipt{60}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@lxpt{72}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@lxxiipt{86}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@lxxxivpt{100}}
+\DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@xcvipt{116}}
+\setlength{\onelineskip}{37\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{5\p@ \@plus1\p@ \@minus1\p@}
+\setlength\medskipamount{10\p@ \@plus2\p@ \@minus2\p@}
+\setlength\bigskipamount{20\p@ \@plus4\p@ \@minus4\p@}
+\setlength\headheight{37\p@}
+\setlength\headsep{54\p@}
+\setlength\topskip{30\p@}
+\setlength\footskip{75\p@}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{17.5\p@}
+\setlength{\skip\footins}{29\p@ \@plus 10\p@ \@minus 5\p@}
+\setlength\floatsep    {30\p@ \@plus 6\p@ \@minus 6\p@}
+\setlength\textfloatsep{54\p@ \@plus 6\p@ \@minus 12\p@}
+\intextsep \floatsep
+\dblfloatsep \floatsep
+\dbltextfloatsep \textfloatsep
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{26\p@ \@plus 2fil}
+\@fpbot \@fptop
+\@dblfptop \@fptop
+\@dblfpsep \@fpsep
+\@dblfpbot \@dblfptop
+\setlength\lxvchars{748\p@} %
+\setlength\xlvchars{518\p@} %
+\if@twocolumn
+  \setlength\marginparsep{1em}
+\else
+  \setlength\marginparsep{0.7em}
+\fi
+  \setlength\marginparpush{0.5em}
+%</mem30>
+%<*mem36>
+\ProvidesFile{mem36.clo}%
+             [2022/07/29 v0.5 memoir class 36pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xxxvipt{45}%
+   \abovedisplayskip 36\p@ \@plus8\p@ \@minus12\p@
+   \abovedisplayshortskip \z@ \@plus8\p@
+   \belowdisplayshortskip 22\p@ \@plus11\p@ \@minus5\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xxxpt{37}%
+   \abovedisplayskip 30\p@ \@plus7\p@ \@minus11\p@
+   \abovedisplayshortskip \z@ \@plus7\p@
+   \belowdisplayshortskip 18\p@ \@plus9\p@ \@minus4\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 24\p@ \@plus8\p@ \@minus12\p@
+               \parsep 12\p@ \@plus4\p@ \@minus6\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xxvpt{30}%
+   \abovedisplayskip 25\p@ \@plus6\p@ \@minus10\p@
+   \abovedisplayshortskip \z@ \@plus6\p@
+   \belowdisplayshortskip 15\p@ \@plus7.5\p@ \@minus4\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 20\p@ \@plus7\p@ \@minus10\p@
+               \parsep 10\p@ \@plus4\p@ \@minus5\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@xivpt{17.5}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@xviipt{22}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xxpt{25}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@xlviiipt{60}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@lxpt{72}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@lxxiipt{86}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@lxxxivpt{100}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@xcvipt{116}}
+\DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@cviiipt{132}}
+\setlength{\onelineskip}{45\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{9\p@ \@plus2\p@ \@minus2\p@}
+\setlength\medskipamount{18\p@ \@plus4\p@ \@minus4\p@}
+\setlength\bigskipamount{36\p@ \@plus8\p@ \@minus8\p@}
+\setlength\headheight{45\p@}
+\setlength\headsep{65\p@}
+\setlength\topskip{36\p@}
+\setlength\footskip{90\p@}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{21\p@}
+\setlength{\skip\footins}{35\p@ \@plus 12\p@ \@minus 6\p@}
+\setlength\floatsep    {36\p@ \@plus 8\p@ \@minus 8\p@}
+\setlength\textfloatsep{65\p@ \@plus 8\p@ \@minus 16\p@}
+\intextsep \floatsep
+\dblfloatsep \floatsep
+\dbltextfloatsep \textfloatsep
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{31\p@ \@plus 2fil}
+\@fpbot \@fptop
+\@dblfptop \@fptop
+\@dblfpsep \@fpsep
+\@dblfpbot \@dblfptop
+\setlength\lxvchars{891\p@} %
+\setlength\xlvchars{617\p@} %
+\if@twocolumn
+  \setlength\marginparsep{1em}
+\else
+  \setlength\marginparsep{0.7em}
+\fi
+  \setlength\marginparpush{0.5em}
+%</mem36>
+%<*mem48>
+\ProvidesFile{mem48.clo}%
+             [2022/07/29 v0.5 memoir class 48pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@xlviiipt{60}%
+   \abovedisplayskip 48\p@ \@plus9\p@ \@minus13\p@
+   \abovedisplayshortskip \z@ \@plus9\p@
+   \belowdisplayshortskip 30\p@ \@plus15\p@ \@minus7\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xxxvipt{45}%
+   \abovedisplayskip 36\p@ \@plus8\p@ \@minus12\p@
+   \abovedisplayshortskip \z@ \@plus8\p@
+   \belowdisplayshortskip 22\p@ \@plus11\p@ \@minus5\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 30\p@ \@plus10\p@ \@minus15\p@
+               \parsep 15\p@ \@plus5\p@ \@minus7\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xxxpt{37}%
+   \abovedisplayskip 30\p@ \@plus7\p@ \@minus11\p@
+   \abovedisplayshortskip \z@ \@plus7\p@
+   \belowdisplayshortskip 18\p@ \@plus9\p@ \@minus4\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 24\p@ \@plus8\p@ \@minus12\p@
+               \parsep 12\p@ \@plus4\p@ \@minus6\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@xviipt{22}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@xxpt{25}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xxvpt{30}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@lxpt{72}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@lxxiipt{86}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@lxxxivpt{100}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@xcvipt{116}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@cviiipt{132}}
+\DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@cxxpt{144}}
+\setlength{\onelineskip}{60\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{12\p@ \@plus3\p@ \@minus3\p@}
+\setlength\medskipamount{24\p@ \@plus6\p@ \@minus6\p@}
+\setlength\bigskipamount{48\p@ \@plus12\p@ \@minus12\p@}
+\setlength\headheight{60\p@}
+\setlength\headsep{86\p@}
+\setlength\topskip{48\p@}
+\setlength\footskip{120\p@}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{25.9\p@}
+\setlength{\skip\footins}{47\p@ \@plus 16\p@ \@minus 8\p@}
+\setlength\floatsep    {48\p@ \@plus 12\p@ \@minus 12\p@}
+\setlength\textfloatsep{87\p@ \@plus 12\p@ \@minus 24\p@}
+\intextsep \floatsep
+\dblfloatsep \floatsep
+\dbltextfloatsep \textfloatsep
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{42\p@ \@plus 2fil}
+\@fpbot \@fptop
+\@dblfptop \@fptop
+\@dblfpsep \@fpsep
+\@dblfpbot \@dblfptop
+\setlength\lxvchars{1177\p@} %
+\setlength\xlvchars{815\p@} %
+\if@twocolumn
+  \setlength\marginparsep{1em}
+\else
+  \setlength\marginparsep{0.7em}
+\fi
+  \setlength\marginparpush{0.5em}
+%</mem48>
+%<*mem60>
+\ProvidesFile{mem60.clo}%
+             [2022/07/29 v0.5 memoir class 60pt size option]
+\renewcommand{\normalsize}{%
+   \@setfontsize\normalsize\@lxpt{72}%
+   \abovedisplayskip 60\p@ \@plus10\p@ \@minus14\p@
+   \abovedisplayshortskip \z@ \@plus10\p@
+   \belowdisplayshortskip 36\p@ \@plus18\p@ \@minus9\p@
+   \belowdisplayskip \abovedisplayskip
+   \let\@listi\@listI}
+\normalsize
+\ifx\MakeRobust\@undefined \else
+    \MakeRobust\normalsize
+\fi
+\DeclareRobustCommand{\small}{%
+   \@setfontsize\small\@xlviiipt{60}%
+   \abovedisplayskip 48\p@ \@plus9\p@ \@minus13\p@
+   \abovedisplayshortskip \z@ \@plus9\p@
+   \belowdisplayshortskip 30\p@ \@plus15\p@ \@minus7\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 40\p@ \@plus13\p@ \@minus20\p@
+               \parsep 20\p@ \@plus6\p@ \@minus10\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\footnotesize}{%
+   \@setfontsize\footnotesize\@xxxvipt{45}%
+   \abovedisplayskip 36\p@ \@plus8\p@ \@minus12\p@
+   \abovedisplayshortskip \z@ \@plus8\p@
+   \belowdisplayshortskip 22\p@ \@plus11\p@ \@minus5\p@
+   \def\@listi{\leftmargin\leftmargini
+               \topsep 30\p@ \@plus10\p@ \@minus15\p@
+               \parsep 15\p@ \@plus5\p@ \@minus7\p@
+               \itemsep \parsep}%
+   \belowdisplayskip \abovedisplayskip
+}
+\DeclareRobustCommand{\miniscule}{\@setfontsize\miniscule\@xxpt{25}}
+\DeclareRobustCommand{\tiny}{\@setfontsize\tiny\@xxvpt{30}}
+\DeclareRobustCommand{\scriptsize}{\@setfontsize\scriptsize\@xxxpt{37}}
+\DeclareRobustCommand{\large}{\@setfontsize\large\@lxxiipt{86}}
+\DeclareRobustCommand{\Large}{\@setfontsize\Large\@lxxxivpt{100}}
+\DeclareRobustCommand{\LARGE}{\@setfontsize\LARGE\@xcvipt{116}}
+\DeclareRobustCommand{\huge}{\@setfontsize\huge\@cviiipt{132}}
+\DeclareRobustCommand{\Huge}{\@setfontsize\Huge\@cxxpt{144}}
+\DeclareRobustCommand{\HUGE}{\@setfontsize\HUGE\@cxxxiipt{162}}
+\setlength{\onelineskip}{72\p@}
+\if@twocolumn
+  \setlength\parindent{1em}
+\else
+  \setlength\parindent{1.5em}
+\fi
+\setlength\smallskipamount{15\p@ \@plus4\p@ \@minus4\p@}
+\setlength\medskipamount{30\p@ \@plus8\p@ \@minus8\p@}
+\setlength\bigskipamount{60\p@ \@plus16\p@ \@minus16\p@}
+\setlength\headheight{72\p@}
+\setlength\headsep{108\p@}
+\setlength\topskip{60\p@}
+\setlength\footskip{150\p@}
+\setlength\maxdepth{.5\topskip}
+\setlength\@maxdepth\maxdepth
+\setlength\footnotesep{31.5\p@}
+\setlength{\skip\footins}{59\p@ \@plus 20\p@ \@minus 10\p@}
+\setlength\floatsep    {60\p@ \@plus 16\p@ \@minus 16\p@}
+\setlength\textfloatsep{104\p@ \@plus 16\p@ \@minus 32\p@}
+\intextsep \floatsep
+\dblfloatsep \floatsep
+\dbltextfloatsep \textfloatsep
+\setlength\@fptop{0\p@ \@plus 1fil}
+\setlength\@fpsep{50\p@ \@plus 2fil}
+\@fpbot \@fptop
+\@dblfptop \@fptop
+\@dblfpsep \@fpsep
+\@dblfpbot \@dblfptop
+\setlength\lxvchars{1463\p@} %
+\setlength\xlvchars{1014\p@} %
+\if@twocolumn
+  \setlength\marginparsep{1em}
+\else
+  \setlength\marginparsep{0.7em}
+\fi
+  \setlength\marginparpush{0.5em}
+%</mem60>
+%<*memhfixc>
+%% 
 %%
-%% End of file `memoir.cls'.
+%% The memhfixc package provides hyperref related temporary
+%% fixes and extensions for the memoir class.
+%%     o hyperref fix for part and chapter entries in the ToC (v1.0)
+%%     o Other fixes as and when
+%%
+%% Only use this package in conjunction with the hyperref package.
+%% Memoir will automatically load the package after hyperref, no
+%% interaction needed
+%%
+%% Version 1.24  2025/09/16
+%% Version 1.23  2025/03/06
+%% Version 1.22  2023/09/10
+%% Version 1.21  2023/07/28
+%% Version 1.21  2023/07/28
+%% Version 1.20  2022/11/17
+%% Version 1.19  2021/06/16
+%% Version 1.18  2019/10/24
+%% Version 1.17  2013/05/30
+%% Version 1.16  2013/05/16
+%% Version 1.15  2010/08/17
+%% Version 1.14  2010/06/10
+%% Version 1.13  2010/04/19
+%% Version 1.12  2009/02/06
+%% Version 1.11  2009/01/18
+%% Version 1.10  2008/08/23
+%% Version 1.9  2006/11/22
+%% Version 1.8  2006/01/21
+%% Version 1.7  2005/11/15
+%% Version 1.6  2004/05/13
+%% Version 1.5  2003/10/14
+%% Version 1.4  2003/09/26
+%% Version 1.3  2003/02/20
+%% Version 1.2  2003/02/02
+%% Version 1.1  2003/01/22
+%% Version 1.0  2002/10/22
+%%
+\ProvidesPackage{memhfixc-v1.24}[2025/09/16 v1.24 hyperref package fixes for memoir class]
+\let\M@hfixcfinish\relax
+\@ifclassloaded{memoir}{}%
+                       {\let\M@hfixcfinish\endinput
+                        \typeout{No memoir class: memhfixc does nothing}}
+\M@hfixcfinish
+
+%% We are done unless the hyperref package has been loaded
+\@ifpackageloaded{hyperref}{}{\let\M@hfixcfinish\endinput}
+\M@hfixcfinish
+
+\let\H@old@sbook\@sbook
+\def\@sbook#1{%
+  \Hy@MakeCurrentHrefAuto{book*}%
+  \Hy@raisedlink{%
+    \hyper@anchorstart{\@currentHref}\hyper@anchorend
+  }%
+  \H@old@sbook{#1}
+}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \_memoir_append_bookautorefname:nn #1#2
+{
+  \@ifundefined{HyLang@#1}{}{%
+    \ExpandArgs{c}\g@addto@macro{HyLang@#1}{\def\bookautorefname{#2}}}
+}
+\clist_set:Nn \l_tmpa_clist {
+  {afrikaans}{Boek},
+  {english}{Book},
+  {french}{Livre},
+  {german}{Buch},
+  {italian}{Libro},
+  {magyar}{K\"onyv},
+  {portuges}{Livro},
+  {russian}{\CYRK\cyrn\cyri\cyrg\cyrr\cyra},
+  {spanish}{Libro},
+  {catalan}{Llibre},
+  {vietnamese}{T\d{\^{a}}p s\'{a}ch},
+  {greek}{\textBeta\textiota\textbeta\textlambda\'\textiota\textomicron},
+  {dutch}{Boek},
+  {norsk}{Bok},
+  {danish}{Bog},
+  {swedish}{Bok},
+}
+\clist_map_inline:Nn \l_tmpa_clist
+{ \_memoir_append_bookautorefname:nn #1 }
+\ExplSyntaxOff
+
+\providecommand{\bookautorefname}{Book}
+\providecommand{\subfigureautorefname}{Subfigure}
+
+\@ifundefined{H@old@sectm@m}{% haven't fiddled with \M@sect
+  \let\H@old@sectm@m\M@sect
+  \def\M@sect#1#2#3#4#5#6[#7][#8]#9{%
+    \ifnum #2>\c@secnumdepth%
+      \expandafter\@firstoftwo%
+    \else%
+      \expandafter\@secondoftwo%
+    \fi%
+    {%
+      \Hy@MakeCurrentHrefAuto{section*}%
+      \setlength{\Hy@SectionHShift}{#3}%
+      \begingroup
+      \toks@{\H@old@sectm@m{#1}{#2}{#3}{#4}{#5}{#6}[{#7}][{#8}]}% <--
+      \toks\tw@\expandafter{%
+        \expandafter\Hy@SectionAnchorHref\expandafter{\@currentHref}%
+        #9% <---
+      }%
+      \edef\x{\endgroup%
+        \the\toks@{\the\toks\tw@}%
+      }\x%
+    }{%
+      \H@old@sectm@m{#1}{#2}{#3}{#4}{#5}{#6}[{#7}][{#8}]{#9}% <--
+    }%
+  }%
+}%
+{% already fiddled \M@sect
+}
+
+\renewcommand{\cftaddtitleline}[4]{%
+  \addtocontents{#1}{\protect\contentsline{#2}{#3}{#4}{\@currentHref}}}
+\renewcommand{\cftaddnumtitleline}[5]{\addtocontents{#1}{%
+  \protect\contentsline{#2}{\protect\numberline{#3}#4}{#5}{\@currentHref}}}
+
+ %\let\m@moldhypcaption\caption
+ %\renewcommand{\caption}{\donemaincaptiontrue\m@moldhypcaption}
+\xpretocmd\caption{\donemaincaptiontrue}
+{}{\typeout{Preto patch for \string\caption\space failed}}
+
+\newcounter{memhycontfloat}
+\renewcommand*{\thememhycontfloat}{\arabic{memhycontfloat}}
+\providecommand*{\theHmemhycontfloat}{}
+\renewcommand*{\theHmemhycontfloat}{\arabic{memhycontfloat}}
+\setcounter{memhycontfloat}{0}
+
+\renewcommand{\contcaption}{%
+  \par%
+  \refstepcounter{memhycontfloat}%
+  \addtocounter{\@captype}{\m@ne}\H@refstepcounter{\@captype}%
+  \@contcaption\@captype}
+
+\renewcommand*\sidecaption@refstepcounter[2]{%
+  \H@refstepcounter{#1}%
+  \hyper@makecurrent{#2}%
+}
+
+ % \def\endsidecaption{%
+ % \m@mscapend@fbox
+ % \H@refstepcounter{\@captype}%
+ % \hyper@makecurrent{\@captype}%
+ % \m@mscaplabel
+ % \m@mscapcheckside %<--- added 2013/05/30
+ % \begin{lrbox}{\m@mscap@capbox}%
+ %   \begin{minipage}[c]{\sidecapwidth}%
+ %     \sidecapstyle
+ %     \@caption\@captype[\m@mscap@fortoc]{\m@mscap@forcap}%
+ %   \end{minipage}%
+ % \end{lrbox}%
+ % \m@mscapopboxes}
+
+\renewcommand*{\sidecontcaption}{%
+  \refstepcounter{memhycontfloat}%
+  \@sidecontcaption}
+ % \def\endsidecontcaption{%
+ % \m@mscapend@fbox
+ % \addtocounter{\@captype}{\m@ne}\H@refstepcounter{\@captype}%
+ % \hyper@makecurrent{memhycontfloat}%
+ % \m@mscaplabel
+ % \m@mscapcheckside %<--- added 2013/05/30
+ % \begin{lrbox}{\m@mscap@capbox}%
+ %   \begin{minipage}[c]{\sidecapwidth}%
+ %     \sidecapstyle
+ %     \@contcaption\@captype{\m@mscap@forcap}%
+ %   \end{minipage}%
+ % \end{lrbox}%
+ % \m@mscapopboxes}
+
+\AtBeginDocument{%
+    \let\printpageinnotes\printpageinnoteshyperref%
+}
+\ifHy@hyperfootnotes
+ \def\@footnotemark{%
+    \leavevmode
+    \ifhmode\edef\@x@sf{\the\spacefactor}%
+      \m@mmf@check% <--- added
+    \nobreak\fi
+    \stepcounter{Hfootnote}%
+    \global\let\Hy@saved@currentHref\@currentHref
+    \hyper@makecurrent{Hfootnote}%
+    \global\let\Hy@footnote@currentHref\@currentHref
+    \global\let\@currentHref\Hy@saved@currentHref
+    \hyper@linkstart{link}{\Hy@footnote@currentHref}%
+    \@makefnmark
+    \hyper@linkend
+    \m@mmf@prepare% <--- added
+    \ifhmode\spacefactor\@x@sf\fi
+    \relax
+  }%
+\fi
+
+\ifHy@hyperfootnotes
+  \let\m@m@pnwrite@fourtharg\m@m@pnwrite@fourtharg@hyperref
+  \let\pagenoteanchor\pagenotehyperanchor
+  \newcounter{mem@Hpagenote}
+  \@namedef{mem@pnmm@start@hook}{%
+    \stepcounter{mem@Hpagenote}%
+    \global\let\Hy@saved@currentHref\@currentHref
+    \hyper@makecurrent{mem@Hpagenote}%
+    \global\let\Hy@pagenote@currentHref\@currentHref
+    \global\let\@currentHref\Hy@saved@currentHref
+    \hyper@linkstart{link}{\Hy@pagenote@currentHref}%
+  }
+  \@namedef{mem@pnmm@end@hook}{\hyper@linkend}
+\fi
+
+\AtEndPackage{hypcap}{%
+  \long\def\@@contcaption##1##2{%
+  \par
+  \begingroup
+     \@parboxrestore
+     \if@minipage
+       \@setminipage
+     \fi
+     \global\@capstartfalse% added
+     \normalsize
+     \@makecaption{\csname fnum@##1\endcsname}{\ignorespaces ##2}\par
+  \endgroup}
+}
+%</memhfixc>
