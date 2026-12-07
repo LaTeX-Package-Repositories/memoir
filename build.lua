@@ -4,9 +4,11 @@ module = "memoir"
 version = "v3.8.5"
 versiondate = "2026-11-25"
 
-textfiles = {"README.md","CHANGELOG.md"}
-installfiles={"*.clo","*.cls","*.sty"}
-sourcefiles={"*.dtx", "*.ins"}
+textfiles    = {"README.md","CHANGELOG.md"}
+installfiles = {"*.clo","*.cls","*.sty"}
+sourcefiles  = {"*.dtx", "*.ins"}
+typesetfiles = {"memoir.dtx"}
+
 
 checkruns=2
 
@@ -159,6 +161,7 @@ lfs.chdir("../..")
 
 -- copy to ctan distrib
 mkdir("build/distrib/ctan/memoir/doc-src")
+cp("memman.pdf",     "build/doc","build/distrib/ctan/memoir")
 cp("memman.tex",     "build/doc","build/distrib/ctan/memoir/doc-src")
 cp("memnoidxnum.tex","build/doc","build/distrib/ctan/memoir/doc-src")
 cp("*.ist",          "build/doc","build/distrib/ctan/memoir/doc-src")

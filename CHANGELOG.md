@@ -7,7 +7,7 @@
   -  New maintainers: LaTeX Team
   -  New reporting address: https://github.com/LaTeX-Package-Repositories/memoir/issues
   -  New l3build build setup.
-  -  allow rollback to version 3.8.5 (2026-11-25)
+  -  Allow rollback to version 3.8.5 (2026-11-25)
 
 ### Changes (2026-11-25)
 
