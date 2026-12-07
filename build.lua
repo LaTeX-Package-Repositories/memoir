@@ -212,12 +212,12 @@ if options["target"] == "upload" then
   uname=shell('git config --get user.name')
   uploadconfig.note="Uploaded by " .. uname
 
-  local readme = file_contents("README.md")
-  if readme:find("### Changes (" .. versiondate ..")",0,"plain") then
-  local _,_,thisann = readme:find("\n(### Changes.-)\n### Changes")
+  local changelog = file_contents("CHANGELOG.md")
+  if changelog:find("### Changes (" .. versiondate ..")",0,"plain") then
+  local _,_,thisann = changelog:find("\n(### Changes.-)\n### Changes")
   uploadconfig.announcement = "Update to "  .. module .. ":\n" .. thisann
   else
-  print("no change entry")
+  print("\nNo change log entry!\n")
   error()
   end
 end
