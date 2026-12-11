@@ -164,12 +164,13 @@ mkdir("build/distrib/ctan/memoir/doc-src")
 cp("memman.pdf",     "build/doc","build/distrib/ctan/memoir")
 cp("memman.tex",     "build/doc","build/distrib/ctan/memoir/doc-src")
 cp("memnoidxnum.tex","build/doc","build/distrib/ctan/memoir/doc-src")
+cp("trims-example.tex","build/doc","build/distrib/ctan/memoir/doc-src")
 cp("*.ist",          "build/doc","build/distrib/ctan/memoir/doc-src")
 cp("*.bib",          "build/doc","build/distrib/ctan/memoir/doc-src")
 cp("*.gst",          "build/doc","build/distrib/ctan/memoir/doc-src")
 cp("*.sty",          "doc-split-src","build/distrib/ctan/memoir/doc-src")
 cp("*.mps",          "build/doc","build/distrib/ctan/memoir/doc-src")
-cp("*example.pdf",   "build/doc","build/distrib/ctan/memoir/doc-src")
+cp("setpage-example.pdf",   "build/doc","build/distrib/ctan/memoir/doc-src")
 
 -- end of docinit_hook
  return 0
