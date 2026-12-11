@@ -104,7 +104,7 @@ To  manually install the package:
     /tex/latex/memoir) and refresh the file database. 
     See the https://texfaq.org/ for more information on this.
   
-  However, it is alway recommended that you update your LaTeX
+  However, it is always recommended that you update your LaTeX
   installation, instead of attempting to manually install a Package or
   Class. Nowadays both MikTeX and TeXLive based systems provide update
   facilities. (Though, note that LaTeX provided by a Linux distribution

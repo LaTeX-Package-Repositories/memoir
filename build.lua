@@ -154,7 +154,7 @@ os.execute("makeindex -s memman.gst -o memman.gls memman.glo")
 os.execute("pdflatex memman")
 os.execute("pdflatex memman")
 
--- copy mannual to top level
+-- copy manual to top level
 cp("memman.pdf", ".", "../..")
 
 lfs.chdir("../..")

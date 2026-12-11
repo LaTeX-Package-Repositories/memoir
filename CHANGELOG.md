@@ -97,7 +97,7 @@
      Internally we reverted back to using \MakeUppercase and
      \MakeLowercase.
 
-  -  \settocpreprocessor marked deprecated as the problem it was addes
+  -  \settocpreprocessor marked deprecated as the problem it was added
      to solve (upper/lower casing toc entries), is now fixed in the
      \MakeUppercase and \MakeLowercase macros provided by the kernel.
 
@@ -207,7 +207,7 @@
      last line of a line broken line.
 
   -  Changed the implementation for \cftinserthook. It can have some
-     ordering issuses when \include is used, \cftinserthook* should now
+     ordering issues when \include is used, \cftinserthook* should now
      help.
 
      Note that it may force a \clearpage so should only be used between
@@ -262,7 +262,7 @@
      now this has been deemed undesirable.
 
   -  no longer load the mparhack package in twocolumn mode. There are
-     packages there are incomparible with it, thus better for the user
+     packages that are incompatible with it, thus better for the user
      to explicitly load it themself if they need it.
 
      Issue reported in private email.
@@ -382,7 +382,7 @@
      as it shouldn't be used with the class (and haven't been updated in
      20+ years).
 
-  -  nameref paches in the class are no longer needed
+  -  nameref patches in the class are no longer needed
 
   -  label handling for subcaptions and friends have been reimplemented.
 
@@ -474,10 +474,10 @@
 
 * memoir v3.7r
 
-  -  fixed typo in menual (table 7.2), \tocmark and similar does not
+  -  fixed typo in manual (table 7.2), \tocmark and similar does not
      take arguments, they have a static definition. Reported in private
      email by Ronno Das.
-  -  fixed sporious space in \m@m@addamp, see
+  -  fixed spurious space in \m@m@addamp, see
      https://tex.stackexchange.com/a/647910/3929 for details.
   -  made the font sizing macros robust (\normalsize, \small, ...)
      like with the standard classes (reported via private email)
@@ -599,7 +599,7 @@
      so the caption package can take over. We issue some information to
      the user at this point. In this update we have changed this
      information from a class warning to a class info as the warning
-     confused a ot of users.
+     confused a lot of users.
 
 
 
@@ -639,7 +639,7 @@
 * memoir v3.7j
 
   -  Typo when textcase.sty is not found. The embedded fallback
-     (textcase v0.07, 2004) nedded # doubling, now fixed.
+     (textcase v0.07, 2004) needed # doubling, now fixed.
 
 ### Changes (2019/11/15)
 
@@ -782,10 +782,10 @@
   -  started adding "Recommended alternative" blocks to the
      manual. These are just mentioning more modern alternatives to what
      ever is mentioned in the manual. Fx using tcolorbox instead of the
-     buildin framed env. Suggestions are welcome (by email)
+     built-in framed env. Suggestions are welcome (by email)
   -  added \titlingpageend{}{} which can be used to set the clearing
      code at the end of the titlingpage env.
-  -  clearified the interaction between 14pt and extrafontsizes options
+  -  clarified the interaction between 14pt and extrafontsizes options
   -  updating the embedded array and tabularx copies fixes
      https://tex.stackexchange.com/q/411862/3929 (an issue with bidi)
   -  dumped the emulated date for delarray to 2014/10/28 (the code,
@@ -812,7 +812,7 @@
   -  Sidecaption placement in oneside docs did not work as
      advertised. Now left and inner will place it on the left side, and
      right and outer will place it on the right.
-  -  fixed sporious spaces in \createmark
+  -  fixed spurious spaces in \createmark
   -  added loading luatex85 under certain conditions
   -  updated the embedded booktabs code so we are back aligned with
      latest booktabs version.
@@ -861,7 +861,7 @@
   -  provided \@textsuperscript instead of \newcommand, then fixltx2e
      can be loaded before \documentclass, reported by Ulrike Fischer
   -  fixed typo in pagestyle message, reported by Werner Grundlingh
-  -  fixed a few sporious	spaces
+  -  fixed a few spurious spaces
   -  made changes to the article option (reported by Victor Ivrii):
    * it no longer sets \chaptername to be empty
        (no idea why it did in the first place, certainly not a good idea
@@ -972,7 +972,7 @@
 
   -  fixed typo in trimmarks
   -  changed \chapter (and chapter like titles), \section's, \part
-     and \book such that a non-zero \parskip no longer interfer
+     and \book such that a non-zero \parskip no longer interfere
      with the title layout.
   -  yet another fix for the reimplemented page notes. Now 'x    x'
      only results in one line break not several.
@@ -1220,7 +1220,7 @@
 
 * Memoir now automatically loads the etex package
 
-* The manual includes a chapter giving some historical backround related
+* The manual includes a chapter giving some historical background related
     to typesetting and further information about fonts. There is a new
     chapter describing an example implementation of a memoir-based package for
     a US University thesis.
@@ -1553,7 +1553,7 @@
 * Incorporated all fixes from memfixa.sty that applied to version 1.0
 * Minor change to *.clo files
 * Native support for subfigures
-* Fixed incompatability with the natbib package
+* Fixed incompatibility with the natbib package
 * Additional facilities for verse typesetting
 * Experimental marginpar-like extensions
 * New edition of the user manual
@@ -1569,7 +1569,7 @@
 * First public production release
 * Support for tipped in illustrations
 * Fine control over chapter pages
-* Support for continous page numbering even if switching between
+* Support for continuous page numbering even if switching between
     numbering systems (e.g., roman to arabic)
 * Minor change to *.clo files
 * Extended Part I of the manual, and more examples in Part II
