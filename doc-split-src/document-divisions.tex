@@ -308,7 +308,7 @@ length \lnc{\bottomsectionskip} controls the amount of stretch on the short
 page. Setting it to zero allows the last line to be flush with the bottom
 of the typeblock. The default setting of 10mm appears to remove any
 stretch. \cmd{\bottomsectionpenalty} control the penalty it costs to
-make a page break at this point. The detault is zero as the stretch is
+make a page break at this point. The default is zero as the stretch is
 usually enough, by setting it to
 a negative integer one can be a bit more incouraging regarding a
 possible page break.
@@ -421,8 +421,8 @@ default, may be used to switch off this behaviour.
 \begin{caveat}
   The implementation of the named subappendices make use of
   \cmd{\setsecnumformat}, thus if you have used this command to change
-  the formating of the section number you will need to re-do this in a
-  special manner inside the \Ie{subappendices} environemt. Something
+  the formatting of the section number you will need to re-do this in a
+  special manner inside the \Ie{subappendices} environment. Something
   like this (where a user wanted to use old style numerials for
   sectioning numbers)
 \begin{verbatim}

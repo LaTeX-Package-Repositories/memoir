@@ -75,13 +75,13 @@ switches off any marking.
 \end{syntax}
 \glossary(added)%
   {\cs{added}\marg{change-id}}%
-  {Change mark for someting added; \meta{change-id} is put in the margin.}
+  {Change mark for something added; \meta{change-id} is put in the margin.}
 \glossary(deleted)%
   {\cs{deleted}\marg{change-id}}%
-  {Change mark for someting deleted; \meta{change-id} is put in the margin.}
+  {Change mark for something deleted; \meta{change-id} is put in the margin.}
 \glossary(changed)%
   {\cs{changed}\marg{change-id}}%
-  {Change mark for someting changed; \meta{change-id} is put in the margin.}
+  {Change mark for something changed; \meta{change-id} is put in the margin.}
 Each of these macros puts a symbol and \meta{change-id} into the 
 margin\index{margin} near
 where the command is given. The \cmd{\added} macro indicates that something
@@ -547,7 +547,7 @@ of the counter \Pcn{ctr}. This is automatically defined for you by the
 \cmd{\counterwithin}\oarg{format}\marg{ctr}\marg{within}\footnotemark \\
 \cmd{\counterwithin*}\marg{ctr}\marg{within}\footnotemark[\thefootnote] \\
 \end{syntax}
-\footnotetext{These have been provided by the kernel since 2018, thus is no longer provided by the class it self. The optional argment was added in 2021.}
+\footnotetext{These have been provided by the kernel since 2018, thus is no longer provided by the class it self. The optional argument was added in 2021.}
 \glossary(counterwithin)%
   {\cs{counterwithin}\oarg{format}\marg{ctr}\marg{within}}%
   {Makes the counter \Pcn{ctr} (created via \cs{newcounter}) act as though 
@@ -1312,7 +1312,7 @@ The maximum number in TeX is \numtoname{2147483647}
   {\cs{ucminusname}}%
   {Lowercase `minus' name with initial uppercase letter, default `Minus'.}
     When a named number is negative, \cmd{\minusname} is put before the
-spelled out number. The definitions of the above three comands are:
+spelled out number. The definitions of the above three commands are:
 \begin{lcode}
 \newcommand*{\lcminusname}{minus }
 \newcommand*{\ucminusname}{Minus }
@@ -1510,7 +1510,7 @@ is equivalent to
   {\cs{checkifinteger}\marg{num}}%
   {If \meta{num} is an integer and not less than zero, sets \cs{ifinteger}
    \ptrue, otherwise \pfalse.}
-The command \cmd{\checkifinteger} ckecks if \meta{num} is an integer 
+The command \cmd{\checkifinteger} checks if \meta{num} is an integer 
 (not less than zero). If it is then \piif{ifinteger} is set \ptrue, 
 otherwise it is set \pfalse.
 %
@@ -1588,7 +1588,7 @@ In case you just want to load something under \ltx/\pixpdfltx\ but not under XeL
 % {\cs{ifetex}}%
 % {\ptrue\ if \etx\ is the underlying engine, otherwise \pfalse.}
 % \piif{ifetex} can be used to determine if \pixetx\ is being used as
-% the underlying engine; it is analagous to \piif{ifpdf} which tests for
+% the underlying engine; it is analogous to \piif{ifpdf} which tests for
 % \pixpdfltx\ (provided by autoloading the \Lpack{iftex} package). For
 % example:
 % \begin{lcode}
@@ -2015,7 +2015,7 @@ in your preamble.
 
 \begin{Changed}
   As of \LaTeX\ format dated 2020/10/01 these \cs{At...} macros
-  described below will be implemented using kernel hooks as layed out
+  described below will be implemented using kernel hooks as laid out
   via \cite{LTFILEHOOK}. Which also means the order of the hooks can
   actually be changed. See \cite{LTHOOKS} for general information
   about the hooking feature.
@@ -2428,7 +2428,7 @@ The arguments are: (1) `\Margi', (2) `\Margii', (3) `\Margiii',
 
 \textbf{Warning:} Be very careful with the fifth argument of this
 macro when using \Lpack{hyperref}, this argument will then contain a
-hyper link anchor, whih may cause problems when used out of context.
+hyper link anchor, which may cause problems when used out of context.
 
 \renewcommand\memsecinfo[5]{}
   

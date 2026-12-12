@@ -102,7 +102,7 @@ for both the marker symbol and the layout of the thanks\index{thanks} notes.
 
     Generally speaking, if you want anything other than minor variations
 on the \cmd{\maketitle} layout then it is better to ignore \cmd{\maketitle}
-and take the whole layout into your own hands so you can place everthing 
+and take the whole layout into your own hands so you can place everything 
 just where you want it on the page.
 
 \section{Styling the titling}
@@ -262,7 +262,7 @@ That is, the default definitions of the commands are:
 \end{lcode}
 
 They can be changed to obtain different effects. For example to get
-a right justified sans-serif title and a left justifed small caps
+a right justified sans-serif title and a left justified small caps
 date:
 \begin{lcode}
 \pretitle{\begin{flushright}\LARGE\sffamily}
@@ -620,7 +620,7 @@ For example, to put parentheses round the titling markers do:
 \glossary(thanksmark)%
   {\cs{thanksmark}\marg{n}}%
   {Prints a thanks mark identical to the n'th (previously) printed mark.}
-It is sometimes desireable to have the same thanks text be applied to,
+It is sometimes desirable to have the same thanks text be applied to,
 say, four out of six authors, these being the first 3 and the last one.
 The command \cmd{\thanksmark}\marg{n} is similar to 
 \cmd{\footnotemark}\oarg{n} in that it prints a thanks mark identical
@@ -659,7 +659,7 @@ the authors Alpha and Omega will have the same mark:
   {\cs{thanksmarkstyle}\marg{defn}}%
   {Sets the style for the thanks marks at the foot.}
 By default the thanks mark at the foot is typeset as a superscript. In
-the class this is specifed via
+the class this is specified via
 \begin{lcode}
 \thanksmarkstyle{\textsuperscript{#1}}
 \end{lcode}

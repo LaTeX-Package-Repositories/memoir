@@ -1,4 +1,4 @@
-%#% extstart include flosts-and-captions.tex
+%#% extstart include floats-and-captions.tex
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -66,7 +66,7 @@ is defined as:
 \end{lcode}
 The last bit of the definition is internal code to make sure that if a
 figure\index{figure} is in the document before chapter numbering starts, 
-then the figure\index{figure} number will not be preceeded by a 
+then the figure\index{figure} number will not be preceded by a 
 non-existent chapter number.
 
  The captioning style\index{caption!style} for floats defined 
@@ -250,7 +250,7 @@ be done using the \Lpack{ragged2e} package and
 
 \index{float!set off|(} %|
 
-    Sometimes it is desireable to set off a float, more probably
+    Sometimes it is desirable to set off a float, more probably
 an illustration than a tabular, from its surroundings. The \Ie{framed}
 environment, described later in \Cref{chap:bvf}, might come in handy 
 for this.
@@ -683,7 +683,7 @@ a later single column\index{float!single column} float of the same kind, or
   \LaTeX{} kernel.}. 
 A float is never put on an earlier page than its definition but may be 
 put on the same or later page of its definition. If a float cannot be 
-placed, all suceeding floats will be held up, and \ltx\ can store no 
+placed, all succeeding floats will be held up, and \ltx\ can store no 
 more than 16 held up floats. A float cannot be placed if it would cause 
 an overfull page, or it otherwise cannot be fitted according the  
 float placement parameters.
@@ -842,7 +842,7 @@ typeset before the section heading\index{heading}.
  \multicolumn{3}{c}{Text page lengths --- change with \cs{setlength} } \\ \midrule
  \lnc{\floatsep} & vertical space between floats & 12pt \\
  \lnc{\textfloatsep} & vertical space between a top (bottom) float and 
-                       suceeding (preceeding) text & 20pt  \\
+                       succeeding (preceding) text & 20pt  \\
  \lnc{\intextsep} & vertical space above and below an \texttt{h} 
                     float\index{float!here} & 12pt \\
  \lnc{\dblfloatsep} & like \lnc{\floatsep} for double column
@@ -1053,16 +1053,16 @@ These macros are explained in detail below.
 \end{syntax}
 \glossary(captiondelim)%
   {\cs{captiondelim}\marg{delim}}%
-  {Specifies \meta{delim} to be the delimeter between the number and title in a caption.}
- The default captioning style is to put a delimeter\index{caption!delimeter} 
+  {Specifies \meta{delim} to be the delimiter between the number and title in a caption.}
+ The default captioning style is to put a delimiter\index{caption!delimiter} 
 in the form of a colon between the caption
 number and the caption title. The command \cmd{\captiondelim}
-can be used to change the delimeter. For example, to have an en-dash instead
+can be used to change the delimiter. For example, to have an en-dash instead
 of the colon, \verb?\captiondelim{-- }? will do the trick. 
-Notice that no space is put between the delimeter and the title unless 
+Notice that no space is put between the delimiter and the title unless 
 it is specified in the \meta{delim} parameter. 
 The class initially specifies \verb?\captiondelim{: }? to give the normal 
-delimeter.
+delimiter.
 % \begin{syntax}
 %   \cmd{\captiondelimnocap}\marg{code}
 % \end{syntax}
@@ -1083,11 +1083,11 @@ delimeter.
 \glossary(captionnamefont)%
   {\cs{captionnamefont}\marg{fontspec}}%
   {Set the font for the first part (name and number) of a caption, upto and including
-   the delimeter.}
+   the delimiter.}
  The \meta{fontspec} specified by \cmd{\captionnamefont} is used
 for typesetting the caption\index{caption!font} name; 
 that is, the first part of the caption
-up to and including the delimeter (e.g., the portion `Table 3:').
+up to and including the delimiter (e.g., the portion `Table 3:').
 \meta{fontspec} can be any kind of font specification and/or command and/or 
 text. This first part of the caption is treated like: 
 \begin{lcode}
@@ -1364,7 +1364,7 @@ worked for a single line caption but not for a
 multiline\index{caption!multiline} caption.
 The additional commands makes it work in both cases, forcing the
 name to be centered as well as the last line of a multiline title,
-thus giving a balanced appearence.
+thus giving a balanced appearance.
 
  \index{caption!style|)}%|
 
@@ -1615,7 +1615,7 @@ The macro \cmd{\flegtocfloat}, where again \texttt{float} is the name
 of a float\index{float} environment
 (e.g., \texttt{table}) is also called by the \cmd{\namedlegend} macro. 
 It is provided as a hook that can be used to add \meta{title} to the \listofx.
-Two examplars are provided, \cmd{\flegtocfigure} and \cmd{\flegtoctable}.
+Two exemplars are provided, \cmd{\flegtocfigure} and \cmd{\flegtoctable}.
 By default they are defined to do nothing, and can be changed via
 \cmd{\renewcommand}. For instance, one could be changed for 
 tables\index{table} as:
@@ -1661,7 +1661,7 @@ calling \cmd{\newfixedcaption}. Note that \cmd{\namedlegend} can be used
 as \meta{capcommand}.
 % The \cmd{\renewfixedcaption} and \cmd{\providefixedcaption} commands 
 % take the same arguments as \cmd{\newfixedcaption}; the three commands 
-% are analagous to those in the \cmd{\newcommand} family.
+% are analogous to those in the \cmd{\newcommand} family.
 
  For example, to define a new \cs{figcaption} command for captioning pictures
  outside the \Ie{figure} environment, do
@@ -1959,7 +1959,7 @@ specified via \cmd{\newsubfloat}.
 \end{syntax}
 \glossary(subcaption)%
   {\cs{subcaption}\oarg{list-entry}\marg{subtitle}}%
-  {Analagous to \cs{caption} but for an identified subcaption within a float.}
+  {analogous to \cs{caption} but for an identified subcaption within a float.}
 The \cmd{\subcaption} command is similar to the \cmd{\caption} command
 and can only be used inside a float environment.
 It typesets an identified \meta{subtitle}, where the identification
@@ -2116,7 +2116,7 @@ commands. These continue the subcaption numbering scheme across
 %   not square brackets) is available to specify a hyperref bookmark.}
 \glossary(subcaptionref)%
   {\cs{subcaptionref}\marg{labstr}}%
-  {Print the subcaption identifer for a \meta{labstr} labelled subcaption.}
+  {Print the subcaption identifier for a \meta{labstr} labelled subcaption.}
 A \cmd{\label} command may be included in the \meta{subtitle} argument
 of the subcaptioning\index{caption!subcaption!referencing} commands. 
 Using the normal \cmd{\ref} macro to
@@ -2134,7 +2134,7 @@ identifier. If the \cmd{\subcaptionref} macro is used instead of
 %     In cases where the \Lpack{hyperref} package is used, the \cmd{\label}
 % command when used inside the \meta{subtitle} argument can take an optional
 % \meta{bookmark} argument, 
-% \emph{enclosed in parenthese \emph{not} square brackets},
+% \emph{enclosed in parentheses \emph{not} square brackets},
 % which will create a bookmark field of the form `Subfigure 4.7(d)'.
 
     As an example to show the difference between \cmd{\subcaptionref} and
@@ -2254,7 +2254,7 @@ centered.
 \index{caption!side|(}%|
 
     Typically captions are put either above or below the element they
-are describing. Sometimes it is desireable to put a caption at the
+are describing. Sometimes it is desirable to put a caption at the
 side of the element instead.
 
 
@@ -2623,7 +2623,7 @@ environment and is set to the environment's name (see the code for
  will be used. Putting these three commands together results in the user's 
 view of the caption command as \cmd{\caption}\oarg{short}\marg{long}.
 
- It is the responsibilty of the class (or package) which defines 
+ It is the responsibility of the class (or package) which defines 
 floats\index{float} to provide definitions for \cmd{\ext@type}, 
 \cmd{\fnum@type} and \cmd{\@makecaption} which appear in the 
 definition of \cmd{\@caption} (in the lines marked \verb?<-? above).
@@ -2747,7 +2747,7 @@ it has to be done as:
 
  As another example, suppose that you needed to typeset the \cmd{\figurename}
 and its number in a bold font, replace the 
-colon\index{caption!delimeter} that normally appears
+colon\index{caption!delimiter} that normally appears
 after the number by a long dash, and typeset the actual title 
 text\index{caption!font} in
 a sans-serif font, as is illustrated by the caption for 

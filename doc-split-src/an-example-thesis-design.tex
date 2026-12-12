@@ -279,7 +279,7 @@ pages should be numbered.
 \subsubsection{References}
 
     Use the reference heading appropriate for your discipline, in uppercase,
-centered and at the top of the page. Individual refences 
+centered and at the top of the page. Individual references 
 should be single-spaced with the second and later lines of a multiline
 reference indented with respect to the first line. 
 There should be double-spacing between references.
@@ -356,7 +356,7 @@ give the user a chance to change the default double spacing. The argument
 to \cs{setasuspacing} can be either \cmd{\OnehalfSpacing} or \cmd{\DoubleSpacing}.
  The result sets \cs{AsuSpacing} to be one of these commands.
 \begin{lcode}
-% To enable spacing to be changed if neccesary by the user
+% To enable spacing to be changed if necessary by the user
 \newcommand*{\setasuspacing}[1]{%
   \let\AsuSpacing#1
   \AsuSpacing}
@@ -755,9 +755,9 @@ defined a macro for defining each item.
 \newcommand{\setdefdate}[1]{\def\asudefdate{#1}}
 % graduation date
 \newcommand{\setgraddate}[1]{\def\asugraddate{#1}}
-% committe chair
+% committee chair
 \newcommand{\setchair}[1]{\def\asuchair{#1, Chair}}
-% committe co-chairs
+% committee co-chairs
 \newcommand{\setchairs}[2]{%
   \def\asuchair{#1, Co-chair \\ #2, Co-chair}}
 % other members (separated by \\s)
@@ -815,7 +815,7 @@ included an \cmd{\enlargethispage} by the amount \cs{bottafiddle} so the
 user can make any fine adjustment that might be requested. Similarly, the
 length \cs{toptafiddle} may be altered to fine tune the position of the
 title. Hopefully, neither of these tweaks will be needed, but if so, then use
-\cmd{\addtolength} instead of \cmd{\setlength} to make an adjustement.
+\cmd{\addtolength} instead of \cmd{\setlength} to make an adjustment.
 
 \begin{lcode}
 %%% typesets the TITLE page
@@ -841,7 +841,7 @@ title. Hopefully, neither of these tweaks will be needed, but if so, then use
 
 \end{lcode}
 
-    And similary for the approval page.
+    And similarly for the approval page.
 
 \begin{lcode}
 %%% typesets the APPROVAL page

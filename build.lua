@@ -43,7 +43,7 @@ local mansections = {
   "pagination-and-headers.tex",
   "paragraphs-and-lists.tex",
   "content-lists.tex",
-  "flosts-and-captions.tex",
+  "floats-and-captions.tex",
   "rows-and-columns.tex",
   "page-notes.tex",
   "decorative-text.tex",

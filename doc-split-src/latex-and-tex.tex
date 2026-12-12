@@ -121,7 +121,7 @@ process is the input to the following one.
   all the tokens output by the expansion processor. Control sequences
   that are not expandible are termed \emph{executable}, and the execution
   processor executes the executable tokens. Character tokens are
-  neither expandible nor executable. It handles any macro defintions
+  neither expandible nor executable. It handles any macro definitions
   and also builds horizontal, vertical and mathematical lists.
 
 \item[Layout] The layout processor (\tx's `bowels') breaks horizontal 
@@ -596,7 +596,7 @@ characters. For example:
 % \end{syntax}
 % These commands are all \tx\ primitives and are equivalent to horizontal 
 % skips with some kind of infinite glue, as indicated below (note the use
-% of \Itt{fil} as a length unit, it being preceeded by a number):
+% of \Itt{fil} as a length unit, it being preceded by a number):
 % \begin{lcode}
 % \hfil     -> \hskip 0pt plus 1fil
 % \hfill    -> \hskip 0pt plus 1fill
@@ -665,7 +665,7 @@ The depth, height and width of a box are returned by the macros
 \cmd{\leavevmode} \\
 \end{syntax}
 \tx\ may be in either vertical or horizontal mode and there are
-things that can be done in one mode while \tx\ reports an eror if they
+things that can be done in one mode while \tx\ reports an error if they
 are attempted in the other mode. When typesetting a paragraph \tx\
 is in horizontal mode. If \tx\ is in vertical mode, \cmd{\leavevmode} 
 makes it switch to horizontal mode, but does nothing if \tx\ is already
@@ -1119,7 +1119,7 @@ and likewise \cmd{\vskip} inserts \meta{skip} vertical space.
 \end{syntax}
 These commands are all \tx\ primitives and are equivalent to horizontal 
 skips with some kind of infinite glue, as indicated below (note the use
-of \Itt{fil} as a length unit, it being preceeded by a number):
+of \Itt{fil} as a length unit, it being preceded by a number):
 \begin{lcode}
 \hfil     -> \hskip 0pt plus 1fil
 \hfill    -> \hskip 0pt plus 1fill
@@ -1420,7 +1420,7 @@ and \cmd{\@whilenum}.
   \fi}
 \end{lcode}
 
-    \tx\ has more programing constructs than I have shown here and these
+    \tx\ has more programming constructs than I have shown here and these
 will be explained in any good \tx\ book. \ltx\ also has more than I have shown
 but in this case the best place to look for further information is in the
 \ltx\ kernel code, for example in \file{ltcntrl.dtx}.

@@ -66,7 +66,7 @@ commands, by \cmd{\caption}, by numbered environments like
 \Ie{equation}, by \cmd{\item} in an \Ie{enumerate} environment, and
 so on. The \cmd{\label} command\index{label} writes an entry in the 
 \pixfile{aux} file consisting of the \meta{labstr}, the current 
-\textit{ref} value\index{reference!current value} and the curent 
+\textit{ref} value\index{reference!current value} and the current 
 page\index{page!current number} number. 
 A \cmd{\ref} command picks up the \textit{ref}
 value for \meta{labstr} and prints it. Similarly \cmd{\pageref} prints
@@ -238,12 +238,12 @@ The chapter \textit{\titleref{chap:bringhurst}} describes \ldots
   use that for our implementation for \cmd{\titleref} (it is just an
   alias for \cmd{\nameref}).\footnotemark
 \end{Changed}
-\footnotetext{This change fixes several incompatability issues we've
+\footnotetext{This change fixes several incompatibility issues we've
   had with the old implementation of \cs{titleref}, which needed a
   redefinition of \cs{label} to work. For the coming PDF-tagging
   project such redefinitions of kernel macros like \cs{label} is
   frowned upon. At their end the kernel team has updated \cmd{\label}
-  for even easier sopport for \Lpack{nameref}.}
+  for even easier support for \Lpack{nameref}.}
 
 \begin{syntax}
 \cmd{\titleref}\marg{labstr} \qquad

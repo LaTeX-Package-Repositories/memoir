@@ -325,7 +325,7 @@ By default the top and edge trims are zero, which means that if any trimming
 is required it will be at the spine and bottom edges of the stock
 unless \cmd{\settrims} is used to alter this.
 
-    You can either do any trim calculation for youself or let \ltx\ do it for
+    You can either do any trim calculation for yourself or let \ltx\ do it for
 you. For example, with an 8in by 5in page on 10in by 7in stock
 \begin{lcode}
 \settrims{2in}{2in}
@@ -551,7 +551,7 @@ log file. There is, however, an easier method.
 The macros \cmd{\setxlvchars} and \cmd{\setlxvchars}, which were suggested
 by Morten H{\o}gholm\index{H{\o}gholm, Morten}, 
 set the lengths \lnc{\xlvchars} and \lnc{\lxvchars}
-respecively for the font \meta{fontspec}. The default for \meta{fontspec}
+respectively for the font \meta{fontspec}. The default for \meta{fontspec}
 is \cmd{\normalfont}. For example, the values of \lnc{\lxvchars} and
 \lnc{\xlvchars} after calling:
 \begin{lcode}
@@ -845,7 +845,7 @@ will do it:
   {\cs{setbinding}\marg{length}}%
   {Adds a binding allowance to the spine margin.}
 In some cases, for example when doing a Japanese stab binding, it may be 
-desireable to add a small allowance\index{binding allowance} 
+desirable to add a small allowance\index{binding allowance} 
 to the spine margin for the binding.
 You can use the command \cmd{\setbinding} for this purpose. It decreases the
 effective page width by \meta{length} and later this length will be added
@@ -1054,7 +1054,7 @@ the \lnc{\headsep} is of more interest than the \lnc{\headdrop}.
 
 \index{marginalia|(}
    Finally, some works have marginal notes. These really come last in the 
-design scheme, providing the margins have been made big enough to accomodate 
+design scheme, providing the margins have been made big enough to accommodate 
 them. \fref{fig:evenstock} shows the marginal note parameters on a verso
 page, and also illustrates that some parameters control different 
 positions on the stock\index{stock}.
@@ -1392,7 +1392,7 @@ the following in a page layout specification:
 \end{lcode}
 
     The \cmd{\fixthelayout} macro finally implements the layout,
-making due adjustement for any binding\index{binding allowance} allowance,
+making due adjustment for any binding\index{binding allowance} allowance,
 and calculates the values for all the standard \ltx\ layout 
 parameters\index{page layout!LaTeX parameters?\ltx\ parameters} (such
 that packages can use these expected values).
@@ -1403,7 +1403,7 @@ are displayed on the terminal and written out to the log file.
 
 At the beginning of the document we will automatically add the
 page/stock sizes etc to the output such that viewers etc reacts
-accordingly. In incase you need to manually have the class rewrite
+accordingly. In case you need to manually have the class rewrite
 these sizes to the document, you can use 
 
 \begin{syntax}
@@ -1413,7 +1413,7 @@ these sizes to the document, you can use
 {\cs{refixpagelayout}}%
 {Command to reemit the document size to the output.}%
 Please note that this macro (and its name), may change in the
-future.\footnote{In a comming version, we will hopefully be able to
+future.\footnote{In a coming version, we will hopefully be able to
   support changing the stock and layout mid document, like what is
   provided by the \Lpack{geometry}. But it is currently not being
   prioritised.}
@@ -1708,7 +1708,7 @@ being printed on one or the other.
 working layouts for \Lopt{letterpaper}
 and \Lopt{a4paper} size options. They might be a bit problematic, though,
 when the page is much smaller, particularly with respect to the space 
-alloted for marginal notes. You perhaps will find the \Lpack{layouts}
+allotted for marginal notes. You perhaps will find the \Lpack{layouts}
 package~\cite{LAYOUTS} useful for checking the page layout.
 
    Some non-default layouts are provided via the commands \cmd{\medievalpage},
@@ -1959,7 +1959,7 @@ being the spine when the pages are finally assembled.
 % \end{syntax}
 
 %     The commands \cmd{\setpagetm}, \cmd{\setpagetr}, \cmd{\setpagemr},
-% \cmd{\setpagebr}, \cmd{\setpagebm}, \cmd{\setpagecc} are analagous to the
+% \cmd{\setpagebr}, \cmd{\setpagebm}, \cmd{\setpagecc} are analogous to the
 % earlier ones and they set a page at the top middle, top right, middle right,
 % bottom right, bottom middle and centered with respect to the stock.
 

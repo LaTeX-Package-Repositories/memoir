@@ -69,7 +69,7 @@ In any event, you can use a combination of \cmd{\footnotemark} and
 \glossary(footref)%
   {\cs{footref}{labstr}}%
   {Reference a labelled footnote.}
-    On occasions it may be desireable to make more than one reference
+    On occasions it may be desirable to make more than one reference
 to the text of a footnote\index{footnote!reference}. This can be done by 
 putting a \cmd{\label} in the footnote and then using \cmd{\footref} to refer 
 to the label; this prints the footnote mark. For example:
@@ -170,7 +170,7 @@ used following the \cmd{\feetabovefloat} declaration, which is the default.
   {\cs{verbfootnote}\oarg{num}\marg{text}}%
   {Like \cs{footnote} except that \meta{text} can contain verbatim material.}
  The macro \cmd{\verbfootnote} is like the normal \cmd{\footnote}
-except that its \meta{text} agument\index{footnote!verbatim text} 
+except that its \meta{text} argument\index{footnote!verbatim text} 
 can contain verbatim material.
 For example, the next two paragraphs are typeset by this code:
  \begin{lcode}
@@ -857,7 +857,7 @@ is used will prevent this, at the cost of at least one additional
   In two column mode there is a bug in the output routine where the
   test for whether you are in the first or the second column may fail.
   In this case you can load the \Lpack{mparhack} package and see if
-  that helps. As the name suggestes it is a bit of a hack and may be
+  that helps. As the name suggests it is a bit of a hack and may be
   incompatible with other packages.
 
   Earlier the class would autoload \Ppack{mparhack} in two column
@@ -953,7 +953,7 @@ the %left
 right 
 margin on the verso (even numbered) pages; however, for these pages
 the optional \meta{left} argument is used instead if it is present. For
-two column text the relevent argument is put into the `outer' margin with 
+two column text the relevant argument is put into the `outer' margin with 
 respect to the column.
 
 \fancybreak{}
@@ -1004,7 +1004,7 @@ or put it into a package (i.e., \file{.sty} file) without the
 \section{Sidebars}
 
     Sidebars\index{sidebar} are typeset in the margin and usually 
-contain material that is ancilliary to the main text. They may be long 
+contain material that is ancillary to the main text. They may be long 
 and extend for more than one page.\footnote{Donald 
 Arseneau's\index{Arseneau, Donald} help has been invaluable in getting
 the sidebar code to work.}
@@ -1643,7 +1643,7 @@ superscript, but this can be changed, or even eliminated.
 \label{sec:page-note-list}
 
   
-\LMnote{2011/01/23}{Added to make the formating code easier to understand}
+\LMnote{2011/01/23}{Added to make the formatting code easier to understand}
 
 To better understand how a page note entry is formatted in the page
 note list, we start with the following  pseudo code (it is not exactly
@@ -1908,7 +1908,7 @@ file.
 \fancybreak{}
 
 Internally in \cmd{\pagenote} \cmd{\addtonotes} is used to provide
-chapter devisions into the note list. It will detect both numbered and
+chapter divisions into the note list. It will detect both numbered and
 unnumbered chapters. The actual text is provided using
 \begin{syntax}
 \cmd{\pagenotesubhead}\marg{chapapp}\marg{num}\marg{title} \\

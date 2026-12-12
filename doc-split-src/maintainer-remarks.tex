@@ -18,7 +18,7 @@ provide a suitable manual.
 
 Over the past five years I have moved several packages out from being
 embedded copies over to simply loading them as packages.\footnote{One
-  of the main reasons to do so was maintance, it is not feasible to
+  of the main reasons to do so was maintenance, it is not feasible to
   keep track of changes to an embedded package and then applying those
   to \theclass.} As it is useful to have usage description in one
 place, we have kept that in the manual, but users should always refer
@@ -27,8 +27,8 @@ back to the packages original manuals.  Summer 2023, I moved
 
 \fancybreak{}
 
-As of Summer 2023 (begining with \theclass\ version 3.8) things are
-changing a for \theclass. In the past 4 years (begining in 2019) the
+As of Summer 2023 (beginning with \theclass\ version 3.8) things are
+changing a for \theclass. In the past 4 years (beginning in 2019) the
 \LaTeX\ Team have added lot of new functionality into the \LaTeX{}
 format.\footnote{Most notably most of the \Lpack{xparse} package, plus
   the entire \LaTeX3 programming layer.} They will continue to add
@@ -47,12 +47,12 @@ a modern \LaTeX{} kernel installed. For \theclass\ version 3.8 a user
 who manually updates \theclass\ will need to have a \LaTeX\ format
 released by 2021/06/01 or later. If the version is too old \theclass\
 will halt the compilatiion to force users to react to the error and
-not just ignore it.\footnote{Most \LaTeX\ editors incuding OverLeaf
+not just ignore it.\footnote{Most \LaTeX\ editors including OverLeaf
   use \texttt{-interaction=nonstopmode}, aka try do make a PDF even if
   there are compilation errors. On old kernels, \theclass\ will end
   even this!  } In case we would like to use functionality that are in
 a even newer formats, we will make sure that these macros are provided
-by the class (eventhough they may do nothing unless you have the
+by the class (even though they may do nothing unless you have the
 proper kernel).
 
 Going forward a main goal of the \LaTeX\ Team is the ability to tag
@@ -141,7 +141,7 @@ offered to take over maintenance.
 \begin{description}
 \item[\cmd{\addtodef}, \cmd{\addtodef*}, \cmd{\addtoiargdef}, \cmd{\addtoiargdef*}, \cmd{\patchcommand}]
 
-  Their effect can be achived using tools from \Lpack{etoolbox} and
+  Their effect can be achieved using tools from \Lpack{etoolbox} and
   \Lpack{xpatch} (both autoloaded by the class).
 \item[\cmd{\newloglike}, \cmd{\provideloglike}] Users should really
   use \cs{DeclareMathOperator} from \Lpack{amsopn} (autoloaded by
@@ -169,7 +169,7 @@ offered to take over maintenance.
 
 \item[\cmd{\settocpreprocessor}] It was added in order to fix the
   problem of using, say, \cs{MakeUppercase} on toc
-  entried. \Lpack{hyperref} did not like that. This has now beed fixed
+  entried. \Lpack{hyperref} did not like that. This has now been fixed
   in the kernel/\Lpack{hyperref} so there is no need for it anymore.
     
 \end{description}
@@ -205,7 +205,7 @@ The following macros were discontinued due to the un-embedding of the \Lpack{ver
 The four title macros was disabled due to the \cmd{\titleref} reimplementation.
 \begin{description}
 \item[\cmd{\currenttitle}] Would have given the title of the current
-  sectional devide. Too risky to rely on, use
+  sectional divide. Too risky to rely on, use
   \cmd{\label}+\cmd{\titleref} instead. Throws an error if used.
 \item[\cmd{\namerefon}, \cmd{\namerefoff}] 
   These could turn sectional title referencing on/off. As we now load

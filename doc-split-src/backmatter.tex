@@ -201,7 +201,7 @@ followed by a dot
   {\cs{bibitem}\oarg{label}\marg{labstr}}%
   {Introduces an entry in the bibliography. The \meta{labstr} argument
    corresponds to a \cs{cite}'s \meta{labstr} argument. The optional
-   \meta{label} overides the default numerical printed entry label.}
+   \meta{label} overrides the default numerical printed entry label.}
 \glossary(newblock)%
   {\cs{newblock}}%
   {Used in a bibliography to indicate a convenient place in an entry to
@@ -210,7 +210,7 @@ Within the \Ie{bibitemlist} environment the entries are introduced
 by \cmd{\bibitem} instead of the more normal \cmd{\item} macro.
 The required \meta{labstr} argument is the identifier for the citation and
 corresponds to a \meta{labstr} for \cmd{\cite}. The items in the list
-are normally labelled numerically but this can be overriden by using
+are normally labelled numerically but this can be overridden by using
 the optional \meta{label} argument. The \cmd{\newblock} command can be used
 at appropriate places in the entry for encouraging a linebreak (this is
 used by the \Lopt{openbib} option).
@@ -374,7 +374,7 @@ modify it rather than starting from scratch.
 %   }
 % \end{lcode}
 % at the end of which I added the \texttt{isbn} and \texttt{annote}. These are
-% the fields that may apear in an entry. Later I have to describe how these
+% the fields that may appear in an entry. Later I have to describe how these
 % fields are to be dealt with.
 
 % \item
@@ -472,10 +472,10 @@ modify it rather than starting from scratch.
 
 BibLaTeX generally refers to the package \Lpack{biblatex} and its
 accompanying external programme \Lprog{biber}. Like \Lprog{bibtex} it
-uses \texttt{.bib} files to store the data, and generally suppors more
+uses \texttt{.bib} files to store the data, and generally supports more
 data types and keys than most \Lprog{bibtex} styles. Including proper
 type and key support for online resources.  Users are generally
-refered to \cite{BIBLATEX}.
+referred to \cite{BIBLATEX}.
 
 In contrast to BibTeX, \Lpack{biblatex} does all its formatting using
 \LaTeX{} macros, \Lprog{biber} just makes sure to get the right data
@@ -680,7 +680,7 @@ between the items. Entries should be broken down into subcategories so
 that any particular item will not have a long string of page numbers and
 your reader is more likely to quickly find the relevant place. After having 
 got the first index you will most probably have to go back and correct
-all the sins of ommission and commission, and start the cycle again.
+all the sins of omission and commission, and start the cycle again.
 
     I found that indexing this manual was the most difficult part of preparing
 it. It was easy to index the names of all the macros, environments, and so on
@@ -870,7 +870,7 @@ hyperindexing\index{hyperindex}.
 %%\index{MakeIndex?\Pmakeindex!raw data|(}
 \Iprogsub{MakeIndex}{raw data|(}%
 
-   \Lmakeindex\ reads an \pixfile{idx} file containg the raw index
+   \Lmakeindex\ reads an \pixfile{idx} file containing the raw index
 data (which may include some commands to \Lmakeindex\ itself), sorts
 the data, and then outputs an \pixfile{ind} file containing the sorted data,
 perhaps with some \ltx\ commands to control the printing.
@@ -909,9 +909,9 @@ these via a \Lmakeindex\ configuration file.
 \kwd{keyword} \kty{s} & \verb?"\\indexentry"? & 
   The argument to this command is a \Pmakeindex{} index entry \\
 \kwd{arg\_open} \kty{c} & \verb?'{'? &
-  Argument start delimeter \\
+  Argument start delimiter \\
 \kwd{arg\_close} \kty{c} & \verb?'}'? &
-  Argument end delimeter \\
+  Argument end delimiter \\
 \kwd{range\_open} \kty{c} & \verb?'('? &
   Start of an explicit page range \\
 \kwd{range\_close} \kty{c} & \verb?')'? &
@@ -1375,7 +1375,7 @@ or along the lines of
 
 \begin{recommended}
   Have a look at the \Lpack{glossaries-extra} by Nicola Talbot (it is
-  an extention to \Lpack{glossaries} by the same author). It uses an
+  an extension to \Lpack{glossaries} by the same author). It uses an
   external programme (\Lprog{makeglossaries}) to sort and handle the
   glossaries.
 \end{recommended}
@@ -1400,7 +1400,7 @@ for indexes.
 You have to put \cmd{\makeglossary} in your preamble if you want a glossary.
 This opens a file called by default \verb?\jobname.glo?. If you use the 
 optional \meta{file} argument the file \verb?file.glo? will be opened.
-A glossary \file{glo} file is analagous to an index \file{idx} file.
+A glossary \file{glo} file is analogous to an index \file{idx} file.
 
 \begin{syntax}
 \cmd{\printglossary}\oarg{file} \\
@@ -1410,7 +1410,7 @@ A glossary \file{glo} file is analagous to an index \file{idx} file.
   {Prints the glossary from file \cs{jobname.gls}, or \cs{file.gls}}%
 To print a glossary call \cmd{\printglossary} which will print the glossary
 from file \verb?\jobname.gls?, or from \verb?file.gls? if the optional 
-argument is used. A glossary \file{gls} file is analagous to an
+argument is used. A glossary \file{gls} file is analogous to an
 index \file{ind} file.
 
 \begin{syntax}
@@ -1439,7 +1439,7 @@ be open at any one time.
 \glossary{glossary}{A list of terms and their descriptions.}
 \end{lcode}
 
-    The glossary facilites are designed so that the \Lmakeindex\ program
+    The glossary facilities are designed so that the \Lmakeindex\ program
 can be used to convert the raw glossary data in a \file{glo} file into
 the printable glossary in a \file{gls} file.
 

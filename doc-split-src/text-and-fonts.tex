@@ -575,7 +575,7 @@ linear, different sizes do not visually match quite as well.
 
     Computer Modern fonts come in twelve sizes which, rounded to a point,
 are: 5, 6, 7, 8, 9, 10, 11, 12, 14, 17, 20 and 25pt.
-   In \ltx\ the size for a particular font is specifed by a macro name like
+   In \ltx\ the size for a particular font is specified by a macro name like
 \cs{scriptsize} and not by points; for example \cs{scriptsize}, not 
 7pt.\footnote{It is possible to use points but that is outside the scope
 of this manual.} 
@@ -893,13 +893,13 @@ with it at the class level.
   {\cs{setSingleSpace}\marg{factor}}%
   {Change the baselineskip by \meta{factor}.}
 The \cmd{\setSingleSpace} command is meant to be used to
-adjust \emph{slightly} the normal spacing betwen lines, perhaps because
+adjust \emph{slightly} the normal spacing between lines, perhaps because
 the font being used looks too crampled or loose. The effect is that the 
 normal \lnc{\baselineskip} spacing will be multiplied by \meta{factor}, which
 should be close to 1.0. Using \cmd{\setSingleSpace} will also reset
 the float and page note spacings.
 
-The declaration \cmd{\SingleSpacing} returns everthing to normal, or at
+The declaration \cmd{\SingleSpacing} returns everything to normal, or at
 least the setting from \cmd{\setSingleSpace} if it has been used. It
 will also reset float and page note spacings to the same value.
 
@@ -908,7 +908,7 @@ will also reset float and page note spacings to the same value.
   \cmd{\SingleSpacing} will also issue a
   \cmd{\vskip}\cmd{\baselineskip} at the end (which is ignored if
   \cmd{\SingleSpacing} is used in the preamble). This skip makes sure
-  that comming from \cmd{\DoubleSpacing} to \cmd{\SingleSpacing} still
+  that coming from \cmd{\DoubleSpacing} to \cmd{\SingleSpacing} still
   looks ok.
 
   But in certain cases, this skip is unwanted. Therefore as of 2018 we
@@ -979,7 +979,7 @@ sets the skips back to their normal values. It is equivalent to
 \end{lcode}
 The skips are changed within the macro \cmd{\memdskips} which, in turn, is
 called by \cmd{\everydisplay}. If you find odd spacing around displays then
-redefine \cmd{\memdskips} to do nothing. Its orginal specification is:
+redefine \cmd{\memdskips} to do nothing. Its original specification is:
 \begin{lcode}
 \newcommand*{\memdskips}{%
   \advance\abovedisplayskip \memdskipstretch\abovedisplayskip

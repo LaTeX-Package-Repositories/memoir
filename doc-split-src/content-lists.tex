@@ -26,14 +26,14 @@ packages~\cite{TOCLOFT,TOCBIBIND}.
 \cmd{\listoftables} \cmd{\listoftables*} \\
 \end{syntax}
 The commands \cmd{\tableofcontents}, \cmd{\listoffigures} and 
-\cmd{\listoftables} typeset, repectively, the Table of Contents (\toc),
+\cmd{\listoftables} typeset, respectively, the Table of Contents (\toc),
 List of Figures (\lof) and List of Tables (\lot). In \Mname, unlike the 
 standard classes, the unstarred versions add their respective titles to 
 the \toc. The starred versions act like the standard classes' unstarred 
 versions as they don't add their titles to the \toc.
 
     This chapter explains the inner workings behind the \toc\ and friends,
-how to change their appearance and the apperance of the entries, and how to
+how to change their appearance and the appearance of the entries, and how to
 create new \listofx. If you don't need any of these then you can
 skip the remainder of the chapter.
 
@@ -170,7 +170,7 @@ which performs the actual typesetting of the \cmd{\contentsline} entry.
   {Right hand margin for titles in the \prtoc\ etc.}
 \glossary(@dotsep)%
   {\cs{@docsep}\marg{num}}%
-  {Distance, as \meta{num} math units, bewteen dots in the dotted lines 
+  {Distance, as \meta{num} math units, between dots in the dotted lines 
    in the \prtoc\ etc.}
 The general layout of a typeset entry is illustrated in \fref{fig:ltoc}. 
 There are three
@@ -497,7 +497,7 @@ counter. It is currently not used in the \Lclass{memoir} class.
 
 
 The \Lclass{memoir} class command \cmd{\settocdepth} is somewhat
-analagous to the \cmd{\setsecnumdepth} command described in
+analogous to the \cmd{\setsecnumdepth} command described in
 \S\ref{sec:secnumbers}.  It sets the value of the \Icn{tocdepth}
 counter and puts it into the \toc{} to (temporarily) modify what will
 appear.  The \cmd{\settocdepth} and \cmd{\maxtocdepth} macros are from
@@ -508,7 +508,7 @@ the \Lpack{tocvsec2} package~\cite{TOCVSEC2}.
 \settocdepth{section}
 \include{fileA}
 \end{verbatim}
-  The TOC data (\verb+section+) may be writen \emph{after} the data from \verb+fileA+!
+  The TOC data (\verb+section+) may be written \emph{after} the data from \verb+fileA+!
 
   In such a case try using \cmd{\settocdepth*} instead. As it may
   insert a \cmd{\clearpage}, this code is not the default.
@@ -1426,7 +1426,7 @@ Note that the same font should be used for the title, leader and page
   \renewcommand\cftchapteraftersnumb{\enspace\textperiodcentered\enspace}
   \renewcommand\chapternumberlinebox[2]{#2}  
   \end{lcode}
-  -- of couse, it works best, only if the TITLE is a single line.
+  -- of course, it works best, only if the TITLE is a single line.
 
 
 \item Make chapter titles lower case small caps
@@ -1591,7 +1591,7 @@ frontispiece\index{frontispiece} page.
  \end{lcode}
     Recall that a \cmd{\caption} command will put an entry in the \file{lof}
 file, which is not wanted here. If a caption\index{caption} is required, 
-then you can  either craft one youself or, assuming that your general 
+then you can  either craft one yourself or, assuming that your general 
 captions\index{caption} are not too exotic, use the \cmd{\legend} command 
 (see later). If the illustration\index{illustration} is numbered, use 
 \cmd{\cftaddnumtitleline} instead of \cmd{\cftaddtitleline}.
@@ -1811,7 +1811,7 @@ the page number has been typeset.
   \renewcommand*{\numberline}[1]{}% change it
   \oldcftsf}                 % use original \cftsectionfont
 \renewcommand*{\cftsectionafterpnum}{%
-  \let\numberline\oldnl%     % restore orginal \numberline
+  \let\numberline\oldnl%     % restore original \numberline
   \oldcftspn}                % use original \cftsectionafterpnum
 \end{lcode}
 
@@ -2135,7 +2135,7 @@ assume that \verb?\newlistof{...}{X}{...}? has been issued so that
 new commands will be made available.
 
 The four commands, \verb?\Xmark?, \verb?\Xheadstart?,
-\verb?\printXtitle?, and \verb?\afterXtitle?, are analagous to the
+\verb?\printXtitle?, and \verb?\afterXtitle?, are analogous to the
 commands of the same names described in \Sref{sec:titles} (internally
 the class uses the \cmd{\newlistof} macro to define the \toc, \lof\
 and \lot).  In particular the default definition of \verb?\Xmark? is
@@ -2149,7 +2149,7 @@ use.
 \begin{syntax}
 \verb?Xdepth? \\
 \end{syntax}
- The counter \verb?Xdepth? is analagous to the standard
+ The counter \verb?Xdepth? is analogous to the standard
  \Icn{tocdepth} counter, in that it specifies that entries
  in the new listing should not be typeset if their numbering level 
  is greater
@@ -2230,7 +2230,7 @@ Assuming that \verb?\newlistentry? is called as
  \verb?\cftKdotsep?, 
  \verb?\cftKpagefont?, and
  \verb?\cftKafterpnum?,
- are analagous to the commands of the same names
+ are analogous to the commands of the same names
  described in \Sref{sec:entries}. Their default values are also
  as described earlier.
 
@@ -2319,7 +2319,7 @@ with \idxatincode\texttt{@} signs in them (\seeatincode).
  files must remain open for writing throughout the document processing.
 \tx\ has only a limited number of files that it can keep open, and this
  puts a limit on the number of listings that can be used. For a document
- that includes a \toc\ but no other extra ancilliary files (e.g., no
+ that includes a \toc\ but no other extra ancillary files (e.g., no
  index\index{index} or bibliography\index{bibliography} output files) 
 the maximum number of LoX's, including a \lof\ and \lot, is no more 
 than about eleven. If you try and create too many new listings \ltx\ 

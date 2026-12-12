@@ -167,8 +167,8 @@ footnotes into titles that will get listed in the \toc. For maths, put
 %              I changed this one to zero.}
 
 %437 
-%\item[\textmess{!}] \textmess{Bad delimter code} \\
-%    \texthelp{A numeric delimeter code must be between 0 and} \verb?2^{27}-1.?
+%\item[\textmess{!}] \textmess{Bad delimiter code} \\
+%    \texthelp{A numeric delimiter code must be between 0 and} \verb?2^{27}-1.?
 %    \texthelp{I changed this one to zero.}
 
 %170 \texttt{Bad flag at}
@@ -297,12 +297,12 @@ enough to tell you what the mismatch is.
 \item[\textmess{!}]\index{Extra ... or forgotten ...} 
      \textmess{Extra \}, or forgotten \cmd{\endgroup}, \$, or \cmd{\right}.} \\
      \texthelp{I've deleted a group closing symbol because it seems to be 
-       spurious, as in `\$x\}\$'. But perhas the \} is legitimate and
+       spurious, as in `\$x\}\$'. But perhaps the \} is legitimate and
        you forgot something else, as in} \verb?`\hbox{$x}'.? %$
        \texthelp{In such cases the way to recover is to insert both the
        forgotten and the deleted material, e.g., by typing `I\$\}'.}
 
-       The braces or math mode delimeters didn't match. You might have
+       The braces or math mode delimiters didn't match. You might have
        forgotten a \texttt{\{}, \cmd{\[}, \cmd{\(} or \texttt{\$}.
 
 %1066 
@@ -315,7 +315,7 @@ enough to tell you what the mismatch is.
     \textmess{Extra alignment tab has been changed to \cmd{\cr}.} \\
     \texthelp{You have given more \cmd{\span} or \& marks than there were
       in the preamble to the \cmd{\halign} or \cmd{\valign} now in progress.
-      So I'll asume that you meant to type \cmd{\cr} instead.} 
+      So I'll assume that you meant to type \cmd{\cr} instead.} 
 
     Internally, \ltx\ uses
       \cmd{\halign} for its \Ie{array}\index{array} and 
@@ -386,14 +386,14 @@ enough to tell you what the mismatch is.
 \item[\textmess{!}]\index{I can't go on meeting you like this} 
    \textmess{I can't go on meeting you like this.} \\
    \texthelp{One of your faux pas seems to have wounded me deeply...
-     in fact, I'm barely conscious. Plase fix it and try again.}
+     in fact, I'm barely conscious. Please fix it and try again.}
    
 
 %530 
 \item[\textmess{!}]\index{I can't write on file ...}
      \textmess{I can't write on file `\ldots', please type another.} \\
 
-  \tx\ couldn't write on a file, you might have mispelled the name
+  \tx\ couldn't write on a file, you might have misspelled the name
    or not have permission to use it.
 
 %535 
@@ -487,7 +487,7 @@ you wrote \verb?2ib? instead of \verb?2in?.
       the matching `\cs{fi}'. I've inserted a `\cs{fi}'; this might work.}
 
 %993 
-%\item[\textmess{!}] \textmess{Insertions can only be aded to a vbox.} \\
+%\item[\textmess{!}] \textmess{Insertions can only be added to a vbox.} \\
 %    \texthelp{Tut tut: You're trying to insert into a
 %      box register that now contains an \cmd{\hbox}.
 %      Proceed, and I'll discard its present contents.}
@@ -672,8 +672,8 @@ mode on the assumption that that was what you had forgotten to do.
        careful; see exercise 27.2 in The TeXbook.}
 
 %1161 
-\item[\textmess{!}]\index{Missing delimeter(. inserted).} 
-     \textmess{Missing delimeter(. inserted).} \\
+\item[\textmess{!}]\index{Missing delimiter(. inserted).} 
+     \textmess{Missing delimiter(. inserted).} \\
      \texthelp{I was expecting to see something like} 
        \verb?`('? 
        \texthelp{or}
@@ -688,8 +688,8 @@ mode on the assumption that that was what you had forgotten to do.
        \verb?`{'? 
        \texthelp{by typing `1' now, so that braces don't get unbalanced.
        Otherwise just proceed.
-       Acceptable delimeters are characters whose \cmd{\delcode} is
-       nonnegative, or you can use `\cmd{\delimeter} $<$delimeter code$>$'.}
+       Acceptable delimiters are characters whose \cmd{\delcode} is
+       nonnegative, or you can use `\cmd{\delimiter} $<$delimiter code$>$'.}
 
 %577 
 %\item[\textmess{!}] \textmess{Missing font identifier.} \\
@@ -755,7 +755,7 @@ an optional length argument, so the following will produce this error:
 \item[\textmess{!}]\index{Overfull \cs{hbox} ...} 
     \textmess{Overfull \cmd{\hbox} (\ldots pt too wide).}
 
-    This is a warning that \tx\ couldn't cram some text into the alloted
+    This is a warning that \tx\ couldn't cram some text into the allotted
 horizontal space.
 
 %677 
@@ -914,7 +914,7 @@ save it as a plain text file (also known as an ASCII file).
       and I'll forget whatever was undefined.}
 
     \tx\ has come across a macro name that it does not know about.
-Perhaps you mispelled it, or it is defined in a package you did not include.
+Perhaps you misspelled it, or it is defined in a package you did not include.
 Another possibility is that you used a macro name that included the
 \texttt{@} character without enclosing it between \cmd{\makeatletter}
 and \cmd{\makeother} (\seeatincode)\idxatincode. 
@@ -1135,7 +1135,7 @@ a \cmd{\multiput} that includes a \Ie{picture} that includes a \ldots
 \index{error!LaTeX?\ltx|(}
 
     \ltx\ errors introduce themselves differently from those
-that \tx\ finds. For example, if you ever happended to
+that \tx\ finds. For example, if you ever happened to
 use the \cmd{\caption} command outside a float, like:
 \begin{lcode}
 \caption{Naked}
@@ -1191,13 +1191,13 @@ it should only come at the start of a line.
 the slope is not within the allowed range.
 
 %LTERROR
-\item[]\index{Bad math environment delimeter} 
-   \textmess{Bad math environment delimeter}
+\item[]\index{Bad math environment delimiter} 
+   \textmess{Bad math environment delimiter}
 
     If in math mode there is a start math mode command like \cmd{\(}
 or \cmd{\[} or if in LR or paragraph mode there is an end math mode
 command like \cmd{\)}or \cmd{\]}. The basic problem is unmatched math
-mode delimeters or unbalanced braces.
+mode delimiters or unbalanced braces.
 
 %LTERROR
 \item[]\index{begin{...} ended by end{...}?\senv{...} ended by \eenv{...}} 
@@ -1399,7 +1399,7 @@ in the argument of an \Ie{array} or
 command, or in the optional argument to \cmd{\newcounter}
 or \cmd{\newtheorem} is not the name of a counter. Perhaps you 
 misspelled the name.
-However, if the error occured while an \file{aux} file was being read
+However, if the error occurred while an \file{aux} file was being read
 then you might well have used a \cmd{\newcounter} in an \cmd{\include}d file.
 
 
@@ -1613,7 +1613,7 @@ is trying to move to a tab position that has not been defined by a
    \textmess{Unknown option ... for class/package ...} 
 
     You have asked for an option that the class or package does not know about.
-Perhaps you have mispelled something, or omitted a comma.
+Perhaps you have misspelled something, or omitted a comma.
 
 %LTFSSDCL
 %\item[] \textmess{Unknown symbol font ...}
@@ -1782,7 +1782,7 @@ says what font is being used instead.
         \textmess{!h float specifier changed to !ht}
 
     A float has an optional \texttt{h} or \texttt{!h} argument but
-as it wouldn't fit on the curent page it has been moved to the top
+as it wouldn't fit on the current page it has been moved to the top
 pf the next page.
 
 
@@ -1868,7 +1868,7 @@ on the preceding run by a \cmd{\label} command.
 
 %LTFINAL
 \item[]\index{Size substitutions ....}
-     \textmess{Size substitutions with differences up to ... have occured.
+     \textmess{Size substitutions with differences up to ... have occurred.
          Please check the transcript file carefully and redo the
          format generation if necessary!}
 
@@ -2054,7 +2054,7 @@ without having first defined a pattern.
 \item[]\index{Cannot change a macro that has delimited arguments}
   \textmess{Cannot change a macro that has delimited arguments}
 
-   You are using \cmd{patchcmd} on a macro that has delimted arguments.
+   You are using \cmd{patchcmd} on a macro that has delimited arguments.
 
 \item[]\index{Empty preamble: `l' used} 
   \textmess{Empty preamble: `l' used} % (array/tabular)

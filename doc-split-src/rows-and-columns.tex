@@ -153,7 +153,7 @@ are listed in \tref{tab:tabpream}.
       \texttt{w}\marg{align}\marg{width} & \raggedright\arraybackslash
       Here \meta{align} is
       one of \texttt{l}, \texttt{c} or \texttt{r}. The construction
-      corresponds to every cell in the column being formated as
+      corresponds to every cell in the column being formatted as
       \verb|\makebox|\oarg{width}\oarg{align}\marg{cell}. It will
       silently overprint if the contents are wider than \meta{width}.
       \\
@@ -537,7 +537,7 @@ refer to the package manual for details.
 declarations may seem strange. Using the obvious ordering
 of \texttt{>}\marg{decs1}\marg{decs2} has the disadvantage
 of not allowing the settings of a  \cmd{\newcolumntype} 
-defined using these declarations to be overriden.
+defined using these declarations to be overridden.
 
  \item The \cmd{\extracolsep} command may be used in \texttt{@}-expressions 
  as in standard \ltx, and also in \texttt{!}-expressions.
@@ -598,7 +598,7 @@ feature. In the latter case the \texttt{D} column scheme is very handy.
 
     Arrays are often enclosed in brackets or vertical lines or brackets 
 or other symbols to
-denote math constructs like matrices. The delimeters are often large and have
+denote math constructs like matrices. The delimiters are often large and have
 to be indicated using \cmd{\left} and \cmd{\right} commands.
 \begin{lcode}
 \[ \left[ \begin{array}{cc}
@@ -622,7 +622,7 @@ pairs. If you want an array surrounded by parentheses, you can enter:
 
  \[  \begin{array}({cc})a&b\\c&d\end{array}   \]
 
-Or, a litle more complex
+Or, a little more complex
 \begin{lcode}
 \[ \begin{array}({c})
      \begin{array}|{cc}|
@@ -1227,7 +1227,7 @@ A & B & C & D
 \end{syntax}
 
     A table created using the \Ie{tabular} environment comes out as
-wide as it has to be to accomodate the entries. On the other hand,
+wide as it has to be to accommodate the entries. On the other hand,
 both the \Ie{tabular*} and \Ie{tabularx} environments let you specify
 the overall width\index{tabular!controlling width} 
 of the table via the additional \meta{width} atrgument.
@@ -1519,7 +1519,7 @@ The `poor man's \cmd{\verb}' (and
 It must ensure that the real definition is restored afterwards.
 
     This version of \cmd{\verb} and \cmd{\verb*} are subject to the 
-following restictions:
+following restrictions:
  \begin{enumerate}
  \item Spaces in the argument are not read verbatim, but may be skipped
        according to \tx's usual rules.
@@ -1923,7 +1923,7 @@ characters:
 
  Each column is normally the same 
 width,\index{tabular!automatic!column width}\index{tabular!automatic!table width}
-which is large enough to accomodate
+which is large enough to accommodate
 the widest entry in the list.
 A positive \meta{width} (e.g., \verb?{0.8\textwidth}?), defines the overall
 width of the table, and the column width is calculated by dividing \meta{width}
