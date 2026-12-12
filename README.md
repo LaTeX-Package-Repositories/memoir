@@ -76,7 +76,7 @@ The distribution consists of the following files:
   memhfixc.sty       Patch file for hyperref package
   memman.tex         LaTeX source for the user manual
                       (requires the memoir class and the alltt,
-                       fixltx2e, layouts, graphicx, and url packages for
+                       layouts, graphicx, and url packages for
                        processing)
   memman.pdf         User manual in PDF
   memmanadd.pdf      Addendum (in PDF) to the User Manual (if required)
