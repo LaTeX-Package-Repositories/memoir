@@ -114,14 +114,14 @@ process is the input to the following one.
 \item[Expansion] The expansion processor is what Knuth calls `\tx's mouth'.
   In this process some of the tokens from the input processor are expanded.
   Expansion replaces a token by other tokens or sometimes by no token.
-  The expandible tokens include macros, conditionals, and a number of
+  The expandable tokens include macros, conditionals, and a number of
   \tx\ primitives. 
 
 \item[Execution] The execution process is \tx's `stomach'. This handles
   all the tokens output by the expansion processor. Control sequences
-  that are not expandible are termed \emph{executable}, and the execution
+  that are not expandable are termed \emph{executable}, and the execution
   processor executes the executable tokens. Character tokens are
-  neither expandible nor executable. It handles any macro definitions
+  neither expandable nor executable. It handles any macro definitions
   and also builds horizontal, vertical and mathematical lists.
 
 \item[Layout] The layout processor (\tx's `bowels') breaks horizontal 
@@ -139,20 +139,20 @@ Its input is a sequence of tokens from the input processor and its output
 is a sequence of different tokens.
 
     In outline, the expansion processor takes each input token in turn
-and sees if it is expandible; if it is not it simply passes it on to the
-output. If the token is expandible then it is replaced by its expansion.
-The most common expandible tokens are control sequences that have been 
+and sees if it is expandable; if it is not it simply passes it on to the
+output. If the token is expandable then it is replaced by its expansion.
+The most common expandable tokens are control sequences that have been 
 defined as macros. If the macro takes no arguments then the macro's name
 is replaced by its definition. If the macro takes arguments, sufficient 
 tokens are collected to get the values of the arguments, and then the 
 macro name is replaced by the definition. The expansion processor then
-looks at the first token in the replacement, and if that is expandible
+looks at the first token in the replacement, and if that is expandable
 it expands that, and so on. 
 
     Nominally, the eventual output from the expansion
-processor is a stream of non-expandible tokens. There are ways,
+processor is a stream of non-expandable tokens. There are ways,
 however of controlling whether or not the expansion processor will actually
-expand an expandible token, and to control the order in which things
+expand an expandable token, and to control the order in which things
 get expanded, but that is where things get rapidly complicated.
 
     The layout processor works something like this. Ignoring maths,
@@ -1219,7 +1219,7 @@ calculations.
 \fi
 \end{lcode}
 
-    Changing the subject, on the offchance that you might want to see 
+    Changing the subject, on the off chance that you might want to see 
 how the Fibonacci sequence
 progresses, the first thirty numbers in the sequence are: 
 \fibseries{30}.

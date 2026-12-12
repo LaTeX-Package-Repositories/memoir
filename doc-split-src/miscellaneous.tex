@@ -49,7 +49,7 @@ The code to do this can be put into a construct like the following:
 
     When preparing a manuscript it normally goes through several iterations.
 The macros described in this section can be used to identify changes made to 
-a document throughout its lifecycle.
+a document throughout its life cycle.
 
    The commands below implement a simplified version of the change
 marking in the \Lclass{iso} class~\cite{ISOCLASS}.
@@ -479,7 +479,7 @@ This document was processed on: \today\ at \printtime\ (\printtime*).
     The punctuation between the hours and minutes is \cmd{\hmpunct} which
 defaults to a colon (:). The macros \cmd{\amname} and \cmd{\pmnane} hold 
 the abbreviations for \textit{ante meridiem} and \textit{post meridiem}, 
-respecitively; the defaults are `\amname' and `\pmname'. 
+respectively; the defaults are `\amname' and `\pmname'. 
 
     According to the \btitle{Chicago Manual of Style}~\cite{CMS} there 
 should be no punctuation between the hours and minutes in the 24 hour system.
@@ -1413,7 +1413,7 @@ Though for chemical compounds packages like \Lpack{mhchem} and
 \begin{note}
   For new projects, it is probably a better idea to have a look at
   what the Expl3 layer provides. It has several very useful
-  datastructures and tools to manipulate these. See \cite{EXPL3} for
+  data structures and tools to manipulate these. See \cite{EXPL3} for
   details.
 \end{note}
 
@@ -1427,7 +1427,7 @@ environment which may be more generally useful.
 \end{syntax}
 \glossary(newarray)%
   {\cs{newarray}\marg{arrayname}\marg{low}\marg{high}}%
-  {Defines a new indexed array datastructure called \meta{arrayname}
+  {Defines a new indexed array data structure called \meta{arrayname}
   with the (integer) index ranging from \meta{low} to \meta{high}.}
  
 \cmd{\newarray} defines
@@ -1467,7 +1467,7 @@ will result in \verb?\result? being defined as \verb?\def\result{$2^{23}$}?.
 \glossary(checkarrayindex)%
   {\cs{checkarrayindex}\marg{arrayname}\marg{index}}%
   {Checks if \meta{index} is a valid index value for the array 
-   \meta{arrayname}. Sets \cs{ifbounderror} \ptrue\ if there is a problemn
+   \meta{arrayname}. Sets \cs{ifbounderror} \ptrue\ if there is a problem
    otherwise \pfalse.}
 \cmd{\checkarrayindex} checks if
 \meta{arrayname} is an array and if \meta{index} is a valid index for
@@ -2032,7 +2032,7 @@ in your preamble.
 \end{verbatim}
 In the format coming after 2020/10/01 we actually only needed a single
 \#, but then our code is not backwards compatible, so the \#\ is now
-forced even in the new emplementation.
+forced even in the new implementation.
 \end{caveat}
 
     The kernel provides two commands, \cmd{\AtBeginDocument}
@@ -2046,7 +2046,7 @@ of the \Ie{document} environment.
 these macros call the \meta{code} after the package or class file has been
 input via \cmd{\InputIfFileExists}.
 
-The class provides a more comprensive set of macros for code 
+The class provides a more comprehensive set of macros for code 
 insertions, which should be used before the relevant file is called for.
 
 \begin{syntax}

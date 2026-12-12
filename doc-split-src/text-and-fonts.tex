@@ -789,7 +789,7 @@ To make the first line of a paragraph flushleft set this to zero:
 \setlength{\parindent}{0pt}
 \end{lcode}
 Though, this is generally \emph{not} recommended, as it can make it
-difficult for the reader to see when new paragraph starts, thuse use
+difficult for the reader to see when new paragraph starts, thus use
 with care.
 
 
@@ -894,7 +894,7 @@ with it at the class level.
   {Change the baselineskip by \meta{factor}.}
 The \cmd{\setSingleSpace} command is meant to be used to
 adjust \emph{slightly} the normal spacing between lines, perhaps because
-the font being used looks too crampled or loose. The effect is that the 
+the font being used looks too cramped or loose. The effect is that the 
 normal \lnc{\baselineskip} spacing will be multiplied by \meta{factor}, which
 should be close to 1.0. Using \cmd{\setSingleSpace} will also reset
 the float and page note spacings.
@@ -909,7 +909,7 @@ will also reset float and page note spacings to the same value.
   \cmd{\vskip}\cmd{\baselineskip} at the end (which is ignored if
   \cmd{\SingleSpacing} is used in the preamble). This skip makes sure
   that coming from \cmd{\DoubleSpacing} to \cmd{\SingleSpacing} still
-  looks ok.
+  looks okay.
 
   But in certain cases, this skip is unwanted. Therefore as of 2018 we
   added a \cmd{\SingleSpacing*} that is equal to \cmd{\SingleSpacing}
@@ -955,7 +955,7 @@ earlier, for when you want to change the spacing locally.
 \end{syntax}
 \glossary(setDisplayskipStretch)%
   {\cs{setDisplayskipStretch}\marg{factor}}%
-  {Increase the display skips by gmeta{factor}.}%
+  {Increase the display skips by \meta{factor}.}%
 \glossary(noDisplayskipStretch)%
   {\cs{noDisplayskipStretch}}%
   {No increased display skips.}%
@@ -1132,7 +1132,7 @@ package form and post it to CTAN. \\
 % in tracing page breaks. These values are chosen so that
 % no single penalty will absolutely prohibit a page break, but 
 % certain combinations of two or more will.
-\clubpenalt=9996
+\clubpenalty=9996
 \widowpenalty=9999
 \brokenpenalty=4991
 % Reiterate the default value of \redisplaypenalty, for
@@ -1170,7 +1170,7 @@ like \Lpack{textcase} for this.
   Earlier the class autoloaded \Lpack{textcase} and used
   \cs{MakeTextUppercase} and \cs{MakeTextLowercase}. From Summer 2025
   we provide the macros as aliases for the kernel macros (unless the
-  user ahs manually loaded \Lpack{textcase}.
+  user has manually loaded \Lpack{textcase}.
 \end{Changed}
 
 \begin{syntax}
@@ -1227,7 +1227,7 @@ also provide
 \end{syntax}
 \glossary(MakeTitlecase)
  {\cs{MakeTitlecase}\marg{text}}
- {Kernel amcro to title case a text.}
+ {Kernel macro to title case a text.}
 See \cite[\sectionrefname 7]{USRGUIDE} for more.
 
 

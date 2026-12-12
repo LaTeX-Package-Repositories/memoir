@@ -184,7 +184,7 @@ For reference, the full list is given in \tref{tab:callthispagestyle}.
 \item[\pstyle{ruled}] The footer\index{footer} contains the 
      folio\index{folio} at the outside. The header\index{header}
      on verso pages contains the chapter number and title in small caps
-     at the outside; on recto pges the section title is typeset at the
+     at the outside; on recto pages the section title is typeset at the
      outside using the normal font. A line is drawn
      underneath the header\index{header}.
 \item[\pstyle{Ruled}] This is like the \pstyle{ruled} style except that 
@@ -647,7 +647,7 @@ is equivalent to, respectively
 \begin{lcode}
 \def\sectionmark#1{\markboth{\memUChead{#1}}{}}
 \def\sectionmark#1{\markboth{\memUChead{#1}}{\memUChead{#1}}}
-\def\sectionmark#1{\markight{\memUChead{#1}}}
+\def\sectionmark#1{\markright{\memUChead{#1}}}
 \end{lcode}
 whereas 
 \begin{lcode}
@@ -1030,7 +1030,7 @@ to be in the header. A simple header is probably all that is needed
 as it is unlikely to be a technical publication. Here is a
 use for \pstyle{myheadings}.
 \begin{lcode}
-\makevenhead{myheadings}{\thepage}{}{DOCUMENT TITLE}
+\makeevenhead{myheadings}{\thepage}{}{DOCUMENT TITLE}
 \makeoddhead{myheadings}{Chapter~\thechapter}{}{\thepage}
 \end{lcode}
 
@@ -1348,7 +1348,7 @@ winded, and possibly tricky, code I could have simply said:
 
     One author thought it would be nice to be able to have different 
 page headings according
-to whether the page was a floatpage, or there was a float at the top of 
+to whether the page was a float page, or there was a float at the top of 
 the page, or a float at the bottom of a page or there was text at the 
 top and bottom.
 
