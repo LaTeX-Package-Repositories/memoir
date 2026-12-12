@@ -539,7 +539,7 @@
 % Tweak the \cs{contcaption} macro.
 % 
 % \changes{v1.18}{2019/10/24}{Added a \cs{par} to get rid of a
-% sporadic space comming from \cs{refstepcounter} under hyperref}
+% sporadic space coming from \cs{refstepcounter} under hyperref}
 %    \begin{macrocode}
 \renewcommand{\contcaption}{%
   \par%
@@ -731,7 +731,7 @@
 %    \begin{macrocode}
   \let\pagenoteanchor\pagenotehyperanchor
 %    \end{macrocode}  
-% Fill in two hook responsable for turning the note marker in the text
+% Fill in two hooks responsible for turning the note marker in the text
 % into a hyperlink. The code is more or less copied from
 % \Lpack{hyperref}'s footnote handling. TODO: Redefine this at some point.
 % \changes{1.23}{2025/02/25}{Renaming the Hpagenote counter, to avoid hyperef warning.}
@@ -754,7 +754,7 @@
 % \subsection{Patch after \Lpack{hypcap}}
 %
 % The \Lpack{hypcap} package can help with some hyperref anchor placement in
-% figure refences. But it also requires every figure or table to have
+% figure references. But it also requires every figure or table to have
 % a caption, thus it does not understand our \cmd{\contcaption} command.
 %
 % \changes{v3.7i}{2019/10/26}{added patch for \cmd{\contcaption} when

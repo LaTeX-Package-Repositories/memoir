@@ -120,13 +120,13 @@
 % 
 % \changes{v3.7h}{2018/12/12}{Maintenance, removing some emulated packages}
 % \changes{v3.7i}{2019/11/15}{Maintenance, various edits}
-% \changes{v3.7j}{2019/11/21}{Typo in embeded textcase, now that it is
+% \changes{v3.7j}{2019/11/21}{Typo in embedded textcase, now that it is
 %                             inside \cs{IfFileExists} \# needs to be doubled}
 % \changes{v3.7k}{2020/03/25}{Maintenance} 
 % \changes{v3.7l}{2020/06/02}{Small preparation for october kernel update} 
 % \changes{v3.7m}{2020/09/10}{More preparations for october kernel update} 
 % \changes{v3.7n}{2020/10/04}{Foced # doubling in AtBegin/EndX macros
-% to ensure backwards compatability} 
+% to ensure backwards compatibility} 
 % \changes{v3.7o}{2021/03/23}{Maintenance and a provide for the kernel}
 % \changes{v3.7p}{2021/06/16}{Small adjustments of memoir vs memhfixc}
 % \changes{v3.7q}{2022/02/20}{Maintenance}
@@ -281,7 +281,7 @@
 % styles that you can choose from if you don't want to create your own.
 %
 %    Documents can be typeset in 9pt, 10pt, 11pt, 12pt, 14pt or 17pt font
-% sizes, and if you have scaleable fonts available they can be set at any size.
+% sizes, and if you have scalable fonts available they can be set at any size.
 % There is a reasonably intuitive means of setting the margins
 % and placement of the text on a page. There is an option to put
 % trim marks on the printed pages if the stock sheets need to be trimmed
@@ -671,7 +671,7 @@
 % \end{macro}
 %
 % \begin{macro}{\if@mainmatter}
-% This is TRUE if the main part of the document is being currently procesed;
+% This is TRUE if the main part of the document is being currently processed;
 % this is the default.
 %    \begin{macrocode}
 \newif\if@mainmatter
@@ -1038,9 +1038,9 @@
 % just after input.
 %
 % \medskip\noindent
-% \textbf{Breaking change:} In the old implemenation
+% \textbf{Breaking change:} In the old implementation
 % \verb!\AtEndFile{file}! worked for \texttt{file.tex} even if one
-% did not speficy the extension. Now you will need to use
+% did not specify the extension. Now you will need to use
 % \verb!\AtEndFile{file.tex}! explicitly.
 % \changes{v3.7n}{2020/10/04}{The old AtXFile code required \#\
 % doubling. The new does not, and this is not backwards compatible. By
@@ -1188,7 +1188,7 @@
 % ^^A % \cs{killm@matf}\marg{file} undefines the \cs{file-m@mfb} and
 % ^^A % \cs{file-m@mfe} macros.
 % ^^A % ^^A    \begin{macrocode}
-% ^^A % ^^A  we use the better defintion below
+% ^^A % ^^A  we use the better definition below
 % ^^A % ^^A % \newcommand*{\killm@matf}[1]{%
 % ^^A % ^^A %   \@namelet{#1-m@mfb}\relax
 % ^^A % ^^A %   \@namelet{#1-m@mfe}\relax}
@@ -1328,7 +1328,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% ^^A dlf note: kernal macro redefinition
+% ^^A dlf note: kernel macro redefinition
 % \begin{macro}{\nofiles}
 % The kernel's \cs{nofiles}, which surprisingly may be called \emph{before} 
 % the class is loaded, lets \cs{makeindex} to \cs{relax}. This could 
@@ -1497,7 +1497,7 @@
 % ^^A % `ugly hacking'. He did, though, provide an example code that could be 
 % ^^A % added to memoir
 % ^^A % to use a package if it was available. I have used it for the emulations
-% ^^A % in this section. There will be no further changes to the class to accomodate
+% ^^A % in this section. There will be no further changes to the class to accommodate
 % ^^A % any further changes to \Lpack{hyperref} --- it's easy for a package to 
 % ^^A % determine what class is being used and make arrangements accordingly, 
 % ^^A % especially as there are not all that many classes. There are hundreds 
@@ -1527,7 +1527,7 @@
 % ^^A % \begin{macro}{\ifpdf}
 % ^^A % This can be used to check whether or not a document is being processed
 % ^^A % by \LaTeX{} or pdf\LaTeX.  We will simply require the \Lpack{ifpdf} package.
-% ^^A % \changes{v1.0}{2001/09/21}{Made checking of \cs{pdfouput} more robust}
+% ^^A % \changes{v1.0}{2001/09/21}{Made checking of \cs{pdfoutput} more robust}
 % ^^A % \changes{v1.618}{2005/09/03}{Prohibit loading the ifpdf package (mempatch v3.9)}
 % ^^A % \changes{v1.618033}{2008/06/02}{Further improved pdf checking}
 % ^^A % \changes{v1.6180339}{2008/07/23}{Use ifpdf package if available}
@@ -1607,7 +1607,7 @@
 % and \cs{patchcommand}.
 %
 % In all cases we recommend using the macros from \Lpack{etoolbox} or
-% \Lpack{xpatch} (extention) instead. The latter is loaded by the
+% \Lpack{xpatch} (extension) instead. The latter is loaded by the
 % class and also loads \Lpack{etoolbox}.
 %
 % 
@@ -1681,7 +1681,7 @@
 %    \begin{macrocode}
  % secret extra option for testing stuff in the wild
  % caution 1: patching inside \ifmem@devmode ... \fi requires that all
- % if statements in the patch are blanced
+ % if statements in the patch are balanced
  % caution 2: pathing inside \mem@devmode@run{ ... }{} does not work
  % if the search pattern contains #<num>
  % thus added both variants
@@ -2539,8 +2539,8 @@
 %  The default font and coding as set by the kernel is \texttt{cmr} and
 % \texttt{OT1} respectively, giving Knuth's original Computer Modern Roman
 % font at a set of fixed sizes (maximum of 24.88pt). If we are to have
-% any size font we have to go to a scaleable font. As the Latin Modern font
-% is a scaleable version of Computer Modern, and all modern LaTeX distributions
+% any size font we have to go to a scalable font. As the Latin Modern font
+% is a scalable version of Computer Modern, and all modern LaTeX distributions
 % include it, I am using this by default. 
 %
 % By defining these three macros \emph{before}
@@ -2685,7 +2685,7 @@
 %    \end{macrocode}
 % \changes{v0.11 (mem14.clo)}{2001/10/30}{Changed baseline skip from 17.28pt to 17.5pt}
 % \changes{v1.61803}{2008/01/30}{Added files mem20.clo through mem60.clo}
-% \changes{v1.61803}{2008/01/30}{Changed .clo files to accomodate \cs{extrafontsizes}}
+% \changes{v1.61803}{2008/01/30}{Changed .clo files to accommodate \cs{extrafontsizes}}
 %    \begin{macrocode}
 \renewcommand{\normalsize}{%
 %<*9pt>
@@ -3088,7 +3088,7 @@
 %    lists alone. The class provides two additional sizes, \cs{miniscule}
 % and \cs{HUGE}, with respect to the usual set. For the larger sizes (e.g.,
 % 72pt and above) I have
-% made the \cs{baselineskip} approximately 20 precent larger than the pt size.
+% made the \cs{baselineskip} approximately 20 percent larger than the pt size.
 % \changes{v1.2}{2002/07/27}{Added \cs{miniscule} and \cs{HUGE} font sizes}
 % \changes{v1.2}{2002/07/27}{Twiddled some font sizes to get regular steps}
 % \changes{v1.2a}{2002/08/27}{Fixed 12pt scriptsize bug}
@@ -3589,7 +3589,7 @@
 %    native \LaTeX 2e mode we let the value depend on the typesize. We
 %    set it so that \cs{maxdepth} $+$ \cs{topskip} $=$ typesize $\times
 %    1.5$. As it happens, in these classes \cs{topskip} is equal to the
-%    typesize, therefor we set \cs{maxdepth} to half the value of
+%    typesize, therefore we set \cs{maxdepth} to half the value of
 %    \cs{topskip}.
 %    \begin{macrocode}
 \setlength\maxdepth{.5\topskip}
@@ -4160,7 +4160,7 @@
 %  C & L & R & r & Result                     &   \\ \hline
 %  * & * & R & r & $L = rR$,                  & $C = T - L - R$ \\{}
 %  * & * & R & * & $L = R$,                   & $C = T - L - R$ \\{}
-%  * & * & * & r & ambigous                   & \\{}
+%  * & * & * & r & ambiguous                  & \\{}
 %  * & * & * & * & ambiguous                  & \\{}
 %  * & L & R & r & $L$, $R$,                  & $C = T - L - R$ \\{}
 %  * & L & R & * & $L$, $R$,                  & $C = T - L - R$ \\{}
@@ -4323,7 +4323,7 @@
 %
 % \begin{macro}{\settypeblocksize}
 % \cs{settypeblocksize}\marg{height}\marg{width}\marg{ratio}
-% calulates the \cs{textheight} and \cs{textwidth} from two out of the
+% calculates the \cs{textheight} and \cs{textwidth} from two out of the
 % three arguments. 
 % \changes{v3.6k}{2013/05/14}{Marked \cs{settypeblocksize} as being used}
 %    \begin{macrocode}
@@ -4532,7 +4532,7 @@
   \fi
 %    \end{macrocode}
 % In onecolumn
-% the text should not be wider than the minumum of the paperwidth (less
+% the text should not be wider than the minimum of the paperwidth (less
 % 2in for the margins) and the maximum length of the character line.
 %    \begin{macrocode}
 \else
@@ -5119,7 +5119,7 @@
 }
 %    \end{macrocode}
 % Thirdly \cs{typeoutlayout} need to be rewritten to take care of the
-% extra convertions
+% extra conversions
 %    \begin{macrocode}
 \newcommand*{\typeoutlayout}{%
   \typeout{}
@@ -5204,9 +5204,9 @@
 % Outputting the size of the output document. This is a little tricky as
 % the various engines do not quite agree on which variables to use. As
 % of 2018 we will be using this: First of \cs{pdfpageheight/width} is
-% used by pdf(e)tex based enginges. We set them if they are
+% used by pdf(e)tex based engines. We set them if they are
 % defined. Just in case someone need to be able to patch this, we make
-% it into a macro and just run it at the start of the cocument
+% it into a macro and just run it at the start of the document
 %    \begin{macrocode}
 \newcommand\mem@fixpagelayout{%
   \@ifundefined{pdfpageheight}{}{\pdfpageheight=\the\stockheight}
@@ -5226,7 +5226,7 @@
 %    \end{macrocode}
 % Lastly we need to output a special to the DVI, but other engines can
 % also understand specials, so to not end up getting those pesky
-% non-PDF special warnings, we need some engine tests before emiting
+% non-PDF special warnings, we need some engine tests before emitting
 % the data to the DVI.
 %    \begin{macrocode}
   \ifluatex\else
@@ -5295,7 +5295,7 @@
 %
 % ^^A % With a landscape document when going \texttt{latex -> dvips} the 
 % ^^A % resulting \file{.ps} file
-% ^^A % may apear upside down in \texttt{ghostview}. If this happens, try putting
+% ^^A % may appear upside down in \texttt{ghostview}. If this happens, try putting
 % ^^A % the following in the document preamble:
 % ^^A % \begin{verbatim}
 % ^^A % \addtodef{\fixdvipslayout}{}{%
@@ -5696,7 +5696,7 @@
 % actually call the code from another. Quite handy. But There might be
 % problems if a use try to modify an alias page style. We care for
 % this by storing some information about each page style, and throwing
-% an error if the user atempts to alter a page style marked as an
+% an error if the user attempts to alter a page style marked as an
 % alias.
 % 
 % \verb?\mem@set@ps@xtra@info? store two things: the name of the style
@@ -6127,7 +6127,7 @@
 %   explanation for the code being used is kept below (see
 %   \cs{makepagestyle}). 
 % \changes{v3.6k}{2012/05/31}{Forgot to separate head/foot position into the
-% factorization, propblem reported by Wybo Dekker on
+% factorization, problem reported by Wybo Dekker on
 % http://tex.stackexchange.com/q/56141/3929}
 %    \begin{macrocode}
 \newcommand\mem@ps@HLH[4]{%
@@ -6356,7 +6356,7 @@
 %    \begin{macrocode}
   \makeheadfootvposition{#1}{b}{b}%
 %    \end{macrocode}
-% Finally, there is no addtional code needed, so make the hook empty, and
+% Finally, there is no additional code needed, so make the hook empty, and
 % we are done.
 %    \begin{macrocode}
   \makepsmarks{#1}{}}
@@ -6506,7 +6506,7 @@
 %   \changes{v3.6d}{2010/06/24}{Added \cs{makeheadfootstrut}}
 %   In each `field' of the header a strut is added to keep alignment
 %   right. This macro can be used to change a particular strut
-%   configuration. Each combination is initialy set by
+%   configuration. Each combination is initially set by
 %   \cs{makepagestyle} to be equal to \cs{strut}, except the
 %   \pstyle{empty} style, where the strut is empty by default.
 %    \begin{macrocode}
@@ -6585,7 +6585,7 @@
 % with \meta{marks} (left, both, right) whose contents are \meta{text}.
 % For example \verb?\createplainmark{toc}{both}{\contentsname}?. The
 % difference between plain and regular marks, is that plain marks use
-% a fixed text, whereas regular marks recieve dynamic text and thus
+% a fixed text, whereas regular marks receive dynamic text and thus
 % is given an argument.
 % \changes{v3.8.4}{2025/08/06}{Redone via \cs{str_case:nnF}}
 %    \begin{macrocode}
@@ -6634,7 +6634,7 @@
 % creates a \cs{divisionmark} with \meta{marks} (= \texttt{left}, \texttt{both}
 % or \texttt{right}) controlling which marks are set, 
 % \meta{show} (= \texttt{shownumber}, \texttt{nonumber} or \texttt{notitle}) controls the
-% display of the divison number in \cs{mainmatter}, \meta{prefix} is text
+% display of the division number in \cs{mainmatter}, \meta{prefix} is text
 % before the number and \meta{postfix} is text after the number.
 %    \begin{macrocode}
 \newcommand\createmark[5]{%
@@ -6696,7 +6696,7 @@
 %    \end{macrocode}
 % The three \meta{marks} cases, \texttt{left}, \texttt{both} and
 % \texttt{right}; fails to \texttt{both}.
-% \changes{v3.7f}{2015/08/25}{Sporious spaces}
+% \changes{v3.7f}{2015/08/25}{Spurious spaces}
 %    \begin{macrocode}
   \nametest{#2}{left}%
   \ifsamename
@@ -7752,7 +7752,7 @@
 % \begin{macro}{\@bspredate}
 % \begin{macro}{\postdate}
 % \begin{macro}{\@bspostdate}
-%    To provide some flexibilty in the titling style of the document,
+%    To provide some flexibility in the titling style of the document,
 % user level commands are provided that can be changed to reconfigure
 % the appearance resulting from \cs{maketitle}. 
 %    \begin{macrocode}
@@ -8093,7 +8093,7 @@
 % \begin{macro}{\settitlingpagenumbering}
 %   The \Lenv{titlingpage} environment sets the pagestyle to be \pstyle{titlingpage},
 % disables the footnote rule and ensures that the page is single
-% column. At the end it switches back to twocolumn if neccessary,
+% column. At the end it switches back to twocolumn if necessary,
 % and then starts a new page as number 1. On the other hand
 % \Lenv{titlingpage*}, does \emph{not} reset the page counter.
 %
@@ -8443,7 +8443,7 @@
 %   \cs{bookpagemark} and \cs{partmark} should default to resettting
 %   the marks.
 % \changes{3.8.3}{2025/02/25}{Changed the default for \cs{partmark} and \cs{bookpagemark}}
-% \changes{v3.8.5}{2026/01/16}{Change defaults to be provde at the request of the kernel team}
+% \changes{v3.8.5}{2026/01/16}{Change defaults to be provide at the request of the kernel team}
 %    \begin{macrocode}
 \providecommand*{\bookpagemark}[1]{\markboth{}{}}
 \providecommand*{\partmark}[1]{\markboth{}{}}
@@ -8775,7 +8775,7 @@
 % \begin{macro}{\toclevel@book}
 % These are needed if the \Lpack{hyperref} is used.
 % \changes{v3.7.19}{2022/10/25}{Changing \cs{theH...} definitions to
-% \cs{def} for better compability with future hyperref}
+% \cs{def} for better compatibility with future hyperref}
 % \changes{v3.8}{2023/06/20}{Changed \cs{theHbook} to use
 % \cs{the}\cs{value\{counter\}} as packages can mess up \cs{arabic}
 % advise from Ulrike}
@@ -8917,7 +8917,7 @@
 %    \end{macrocode}
 % Empty the marks, center the title on the page, and set the normal font.
 % \changes{v3.6j}{2011/03/03}{Set \cs{parskip} to zero, such that a
-% non-zero \cs{parskip} does not interfer with the title layout}
+% non-zero \cs{parskip} does not interfere with the title layout}
 %    \begin{macrocode}
   \bookpagemark{#1}%
   {\centering
@@ -9171,7 +9171,7 @@
 %    \end{macrocode}
 % Empty the marks, center the title on the page, and set the normal font.
 % \changes{v3.6j}{2011/03/03}{Set \cs{parskip} to zero inside the
-% group, such that a non-zero \cs{parskip} does not interfer with the
+% group, such that a non-zero \cs{parskip} does not interfere with the
 % title layout}
 %    \begin{macrocode}
   \partmark{#1}%
@@ -9602,7 +9602,7 @@
 %                            \cs{@makechapterhead}}
 % \changes{v1.61803398}{2009/07/17}{Added bidi support to \cs{@makechapterhead}}
 % \changes{v3.6j}{2011/03/01}{Set \cs{parskip} to zero such that a
-% non-zero \cs{parskip} to not interfer with the placement of the title}
+% non-zero \cs{parskip} to not interfere with the placement of the title}
 %    \begin{macrocode}
 \def\@makechapterhead#1{%
   \chapterheadstart% 
@@ -10678,7 +10678,7 @@
 \ifmem@devmode
 
 %    \end{macrocode}
-% The first patch add the block hook, the raggedbottom secton code,
+% The first patch add the block hook, the raggedbottom section code,
 % and the storing of the name of the section type.
 %    \begin{macrocode}
   \patchcmd\@startsection{%
@@ -11384,7 +11384,7 @@
 %
 % \begin{macro}{\pen@ltyabovepfbreak}
 % \begin{macro}{\pen@ltybelowpfbreak}
-% Penalities for communication with the output routine.
+% Penalties for communication with the output routine.
 %    \begin{macrocode}
 \newcommand*{\pen@ltyabovepfbreak}{2}
 \newcommand*{\pen@ltybelowpfbreak}{-4}
@@ -12485,7 +12485,7 @@
 % \begin{macro}{\leftcenterright}
 % This declaration specifies paragraphs where the first line is flushleft 
 % (raggedright), the
-% last is flushright (raggedleft) and all inbetween are centered.
+% last is flushright (raggedleft) and all in between are centered.
 % Set \verb?\everypar{}? afterwards.
 % \changes{v1.6180339c}{2009/01/09}{Added \cs{leftcenterright} paragraph}
 %    \begin{macrocode}
@@ -13206,7 +13206,7 @@
 % This package gives the enumerate environment an optional argument
 % which determines the style in which the counter is printed.
 %
-% An occurence of one of the tokens \verb?A a I i? or \verb?1? produces the value
+% An occurrence of one of the tokens \verb?A a I i? or \verb?1? produces the value
 % of the counter printed with (respectively) \verb?\Alph \alph \Roman \roman?
 % or \cs{arabic}.
 %
@@ -13735,7 +13735,7 @@
 % \begin{macro}{\absnamepos}
 % \begin{macro}{\abstitleskip}
 %    \cs{absnamepos} specifies the environment in which the abstract's title
-% name will be typeset, and the length \cs{abstitleskip} is an adjustement
+% name will be typeset, and the length \cs{abstitleskip} is an adjustment
 % to the vertical space between the title and the abstract's text. These
 % are initialised for the default case.
 %    \begin{macrocode}
@@ -14121,7 +14121,7 @@
 % \begin{macro}{\flagverse}
 % \cs{flagverse}\marg{flag} inserts \meta{flag} at the left (of a line).
 % \changes{v1.1}{2002/03/24}{Added \cs{flagverse}}
-% \changes{v1.61803398}{2009/07/17}{Added bidi suport to \cs{flagverse}}
+% \changes{v1.61803398}{2009/07/17}{Added bidi support to \cs{flagverse}}
 %    \begin{macrocode}
 \newcommand{\flagverse}[1]{%
 %%%  \hskip-\vleftskip\llap{#1}\hskip\vleftskip\ignorespaces}
@@ -14153,7 +14153,7 @@
 % \end{macro}
 %
 % \begin{macro}{\vinphantom}
-% Macro to leave blank space coresponding to a string.
+% Macro to leave blank space corresponding to a string.
 % \changes{v1.4}{2003/02/27}{Added \cs{vinphantom} (patch 1.1)}
 %    \begin{macrocode}
 \newcommand{\vinphantom}[1]{\leavevmode\phantom{#1}}
@@ -14342,7 +14342,7 @@
 % environment?} on \ctt{} October 2002.
 % \changes{v1.3}{2002/11/14}{Added verse counter and \cs{theHpoemline}}
 % \changes{v3.7.19}{2022/10/25}{Changing \cs{theH...} definitions to
-% \cs{def} for better compability with future hyperref}
+% \cs{def} for better compatibility with future hyperref}
 %    \begin{macrocode}
 \newcounter{verse}
 \setcounter{verse}{0}
@@ -14455,7 +14455,7 @@
 % \begin{macro}{\newarray}
 % \cs{newarray}\marg{arrayname}\marg{low}\marg{high} defines
 % an array called \meta{arrayname} (no backslash e.g. \verb?MyArray?), 
-% with low and high limts \meta{low} and \meta{high}.
+% with low and high limits \meta{low} and \meta{high}.
 %    \begin{macrocode}
 \newcommand{\newarray}[3]{%
   \@nameedef{#1-low}{#2}%
@@ -15247,8 +15247,8 @@
 %
 % \subsection{Array}%
 %
-% Here ealier versions of the class had an embedded copy of the
-% \Lpack{array} package. Now replaced by requiring the packge instead.
+% Here earlier versions of the class had an embedded copy of the
+% \Lpack{array} package. Now replaced by requiring the package instead.
 %    \begin{macrocode}
 \RequirePackage{array}[2018/04/30]
 %    \end{macrocode}
@@ -15276,7 +15276,7 @@
 % \cs{m@m@addamp} is the revised definition.
 % \end{PW}
 %
-% \changes{v3.7r}{2022/06/20}{Fixed sporious spaces}
+% \changes{v3.7r}{2022/06/20}{Fixed spurious spaces}
 %    \begin{macrocode}
 \newif \@iffirstamp
 \let\m@mold@addamp\@addamp
@@ -15301,12 +15301,12 @@
 % \subsection{D column specifiers} \label{sec:dcolumns}
 %
 %
-% Here ealier versions of the class had an embedded copy of the
-% \Lpack{cdolumn} package. Now replaced by requiring the packge instead.
+% Here earlier versions of the class had an embedded copy of the
+% \Lpack{cdolumn} package. Now replaced by requiring the package instead.
 %    \begin{macrocode}
 \RequirePackage{dcolumn}[2014/10/28]
 %    \end{macrocode}
-% The embeded copy is outcommented for now and will be removed in a
+% The embedded copy is outcommented for now and will be removed in a
 % later version.
 %
 % \changes{v3.7h}{2018/09/06}{Outcommented the embedded copy of
@@ -15317,20 +15317,20 @@
 %
 % \subsection{Support for delimeters}
 %
-% Here ealier versions of the class had an embedded copy of the
-% \Lpack{dearray} package. Now replaced by requiring the packge instead.
+% Here earlier versions of the class had an embedded copy of the
+% \Lpack{dearray} package. Now replaced by requiring the package instead.
 %    \begin{macrocode}
 \RequirePackage{delarray}[2014/10/28]
 %    \end{macrocode}
-% The embeded copy is outcommented for now and will be removed in a
+% The embedded copy is outcommented for now and will be removed in a
 % later version.
 %
 %
 %
 % \subsection{The tabularx environment}
 %
-% Here ealier versions of the class had an embedded copy of the
-% \Lpack{tabularx} package. Now replaced by requiring the packge instead.
+% Here earlier versions of the class had an embedded copy of the
+% \Lpack{tabularx} package. Now replaced by requiring the package instead.
 %    \begin{macrocode}
 \RequirePackage{tabularx}[2016/02/03]
 %    \end{macrocode}
@@ -15616,7 +15616,7 @@
 %    \begin{macrocode}
 \newcount\abovecolumnspenalty
   \abovecolumnspenalty=10000
-\newcount\@linestogo           % lines remaining to be procesed
+\newcount\@linestogo           % lines remaining to be processed
 \newcount\@cellstogo           % cells remaining in column or row
 \newcount\@cellsincolumn         % number of lines per column
 \newtoks\crtok
@@ -15797,8 +15797,8 @@
 % If \meta{width} is a negative length (e.g., -1pt) the columns are set 
 % to their natural 
 % widths. If \meta{width} is positive (e.g., \cs{textwidth}), column widths 
-% are equal widths so that the overal width is \meta{width}.
-% The sideways location of thre tabular is \meta{pos} (l, c, or r), and
+% are equal widths so that the overall width is \meta{width}.
+% The sideways location of the tabular is \meta{pos} (l, c, or r), and
 % the column style id \meta{style} (l, c, or r).
 %    \begin{macrocode}
 \newcommand{\autorows}[5][0pt]{\par\begingroup
@@ -16100,7 +16100,7 @@
 % \end{macro}
 %
 % \begin{macro}{\setfloatlocations}
-% \cs{setfloatlocations}\marg{float}\marg{locs} sets the defualt locations
+% \cs{setfloatlocations}\marg{float}\marg{locs} sets the default locations
 % for the \meta{float} class of floats (e.g., \texttt{figure}) to \meta{locs}
 % (initially \texttt{tbp}). For tables you might want to use: \\
 % \verb?\setfloatlocations{table}{htbp}?
@@ -16265,7 +16265,7 @@
 \def\mem@fb@topblock{\suppressfloats[t]}
 %    \end{macrocode}
 % \changes{v3.7d}{2015/03/12}{\cs{\@dbldeferlist} may be removed in a
-% comming LaTeX kernel update}
+% coming LaTeX kernel update}
 %    \begin{macrocode}
 \def\FloatBlock{\par\begingroup \let\@elt\relax
  \edef\@tempa{\mem@fb@botlist\@deferlist\@dbldeferlist}%
@@ -16837,7 +16837,7 @@
 % used anywhere.
 %
 %    The implementation is similar to the \cs{caption} command but we have
-% to eliminate printing of a delimeter.
+% to eliminate printing of a delimiter.
 % \changes{v1.4}{2003/11/16}{Added \cs{M@gettitle} to \cs{legend}}
 % \changes{v1.618}{2005/09/10}{Added \cs{memlegendinfo}}
 %    \begin{macrocode}
@@ -17145,7 +17145,7 @@
 % \begin{macro}{\hangsubcaption}
 % \begin{macro}{\normalsubcaption}
 %  For dealing with short and hanging subcaptions. 
-% Analagous to the \Lpack{subfigure} \texttt{nooneline} and \texttt{hang} options.
+% Analogous to the \Lpack{subfigure} \texttt{nooneline} and \texttt{hang} options.
 % The default is normal subcaptions.
 %    \begin{macrocode}
 \newif\if@shortsubcap
@@ -17168,7 +17168,7 @@
 % \begin{macro}{\subfloatbottomskip}
 % \begin{macro}{\subfloatlabelskip}
 % \begin{macro}{\subfloatcapmargin}
-% These \cs{subfloat...} lengths are analagous to the \Lpack{subfigure} 
+% These \cs{subfloat...} lengths are analogous to the \Lpack{subfigure} 
 % \cs{subfig...} lengths.
 %    \begin{macrocode}
 \newskip\subfloattopskip
@@ -17717,7 +17717,7 @@
 % 
 % \begin{macro}{\sf@memsub@label}
 % \changes{v3.8}{2023/07/31}{Set \cs{@currentlabelname} directly
-% instad of using \cs{mem@currentlabelname}}
+% instead of using \cs{mem@currentlabelname}}
 % \changes{v3.8.4}{2025/09/22}{No longer needed due to reimplementation}
 %    \begin{macrocode}
  % \def\sf@memsub@label(#1)#2{%
@@ -17732,7 +17732,7 @@
 % \changes{v3.8}{2023/07/31}{reimplemented}
 % This sets two labels, the user given one an one prefixed by
 % \verb?sub@?. The difference between them is the value of
-% \cmd{\@currentlabel}. For the latter we will aditionally locally
+% \cmd{\@currentlabel}. For the latter we will additionally locally
 % disable showkeys.
 %
 % First we'd like to have a copy of the ``kernel'' \cmd{\label}
@@ -19148,7 +19148,7 @@
 %
 % In the sectional macros the title we will be giving to
 % \cs{@currentlabelname} will be the title for the toc or if requested
-% (and avaiable) the title for the header. That is
+% (and available) the title for the header. That is
 % \begin{verbatim}
 % \chapter{title}               % sends title to toc and header, so use title
 % \chapter[toc]{title}          % sends toc to toc and header, so use toc
@@ -19599,7 +19599,7 @@
 % \subsection{List entries}
 %
 %    Each command in the body of the text that makes an entry in the ToC,
-% or LoF or LoT needs an addtional macro to format the entry, as described
+% or LoF or LoT needs an additional macro to format the entry, as described
 % above. Users often want to change the formatting of the entries but
 % it is not immediately obvious how to do that.
 %
@@ -19742,7 +19742,7 @@
 % definition). 
 % \changes{v1.61803398d}{2010/02/13}{added \cs{numberlinehook}}
 % We also add a hook, that initially does nothing, but
-% might be redefined to record say withs of \meta{secnum}s. In order
+% might be redefined to record say widths of \meta{secnum}s. In order
 % to tell the owner of the \cs{numberline}'s apart, check the value of
 % \cs{cftwhatismyname}. 
 % \changes{v3.6k}{2012/07/22}{Factored out the box part into a
@@ -20002,7 +20002,7 @@
 % \begin{macro}{\cftXformatpnum}
 % \begin{macro}{\cftXformatpnumhook}
 % \begin{macro}{\cftXfillnum}
-% Typeset the leader and page number. We add a hook into the formating
+% Typeset the leader and page number. We add a hook into the formatting
 % of the page number. This might later be used to record the widths of
 % the numbers used. It will be given the page number as its
 % argument. Does nothing by default.
@@ -20245,7 +20245,7 @@
 % Needed if the \Lpack{hyperref} package is used.
 % \changes{v1.61803}{2008/01/30}{Added \cs{toclevel@part} (mempatch v4.9)}
 % \changes{v3.7.19}{2022/10/25}{Changing \cs{toclevel@part} definition to
-% \cs{def} for better compability with future hyperref}
+% \cs{def} for better compatibility with future hyperref}
 %    \begin{macrocode}
 \def\toclevel@part{-1}
 
@@ -20403,7 +20403,7 @@
 % a \texttt{chapter} heading. It is a parameterised copy of the default 
 % \cs{l@chapter}
 % (see \file{classes.dtx} for the original definition). Can't use
-% \cs{newlistentry} for this because of the intial penalty.
+% \cs{newlistentry} for this because of the initial penalty.
 % \changes{v1.618}{2005/09/03}{Defined \cs{l@chapter} in terms of \cs{l@chapapp} (mempatch v3.12)}
 %    \begin{macrocode}
 \newcommand*{\l@chapter}[2]{%
@@ -20416,7 +20416,7 @@
 % Needed if the \Lpack{hyperref} package is used.
 % \changes{v1.61803}{2008/01/30}{Added \cs{toclevel@chapter} (mempatch v4.9)}
 % \changes{v3.7.19}{2022/10/25}{Changing \cs{toclevel@chapter} definitions to
-% \cs{def} for better compability with future hyperref}
+% \cs{def} for better compatibility with future hyperref}
 %    \begin{macrocode}
 \def\toclevel@chapter{0}
 
@@ -20438,9 +20438,9 @@
 % \begin{macro}{\l@appendix}
 % \begin{macro}{\toclevel@appendix}
 % Similar to \cs{l@chapter} but for an appendix.
-% \changes{v1.618}{2005/09/03}{Added \cs{l@apendix} (mempatch v3.12)}
+% \changes{v1.618}{2005/09/03}{Added \cs{l@appendix} (mempatch v3.12)}
 % \changes{v3.7.19}{2022/10/25}{Changing \cs{toclevel@appendix} definitions to
-% \cs{def} for better compability with future hyperref}
+% \cs{def} for better compatibility with future hyperref}
 %    \begin{macrocode}
 \newcommand*{\l@appendix}[2]{%
   \l@chapapp{#1}{#2}{\cftappendixname}}
@@ -20556,7 +20556,7 @@
 %  \cs{l@section}\marg{title}\marg{page} typesets the ToC entry for
 % a \cs{section} heading. Similarly \cs{l@subsection} and \cs{l@subsubsection}
 % for \cs{subsection} and \cs{subsubsection} entries, and so on.
-% \changes{v1.4}{2003/11/22}{Used \cs{newlistentry} for pararaph and 
+% \changes{v1.4}{2003/11/22}{Used \cs{newlistentry} for paragraph and 
 %                             subparagraph (from patch v1.7)}
 % \changes{v1.618}{2005/09/02}{Corrected (sub)paragraph ToC indents (mempatch v2.3)}
 %    \begin{macrocode}
@@ -20870,7 +20870,7 @@
 % \end{macro}
 % \end{macro}
 % \end{macro}
-% \paragraph{Caveat:} In certain cases an immediate verson of
+% \paragraph{Caveat:} In certain cases an immediate version of
 % \cs{cftinserthook} might be needed due to race conditions. We might
 % add such a version at some point.
 % 
@@ -21125,7 +21125,7 @@
 % \changes{v1.61803}{2008/01/30}{Added \cs{toclevel@none} and \cs{toclevel@all}
 %         (mempatch v4.4)}
 % \changes{v3.7.19}{2022/10/25}{Changing \cs{toclevel@...} definitions to
-% \cs{def} for better compability with future hyperref}
+% \cs{def} for better compatibility with future hyperref}
 %    \begin{macrocode}
 \def\toclevel@none{-10}
 \def\toclevel@all{50}
@@ -22524,7 +22524,7 @@
 % \begin{macro}{\m@mm@argin}
 % A workhorse macro for setting a margin placement code. The argument
 % may be one of: left, right, outer, or inner, with \cs{m@mm@argin} defined
-% as the corresponding codes of 0, 1, 2, or 3. An unkown argument is coded
+% as the corresponding codes of 0, 1, 2, or 3. An unknown argument is coded
 % as a negative number.
 %    \begin{macrocode}
 \newcommand*{\m@msetm@argin}[1]{%
@@ -22889,7 +22889,7 @@
 % \changes{v1.61803398d}{2010/01/25}{Added}
 % \begin{macro}{\sideparmargin}
 % \begin{macro}{\m@mspar@margin}
-% User command for specifing the margin for \cs{sidepar}s.
+% User command for specifying the margin for \cs{sidepar}s.
 % The numeric code is stored in \cs{m@mspar@margin}.
 %    \begin{macrocode}
 \newcommand*{\sideparmargin}[1]{%
@@ -23237,7 +23237,7 @@
 % \begin{macro}{\ifsidebaroneside}
 % Flag for oneside.
 % \changes{v1.61}{2004/04/05}{Added \cs{ifsidebaroneside}}
-% \changes{v1.61803398d}{2010/02/07}{flaged as deprecated, the macro
+% \changes{v1.61803398d}{2010/02/07}{flagged as deprecated, the macro
 % is not used at all, kept just to ensure that documents does not
 % crash, TO BE DELETED}
 %    \begin{macrocode}
@@ -23303,7 +23303,7 @@
 % \changes{v1.618}{2005/09/03}{Changed \cs{sidecontents} for \cs{sidebarmargin}}
 % \changes{v1.61803}{2008/01/30}{Modified \cs{sidecontents} (mempatch v4.6)}
 % \changes{v1.61803398d}{2010/01/15}{changed to use
-% \cs{m@mwhich@margin} for determining wheter to move right ot left}
+% \cs{m@mwhich@margin} for determining whether to move right or left}
 %    \begin{macrocode}
 \newcommand{\sidecontents}{\hbox to \z@{%
   \m@mwhich@margin{\m@msidebar@margin}%
@@ -23350,7 +23350,7 @@
   \insert\sideins{%
 %    \end{macrocode}
 % Begin the insertion with settings. The height of the strut box
-% (dependant on the font) will determine the top alignment both initially
+% (dependent on the font) will determine the top alignment both initially
 % and after a page break. The setting for maximum depth does not control
 % anything; see the code further on instead.
 % \changes{v1.61803398d}{2010/02/05}{removed
@@ -23365,7 +23365,7 @@
 % \changes{v1.61803398d}{2010/02/05}{Added margin placement check
 % inside \cs{sidebar}}
 % Even though the margin placement is handled inside
-% \cs{sidecontents}, there are some timming issues such that
+% \cs{sidecontents}, there are some timing issues such that
 % \cs{ifmemtortm} is executed too late for \cs{sidebar}s internals to
 % make use of it. Fixed by adding the margin check to \cs{sidebar} as well.
 %    \begin{macrocode}
@@ -23607,7 +23607,7 @@
 %    Usually, footnotes are separated from the main body of the text
 %    by a small rule. This rule is drawn by the macro \cs{footnoterule}.
 %    We have to make sure that the rule takes no vertical space (see
-%    \file{plain.tex}) so we compensate for the natural heigth of the
+%    \file{plain.tex}) so we compensate for the natural height of the
 %    rule of 0.4pt by adding the right amount of vertical skip.
 %
 %    To prevent the rule from colliding with the footnote we first add
@@ -23876,7 +23876,7 @@
 % \end{macro}
 %
 % \begin{macro}{\footref}
-%    Sometimes it is desireable to reference a footnote more than
+%    Sometimes it is desirable to reference a footnote more than
 % once.
 %    If a footnote is labelled (e.g., \verb?\footnote{text\label{fn}}?) then
 % the macro \cs{footref}\marg{fn} will print the footnote marker.
@@ -26366,7 +26366,7 @@
 % \begin{macro}{\makesidefootmark}
 % \changes{v1.61803398d}{2010/02/04}{Made \cs{makesidefootmark} long
 % as the similar \cs{footnote} command, otherwise one cannot make side
-% footnotes containign several paragraphs}
+% footnotes containing several paragraphs}
 %    \begin{macrocode}
 \newcommand{\makesidefootmark}[1]{%
   \leavevmode
@@ -26674,7 +26674,7 @@
 % \verb|{}| to the page note data. \Lpack{memhfixc} makes it point
 % toward \verb|\m@m@pnwrite@fourtharg@hyperref| instead. We make sure
 % to pass it the optional argument from \verb?\pagenote?, if this is
-% precent a hyper anchor is not passed on.
+% present a hyper anchor is not passed on.
 % \changes{v3.6k}{2013/05/17}{Macro needs to test an argument}
 %    \begin{macrocode}
 \newcommand\m@m@pnwrite@fourtharg[1]{\m@m@pnwrited\@notefile{}{{}}}
@@ -26755,7 +26755,7 @@
 % here. The \verb|#1| may be UTF8 so it has to be written unexpanded
 % to disk, but macros like \verb|\thepagenote| need to be
 % expanded. Luckily \TeX\ eats up spaces when reading arguments, so we
-% simply writte several lines using two different writing methods.
+% simply written several lines using two different writing methods.
 % \changes{v3.6k}{2011/04/06}{Rewritten to use a different writing method}
 %    \begin{macrocode}
   \m@m@pnwrite\@notefile{}%
@@ -26979,7 +26979,7 @@
 %
 % \begin{macro}{\prenotetext}
 % \begin{macro}{\postnotetext}
-% Thise two macros are executed just before and just after the note
+% These two macros are executed just before and just after the note
 % text. Does nothing by default.
 %    \begin{macrocode}
 \newcommand\prenotetext{}
@@ -27026,7 +27026,7 @@
 % \begin{macro}{\endnoteentryend}
 % \begin{macro}{\pagenoteanchor}
 % \begin{macro}{\pagenotebyanchor}
-%   Utility macros to handle page note formating and hyperlinks.
+%   Utility macros to handle page note formatting and hyperlinks.
 %   \changes{v3.6k}{2013/05/16}{altered to use four arguments instead of three}
 %   \changes{v3.6k}{2013/05/16}{Added page note anchor}
 %   \changes{v3.6k}{2013/05/17}{Forgot about labels in the note text.}
@@ -27143,7 +27143,7 @@
 % The section heading before each set of notes. \\
 % \cs{pagenotesubhead}\marg{chaptername}\marg{number}\marg{title}
 % The \cs{pagenotesubheadstarred} macro is used for unnumbered
-% devisions. By default it is the same as \cs{pagenotesubhead}, but
+% divisions. By default it is the same as \cs{pagenotesubhead}, but
 % the user can change this. For example it may look odd with an title
 % like this: >>Chapter Title<< when there is no number.
 %    \begin{macrocode}
@@ -27168,7 +27168,7 @@
 %    Members of the development group often need to see the changes
 %    between document versions, while the general public does not.
 % \begin{macro}{\ifchangemarks}
-%    This controls the appearence of the version controls defined
+%    This controls the appearance of the version controls defined
 %    below.
 %    \begin{macrocode}
 \newif\ifchangemarks\changemarksfalse
@@ -27270,7 +27270,7 @@
 %
 %    The implementation up to October 2002 was limited to putting a cross
 % at the page corners. The manual directed users to the \Lpack{crop}
-% packge if they wanted anything more. In October 2002 the implementation
+% package if they wanted anything more. In October 2002 the implementation
 % was substantially extended. The background to this is below.
 %
 %    Before the release of version 1.7 of \Lpack{crop} in May 2002 its
@@ -27656,7 +27656,7 @@
 % \changes{v3.7m}{2020/08/05}{Removed redefinition of \cs{trimmarks}
 % inside \cs{quarkmarks}, it only adds an extra group compared to the
 % normal \cs{trimmarks}}
-% Removed redefintion of \cmd{\trimmarks}, seemingly no need for it.
+% Removed redefinition of \cmd{\trimmarks}, seemingly no need for it.
 %    \begin{macrocode}
 %% \renewcommand*{\trimmarks}{%
 %% %%  \special{papersize=\the\stockwidth,\the\stockheight}
@@ -27758,7 +27758,7 @@
 % ^^A % \begin{verbatim}
 % ^^A %   In vertical mode (\mem@oldshipout\vbox{...}) TeX puts
 % ^^A %   interline skip between two boxes (\trimmarks and \@cclv),
-% ^^A %   here \linekskip (1pt) is put inbetween causing the
+% ^^A %   here \linekskip (1pt) is put in between causing the
 % ^^A %   shift downwards.
 % ^^A % \end{verbatim}
 % ^^A % Heiko also provided the fix used below. Actually Heikos fix also
@@ -27801,11 +27801,11 @@
 % extra features to the verbatim system. As time have progressed the
 % LaTeX team has taken all the required tool packages under their wing
 % and continuously update them. Thus is it unfeasible to embed a
-% package like \Lpack{verbatim} anymore. The embeded copy have
+% package like \Lpack{verbatim} anymore. The embedded copy have
 % therefore been replaced by simply loading the \Lpack{verbatim}
 % package.
 %
-% Eventhough we could patch in the changed PW made to \Lpack{verbatim}
+% Even though we could patch in the changes PW made to \Lpack{verbatim}
 % we've decided against it. The two features he added was marking tabs
 % using a number of spaces (turned off by default) and enabling line
 % breaks at white space (turned off by default). It simply gets to
@@ -27850,7 +27850,7 @@
 \patchcmd\verbatim@font{\normalfont\ttfamily}%
   {\m@mverbfont}%
   {}%
-  {\typeout{Paching \string\verbatim@font\space failed}}
+  {\typeout{Patching \string\verbatim@font\space failed}}
 
 %    \end{macrocode}
 % \end{macro}
@@ -27891,7 +27891,7 @@
 %
 % \begin{macro}{\commentsoff}
 % \cs{commentsoff}\marg{name} switches off the \meta{name} comment 
-% environment by defining the relevent macros to do nothing.
+% environment by defining the relevant macros to do nothing.
 %    \begin{macrocode}
 \newcommand{\commentsoff}[1]{%
   \expandafter\def\csname #1\endcsname{}%
@@ -28634,7 +28634,7 @@
 % ^^A %
 % ^^A % \begin{macro}{\commentsoff}
 % ^^A % \cs{commentsoff}\marg{name} switches off the \meta{name} comment 
-% ^^A % environment by defining the relevent macros to do nothing.
+% ^^A % environment by defining the relevant macros to do nothing.
 % ^^A %    \begin{macrocode}
 % ^^A \newcommand{\commentsoff}[1]{%
 % ^^A   \expandafter\def\csname #1\endcsname{}%
@@ -32419,7 +32419,7 @@
 % \end{macro}
 %
 %    The names of tens ordinals. The use of \cs{tiethstring} instead
-% of `tieth' saves somes tokens.
+% of `tieth' saves some tokens.
 %    \begin{macrocode}
 \newcommand*\nthNamexx{\iflowernumtoname t\else T\fi wen\tiethstring}
 \newcommand*\nthNamexxx{\iflowernumtoname t\else T\fi hir\tiethstring}
@@ -32707,7 +32707,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% The original version of \cs{@topnewpage} is in \file{ltouput.dtx}, line 159.
+% The original version of \cs{@topnewpage} is in \file{ltoutput.dtx}, line 159.
 %
 % \subsection{Time of day}
 %
@@ -32912,7 +32912,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@memensuresigpages}
-% Ouput enough (empty) pages to make up a complete final signature.
+% Output enough (empty) pages to make up a complete final signature.
 % \changes{v1.61803}{2008/01/30}{Added \cs{@memensuresigpages}}
 %    \begin{macrocode}
 \newcommand*{\@memensuresigpages}{%
@@ -33409,7 +33409,7 @@
 \EmulatedPackage{abstract}[2008/07/23]
 \EmulatedPackage{appendix}[2008/07/23]
 %    \end{macrocode}
-% \changes{v3.6k}{2012/07/19}{Changed the enumated date for the
+% \changes{v3.6k}{2012/07/19}{Changed the enumerated date for the
 % \Lpack{array} package. Apparently the only thing changed between
 % v2.4b (2005) and c (2008) are some copyright years.}
 % \changes{v3.7g}{2018/03/05}{Embedded the latest version of the
@@ -33498,7 +33498,7 @@
 % memoir class, it will map relevant memoir captioning macros onto the
 % corresponding features provided by \Lpack{caption}. As this is now
 % done automatically, we have removed the code that reset \cs{caption}
-% to something more friendly to \Lpack{caption} in earler versions of
+% to something more friendly to \Lpack{caption} in earlier versions of
 % the class.
 %
 % \changes{v3.7o}{2021/03/15}{removed code to reset for the caption package}
@@ -33559,7 +33559,7 @@
   \@memwarn{The titleps package is not
     recommended with memoir.\MessageBreak
     It cannot really work properly without the titlesec\MessageBreak
-    package, which is already incomparible with memoir.\MessageBreak
+    package, which is already incompatible with memoir.\MessageBreak
     We have our own well integrated interface to \MessageBreak
     handle headers and footers.\MessageBreak
     See the manual section 7.3 onwards for details.

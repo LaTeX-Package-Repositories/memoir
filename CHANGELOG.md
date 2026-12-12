@@ -15,7 +15,7 @@
 
   -  changed the default definition of `\chaptermark`, `\partmark` and
      `\bookpagemark` to `\providecommand` at the request of the kernel team
-  -  forgot to replace a remaining depreciated `\addtodef`
+  -  forgot to replace a remaining deprecated `\addtodef`
   -  The following macros have now been removed
 
      `\addtodef(*)`
