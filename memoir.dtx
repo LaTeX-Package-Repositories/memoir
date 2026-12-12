@@ -79,10 +79,10 @@
 %                                   head/foot widths}
 % \changes{v1.6180339f}{2009/03/16}{Start of `f' version.}
 % \changes{v1.6180339f}{2009/03/16}{Fixed problem with companion pagestyle
-%                                   and added 2 col Toc}
+%                                   and added 2 col ToC}
 % \changes{v1.6180339f}{2009/04/25}{Extended description lists}
 % \changes{v1.6180339f}{2009/07/12}{Added three \cs{memlet...} macros}
-% \changes{v1.6180339g}{2009/07/13}{Fixed a bug regading extre enties
+% \changes{v1.6180339g}{2009/07/13}{Fixed a bug regarding extra entries
 % in the page note list}
 % \changes{v1.61803398}{2009/07/17}{Added bidi (RTL) support}
 % \changes{v1.61803398}{2009/07/27}{Fixed bug in \cs{@setclcnt}, added simple pagestyle}
@@ -123,9 +123,9 @@
 % \changes{v3.7j}{2019/11/21}{Typo in embedded textcase, now that it is
 %                             inside \cs{IfFileExists} \# needs to be doubled}
 % \changes{v3.7k}{2020/03/25}{Maintenance} 
-% \changes{v3.7l}{2020/06/02}{Small preparation for october kernel update} 
-% \changes{v3.7m}{2020/09/10}{More preparations for october kernel update} 
-% \changes{v3.7n}{2020/10/04}{Foced # doubling in AtBegin/EndX macros
+% \changes{v3.7l}{2020/06/02}{Small preparation for October kernel update} 
+% \changes{v3.7m}{2020/09/10}{More preparations for October kernel update} 
+% \changes{v3.7n}{2020/10/04}{Forced # doubling in AtBegin/EndX macros
 % to ensure backwards compatibility} 
 % \changes{v3.7o}{2021/03/23}{Maintenance and a provide for the kernel}
 % \changes{v3.7p}{2021/06/16}{Small adjustments of memoir vs memhfixc}
@@ -141,7 +141,7 @@
 % \changes{v3.8.3b}{2025/03/10}{Bug fix}
 % \changes{v3.8.4}{2025/10/02}{Maintenance}
 % \changes{v3.8.4b}{2025/11/04}{Problem in manual}
-% \changes{v3.8.5}{2026/11/25}{Forgotten updates from june}
+% \changes{v3.8.5}{2026/11/25}{Forgotten updates from June}
 % \changes{v3.9.0}{2026-12-06}{LaTeX-Package-Repositories Release}
 % 
 % \def\dtxfile{memoir.dtx}
@@ -566,7 +566,7 @@
 % ^^A \AddToHook{env/foo/before}{\MarkDeprecated{foo}{start 2025}}
 % ^^A \end{verbatim}
 % ^^A Note that the hooks are added at the start of the document, so we
-% ^^A cannot use it to add to our own macros and reveil where they are
+% ^^A cannot use it to add to our own macros and reveal where they are
 % ^^A used. The starred version will warn every time the macro is used.
 %    \begin{macrocode}
 \ExplSyntaxOn
@@ -1030,7 +1030,7 @@
 % the latter via our definition of the file hook. We will now instead
 % use the separate hooks. Note that we will \emph{not} be adding any
 % extra labels to these hooks and will provide no interface to do
-% so. If more control is needed, please use the kerel interface directly. 
+% so. If more control is needed, please use the kernel interface directly. 
 % \begin{macro}{\AtBeginFile}
 % \begin{macro}{\AtEndFile}
 % \cs{AtBeginFile}\marg{file}\marg{code} inserts \meta{code}
@@ -1603,7 +1603,7 @@
 % and \cs{patchcommand}}
 % 
 % The contents of this section was removed 2026/06/15. It contained
-% the implementtation of \cs{addtodef},\cs{addtodef*}, \cs{addtoiargdef}, \cs{addtoiargdef*}
+% the implementation of \cs{addtodef},\cs{addtodef*}, \cs{addtoiargdef}, \cs{addtoiargdef*}
 % and \cs{patchcommand}.
 %
 % In all cases we recommend using the macros from \Lpack{etoolbox} or
@@ -1682,7 +1682,7 @@
  % secret extra option for testing stuff in the wild
  % caution 1: patching inside \ifmem@devmode ... \fi requires that all
  % if statements in the patch are balanced
- % caution 2: pathing inside \mem@devmode@run{ ... }{} does not work
+ % caution 2: patching inside \mem@devmode@run{ ... }{} does not work
  % if the search pattern contains #<num>
  % thus added both variants
 \newif\ifmem@devmode
@@ -1833,7 +1833,7 @@
 % \begin{macro}{\stockavii}
 % The A series, A0 --- A7.
 % \changes{v1.6180339c}{2008/12/26}{Extended the A and B stock/paper size
-%     seies with A/B0 through A/B6}
+%     series with A/B0 through A/B6}
 % \changes{v3.7i}{2019/11/04}{Added A7 stock}
 %    \begin{macrocode}
 \newcommand*{\stockao}  {\stockheight=1189mm \stockwidth=841mm}
@@ -3358,7 +3358,7 @@
 % Historically they have been size invariant, but I have changed them for
 % the larger sizes (\cs{smallskipamount} is 1/4 the fontsize, and the others
 % each double up on the next lower).
-% \changes{v1.61803}{2008/01/30}{(small/med/big)skips not invraiant for larger font sizes.}
+% \changes{v1.61803}{2008/01/30}{(small/med/big)skips not invariant for larger font sizes.}
 % \changes{v1.61803}{2008/01/30}{Changed (small/med/big)skips for 17pt}
 %    \begin{macrocode}
 %<*9pt|10pt|11pt|12pt|14pt>
@@ -4723,7 +4723,7 @@
 %
 % \begin{macro}{\m@mlinesht}
 % The adjustment of the \cs{textheight} to get an integral number 
-% of lines (given an inegral number of baselineskips returns a height
+% of lines (given an integral number of baselineskips returns a height
 % giving that number of lines).
 %    \begin{macrocode}
 \newcommand*{\m@mlinesht}{%
@@ -4993,7 +4993,7 @@
   \fixheaderwidths
 %    \end{macrocode}
 % Autoadjust \cs{marginparwidth} unless the user have used
-% \cs{setmarginnotes}. Plus add a reset of the recordedmacros, just in
+% \cs{setmarginnotes}. Plus add a reset of the recorded macros, just in
 % case \cs{fixthelayout} is being used several times.
 % \changes{v3.6k}{2013/05/15}{Added autoadjust}
 %    \begin{macrocode}
@@ -5260,7 +5260,7 @@
 % \changes{v1.4}{2003/12/01}{Added \cs{fixdvipslayout} }
 % \changes{v1.61803398}{2009/08/17}{on ctt dynamotwain suggested a
 % change to \cs{fixpdflayout} and the following \cs{AtBeginDocument}
-% such that the \cs{special} is not outputtet when running xelatex}
+% such that the \cs{special} is not output when running xelatex}
 %    \begin{macrocode}
 \newcommand*{\fixpdflayout}{%
   \ClassWarning{memoir}{As of 2018, \string\fixpdflayout\ is no longer used}
@@ -5743,7 +5743,7 @@
 % The command 
 % \cs{makeevenhead}\marg{style}\marg{left}\marg{center}\marg{right}
 % specifies that the left, center and right portions of the even header for
-% pagestyle \meta{style} are defined as the other three arguments, respectiveley.
+% pagestyle \meta{style} are defined as the other three arguments, respectively.
 % Internally it defines the commands \cs{styleeheadl}, \cs{styleeheadc} and
 % \cs{styleeheadr} to be \meta{left}, \meta{center} and \meta{right} respectively.
 % \changes{v1.61803398d}{2010/02/09}{Added safe change test}
@@ -6106,7 +6106,7 @@
 % \begin{macro}{\mem@ps@entry@wrap}
 %   \changes{v3.6h}{2010/10/06}{Added this to help bidi control the
 %   typesetting direction of the header and footer}
-%   This macro is wrapped around eash entry in the headers and
+%   This macro is wrapped around each entry in the headers and
 %   footers. By default it does nothing, but can be redefined by
 %   packages such as \Lpack{bidi} to control the typesetting direction
 %   in the header. Bidi for example has two modes such that headers
@@ -7339,7 +7339,7 @@
 % close to 1.0). (In package was \cs{SetSinglespace}). We extend with
 % two extra macros \cs{setFootnoteSpacing} and \cs{setFloatSpacing}
 % which can be used to explicitly set the spacing inside page notes
-% (fotnotes and friends) and inside floats. Changing
+% (footnotes and friends) and inside floats. Changing
 % \cs{setSingleSpace} will also set page note and float spacings to
 % the same value.
 % \changes{v3.6g}{2010/09/19}{Added two extra 'single' spacing macros}
@@ -7621,7 +7621,7 @@
 %   \changes{v3.8.1}{2023/08/21}{Changed the hook to add to
 %   \cs{@floatboxreset} as the \Lpack{float} package redefines
 %   \cs{@xfloat} so the Hook cannot access it.}
-% \changes{v3.8.4}{2025/09/24}{Format tjek removed as we now require kernel of 2023/06/01}
+% \changes{v3.8.4}{2025/09/24}{Format check removed as we now require kernel of 2023/06/01}
 %    \begin{macrocode}
 \AddToHook{cmd/@floatboxreset/after}{%
   \def\baselinestretch{\m@m@float@spacing}%
@@ -8440,7 +8440,7 @@
 %   are all noted here. In the rare occasion that there are text
 %   between, say, a \cs{part} and a \cs{chapter}, the header from the
 %   previous chapter may spill into this text. Therefore two marks
-%   \cs{bookpagemark} and \cs{partmark} should default to resettting
+%   \cs{bookpagemark} and \cs{partmark} should default to resetting
 %   the marks.
 % \changes{3.8.3}{2025/02/25}{Changed the default for \cs{partmark} and \cs{bookpagemark}}
 % \changes{v3.8.5}{2026/01/16}{Change defaults to be provide at the request of the kernel team}
@@ -8590,7 +8590,7 @@
 %
 % \begin{macro}{\@chapapp}
 % \cs{@chapapp} is initially defined as \cs{chaptername}. The \cs{appendix}
-% command redfines it as \cs{appendixname}.
+% command redefines it as \cs{appendixname}.
 %    \begin{macrocode}
 \newcommand{\@chapapp}{\chaptername}
 
@@ -8897,7 +8897,7 @@
 % able to transform it.
 % \changes{v3.6k}{2012/09/18}{Provided \cs{f@rtoc} and hook}
 % \changes{v3.6k}{2013/04/24}{Added \cs{mempreaddbooktotochook} and \cs{mempostaddbooktotochook}}
-% \changes{v3.8.4}{2025/09/16}{Replacedd \cs{phantomsection} with \cs{MakeLinkTarget} and moved it to unnumbered branch}
+% \changes{v3.8.4}{2025/09/16}{Replaced \cs{phantomsection} with \cs{MakeLinkTarget} and moved it to unnumbered branch}
 %    \begin{macrocode}
   \def\f@rtoc{#1}%
   \@nameuse{book@f@rtoc@before@write@hook}%
@@ -10149,7 +10149,7 @@
 % reports that the line and number part of the \textsf{ell} chapter
 % style does not align correctly if the page is excessively
 % stretched. The style is reimplemented using \Lenv{tabularx} instead.
-% \changes{v3.7d}{2014/11/05}{Reimplemeted the ell chapter style}
+% \changes{v3.7d}{2014/11/05}{Reimplemented the ell chapter style}
 % \begin{macro}{\chs@ell@helper}
 %   For code reuse (the slightly strange values come from trial and
 %   error to match the original look):
@@ -10247,7 +10247,7 @@
 % \changes{v1.61803398c}{2009/11/15}{Updated to provide a better
 % unnumbered look}
 % \changes{v3.6d}{2010/05/13}{the unnumbered version may be executed
-% in a context where \cs{thechapter} is not weldefined, replaced with
+% in a context where \cs{thechapter} is not well-defined, replaced with
 % a 1}
 %    \begin{macrocode}
 \makechapterstyle{madsen}{% requires graphicx package
@@ -10285,7 +10285,7 @@
 % It requires the \Lpack{graphicx} package and possibly the \Lpack{color}
 % package. I have used a \cs{sidebar} instead of the original \cs{marginpar},
 % and eliminated a new length. The original color specification, the same for
-% the title and nunmber, can now be set via \cs{colorchapnum} and
+% the title and number, can now be set via \cs{colorchapnum} and
 % \cs{colorchaptitle}.
 %    \begin{macrocode}
 \newcommand*{\colorchapnum}{}
@@ -13720,7 +13720,7 @@
 % \begin{macro}{\abscolnamefont}
 % \begin{macro}{\abscoltextfont}
 %    These two macros are for specifying the fonts for typesetting the
-% abstract's title and text in a two column document where the abstarct
+% abstract's title and text in a two column document where the abstract
 % is part of a column. 
 % \changes{v1.61803}{2008/01/30}{Added \cs{abscolnamefont} and 
 %                    \cs{abscoltextfont} (mempatch v4.8)}
@@ -15302,7 +15302,7 @@
 %
 %
 % Here earlier versions of the class had an embedded copy of the
-% \Lpack{cdolumn} package. Now replaced by requiring the package instead.
+% \Lpack{dcolumn} package. Now replaced by requiring the package instead.
 %    \begin{macrocode}
 \RequirePackage{dcolumn}[2014/10/28]
 %    \end{macrocode}
@@ -15318,7 +15318,7 @@
 % \subsection{Support for delimiters}
 %
 % Here earlier versions of the class had an embedded copy of the
-% \Lpack{dearray} package. Now replaced by requiring the package instead.
+% \Lpack{delarray} package. Now replaced by requiring the package instead.
 %    \begin{macrocode}
 \RequirePackage{delarray}[2014/10/28]
 %    \end{macrocode}
@@ -16882,7 +16882,7 @@
 % \cs{@makelegend}. It requires two commands to have been defined, namely
 % \cs{flegtoctype} and \cs{flegtype}. The command \cs{flegtoctype}\marg{text}
 % is responsible for writing a title text to the appropriate listof file.
-% \cs{flegtype} is responsible for typeseting the name of the legend.
+% \cs{flegtype} is responsible for typesetting the name of the legend.
 % \changes{v1.4}{2003/11/16}{Added \cs{M@gettitle} to \cs{@legend}}
 %    \begin{macrocode}
 \long\def\@legend#1[#2]#3{%
@@ -20731,7 +20731,7 @@
 % \end{macro}
 % \begin{macro}{\precistocformat}
 % Macro for adding extra formatting to the precis toc text, formatting
-% that has nothiing to do with font. The default is \cs{noindent}.
+% that has nothing to do with font. The default is \cs{noindent}.
 % \changes{v3.6d}{2010/06/09}{Added \cs{precistocformat}}
 %    \begin{macrocode}
 \newcommand{\precistocformat}{\noindent}
@@ -21120,7 +21120,7 @@
 %
 % \begin{macro}{\toclevel@none}
 % \begin{macro}{\toclevel@all}
-% Couple of extras for hypperef to cater for \texttt{all} and \texttt{none}
+% Couple of extras for hyperef to cater for \texttt{all} and \texttt{none}
 % as `division levels'.
 % \changes{v1.61803}{2008/01/30}{Added \cs{toclevel@none} and \cs{toclevel@all}
 %         (mempatch v4.4)}
@@ -21293,9 +21293,9 @@
 % title. \cs{@memb@bsec} is the much simpler version for a \cs{section} title.
 % \changes{v1.4}{2003/02/27}{Added support code for implementing \cs{bibsection}
 %                            (patch 1.3)}
-% \changes{v3.7g}{2018/02/28}{Removeded \cs{phantomsection} before
+% \changes{v3.7g}{2018/02/28}{Removed \cs{phantomsection} before
 % \cs{addcontentsline} as it is no longer needed, and causes the
-% hyperlink target to the bibligraphy to be below the title, reported
+% hyperlink target to the bibliography to be below the title, reported
 % via \texttt{https://tex.stackexchange.com/a/396303/3929}}
 %    \begin{macrocode}
 \newcommand{\@memb@bchap}{%
@@ -22437,13 +22437,13 @@
 % \begin{macro}{\changeglossref}
 % \begin{macro}{\changeglossnum}
 % \begin{macro}{\changeglossnumformat}
-% There are internal macros that are file-dependant, their names
+% There are internal macros that are file-dependent, their names
 % being constructed from the file name plus a fixed name. The
 % \cs{makeglossary} command initializes these but the user may well need
 % to change them. In the macros below, \texttt{...actual} refers to the
 % actual character in a Makeindex configuration file (default \texttt{@}),
 % \texttt{...ref} to the \meta{ref} glossary argument, \texttt{...num}
-% to the meta{num} argument (default \cs{thepage}) and \texttt{...numformat}
+% to the \meta{num} argument (default \cs{thepage}) and \texttt{...numformat}
 % to the Makeindex encapsulating command. Example uses are:
 % \begin{verbatim}
 % \changeglossactual[file]{?}
@@ -23488,7 +23488,7 @@
 % \end{verbatim}
 %
 % \DescribeMacro{\@footnotetext}
-% \cs{@footnotetext}\marg{text} sets up for typeseting the footnote 
+% \cs{@footnotetext}\marg{text} sets up for typesetting the footnote 
 % (at the bottom of the page). It calls \cs{@makefntext}\marg{text}
 % to actually do the typesetting (\cs{@makefntext} has to be supplied
 % by a class or package).
@@ -24614,7 +24614,7 @@
 %    \begin{macrocode}
 \newinsert\footinsv@r
   \skip\footinsv@r\bigskipamount
-  \count\footinsv@r=1000 % no magnifcation
+  \count\footinsv@r=1000 % no magnification
   \dimen\footinsv@r=\footinsdim
 %    \end{macrocode}
 % \end{macro}
@@ -24883,7 +24883,7 @@
 % \subsubsection{Three column footnotes}
 %
 % \begin{macro}{\threecolumnfootnotes}
-% Declaration for three column footnotres.
+% Declaration for three column footnotes.
 % \changes{v1.61}{2004/03/14}{Made [RS] change to \cs{threecolumnfootnotes}}
 %    \begin{macrocode}
 \newcommand{\threecolumnfootnotes}{%
@@ -25442,7 +25442,7 @@
 % I thought that I could get away with using the kernel's 
 % \cs{@doclearpage} but [RS] discovered that I couldn't.
 % \changes{v1.62}{2004/03/14}{Redid \cs{@doclearpage} using [RS] code}
-% \changes{v3.7d}{2015/04/23}{Opdated \cs{mem@doclearpage} to match
+% \changes{v3.7d}{2015/04/23}{Updated \cs{mem@doclearpage} to match
 % \Lpack{fixltx2e} v1.1s (which will be the base of the ltx kernel for
 % TL15)}
 %    \begin{macrocode}
@@ -25728,7 +25728,7 @@
 % Next we add a test to see if \cs{flushbottom} is active. This macro
 % is used within \cs{m@mopfootnote} and \cs{m@mopfootnotebf} to
 % force the footnotes to the bottom \emph{only} when \cs{flushbottom}
-% is \emph{not} active, hince the \texttt{F} in the name.
+% is \emph{not} active, hence the \texttt{F} in the name.
 %    \begin{macrocode}
 \newcommand\mem@if@flushbottomF[1]{%
   \if\mem@flshbot\else#1\fi%
@@ -25742,7 +25742,7 @@
 %
 % \begin{macro}{\@reinserts}
 % DA's final version from last patch.
-% \changes{v3.6d}{2010/06/30}{THere is a newer version further down
+% \changes{v3.6d}{2010/06/30}{There is a newer version further down
 % the code}
 %    \begin{macrocode}
  % \gdef\@reinserts{%
@@ -25883,7 +25883,7 @@
 % \begin{macro}{\sidefootheight}
 % \begin{macro}{\setsidefootheight}
 % The length \cs{sidefootadjust} can be used for fine control over the
-% vertivcal position of the base of the column of side footnotes. 
+% vertical position of the base of the column of side footnotes. 
 % The length \cs{sidefootheight}
 % is the height of the column and is best set by the \cs{setsidefootheight}
 % macro, which takes the desired height as its argument and sets the height
@@ -26087,7 +26087,7 @@
 % extra footnotes, side footnotes, sidebar are lost. So we add them to
 % their collection macro. This is especially important when
 % \Lpack{footmisc} \emph{and} \Lpack{reledmac} are loaded with
-% memoir. To play nice, we use the command hooks introduced in june 2021.
+% memoir. To play nice, we use the command hooks introduced in June 2021.
 % \changes{v3.7q}{2022/02/17}{Added this fix for \Lpack{footmisc}}
 % \changes{v3.8.4}{2025/09/24}{Removed format check as we use format of at least 2023/06/01}
 %    \begin{macrocode}
@@ -26695,7 +26695,7 @@
 %    \begin{macrocode}
 \newcommand{\m@m@wrpnote}[2][]{%
 %    \end{macrocode}
-% If \Lpack{hyperref} is loaded it issues a whatisit and thus
+% If \Lpack{hyperref} is loaded it issues a whatsit and thus
 % hide/reset the last kern, which is needed for the algorithm used for
 % the multiple notes in a row feature (adding commas). So we start by
 % storing the last kern, and refstep a shadow counter such that we
@@ -26707,7 +26707,7 @@
 % If the user asks for it enable page back refs, we use labels and
 % references for this (bonus: automatic support for hyperlinks if
 % \Lpack{hyperref} is available).
-% \changes{v3.8.4}{2025/09/16}{There is no need for a \cs{phantomsection} herem as there is a \cs{refstepcounter} just above}
+% \changes{v3.8.4}{2025/09/16}{There is no need for a \cs{phantomsection} here as there is a \cs{refstepcounter} just above}
 %    \begin{macrocode}
   \ifm@mpnpageopt%
     %\phantomsection%
@@ -27860,7 +27860,7 @@
 % 
 % The \Lpack{verbatim} package provides the \Lenv{comment} environment
 % that ignores its contents. This is a very useful feature, and we
-% would like users to be able todefine their own \Lenv{comment} like
+% would like users to be able to define their own \Lenv{comment} like
 % envs. The following code is PWs original code, only difference is
 % that we do not define \Lenv{comment} using the code. We leave the
 % \Lpack{verbatim} alone.
@@ -30421,7 +30421,7 @@
 %    \begin{macrocode}
 \def\fb@putboxa#1{%
   \ifvoid\@tempboxa
-%%%%    PackageWarning{framed}{Boxa is void -- discard it. }% 
+%%%%    \PackageWarning{framed}{Boxa is void -- discard it. }% 
     \@memwarn{Boxa is void -- discard it. }%
   \else
 |   \message{Frame and place boxa. }%
@@ -31690,7 +31690,7 @@
 % \verb?\, (\thinspace) = 3/18 em?
 % \changes{v1.4}{2003/11/16}{Extra text spacing macros from patch v1.4}
 % \changes{v3.7l}{2020/06/02}{Added kernel wrapper}
-% As of the kernel/format update for october 2020, these will be moved
+% As of the kernel/format update for October 2020, these will be moved
 % to the kernel, so we remove them of you are using that kernel.
 %    \begin{macrocode}
 \@ifl@t@r\fmtversion{2020-10-01}{
@@ -32983,7 +32983,7 @@
 %
 % As of Summer 2022 the functionality of \Lpack{textcase} was build
 % into the kernel \cs{MakeUppercase} and \cs{MakeLowercase}, plus
-% their functionalily regarding UTF8 was greatly extended. We will
+% their functionality regarding UTF8 was greatly extended. We will
 % instead let \cs{MakeTextUppercase} and \cs{MakeTextLowercase} be
 % aliases for the original.
 % 
@@ -33320,7 +33320,7 @@
 %
 % Victor Ivrii (October 2014) noted that adding \pstyle{headings} and
 % english \Lpack{babel} produce unexpected headers containing the
-% frase ``Chapter''.
+% phrase ``Chapter''.
 %    \begin{macrocode}
 \ifartopt
   \chapterstyle{article}
@@ -33528,7 +33528,7 @@
 %
 %   Some packages should not be used with the class. Primarily because
 %   we already provide a more well integrated solution, or if the
-%   package break class functionalily. We may add warnings for when
+%   package break class functionality. We may add warnings for when
 %   users load certain of these package.
 %
 % \changes{v3.8.3}{2024/02/15}{Added warning about fancyhdr}
