@@ -13,24 +13,24 @@
 
 * memoir v3.8.5
 
-  -  changed the default definition of \chaptermark, \partmark and
-     \bookpagemark to \providecommand at the request of the kernel team
-  -  forgot to replace a remaining depreciated \addtodef
+  -  changed the default definition of `\chaptermark`, `\partmark` and
+     `\bookpagemark` to `\providecommand` at the request of the kernel team
+  -  forgot to replace a remaining depreciated `\addtodef`
   -  The following macros have now been removed
 
-     \addtodef(*)
-     \addtoiargdef(*)
-     \patchcommand
-     \newloglike
-     \provideloglike
-     \fref
-     \tref
-     \pref
-     \Aref
-     \Bref
-     \Pref
-     \Cref
-     \Sref
+     `\addtodef(*)`
+     `\addtoiargdef(*)`
+     `\patchcommand`
+     `\newloglike`
+     `\provideloglike`
+     `\fref`
+     `\tref`
+     `\pref`
+     `\Aref`
+     `\Bref`
+     `\Pref`
+     `\Cref`
+     `\Sref`
 
 
 
@@ -51,26 +51,26 @@
 
   -  general cleanup
 
-  -  When creating \immediateaddtocontents we copy and patch
-     \addtocontents, with 2025 kernel the second patch failed due to
+  -  When creating `\immediateaddtocontents` we copy and patch
+     `\addtocontents`, with 2025 kernel the second patch failed due to
      updated kernel code, now back in line whenever the new macro used
      exists
 
   -  removed reference to obsolete subfigure package, replaced with
      reference to subcaption.
 
-  -  remembered to redefine \addtopsmarks as it was using a macro now
+  -  remembered to redefine `\addtopsmarks` as it was using a macro now
      deprecated
 
-  -  fixed typo in \m@m@makecoltext that caused \enlargethispage to
+  -  fixed typo in `\m@m@makecoltext` that caused `\enlargethispage` to
      malfunction. Reported in
      https://tex.stackexchange.com/q/747571/3929
 
-  -  changed \bookrefname, \partrefname and \appendixrefname to use
-     \bookname, \partname and \appendixname instead of being hardcoded.
+  -  changed `\bookrefname`, `\partrefname` and `\appendixrefname` to use
+     `\bookname`, `\partname` and `\appendixname` instead of being hardcoded.
      Suggested in private email
 
-  -  marked \fref, \tref, \pref, \Aref, \Bref, \Pref, \Cref, \Sref as
+  -  marked `\fref`, `\tref`, `\pref`, `\Aref`, `\Bref`, `\Pref`, `\Cref`, `\Sref` as
      deprecated encouraging users to define their own version in the
      preamble. Too many packages these days provide referencing macros,
      general use classes should not.
@@ -78,68 +78,68 @@
      Any use of them will now give a warning, encouraging the user to
      define the macro in their preamble instead.
 
-  -  added \settitlingpagenumbering and adjusted the titlingpage env
-     such that inside it \thepage uses the formatting macro set via
-     \settitlingpagenumbering (it expects a macro to format the presence
+  -  added `\settitlingpagenumbering` and adjusted the `titlingpage` env
+     such that inside it `\thepage` uses the formatting macro set via
+     `\settitlingpagenumbering` (it expects a macro to format the presence
      of a counter).
 
-     The main use is \settitlingpagenumbering{\Alph} when using hyperref
+     The main use is `\settitlingpagenumbering{\Alph}` when using hyperref
      in order to get rid of a duplicate destination warning caused by
-     the titlingpage env.
+     the `titlingpage` env.
 
-  -  \createplainmark simplified via Expl3
+  -  `\createplainmark` simplified via Expl3
 
   -  dropped the use of the textcase package as the functionality is now
-     in the kernels \MakeUppercase and \MakeLowercase macros. We provide
-     \MakeTextUppercase and \MakeTextLowercase as aliases unless
+     in the kernels `\MakeUppercase` and `\MakeLowercase` macros. We provide
+     `\MakeTextUppercase` and `\MakeTextLowercase` as aliases unless
      textcase is manually loaded by the user.
 
-     Internally we reverted back to using \MakeUppercase and
-     \MakeLowercase.
+     Internally we reverted back to using `\MakeUppercase` and
+     `\MakeLowercase`.
 
-  -  \settocpreprocessor marked deprecated as the problem it was added
+  -  `\settocpreprocessor` marked deprecated as the problem it was added
      to solve (upper/lower casing toc entries), is now fixed in the
-     \MakeUppercase and \MakeLowercase macros provided by the kernel.
+     `\MakeUppercase` and `\MakeLowercase` macros provided by the kernel.
 
-  -  Fixed typo in \cftbookbreak
+  -  Fixed typo in `\cftbookbreak`
 
-  -  copied a feature from book.cls where \chapter writes
-     \chaptername/\appendixname plus number to the log.
+  -  copied a feature from book.cls where `\chapter` writes
+     `\chaptername`/`\appendixname` plus number to the log.
 
      Felt like a nice debugging tool.
 
-  -  replaced all uses of \phantomsection with more suitable
-     \MakeLinkTarget's
+  -  replaced all uses of `\phantomsection` with more suitable
+     `\MakeLinkTarget`'s
 
-  -  added suitable \MakeLinkTarget to \book, \part and \chapter when
-     ever they are used and there is not \refstepcounter involved (aka
-     say \chapter* or within \frontmatter). This is required on the road
+  -  added suitable `\MakeLinkTarget` to `\book`, `\part` and `\chapter` when
+     ever they are used and there is not `\refstepcounter` involved (aka
+     say `\chapter*` or within `\frontmatter`). This is required on the road
      to supporting tagging.
 
-  -  the overwriting of \@xsect changed to a patch
+  -  the overwriting of `\@xsect` changed to a patch
 
-  -  fixed issues with \cftaddtitleline and cftaddnumtitleline
+  -  fixed issues with `\cftaddtitleline` and `\cftaddnumtitleline`
 
   -  Removed email addresses of issue/suggestion reporters from the
      sources. Seemed like an invasion of privacy to keep them from 20+
      years ago.
 
-  -  fixed issue with \bitwonumcaption which caused duplicate target
+  -  fixed issue with `\bitwonumcaption` which caused duplicate target
      warning when used with hyperref.
 
-  -  fixed a bug in \subcaption and friends initially reported here:
+  -  fixed a bug in `\subcaption` and friends initially reported here:
      https://github.com/latex3/latex2e/issues/1861
 
-     Ulrikes proposed solution simplifies our code a lot, and removes a
-     \let\label... which is a dangerous construction nowadays.
+     Ulrike's proposed solution simplifies our code a lot, and removes a
+     `\let\label...` which is a dangerous construction nowadays.
 
-     As a consequence the allowed \label syntax of \label(bookmark}{key}
-     inside \subcaption and friends has been discontinued.
+     As a consequence the allowed `\label` syntax of `\label(bookmark}{key}`
+     inside `\subcaption` and friends has been discontinued.
 
-  -  additions to \end@float and \end@dblfloat changed to cmd-before
+  -  additions to `\end@float` and `\end@dblfloat` changed to cmd-before
      hooks.
 
-  -  adjusted \subtop and \subbottom such that \label inside contents
+  -  adjusted `\subtop` and `\subbottom` such that `\label` inside contents
      works, not just as part of subtitle.
 
      Plan to rework these two a bit more in 3.8.5
@@ -149,20 +149,20 @@
 
   -  some old code removed
 
-  -  \@sbook adjusted to look more like the current hyperref version of
-     \@spart.
+  -  `\@sbook` adjusted to look more like the current hyperref version of
+     `\@spart`.
 
-  -  added \bookautorefname for more languages
+  -  added `\bookautorefname` for more languages
 
 
 ### Changes (2025/03/10)
 
 * memoir v3.8.3b
 
-  -  there was a bug in how \mem@cft@vspace@cmd was used inside
-     \newlistentry, so it would fail if we used
-     \setcftvspacecmd{\addvspace} in a document that had, say,
-     \tableofcontents and \section. This should now be fixed.
+  -  there was a bug in how `\mem@cft@vspace@cmd` was used inside
+     `\newlistentry`, so it would fail if we used
+     `\setcftvspacecmd{\addvspace}` in a document that had, say,
+     `\tableofcontents` and `\section`. This should now be fixed.
 
      Reported in private email.
 
