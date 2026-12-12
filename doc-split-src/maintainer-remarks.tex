@@ -10,7 +10,7 @@ the yearly release (TeXLive) had to be done by hand. Manuals for
 packages was \emph{not} even a requirement for CTAN. Thus it made
 sense to embed the functionality from several packages and provide
 usage information about them in this very manual. Peter even added a
-lot of historical notes as well, that was later spun of as a separate
+lot of historical notes as well, that was later spun off as a separate
 document of its own (see \cite{MEMDESIGN}).  As time progressed
 methods were set in place to make it easier to update packages during
 a release cycle and later packages and classes were required to always
@@ -22,13 +22,13 @@ embedded copies over to simply loading them as packages.\footnote{One
   keep track of changes to an embedded package and then applying those
   to \theclass.} As it is useful to have usage description in one
 place, we have kept that in the manual, but users should always refer
-back to the packages original manuals.  Summer 2023, I moved
+back to the packages' original manuals.  Summer 2023, I moved
 \Lpack{booktabs} from embedding to loading.
 
 \fancybreak{}
 
 As of Summer 2023 (beginning with \theclass\ version 3.8) things are
-changing a for \theclass. In the past 4 years (beginning in 2019) the
+changing for \theclass. In the past 4 years (beginning in 2019) the
 \LaTeX\ Team have added lot of new functionality into the \LaTeX{}
 format.\footnote{Most notably most of the \Lpack{xparse} package, plus
   the entire \LaTeX3 programming layer.} They will continue to add
@@ -46,12 +46,12 @@ Counting from version 3.8 we will therefore now require users to have
 a modern \LaTeX{} kernel installed. For \theclass\ version 3.8 a user
 who manually updates \theclass\ will need to have a \LaTeX\ format
 released by 2021/06/01 or later. If the version is too old \theclass\
-will halt the compilatiion to force users to react to the error and
+will halt the compilation to force users to react to the error and
 not just ignore it.\footnote{Most \LaTeX\ editors including OverLeaf
   use \texttt{-interaction=nonstopmode}, aka try do make a PDF even if
   there are compilation errors. On old kernels, \theclass\ will end
   even this!  } In case we would like to use functionality that are in
-a even newer formats, we will make sure that these macros are provided
+even newer formats, we will make sure that these macros are provided
 by the class (even though they may do nothing unless you have the
 proper kernel).
 
@@ -65,9 +65,9 @@ redefine \cmd{\label}.\footnote{\cmd{\titleref} is now an alias for
 
 \fancybreak{}
 
-Additionally, going forward I will additionally be starting to look at
-removing certain functionality from \theclass. This will be things
-that does not really belong in \theclass. Things that users ought to
+Additionally, going forward I will be starting to look at
+removing certain functionality from \theclass. These will be things
+that do not really belong in \theclass. Things that users ought to
 get from somewhere else (some additional package). Unless it is clear
 that the macro has to go due to reimplemantation of a feature or that
 the feature probably is not used by that many people, the removal will
@@ -87,8 +87,8 @@ macros are not marked for removal. For existing documents the
 redefinition of \cs{cftchapterbreak}, might be of interest as it will
 affect the look of documents that have changed this macro. See
 pages~\pageref{cftbreak-start}--\pageref{cftbreak-end} for details,
-where it is also listed the the most frequent reason to redefine
-\cs{cftchapterbreak} (chanding the penalty) has now neen factored out
+where it is also listed the most frequent reason to redefine
+\cs{cftchapterbreak} (changing the penalty) has now been factored out
 so the penalty can be changed directly. We have also started adding
 warnings against packages that should not be used with memoir.
 \begin{maintainersig}
@@ -98,7 +98,7 @@ warnings against packages that should not be used with memoir.
 
 \fancybreak{}
 
-This maintenance update that fixes several bugs and marks more macros
+This maintenance update fixes several bugs and marks more macros
 for deletion.  Details are as usual listed in the \README.  As for the
 tagging project, we do not have anything concrete yet, but have been
 doing some promising experiments. The required kernel version is now
