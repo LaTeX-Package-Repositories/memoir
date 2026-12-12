@@ -68,7 +68,7 @@
 
   -  changed \bookrefname, \partrefname and \appendixrefname to use
      \bookname, \partname and \appendixname instead of being hardcoded.
-     Suggested in private email	
+     Suggested in private email
 
   -  marked \fref, \tref, \pref, \Aref, \Bref, \Pref, \Cref, \Sref as
      deprecated encouraging users to define their own version in the
