@@ -1,6 +1,6 @@
 # memoir Change Log
 
-### Changes (2026-12-06)
+### Changes (2026-12-19)
 
 * memoir v3.9.1
 
