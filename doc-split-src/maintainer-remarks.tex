@@ -171,7 +171,7 @@ offered to take over maintenance.
   problem of using, say, \cs{MakeUppercase} in toc
   entries. \Lpack{hyperref} did not like that. This has now been fixed
   in the kernel/\Lpack{hyperref} so there is no need for it anymore.
-    
+
 \end{description}
 
 
@@ -188,7 +188,7 @@ offered to take over maintenance.
 \section*{Public interfaces removed/disabled in v3.8.2}
 The following macros were discontinued due to the un-embedding of the \Lpack{verbatim package}
 \begin{description}
-\item[\cmd{\tabson}, \cmd{\tabsoff}] Used to be able to enable/disable 
+\item[\cmd{\tabson}, \cmd{\tabsoff}] Used to be able to enable/disable
   tab marking support in verbatim texts. \cs{tabson} issues a warning and does nothing.
 \item[\cmd{\wrappingon}, \cmd{\wrappingoff}] Used to be able to enable
   automatic line breaking at white space in verbatim
@@ -207,7 +207,7 @@ The four title macros was disabled due to the \cmd{\titleref} reimplementation.
 \item[\cmd{\currenttitle}] Would have given the title of the current
   sectional divide. Too risky to rely on, use
   \cmd{\label}+\cmd{\titleref} instead. Throws an error if used.
-\item[\cmd{\namerefon}, \cmd{\namerefoff}] 
+\item[\cmd{\namerefon}, \cmd{\namerefoff}]
   These could turn sectional title referencing on/off. As we now load
   \Lpack{nameref} by default, the value is always on. Both macros now
   just give a warning.

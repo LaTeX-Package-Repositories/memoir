@@ -12,12 +12,12 @@ classes the typographic design of these is virtually fixed as it is buried
 within the class definitions.
 
     As well as allowing these lists to appear multiple times in a
-document, the \Mname\ class gives handles to easily manipulate the design 
+document, the \Mname\ class gives handles to easily manipulate the design
 elements. The class also provides means for you to define your own new kinds of
-`\listofx'. 
+`\listofx'.
 
     The functionality described is equivalent to the combination
-of the \Lpack{tocloft} and \Lpack{tocbibind} 
+of the \Lpack{tocloft} and \Lpack{tocbibind}
 packages~\cite{TOCLOFT,TOCBIBIND}.
 
 \begin{syntax}
@@ -25,11 +25,11 @@ packages~\cite{TOCLOFT,TOCBIBIND}.
 \cmd{\listoffigures} \cmd{\listoffigures*} \\
 \cmd{\listoftables} \cmd{\listoftables*} \\
 \end{syntax}
-The commands \cmd{\tableofcontents}, \cmd{\listoffigures} and 
+The commands \cmd{\tableofcontents}, \cmd{\listoffigures} and
 \cmd{\listoftables} typeset, respectively, the Table of Contents (\toc),
-List of Figures (\lof) and List of Tables (\lot). In \Mname, unlike the 
-standard classes, the unstarred versions add their respective titles to 
-the \toc. The starred versions act like the standard classes' unstarred 
+List of Figures (\lof) and List of Tables (\lot). In \Mname, unlike the
+standard classes, the unstarred versions add their respective titles to
+the \toc. The starred versions act like the standard classes' unstarred
 versions as they don't add their titles to the \toc.
 
     This chapter explains the inner workings behind the \toc\ and friends,
@@ -69,12 +69,12 @@ can be changed by using \cmd{\setcounter} or \cmd{\settocdepth}.
   {Writes heading/caption data to the \meta{file} in the form of
    the \cs{contentsline} macro.}
     \ltx\ generates a \pixfile{toc} file if the document contains a
- \cmd{\tableofcontents} command. The sectioning 
- commands\footnote{For figures and tables it is the 
+ \cmd{\tableofcontents} command. The sectioning
+ commands\footnote{For figures and tables it is the
  \cmd{\caption} command
  that populates the \pixfile{lof} and \pixfile{lot} files.}
- put entries into the \pixfile{toc} file by calling the 
- \cmd{\addcontentsline} 
+ put entries into the \pixfile{toc} file by calling the
+ \cmd{\addcontentsline}
  command, where \meta{file} is the file extension (e.g., \texttt{toc}),
  \meta{kind} is the kind of entry (e.g., \texttt{section} or \texttt{subsection}),
  and \meta{text} is the (numbered) title text. In the cases where
@@ -95,7 +95,7 @@ where \meta{page} is the page number. The empty arg is preparation for
 \Lpack{hyperref}, and will then normally contain the target for the
 entry.
 
-    For example, if \verb?\section{Head text}? was typeset as 
+    For example, if \verb?\section{Head text}? was typeset as
 `\textbf{3.4 Head text}' on page 27, then there would be the following
 entry in the \pixfile{toc} file:
 \begin{lcode}
@@ -144,10 +144,10 @@ Part of a \file{lot} file:
 \label{fig:tocloflotfiles}
 \end{figure}
 
-     For each \meta{kind} that might appear in a \file{toc} 
+     For each \meta{kind} that might appear in a \file{toc}
 (\file{lof}, \file{lot}) file, \ltx\ provides a command: \\
  \cmd{\l@kind}\marg{title}\marg{page} \\
-which performs the actual typesetting of the \cmd{\contentsline} entry. 
+which performs the actual typesetting of the \cmd{\contentsline} entry.
 
 
 \begin{figure}
@@ -156,7 +156,7 @@ which performs the actual typesetting of the \cmd{\contentsline} entry.
 \caption{Layout of a \prtoc{} (\prlof, \prlot) entry} \label{fig:ltoc}
 \end{figure}
 
- 
+
 \begin{syntax}
 \cmd{\@pnumwidth}\marg{length} \\
 \cmd{\@tocrmarg}\marg{length} \\
@@ -170,51 +170,51 @@ which performs the actual typesetting of the \cmd{\contentsline} entry.
   {Right hand margin for titles in the \prtoc\ etc.}
 \glossary(@dotsep)%
   {\cs{@docsep}\marg{num}}%
-  {Distance, as \meta{num} math units, between dots in the dotted lines 
+  {Distance, as \meta{num} math units, between dots in the dotted lines
    in the \prtoc\ etc.}
-The general layout of a typeset entry is illustrated in \fref{fig:ltoc}. 
+The general layout of a typeset entry is illustrated in \fref{fig:ltoc}.
 There are three
 internal \ltx\ commands that are used in the typesetting. The page
 number is typeset flushright in a box of width \cmd{\@pnumwidth}, and the box
-is at the righthand margin\index{margin!right}. If the page number is too long 
-to fit into  the box it will stick out into the righthand 
+is at the righthand margin\index{margin!right}. If the page number is too long
+to fit into  the box it will stick out into the righthand
 margin\index{margin!right}.
-The title text is indented from the righthand margin\index{margin!right} by an 
+The title text is indented from the righthand margin\index{margin!right} by an
 amount given by \cmd{\@tocrmarg}.
 Note that \cmd{\@tocrmarg} should be greater than \cmd{\@pnumwidth}. Some
 entries are typeset with a dotted leader between the end of the title
-title text and the righthand margin\index{margin!right} indentation. 
+title text and the righthand margin\index{margin!right} indentation.
 The distance, in
-\index{math unit}\emph{math units}\footnote{There are 18mu to 1em.} 
-between the dots in the leader is given by the value of \cmd{\@dotsep}. 
-In the standard classes the same values are used for the \toc, \lof{} and 
+\index{math unit}\emph{math units}\footnote{There are 18mu to 1em.}
+between the dots in the leader is given by the value of \cmd{\@dotsep}.
+In the standard classes the same values are used for the \toc, \lof{} and
 the \lot.
 
     The standard values for these internal commands are:
  \begin{itemize}
  \item \cmd{\@pnumwidth} = 1.55em
- \item \cmd{\@tocrmarg} = 2.55em 
+ \item \cmd{\@tocrmarg} = 2.55em
  \item \cmd{\@dotsep} = 4.5
  \end{itemize}
  The values can be changed by using \cmd{\renewcommand}, in spite of the
  fact that the first two appear to be lengths.
 
-    Dotted leaders are not available for Part\index{part} and 
+    Dotted leaders are not available for Part\index{part} and
 Chapter\index{chapter} \toc{} entries.
 
 \begin{syntax}
 \cmd{\numberline}\marg{number} \\
 \end{syntax}
-    Each \cmd{\l@kind} macro is responsible for setting the general 
- \textit{indent} from the lefthand margin\index{margin!left}, and the 
+    Each \cmd{\l@kind} macro is responsible for setting the general
+ \textit{indent} from the lefthand margin\index{margin!left}, and the
 \textit{numwidth}.
-The \cmd{\numberline} macro is responsible for typesetting the number 
-flushleft in a box of width \textit{numwidth}. If the number is too long 
-for the box then it will protrude into the title text. The title text is 
-indented by (\textit{indent + numwidth}) from the lefthand 
-margin\index{margin!left}. That is, the title text is typeset in a 
+The \cmd{\numberline} macro is responsible for typesetting the number
+flushleft in a box of width \textit{numwidth}. If the number is too long
+for the box then it will protrude into the title text. The title text is
+indented by (\textit{indent + numwidth}) from the lefthand
+margin\index{margin!left}. That is, the title text is typeset in a
 block of width \\
-(\lnc{\linewidth} - \textit{indent} - \textit{numwidth} - \cmd{\@tocrmarg}). 
+(\lnc{\linewidth} - \textit{indent} - \textit{numwidth} - \cmd{\@tocrmarg}).
 
 \begin{table}
   \centering
@@ -230,8 +230,8 @@ block of width \\
     subsubsection & 3  & 7.0  & 4.1 & 7.0  & 4.1 \\
     paragraph     & 4  & 10.0 & 5.0 & 10.0 & 5.0 \\
     subparagraph  & 5  & 12.0 & 6.0 & 12.0 & 6.0 \\
-    figure/table  & (1) & 1.5 & 2.3 & 0    & 1.5 \\ 
-    subfigure/table & (2) & ---& ---& 1.5  & 2.3 \\ 
+    figure/table  & (1) & 1.5 & 2.3 & 0    & 1.5 \\
+    subfigure/table & (2) & ---& ---& 1.5  & 2.3 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -256,21 +256,21 @@ figure\index{figure} entries are all indented.
    \meta{indent} and \meta{numwidth} and draws a dotted line between
    the title and page number.}
     Most of the \verb?\l@kind? commands are defined in terms of the
- \cmd{\@dottedtocline} command. This command takes three arguments: 
+ \cmd{\@dottedtocline} command. This command takes three arguments:
 the \meta{level} argument is the level as shown in \tref{tab:indents},
-and \meta{indent} and \meta{numwidth} are the \textit{indent} and 
+and \meta{indent} and \meta{numwidth} are the \textit{indent} and
 \textit{numwidth} as illustrated in \fref{fig:ltoc}.
  For example, one definition of the \cmd{\l@section} command is:
 \begin{lcode}
 \newcommand*{\l@section}{\@dottedtocline{1}{1.5em}{2.3em}}
 \end{lcode}
 If it is necessary to change the default typesetting of the entries,
-then it is usually necessary to change these definitions, but \Mname\ 
+then it is usually necessary to change these definitions, but \Mname\
 gives you handles to easily alter things without having to know the \ltx\
 internals.
 
-    You can use the \cmd{\addcontentsline} command to add 
-\cmd{\contentsline} commands to a file. 
+    You can use the \cmd{\addcontentsline} command to add
+\cmd{\contentsline} commands to a file.
 \index{add to contents}\index{insert in contents}
 
 \begin{syntax}
@@ -288,23 +288,23 @@ internals.
 
  As \cmd{\addcontentsline} and \cmd{\addtocontents} write their arguments to a
  file, any fragile commands used in their arguments must be \cmd{\protect}ed.
- 
+
     You can make certain adjustments to the \toc, etc., layout by modifying
 some of the above macros. Some examples are:
  \begin{itemize}
  \item If your page numbers stick out into the righthand margin\index{margin!right}
   \begin{lcode}
-  \renewcommand{\@pnumwidth}{3em} 
+  \renewcommand{\@pnumwidth}{3em}
   \renewcommand{\@tocrmarg}{4em}
   \end{lcode}
  but using lengths appropriate to your document.
 
- \item To have the (sectional) titles in the \toc, etc., typeset ragged 
+ \item To have the (sectional) titles in the \toc, etc., typeset ragged
 right with no  hyphenation
  \begin{lcode}
  \renewcommand{\@tocrmarg}{2.55em plus1fil}
  \end{lcode}
- where the value \texttt{2.55em} can be changed for whatever 
+ where the value \texttt{2.55em} can be changed for whatever
 margin\index{margin} space you want.
 
  \item The dots in the leaders can be eliminated by increasing \cmd{\@dotsep}
@@ -324,15 +324,15 @@ margin\index{margin} space you want.
  ...
  \end{lcode}
 
- \item To add a horizontal line across the whole width of the \toc\ below 
+ \item To add a horizontal line across the whole width of the \toc\ below
  an entry for a Part\index{part}:
  \begin{lcode}
  \part{Part title}
  \addtocontents{toc}{\protect\mbox{}\protect\hrulefill\par}
  \end{lcode}
- As  said earlier any fragile commands in the arguments to 
+ As  said earlier any fragile commands in the arguments to
 \cmd{\addtocontents} and \cmd{\addcontentsline} must be protected
- by preceding each fragile command with \cmd{\protect}. 
+ by preceding each fragile command with \cmd{\protect}.
  The result of the example above
  would be the following two lines in the \file{.toc} file (assuming that it
  is the second Part and is on page 34):
@@ -340,20 +340,20 @@ margin\index{margin} space you want.
  \contentsline {part}{II\hspace {1em}Part title}{34}{}
  \mbox {}\hrulefill \par
  \end{lcode}
- If the \cmd{\protect}s were not used, then the second line would 
+ If the \cmd{\protect}s were not used, then the second line would
 instead be:
  \begin{lcode}
- \unhbox \voidb@x \hbox {}\unhbox \voidb@x \leaders \hrule \hfill 
+ \unhbox \voidb@x \hbox {}\unhbox \voidb@x \leaders \hrule \hfill
          \kern \z@ \par
  \end{lcode}
 which would cause \ltx\ to stop and complain because of the commands
 that included the \texttt{@}\idxatincode (\seeatincode).
-If you are modifying any command that includes an 
+If you are modifying any command that includes an
 \texttt{@}\idxatincode\
-sign then this must be done in either a \file{.sty} file or if in the 
-document itself it must be surrounded by \cmd{\makeatletter} and 
+sign then this must be done in either a \file{.sty} file or if in the
+document itself it must be surrounded by \cmd{\makeatletter} and
 \cmd{\makeatother}. For example, if you
- want to modify \cmd{\@dotsep} in the preamble\index{preamble} to your 
+ want to modify \cmd{\@dotsep} in the preamble\index{preamble} to your
 document you have to do it like this:
  \begin{lcode}
  \makeatletter
@@ -372,12 +372,12 @@ document you have to do it like this:
   \end{lcode}
 
  \end{itemize}
- 
- \section{The class \prtoc{} methods} 
+
+ \section{The class \prtoc{} methods}
  \label{sec:class-prtoc-methods}
 
   The class provides various means of changing the look of the \toc, etc.,
-without having to go through some of the above. 
+without having to go through some of the above.
 
 \begin{syntax}
 \cmd{\tableofcontents} \cmd{\tableofcontents*} \\
@@ -411,7 +411,7 @@ than once in a \Lclass{memoir} class document.
 However, there are
  two differences between the standard \ltx\ behaviour and the behaviour
  with this class. In the standard \ltx\ classes
- that have \cmd{\chapter} headings\index{heading}, the \toc, \lof\ and \lot\ 
+ that have \cmd{\chapter} headings\index{heading}, the \toc, \lof\ and \lot\
 each appear on a new page. With this class they do not necessarily
  start new pages; if you want them to be on new pages you may have to
  specifically issue an appropriate command beforehand. For example:
@@ -423,7 +423,7 @@ each appear on a new page. With this class they do not necessarily
  \listoftables
  ...
  \end{lcode}
-Also, the unstarred versions of the commands put their headings\index{heading} 
+Also, the unstarred versions of the commands put their headings\index{heading}
 into the \toc, while the starred versions do not.
 
 % \PWnote{2009/08/09}{Added description of KeepFromToc}
@@ -436,11 +436,11 @@ into the \toc, while the starred versions do not.
    being added to the ToC.}
 
 There is at least one package that uses \cs{tableofcontents} for its
-own \listofx. When used with the class this will put the package's 
-\listofx\ 
-title into the \toc, and the package doesn't seem to know about 
+own \listofx. When used with the class this will put the package's
+\listofx\
+title into the \toc, and the package doesn't seem to know about
 \cs{tableofcontents*}.
-The heading of any \cs{listof...} command that is in the \Ie{KeepFromToc} 
+The heading of any \cs{listof...} command that is in the \Ie{KeepFromToc}
 environment will not be added to the \toc. For example:
 \begin{lcode}
 \begin{KeepFromToc}
@@ -472,8 +472,8 @@ document as a whole is set in two columns. This limitation is removed.
 Following the \cmd{\onecoltocetc} declaration, which is the default, the
 \toc\ and friends will be set in one column but after the \cmd{\twocoltocetc}
 declaration they will be set in two columns. Following the \cmd{\doccoltocetc}
-declaration they will be set in either one or two columns to match the 
-document class \Lopt{onecolumn} or \Lopt{twocolumn} option. 
+declaration they will be set in either one or two columns to match the
+document class \Lopt{onecolumn} or \Lopt{twocolumn} option.
 
 \begin{syntax}
 \cmd{\maxtocdepth}\marg{secname} \\
@@ -485,7 +485,7 @@ document class \Lopt{onecolumn} or \Lopt{twocolumn} option.
 \glossary(settocdepth)%
   {\cs{settocdepth}\marg{secname}}%
   {Sets the value of the \Pcn{tocdepth} counter in the \file{toc} file.}
-% The class \cmd{\maxtocdepth} command sets the maximum 
+% The class \cmd{\maxtocdepth} command sets the maximum
 % allowable value
 % for the \Icn{tocdepth} counter. If used, the command must appear
 % before the \cmd{\tableofcontents} command. By default, the class
@@ -556,7 +556,7 @@ at the right place above the title.
  \subsection{Changing the titles} \label{sec:titles}
 
     Commands are provided for controlling the appearance of the
-\toc, \lof\ and \lot\ titles. 
+\toc, \lof\ and \lot\ titles.
 
 \begin{syntax}
 \cmd{\contentsname} \cmd{\listfigurename} \cmd{\listtablename} \\
@@ -590,8 +590,8 @@ easier to use.
 \end{caveat}
 
 
- The commands for controlling the typesetting of the \toc, \lof\ and \lot\ 
-titles all follow a similar pattern, so for convenience (certainly mine, 
+ The commands for controlling the typesetting of the \toc, \lof\ and \lot\
+titles all follow a similar pattern, so for convenience (certainly mine,
 and hopefully yours) in the following descriptions I will use \texttt{X},
 as listed in \tref{tab:Xlistofxtitles},
 to stand for the file extension for the appropriate \listofx. That is, any
@@ -599,9 +599,9 @@ of the following:
 \begin{itemize}
 \item \texttt{toc} or
 \item \texttt{lof} or
-\item \texttt{lot}. 
+\item \texttt{lot}.
 \end{itemize}
-For example, \verb?\Xmark? stands for \cmd{\tocmark} or \cmd{\lofmark} or 
+For example, \verb?\Xmark? stands for \cmd{\tocmark} or \cmd{\lofmark} or
 \cmd{\lotmark}.
 
 \begin{table}
@@ -665,7 +665,7 @@ Its default definition is
 %   {Prints \meta{title} as the title for the \prlot.}
 % \end{comment}
 The title is typeset via \cmd{\printXtitle}, which defaults to
-using \cmd{\printchaptertitle} for the actual typesetting. 
+using \cmd{\printchaptertitle} for the actual typesetting.
 
 \begin{syntax}
 \cmd{\Xmark} \\
@@ -755,7 +755,7 @@ by changing some of the macros. As examples:
  \fref{fig:ltoc}.
 
     Most of the commands in this section start as \cs{cft...}, where
-\texttt{cft} is intended as a mnemonic for \textit{Table of \textbf{C}ontents, 
+\texttt{cft} is intended as a mnemonic for \textit{Table of \textbf{C}ontents,
 List of \textbf{F}igures, List of \textbf{T}ables}.
 
 \begin{syntax}
@@ -770,7 +770,7 @@ List of \textbf{F}igures, List of \textbf{T}ables}.
  The `dot' in a leader is given by the value of \cmd{\cftdot}. Its default
  definition is \verb?\newcommand{\cftdot}{.}? which gives the default
  dotted leader. By changing \cmd{\cftdot} you can use symbols other than
- a period in the leader. For example 
+ a period in the leader. For example
  \begin{lcode}
  \renewcommand{\cftdot}{\ensuremath{\ast}}
  \end{lcode}
@@ -790,10 +790,10 @@ List of \textbf{F}igures, List of \textbf{T}ables}.
     Each kind of entry can control the separation between the dots
  in its leader (see below). For consistency though, all dotted leaders
  should use the same spacing. The macro \cmd{\cftdotsep} specifies the
- default spacing. 
+ default spacing.
  However, if the separation is too large
  then no dots will be actually typeset. The macro \cmd{\cftnodots} is
- a separation value that is `too large'. 
+ a separation value that is `too large'.
 
 \begin{syntax}
  \cmd{\setpnumwidth}\marg{length} \\
@@ -801,7 +801,7 @@ List of \textbf{F}igures, List of \textbf{T}ables}.
 \end{syntax}
 \glossary(setpnumwidth)%
   {\cs{setpnumwidth}\marg{length}}%
-  {Sets the width of the page number box (\cs{@pnumwidth}) in a \listofx\ to 
+  {Sets the width of the page number box (\cs{@pnumwidth}) in a \listofx\ to
    \meta{length}.}
 \glossary(setrmarg)%
   {\cs{setrmarg}\marg{length}}%
@@ -809,10 +809,10 @@ List of \textbf{F}igures, List of \textbf{T}ables}.
    \meta{length}.}
  The page numbers are typeset in a fixed width box. The command
  \cmd{\setpnumwidth} can be used to change the width
- of the box (LaTeX 's internal \cmd{\@pnumwidth}). 
- The title texts will end before reaching the righthand 
+ of the box (LaTeX 's internal \cmd{\@pnumwidth}).
+ The title texts will end before reaching the righthand
 margin\index{margin!right}.
- \cmd{\setrmarg} can be used to set this distance 
+ \cmd{\setrmarg} can be used to set this distance
  (LaTeX 's internal \cmd{\@tocrmarg}).
  Note that the length used in \cmd{\setrmarg} should be greater
  than the length set in \cmd{\setpnumwidth}. These values should remain
@@ -840,8 +840,8 @@ so the following was set in the preamble\index{preamble}:
  (which is not a good idea).
 
 
-    Again for convenience, in the following I will use \texttt{K} to stand 
-for the \emph{kind} of entry, as listed in \tref{tab:Klistofxtitles}; that is, 
+    Again for convenience, in the following I will use \texttt{K} to stand
+for the \emph{kind} of entry, as listed in \tref{tab:Klistofxtitles}; that is,
 any of the following:
  \begin{itemize}
  \item \texttt{book} for \cmd{\book} titles.
@@ -863,7 +863,7 @@ any of the following:
 \caption{Value of \texttt{K} in macros for styling entries in a \listofx}
 \label{tab:Klistofxtitles}
 \begin{tabular}{llcll} \toprule
-\multicolumn{1}{c}{\texttt{K}} & \multicolumn{1}{c}{Kind of entry} & & 
+\multicolumn{1}{c}{\texttt{K}} & \multicolumn{1}{c}{Kind of entry} & &
 \multicolumn{1}{c}{\texttt{K}} & \multicolumn{1}{c}{Kind of entry} \\ \midrule
 \texttt{book} & \cmd{\book} title & & \texttt{subparagraph} & \cmd{\subparagraph} title \\
 \texttt{part} & \cmd{\part} title & & \texttt{figure} & figure caption  \\
@@ -965,7 +965,7 @@ Negative values will encourage breaking at this point. The macros can be changed
   \cs{vskip}. Nobody really knows why the standard classes split it
   like this, but it has been like this for more than 35 years.
 
-  Why is this relevant? Because overall \cs{addvspace} would be a better choice. 
+  Why is this relevant? Because overall \cs{addvspace} would be a better choice.
   The difference can be seen with these two documents
 \begin{verbatim}
 \documentclass{memoir}
@@ -1016,22 +1016,22 @@ Back to the macros that control the look of the entries:
 {\cs{cftbeforeKskip}}%
 {Generic vertical space before a `K' entry in a \listofx.}
 This length controls the vertical space before an entry. It can be changed
-by using \cmd{\setlength}. 
+by using \cmd{\setlength}.
 
 
 
 
 
- 
+
 \begin{syntax}
 \lnc{\cftKindent} \\
 \end{syntax}
 \glossary(cftKindent)%
   {\cs{cftKindent}}%
   {Generic indent of an `K' entry from the left margin in a \listofx.}
- This length controls the indentation of an entry from the left 
+ This length controls the indentation of an entry from the left
 margin\index{margin!left} (\textit{indent} in \fref{fig:ltoc}). It
- can be changed using \cmd{\setlength}. 
+ can be changed using \cmd{\setlength}.
 
 \begin{syntax}
 \lnc{\cftKnumwidth} \\
@@ -1039,14 +1039,14 @@ margin\index{margin!left} (\textit{indent} in \fref{fig:ltoc}). It
 \glossary(cftKnumwidth)%
   {\cs{cftKnumwidth}}%
   {Generic space for the number of a `K' entry in a \listofx.}
- This length controls the space allowed for typesetting title numbers 
+ This length controls the space allowed for typesetting title numbers
  (\textit{numwidth} in \fref{fig:ltoc}). It can
  be changed using \cmd{\setlength}. Second and subsequent lines of a multiline
  title will be indented by this amount.
 
  The remaining commands are related to the specifics of typesetting
  an entry.
- This is a simplified pseudo-code version for the typesetting of numbered 
+ This is a simplified pseudo-code version for the typesetting of numbered
  and unnumbered entries.
 \LMnote{2012/07/29}{Added extra brace pair}
  \begin{lcode}
@@ -1055,8 +1055,8 @@ margin\index{margin!left} (\textit{indent} in \fref{fig:ltoc}). It
 
  {\cftKfont TITLE}{\cftKleader}{\cftKformatpnum{PAGE}}\cftKafterpnum\par
  \end{lcode}
- where \texttt{SNUM} is the section number, \texttt{TITLE} is the title text 
-and \texttt{PAGE} 
+ where \texttt{SNUM} is the section number, \texttt{TITLE} is the title text
+and \texttt{PAGE}
  is the page number. In the numbered entry the pseudo-code
 \begin{lcode}
 {\cftKpresnum SNUM\cftKaftersnum\hfil}
@@ -1070,8 +1070,8 @@ and \texttt{PAGE}
 \glossary(cftKfont)%
 {\cs{cftKfont}}%
 {Controls the appearance of the number and title of a `K' entry in a \listofx.}
-This controls the appearance of the title (and its preceding number, 
-if any). It may be changed using \cmd{\renewcommand}. 
+This controls the appearance of the title (and its preceding number,
+if any). It may be changed using \cmd{\renewcommand}.
 
 \cmd{\cftKfont} takes no arguments as such, but the the number and
 title is presented to it as an argument. Thus one may end
@@ -1101,13 +1101,13 @@ title is presented to it as an argument. Thus one may end
 \glossary(cftKname)
   {\cs{cftKname}}%
   {Called as the first element of the  `K' entry line in a \listofx.}
-    The first element typeset in an entry is 
+    The first element typeset in an entry is
 \cmd{\cftKname}.\footnote{Suggested by Danie\index{Els, Danie} Els.}
-Its default definition is 
+Its default definition is
 \begin{lcode}
 \newcommand*{\cftKname}{}
 \end{lcode}
-so it does nothing. However, to put the word `Chapter' before each chapter 
+so it does nothing. However, to put the word `Chapter' before each chapter
 number in a \toc\ and `Fig.' before each figure number in a \lof\ do:
 \begin{lcode}
 \renewcommand*{\cftchaptername}{Chapter\space}
@@ -1119,13 +1119,13 @@ number in a \toc\ and `Fig.' before each figure number in a \lof\ do:
 \end{syntax}
 \glossary(cftKpresnum)%
   {\cs{cftKpresnum}}%
-  {Called immediately before typesetting the number of a `K' entry in a \listofx.} 
+  {Called immediately before typesetting the number of a `K' entry in a \listofx.}
 \glossary(cftKaftersnum)%
   {\cs{cftKaftersnum}}%
-  {Called immediately after typesetting the number of a `K' entry in a \listofx.} 
+  {Called immediately after typesetting the number of a `K' entry in a \listofx.}
 \glossary(cftKaftersnumb)%
   {\cs{cftKaftersnumb}}%
-  {Called immediately after typesetting the number box of a `K' entry in a \listofx.} 
+  {Called immediately after typesetting the number box of a `K' entry in a \listofx.}
  The section number is typeset within a box of width \lnc{\cftKnumwidth}.
  Within the box the macro \cmd{\cftKpresnum} is first called, then the
  number is typeset, and the \cmd{\cftKaftersnum}
@@ -1155,13 +1155,13 @@ number in a \toc\ and `Fig.' before each figure number in a \lof\ do:
 \glossary(chapternumberline)
   {\cs{chapternumberline}\marg{num}}
   {Typeset chapter number in ToC}
-In the \toc, the macros \cmd{\booknumberline}, \cmd{\partnumberline} and 
+In the \toc, the macros \cmd{\booknumberline}, \cmd{\partnumberline} and
 \cmd{\chapternumberline}
-are responsible respectively for typesetting the \cmd{\book}, \cmd{\part} 
+are responsible respectively for typesetting the \cmd{\book}, \cmd{\part}
 and \cmd{\chapter}
 numbers, whereas \cmd{\numberline} does the same for the sectional
 siblings. Internally they use \cmd{\cftKpresnum}, \cmd{\cftKaftersnum}
-and \cmd{\cftKaftersnumb} as above. If you do not want, say, 
+and \cmd{\cftKaftersnumb} as above. If you do not want, say,
 the \cmd{\chapter} number to appear you
 can do:
 \begin{lcode}
@@ -1186,7 +1186,7 @@ can do:
  default.}
 \glossary(cftwhatismyname)
  {\cs{cftwhatismyname}}
- {Since \cs{numberline} is shared by \cs{section} and siblings, 
+ {Since \cs{numberline} is shared by \cs{section} and siblings,
    \cs{cftwhatismyname} can be used to tell which section type is
    calling \cs{numberlinehook}}
 \glossary(partnumberlinehook)
@@ -1207,15 +1207,15 @@ can do:
    note that it will automatically align to the left}
 \glossary(partnumberlinebox)
  {\cs{partnumberlinebox}\marg{length}\marg{code}}
- {The box command used to typeset the part number within the ToC, 
+ {The box command used to typeset the part number within the ToC,
    note that it will automatically align to the left}
 \glossary(booknumberlinebox)
  {\cs{booknumberlinebox}\marg{length}\marg{code}}
- {The box command used to typeset the book number within the ToC, 
+ {The box command used to typeset the book number within the ToC,
    note that it will automatically align to the left}
 \glossary(chapternumberlinebox)
  {\cs{chapternumberlinebox}\marg{length}\marg{code}}
- {The box command used to typeset the chapter number within the ToC, 
+ {The box command used to typeset the chapter number within the ToC,
    note that it will automatically align to the left}
 Inside the four \cs{...numberline} macros, the first thing we do is to
 give the \cs{...numberline} argument to a hook. By default this hook
@@ -1224,10 +1224,10 @@ tools,\footnote{Which we do not currently supply\dots, but have a look
 at Sniplet~\ref{snip:autotoc} on page~\pageref{snip:autotoc}.}
 they can be used to record the widths of the sectional number. Which then
 can be used to automatically adjust the various \meta{numwidth} and
-\meta{indent} within the \cs{cftsetindents} macro. In order to 
+\meta{indent} within the \cs{cftsetindents} macro. In order to
 tell the section types apart (they all use \cmd{\numberline}), the
 value of the \cmd{\cftwhatismyname} macro will locally reflect the
-current type. 
+current type.
 
 As mentioned earlier, the \cmd{\book}, \cmd{\part} and \cmd{\chapter}
 numbers are typeset inside a box of certain fixed widths. Sometimes it
@@ -1246,7 +1246,7 @@ macros are defined similar to this (where \texttt{\#1} is a length)
 
 
 % \begin{comment}
-% \Note{}  Because the \Lpack{hyperref} package~\cite{HYPERREF} 
+% \Note{}  Because the \Lpack{hyperref} package~\cite{HYPERREF}
 % does not understand
 % the \cmd{\partnumberline} and \cmd{\chapternumberline} commands,
 % if you use the \Lpack{hyperref} package you will also have to use
@@ -1260,18 +1260,18 @@ macros are defined similar to this (where \texttt{\#1} is a length)
 \end{syntax}
 \glossary(cftKleader)
   {\cs{cftKleader}}%
-  {Leader between the title and page number of a `K' entry in a \listofx.} 
+  {Leader between the title and page number of a `K' entry in a \listofx.}
 \glossary(cftKdotsep)
   {\cs{cftKdotsep}}%
-  {Separation between dots in a leader between the title and page number of a `K' entry in a \listofx.} 
+  {Separation between dots in a leader between the title and page number of a `K' entry in a \listofx.}
  \cmd{\cftKleader} defines the leader between the title and the page number;
  it can be changed by \cmd{\renewcommand}.
- The spacing between any dots in the leader is controlled by \cmd{\cftKdotsep} 
+ The spacing between any dots in the leader is controlled by \cmd{\cftKdotsep}
  (\cmd{\@dotsep} in \fref{fig:ltoc}).
  It can be changed by \cmd{\renewcommand} and its value must be either a
  number (e.g., 6.6 or \cmd{\cftdotsep}) or \cmd{\cftnodots} (to
  disable the dots). The spacing is in terms of \emph{math units} where
- there are 18mu to 1em. 
+ there are 18mu to 1em.
 
 The default leaders macro is similar to
 \begin{lcode}
@@ -1288,10 +1288,10 @@ math unit is affected by the font size). Also note that the
 \end{syntax}
 \glossary(cftKformatpnum)%
   {\cs{cftKformatpnum}\marg{pnum}}%
-  {Typesets the page number \meta{pnum} of a  `K' entry in a \listofx.} 
+  {Typesets the page number \meta{pnum} of a  `K' entry in a \listofx.}
 \glossary(cftKpagefont)%
   {\cs{cftKpagefont}}%
-  {Font for the page number of a  `K' entry in a \listofx.} 
+  {Font for the page number of a  `K' entry in a \listofx.}
 \glossary(cftKformatpnumhook)%
  {\cs{cftKformatpnumhook}\marg{num}}%
  {When formatting the page number in the ToC (via
@@ -1323,7 +1323,7 @@ run to set \cs{@pnumwidth} (see \cmd{\setpnumwidth}).
 \end{syntax}
 \glossary(cftKafterpnum)
   {\cs{cftKafterpnum}}%
-  {Called after typesetting the page number of a  `K' entry in a \listofx.} 
+  {Called after typesetting the page number of a  `K' entry in a \listofx.}
  This macro is called after the page number has been typeset. Its default
  is to do nothing. It can be changed by \cmd{\renewcommand}.
 
@@ -1334,13 +1334,13 @@ run to set \cs{@pnumwidth} (see \cmd{\setpnumwidth}).
   {\cs{cftsetindents}\marg{kind}\marg{indent}\marg{numwidth}}%
   {Set the \meta{kind} entry \textit{indent} to \meta{indent} and
    its \textit{numwidth} to \meta{numwidth}.}
- The command 
- \cmd{\cftsetindents} sets the \meta{kind} entries \textit{indent} to the 
+ The command
+ \cmd{\cftsetindents} sets the \meta{kind} entries \textit{indent} to the
 length \meta{indent} and its
  \textit{numwidth} to the length \meta{numwidth}. The \meta{kind} argument
- is the name of one of the standard entries (e.g., \texttt{subsection}) or the 
+ is the name of one of the standard entries (e.g., \texttt{subsection}) or the
 name of entry that has been defined within the document.
- For example 
+ For example
 \begin{lcode}
  \cftsetindents{figure}{0em}{1.5em}
 \end{lcode}
@@ -1361,8 +1361,8 @@ indents should be changed as well.
 
 
  Various effects can be achieved by changing the definitions of \cmd{\cftKfont},
- \cmd{\cftKaftersnum}, \cmd{\cftKaftersnumb}, \cmd{\cftKleader} and 
-\cmd{\cftKafterpnum}, 
+ \cmd{\cftKaftersnum}, \cmd{\cftKaftersnumb}, \cmd{\cftKleader} and
+\cmd{\cftKafterpnum},
  either singly or in combination.
  For the sake of some examples, assume that we have the following initial
  definitions
@@ -1375,7 +1375,7 @@ indents should be changed as well.
  \newcommand*{\cftKpagefont}{}
  \newcommand*{\cftKafterpnum}{}
  \end{lcode}
-Note that the same font should be used for the title, leader and page 
+Note that the same font should be used for the title, leader and page
  number to provide a coherent appearance.
 
  \begin{itemize}
@@ -1394,7 +1394,7 @@ Note that the same font should be used for the title, leader and page
  \renewcommand*{\cftKaftersnum}{:}
  \end{lcode}
 
- \item To put something before the title number, add a double colon after 
+ \item To put something before the title number, add a double colon after
     the title number, set everything in bold font,
  and start the title text on the following line:
  \begin{lcode}
@@ -1409,14 +1409,14 @@ Note that the same font should be used for the title, leader and page
     If you are adding text in the number box in addition to the number,
  then you will probably have to increase the width of the box so that
  multiline titles have a neat vertical alignment; changing box widths
- usually implies that the indents will require modification as 
+ usually implies that the indents will require modification as
  well. One possible method of adjusting the box width for the above example
  is:
  \begin{lcode}
  \newlength{\mylen}                  % a "scratch" length
  \settowidth{\mylen}{\bfseries\cftKaftersnum}
  \addtolength{\cftKnumwidth}{\mylen} % add the extra space
- \end{lcode} 
+ \end{lcode}
 
 \LMnote{2012/07/29}{Added this example}
 \item To set the chapter number and title as just
@@ -1424,7 +1424,7 @@ Note that the same font should be used for the title, leader and page
   plus a symbolic separator, use
   \begin{lcode}
   \renewcommand\cftchapteraftersnumb{\enspace\textperiodcentered\enspace}
-  \renewcommand\chapternumberlinebox[2]{#2}  
+  \renewcommand\chapternumberlinebox[2]{#2}
   \end{lcode}
   -- of course, it works best, only if the TITLE is a single line.
 
@@ -1460,7 +1460,7 @@ Note that the same font should be used for the title, leader and page
 \begin{lcode}
 \setrmarg{3.55em plus 1fil}
 \end{lcode}
-where the last four characters before the closing brace are: digit 1, 
+where the last four characters before the closing brace are: digit 1,
 lowercase F, lowercase I, and lowercase L.
 
  \item To set the page number immediately after the entry text instead of at
@@ -1481,7 +1481,7 @@ lowercase F, lowercase I, and lowercase L.
  By default the \cmd{\parfillskip} value is locally set to fill up the last
  line of a paragraph\index{paragraph}. Just changing \cmd{\cftKleader} as
 in the above example puts horrible interword
- spaces into the last line of the title. The \cmd{\cftparfillskip} 
+ spaces into the last line of the title. The \cmd{\cftparfillskip}
  command  is provided just so that the above effect can be achieved.
 
 \begin{syntax}
@@ -1497,13 +1497,13 @@ in the above example puts horrible interword
  The command \cmd{\cftpagenumbersoff} will
  eliminate the page numbers for \meta{kind} entries in the listing, where
  \meta{kind} is the name of one of the standard
- kinds of entries (e.g., \texttt{subsection}, or \texttt{figure}) or the 
+ kinds of entries (e.g., \texttt{subsection}, or \texttt{figure}) or the
  name of a new entry defined in the document.
 
     The command \cmd{\cftpagenumberson} reverses
  the effect of a corresponding \cmd{\cftpagenumbersoff} for \meta{kind}.
- 
-    For example, to eliminate page numbers for appendices\index{appendix} 
+
+    For example, to eliminate page numbers for appendices\index{appendix}
 in the \toc:
  \begin{lcode}
  ...
@@ -1511,22 +1511,22 @@ in the \toc:
  \addtocontents{toc}{\cftpagenumbersoff{chapter}}
  \chapter{First appendix}
  \end{lcode}
- If there are other chapter type headings\index{heading!chapter} to go 
-into the \toc{} after the  appendices\index{appendix} (perhaps a 
-bibliography\index{bibliography} or an index\index{index}), 
- then it will be necessary to do a similar 
+ If there are other chapter type headings\index{heading!chapter} to go
+into the \toc{} after the  appendices\index{appendix} (perhaps a
+bibliography\index{bibliography} or an index\index{index}),
+ then it will be necessary to do a similar
  \begin{lcode}
  \addtocontents{toc}{\cftpagenumberson{chapter}}
  \end{lcode}
- after the appendices\index{appendix} to restore the page numbering in 
+ after the appendices\index{appendix} to restore the page numbering in
 the \toc.
 
  Sometimes it may be desirable to make a change to the global parameters
- for an individual entry. For example, a figure\index{figure} might be 
-placed on the end paper\index{paper!end} of a book (the inside of the front 
-or back cover), and this needs to be placed in a \lof\ with the page number 
-set as, say,  `inside front cover'. If `inside front cover' is typeset as 
-an ordinary page number it will stick out into the margin\index{margin}. 
+ for an individual entry. For example, a figure\index{figure} might be
+placed on the end paper\index{paper!end} of a book (the inside of the front
+or back cover), and this needs to be placed in a \lof\ with the page number
+set as, say,  `inside front cover'. If `inside front cover' is typeset as
+an ordinary page number it will stick out into the margin\index{margin}.
 Therefore, the parameters for this particular entry need to be changed.
 
 \begin{syntax}
@@ -1536,9 +1536,9 @@ Therefore, the parameters for this particular entry need to be changed.
   {\cs{cftlocalchange}\marg{ext}\marg{pnumwidth}\marg{tocrmarg}}%
   {Writes commands to the \meta{ext} \listofx\ file resetting
    \cs{@pnumwidth} and \cs{@tocrmarg} to the specified values.}
- The command \cmd{\cftlocalchange} 
- will write an entry into the file with extension \meta{ext} to reset 
-the global \cmd{\@pnumwidth} and \cmd{\@tocrmarg} parameter lengths. 
+ The command \cmd{\cftlocalchange}
+ will write an entry into the file with extension \meta{ext} to reset
+the global \cmd{\@pnumwidth} and \cmd{\@tocrmarg} parameter lengths.
  The command should be called again after any special entry to reset
  the parameters back to their usual values. Any fragile commands used
  in the arguments must be protected.
@@ -1554,35 +1554,35 @@ the global \cmd{\@pnumwidth} and \cmd{\@tocrmarg} parameter lengths.
 \glossary(cftaddnumtitleline)%
   {\cs{cftaddnumtitleline}\marg{ext}\marg{kind}\marg{num}\marg{title}\marg{page}}%
   {Writes a \cs{contentsline} to the \listofx\ \meta{ext} file for
-   a \meta{kind} entry with number \meta{number} and \meta{title} and 
+   a \meta{kind} entry with number \meta{number} and \meta{title} and
    \meta{page} number.}
- The command \cmd{\cftaddtitleline} 
+ The command \cmd{\cftaddtitleline}
  will write a \cmd{\contentsline} entry into \meta{ext} for a \meta{kind}
- entry with title \meta{title} and page number \meta{page}. 
+ entry with title \meta{title} and page number \meta{page}.
  Any fragile commands used in the arguments must be protected.
 That is,
- an entry is made of the form: 
+ an entry is made of the form:
 \begin{lcode}
 \contentsline{kind}{title}{page}{}
 \end{lcode}
  The command \cmd{\cftaddnumtitleline}
- is similar to \cmd{\cftaddtitleline} except that it also includes 
+ is similar to \cmd{\cftaddtitleline} except that it also includes
 \meta{num} as the argument to
  \cmd{\numberline}. That is, an entry is made of the form
 \begin{lcode}
 \contentsline{kind}{\numberline{num}title}{page}{}
 \end{lcode}
 
- As an example of the use of these commands, 
- noting that the default LaTeX values for 
- \cmd{\@pnumwidth} and \cmd{\@tocrmarg} are 1.55em and 2.55em respectively, 
- one might do the following for a figure\index{figure} on the 
+ As an example of the use of these commands,
+ noting that the default LaTeX values for
+ \cmd{\@pnumwidth} and \cmd{\@tocrmarg} are 1.55em and 2.55em respectively,
+ one might do the following for a figure\index{figure} on the
 frontispiece\index{frontispiece} page.
  \begin{lcode}
  ...
   this is the frontispiece page with no number
   draw or import the picture (with no \caption)
- \cftlocalchange{lof}{4em}{5em} % make pnumwidth big enough for 
+ \cftlocalchange{lof}{4em}{5em} % make pnumwidth big enough for
                                 % frontispiece and change margin
  \cftaddtitleline{lof}{figure}{The title}{frontispiece}
  \cftlocalchange{lof}{1.55em}{2.55em} % return to normal settings
@@ -1590,10 +1590,10 @@ frontispiece\index{frontispiece} page.
  ...
  \end{lcode}
     Recall that a \cmd{\caption} command will put an entry in the \file{lof}
-file, which is not wanted here. If a caption\index{caption} is required, 
-then you can  either craft one yourself or, assuming that your general 
-captions\index{caption} are not too exotic, use the \cmd{\legend} command 
-(see later). If the illustration\index{illustration} is numbered, use 
+file, which is not wanted here. If a caption\index{caption} is required,
+then you can  either craft one yourself or, assuming that your general
+captions\index{caption} are not too exotic, use the \cmd{\legend} command
+(see later). If the illustration\index{illustration} is numbered, use
 \cmd{\cftaddnumtitleline} instead of \cmd{\cftaddtitleline}.
 
 
@@ -1616,8 +1616,8 @@ found them useful if, for example, you had two versions of the
 \glossary(cftinserthook)
   {\cs{cftinserthook}\marg{file}\marg{name}}%
   {Inserts code \meta{name} into \meta{file} (e.g., \texttt{toc}, \texttt{lof}, etc.}
-The \cmd{\cftinserthook} is somewhat like \cmd{\addtocontents} in that it 
-enables you to insert a code hook into the \toc, etc., where \meta{file} is 
+The \cmd{\cftinserthook} is somewhat like \cmd{\addtocontents} in that it
+enables you to insert a code hook into the \toc, etc., where \meta{file} is
 the (\texttt{toc}, \texttt{lof}, \ldots) file and \meta{name} is the `name'
 of the hook. The \meta{code} for the hook is specified via \cmd{\cftinsertcode}
 where \meta{name} is the name you give to the hook. These can be used to make
@@ -1718,7 +1718,7 @@ writes to the \toc{}. By default they do nothing.\footnote{More hooks
 \begin{syntax}
 \cmd{\precistoctext}\marg{text} \cmd{\precistocfont} \cmd{\precistocformat}\\
 \end{syntax}
-The \cmd{\chapterprecistoc} macro puts  \cmd{\precistoctext}\marg{text} into 
+The \cmd{\chapterprecistoc} macro puts  \cmd{\precistoctext}\marg{text} into
 the \pixfile{toc} file. Further information as to the definition of
 this macro can be found in \Sref{sec:chapter-precis}.
 
@@ -1729,8 +1729,8 @@ this macro can be found in \Sref{sec:chapter-precis}.
 
 This is a simple as using one of
 \begin{lcode}
-\renewcommand\cftKfont{...\MakeUppercase}    
-\renewcommand\cftKfont{...\MakeLowercase}    
+\renewcommand\cftKfont{...\MakeUppercase}
+\renewcommand\cftKfont{...\MakeLowercase}
 \end{lcode}
 %
 With earlier kernels, the code above would not work with
@@ -1796,7 +1796,7 @@ But as mentioned above, the kernel \cs{MakeUppercase} and
 
     There are at least two ways of listing section titles in the \toc\
 without displaying their numbers and both involve the \cmd{\numberline}
-command which typesets the number in a box. 
+command which typesets the number in a box.
 
 
     The first method redefines \cmd{\numberline} so it throws away the
@@ -1825,18 +1825,18 @@ Each
 kind of heading \cmd{\let}s the \cmd{\@cftbsnum} macro to \cmd{\cftKpresnum},
 and the \cmd{\@cftasnum} macro to \cmd{\cftKaftersnum}, and the
 \cmd{\@cftasnumb} macro to \cmd{\cftKaftersnumb} as appropriate for the
-heading. The second method for killing the number uses a \tx\ method 
+heading. The second method for killing the number uses a \tx\ method
 for defining a macro with
 a delimited argument.
 \begin{lcode}
 \def\cftsectionpresnum #1\@cftasnum{}
 \end{lcode}
-The interpretation of this is left as an exercise for anyone who might 
+The interpretation of this is left as an exercise for anyone who might
 be interested.
 
 \subsection{Example: Multicolumn entries}
 
-    If the subsection entries, say, in the \toc\ are going to be very 
+    If the subsection entries, say, in the \toc\ are going to be very
 short it might be worth setting them in multiple columns. Here is one way
 of doing that which depends on using the \Lpack{multicol}
 package~\cite{MULTICOL}. This assumes that subsections will be the lowest
@@ -1866,9 +1866,9 @@ like:
 
 Any \toc\ entries generated from within the environment will be enclosed
 in a \Ie{multicols} environment in the \toc. The \cmd{\protect}s have to be
-used because environment \cmd{\begin} and \cmd{\end} commands are 
+used because environment \cmd{\begin} and \cmd{\end} commands are
 fragile\index{fragile}.
-  
+
 
 \subsection{Example: Multiple contents}
 
@@ -1885,7 +1885,7 @@ of the same style, like this:
 \setcounter{tocdepth}{2}%  subsections and above
 \tableofcontents
 \end{lcode}
-(Note that you can't use \cmd{\settocdepth} in this case as that writes the 
+(Note that you can't use \cmd{\settocdepth} in this case as that writes the
 change into the \toc, so that the second use would override the first.)
 
 
@@ -1918,8 +1918,8 @@ package file.
 \renewcommand{\cfttabledotsep}{\cftnodots}
 \end{lcode}
 
-Three macros are defined to control the appearance of the short and 
-the long \toc. First, the macro \cmd{\setupshorttoc} for the short 
+Three macros are defined to control the appearance of the short and
+the long \toc. First, the macro \cmd{\setupshorttoc} for the short
 version.
 The first few lines ensure that only chapter or part titles will be set,
 and any chapter precis text or \Icn{tocdepth} changes will be ignored.
@@ -1953,7 +1953,7 @@ and finally the part and book titles.
     \hbox to\unitlength{{\cftbookpagefont ##1}}}}
 \end{lcode}
 
-    You can do many things using the \cs{cft...} macros to change the 
+    You can do many things using the \cs{cft...} macros to change the
 appearance of a \toc\ but they can't be entirely coerced into specifying
 the paragraphing of the \cmd{\subsection} titles. The
 \cmd{\setupparasubsecs} also went in the preamble.
@@ -1970,16 +1970,16 @@ the paragraphing of the \cmd{\subsection} titles. The
 %% \advance\rightskip 0pt plus 2em    % uncomment this for semi-raggedright
     \parfillskip=\fill
     \ifhmode ,\ \else\noindent\fi
-    \ignorespaces 
+    \ignorespaces
     {\cftsubsectionfont ##1}~{\cftsubsectionpagefont##2}%
     \let\numberline\oldnumberline\ignorespaces}
 }
 \AtEndDocument{\addtocontents{toc}{\par}
 \end{lcode}
-The above code changes the appearance of subsection titles in the \toc, 
-setting each group as a single paragraph (each is normally set with 
-a paragraph to itself). By uncommenting or commenting the noted lines 
-in the code you can change the layout a little. 
+The above code changes the appearance of subsection titles in the \toc,
+setting each group as a single paragraph (each is normally set with
+a paragraph to itself). By uncommenting or commenting the noted lines
+in the code you can change the layout a little.
 
 
 \begin{caveat}
@@ -2006,17 +2006,17 @@ in the code you can change the layout a little.
 
 
 
-    Normally, section titles (and below) are set as individual 
-paragraphs. Effectively the first thing that is done is to end any 
-previous paragraph, and also the last thing is to end the current 
-paragraph. Notice that the main code above neither starts nor finishes 
-a paragraph. If the group of subsections is followed by a section title, 
+    Normally, section titles (and below) are set as individual
+paragraphs. Effectively the first thing that is done is to end any
+previous paragraph, and also the last thing is to end the current
+paragraph. Notice that the main code above neither starts nor finishes
+a paragraph. If the group of subsections is followed by a section title,
 that supplies the paragraph end. The last line above ensures that
 the last entry in the \file{toc} file is \piif{par} as this might be
-needed to finish off a group of subsections if these are the last 
+needed to finish off a group of subsections if these are the last
 entries.
 
-And thirdly for the main \toc, the macro \cmd{\setupmaintoc} reverts 
+And thirdly for the main \toc, the macro \cmd{\setupmaintoc} reverts
 everything back to normal.
 \begin{lcode}
 \newcommand*{\setupmaintoc}{%
@@ -2045,11 +2045,11 @@ The first few lines restore some macros to their original definitions.
 \end{lcode}
 ensures that a chapter entry starts off with a \piif{par}; this is needed
 when the previous entry is a group of subsections and their paragraph
-has to be ended. The remaining code lines simply set the appearance of 
+has to be ended. The remaining code lines simply set the appearance of
 the chapter titles and restore that for parts and books, as well as ensuring
 that they start off new paragraphs.
 
-In the document itself, \cmd{\tableofcontents} was called twice, 
+In the document itself, \cmd{\tableofcontents} was called twice,
 after the appropriate setups:
 \begin{lcode}
 ...
@@ -2062,8 +2062,8 @@ after the appropriate setups:
 \setlength{\unitlength}{1pt}
 ...
 \end{lcode}
-After all this note that I ensured that \lnc{\unitlength} was set 
-to its default value (it had been used as a scratch length in the 
+After all this note that I ensured that \lnc{\unitlength} was set
+to its default value (it had been used as a scratch length in the
 code for \cmd{\setupparasubsecs}).
 
 
@@ -2080,21 +2080,21 @@ code for \cmd{\setupparasubsecs}).
 \end{syntax}
 \glossary(newlistof)%
   {\cs{newlistof}\marg{listofcom}\marg{ext}\marg{listofname}}%
-  {Creates two new List of \ldots commands, \cs{listofcom} 
+  {Creates two new List of \ldots commands, \cs{listofcom}
    and \cs{listofcom*}, which use
    a file with extension \meta{ext} and \meta{listofname} for the
   title.}
- The command \cmd{\newlistof} 
+ The command \cmd{\newlistof}
  creates a new \listofx, and assorted commands to go along with it.
  The first argument, \meta{listofcom} is used to define a new
- command called \verb?\listofcom? which can then be used like 
+ command called \verb?\listofcom? which can then be used like
 \verb?\listoffigures?
-to typeset the \listofx. The \meta{ext} argument is the file 
+to typeset the \listofx. The \meta{ext} argument is the file
 extension to
 be used for the new listing. The last argument, \meta{listofname} is
 the title for the \listofx. Unstarred and starred versions of
-\verb?\listofcom? are created. The unstarred version, \verb?\listofcom?, 
-will add \meta{listofname} to the \toc, while the starred version, 
+\verb?\listofcom? are created. The unstarred version, \verb?\listofcom?,
+will add \meta{listofname} to the \toc, while the starred version,
 \verb?\listofcom*?, makes no entry in the \toc.
 
  As an example:
@@ -2105,7 +2105,7 @@ will add \meta{listofname} to the \toc, while the starred version,
  will create a new \cmd{\listofanswers} command that can be used
 to typeset a listing of answers under the
 title \cmd{\listanswername}, where the answer titles are in an \file{ans}
-file. 
+file.
    It is up to the author of the document to specify the `answer' code
 for the answers in the document. For example:
  \begin{lcode}
@@ -2126,12 +2126,12 @@ for the answers in the document. For example:
  \hspace*{2em} The \ldots \\
 \end{syntax}
 
-    As mentioned above, the \cmd{\newlistof} command creates several 
-new commands in addition to \verb?\listofcom?, most of which you should 
+    As mentioned above, the \cmd{\newlistof} command creates several
+new commands in addition to \verb?\listofcom?, most of which you should
 now be familiar with. For convenience,
 assume that \verb?\newlistof{...}{X}{...}? has been issued so that
 \texttt{X} is the new file extension and corresponds to the \texttt{X} in
-\Sref{sec:titles}. Then in addition to \verb?\listofcom? the following 
+\Sref{sec:titles}. Then in addition to \verb?\listofcom? the following
 new commands will be made available.
 
 The four commands, \verb?\Xmark?, \verb?\Xheadstart?,
@@ -2151,7 +2151,7 @@ use.
 \end{syntax}
  The counter \verb?Xdepth? is analogous to the standard
  \Icn{tocdepth} counter, in that it specifies that entries
- in the new listing should not be typeset if their numbering level 
+ in the new listing should not be typeset if their numbering level
  is greater
  than \verb?Xdepth?. The default definition is equivalent to
 \begin{lcode}
@@ -2192,13 +2192,13 @@ macro.
  The command \cmd{\newlistentry} creates the commands necessary for
 typesetting an entry in a \listofx.
  The first required argument, \meta{cntr} is used to define a new
- counter called \texttt{cntr}, unless \texttt{cntr} is already defined. 
-The optional \meta{within} argument can be used so that \texttt{cntr} 
-gets reset to one every time the counter called \texttt{within} is changed. 
+ counter called \texttt{cntr}, unless \texttt{cntr} is already defined.
+The optional \meta{within} argument can be used so that \texttt{cntr}
+gets reset to one every time the counter called \texttt{within} is changed.
 That is, the first two arguments when \texttt{cntr} is not
-already defined, are equivalent to calling 
+already defined, are equivalent to calling
 \cmd{\newcounter}\marg{cntr}\oarg{within}. If \texttt{cntr} is already
-defined, \cmd{\newcounter} is not called. \texttt{cntr} is used for the 
+defined, \cmd{\newcounter} is not called. \texttt{cntr} is used for the
 number that goes along with the title of the entry.
 
 The second required argument, \meta{ext}, is the file extension for
@@ -2210,7 +2210,7 @@ Calling \cmd{\newlistentry} creates several new commands used to
 configure the entry. So in order to configure the list look of  our
 previous answer example we would add
 \begin{lcode}
-\newlistentry{answer}{ans}{0}  
+\newlistentry{answer}{ans}{0}
 \end{lcode}
 
 Assuming that \verb?\newlistentry? is called as
@@ -2221,37 +2221,37 @@ Assuming that \verb?\newlistentry? is called as
  available.
 
 
-  The set of commands \verb?\cftbeforeKskip?, 
- \verb?\cftKfont?, 
- \verb?\cftKpresnum?, 
- \verb?\cftKaftersnum?, 
- \verb?\cftKaftersnumb?, 
- \verb?\cftKleader?, 
- \verb?\cftKdotsep?, 
+  The set of commands \verb?\cftbeforeKskip?,
+ \verb?\cftKfont?,
+ \verb?\cftKpresnum?,
+ \verb?\cftKaftersnum?,
+ \verb?\cftKaftersnumb?,
+ \verb?\cftKleader?,
+ \verb?\cftKdotsep?,
  \verb?\cftKpagefont?, and
  \verb?\cftKafterpnum?,
  are analogous to the commands of the same names
  described in \Sref{sec:entries}. Their default values are also
  as described earlier.
 
- The default values of \verb?\cftKindent? and \verb?\cftKnumwidth? are 
-set according to the value of the \meta{level-1} argument 
-(i.e., \texttt{N} in this example). For \verb?N=0? the settings 
-correspond to those for figures\index{figure} and tables\index{table}, 
+ The default values of \verb?\cftKindent? and \verb?\cftKnumwidth? are
+set according to the value of the \meta{level-1} argument
+(i.e., \texttt{N} in this example). For \verb?N=0? the settings
+correspond to those for figures\index{figure} and tables\index{table},
 as listed in \tref{tab:indents} for the \Lclass{memoir} class.
-For \verb?N=1? the settings correspond to subfigures\index{figure!sub-}, 
-and so on. For values of \verb?N? less than zero or greater than four, 
-or for non-default values, use the \cmd{\cftsetindents} command to 
+For \verb?N=1? the settings correspond to subfigures\index{figure!sub-},
+and so on. For values of \verb?N? less than zero or greater than four,
+or for non-default values, use the \cmd{\cftsetindents} command to
 set the values.
 
-  \verb?\l@K? is an internal command that typesets an entry in the list, 
-and is defined in terms of the above \verb?\cft*K*? commands. It will 
-not typeset an entry if \verb?Xdepth? is \texttt{N} or less, where 
+  \verb?\l@K? is an internal command that typesets an entry in the list,
+and is defined in terms of the above \verb?\cft*K*? commands. It will
+not typeset an entry if \verb?Xdepth? is \texttt{N} or less, where
 \texttt{X} is the listing's file extension.
 
- The command \verb?\theK? prints the value of the \texttt{K} counter. 
-It is initially defined so that it prints arabic numerals. If the 
-optional \meta{within} argument is used, \verb?\theK? is defined as 
+ The command \verb?\theK? prints the value of the \texttt{K} counter.
+It is initially defined so that it prints arabic numerals. If the
+optional \meta{within} argument is used, \verb?\theK? is defined as
 \begin{lcode}
  \renewcommand{\theK}{\thewithin.\arabic{K}}
 \end{lcode}
@@ -2260,7 +2260,7 @@ optional \meta{within} argument is used, \verb?\theK? is defined as
 \renewcommand{\theK}{\arabic{K}}
 \end{lcode}
 
- As an example of the independent use of \cmd{\newlistentry}, the 
+ As an example of the independent use of \cmd{\newlistentry}, the
 following will set up for sub-answers.
  \begin{lcode}
  \newlistentry[answer]{subanswer}{ans}{1}
@@ -2283,9 +2283,9 @@ following will set up for sub-answers.
 \hspace*{2em} \textbf{2.a) Reformulate the problem} It assists \ldots \\
 \end{syntax}
 
-     By default the answer entries will appear in the List of Answers 
+     By default the answer entries will appear in the List of Answers
 listing (typeset by the \cs{listofanswers} command).
-In order to get the subanswers to appear, 
+In order to get the subanswers to appear,
 the \verb?\setcounter{ansdepth}{2}? command was used above.
 
  To turn off page numbering for the subanswers, do
@@ -2293,14 +2293,14 @@ the \verb?\setcounter{ansdepth}{2}? command was used above.
 \cftpagenumbersoff{subanswer}
 \end{lcode}
 
-    As another example of \cmd{\newlistentry}, suppose that an extra 
-sectioning division below \texttt{subparagraph} is required, 
-called \texttt{subsubpara}. The \verb?\subsubpara? command itself can 
-be defined via the \ltx\ kernel \cmd{\@startsection} command. 
+    As another example of \cmd{\newlistentry}, suppose that an extra
+sectioning division below \texttt{subparagraph} is required,
+called \texttt{subsubpara}. The \verb?\subsubpara? command itself can
+be defined via the \ltx\ kernel \cmd{\@startsection} command.
 Also it is necessary to define a \verb?\subsubparamark? macro,
-a new \texttt{subsubpara} counter, a \verb?\thesubsubpara? macro and a 
-\verb?\l@subsubpara?  macro. Using \cmd{\newlistentry} takes care of 
-most of these as shown below; remember the caveats about commands 
+a new \texttt{subsubpara} counter, a \verb?\thesubsubpara? macro and a
+\verb?\l@subsubpara?  macro. Using \cmd{\newlistentry} takes care of
+most of these as shown below; remember the caveats about commands
 with \idxatincode\texttt{@} signs in them (\seeatincode).
 \begin{lcode}
  \newcommand{\subsubpara}{\@startsection{subpara}
@@ -2308,7 +2308,7 @@ with \idxatincode\texttt{@} signs in them (\seeatincode).
     {\parindent}                     %  indent from left margin
     {3.25ex \@plus1ex \@minus .2ex}  %     skip above heading
     {-1em}       run-in heading with % 1em between title & text
-    {\normalfont\normalsize\itshape} % italic number and title 
+    {\normalfont\normalsize\itshape} % italic number and title
  }
  \newlistentry[subparagraph]{subsubpara}{toc}{5}
  \cftsetindents{subsubpara}{14.0em}{7.0em}
@@ -2320,21 +2320,21 @@ with \idxatincode\texttt{@} signs in them (\seeatincode).
 \tx\ has only a limited number of files that it can keep open, and this
  puts a limit on the number of listings that can be used. For a document
  that includes a \toc\ but no other extra ancillary files (e.g., no
- index\index{index} or bibliography\index{bibliography} output files) 
-the maximum number of LoX's, including a \lof\ and \lot, is no more 
-than about eleven. If you try and create too many new listings \ltx\ 
-will respond with the error message: 
+ index\index{index} or bibliography\index{bibliography} output files)
+the maximum number of LoX's, including a \lof\ and \lot, is no more
+than about eleven. If you try and create too many new listings \ltx\
+will respond with the error message:
  \begin{center}
- \texttt{No room for a new write} 
+ \texttt{No room for a new write}
  \end{center}
- If you get such a message the only recourse is to redesign your 
+ If you get such a message the only recourse is to redesign your
 document.
 
 \subsection{Example: plates}
 
     As has been mentioned earlier, some illustrations\index{illustration}
-may be tipped in\index{tip in} to a book. Often, these are called 
-\emph{plates}\index{plates} if they are on glossy paper\index{paper} 
+may be tipped in\index{tip in} to a book. Often, these are called
+\emph{plates}\index{plates} if they are on glossy paper\index{paper}
 and the rest of the book is on ordinary paper\index{paper}.
 We can define a new kind of Listing for these.
 
@@ -2344,18 +2344,18 @@ We can define a new kind of Listing for these.
 \newlistentry{plate}{lop}{0}
 \cftpagenumbersoff{plate}
 \end{lcode}
-This code defines the \cmd{\listofplates} command to start the listing 
-which will be titled `Plates' from the \cmd{\listplatename} macro. 
-The entry name is \texttt{plate} and the file extension is \texttt{lop}. 
-As plate pages typically do not have printed folios\index{folio}, 
-the \cmd{\cftpagenumbersoff} command has been used to prohibit page 
+This code defines the \cmd{\listofplates} command to start the listing
+which will be titled `Plates' from the \cmd{\listplatename} macro.
+The entry name is \texttt{plate} and the file extension is \texttt{lop}.
+As plate pages typically do not have printed folios\index{folio},
+the \cmd{\cftpagenumbersoff} command has been used to prohibit page
 number printing in the listing.
 
-    If pages are tipped in, then they are put between a verso and 
-a recto page. The \Lpack{afterpage} package~\cite{AFTERPAGE} lets 
-you specify something that should happen after the current page 
-is finished. The next piece of code uses the package and its 
-\cmd{\afterpage} macro to define two macros which let you specify 
+    If pages are tipped in, then they are put between a verso and
+a recto page. The \Lpack{afterpage} package~\cite{AFTERPAGE} lets
+you specify something that should happen after the current page
+is finished. The next piece of code uses the package and its
+\cmd{\afterpage} macro to define two macros which let you specify
 something that is to be done after the next verso (\cmd{\afternextverso})
 or recto (\cmd{\afternextrecto}) page has been completed.
 \begin{lcode}
@@ -2367,10 +2367,10 @@ or recto (\cmd{\afternextrecto}) page has been completed.
 
 
     The \cmd{\pageref}\marg{labelid} command typesets the page number
-corresponding to the location in the document where 
+corresponding to the location in the document where
 \cmd{\label}\marg{labelid} is specified. The following code defines
-two macros\footnote{These only work for arabic page numbers.} 
-that print the page number before (\cmd{\priorpageref}) or after 
+two macros\footnote{These only work for arabic page numbers.}
+that print the page number before (\cmd{\priorpageref}) or after
 (\cmd{\nextpageref}) that given by \cmd{\pageref}.
 \begin{lcode}
 \newcounter{mempref}
@@ -2380,7 +2380,7 @@ that print the page number before (\cmd{\priorpageref}) or after
   \setcounter{mempref}{\pageref{#1}}\addtocounter{mempref}{1}\themempref}
 \end{lcode}
 
-    With these preliminaries out of the way, we can use code like the 
+    With these preliminaries out of the way, we can use code like the
 following for handling a set of physically tipped in plates.
 \begin{lcode}
 \afternextverso{\label{tip}
@@ -2394,16 +2394,16 @@ following for handling a set of physically tipped in plates.
 }
 \end{lcode}
 This starts off by waiting until the next recto page is started, which
-will be the page immediately after the plates, and then inserts the 
+will be the page immediately after the plates, and then inserts the
 label \texttt{tip}. The \cmd{\addtocontents} macro puts its argument
-into the plate list \texttt{lop} file, indicating the page numbers 
-before and after the set of plates. With the plates being physically 
-added to the document it is not possible to use \cmd{\caption}, 
-instead the \cmd{\addcontentsline} macros are used to add the plate 
+into the plate list \texttt{lop} file, indicating the page numbers
+before and after the set of plates. With the plates being physically
+added to the document it is not possible to use \cmd{\caption},
+instead the \cmd{\addcontentsline} macros are used to add the plate
 titles to the \texttt{lop} file.
 
-    With a few modifications the code above can also form the basis 
-for listing plates that are electronically tipped in but do not have 
+    With a few modifications the code above can also form the basis
+for listing plates that are electronically tipped in but do not have
 printed folios\index{folio} or \cmd{\caption}s.
 
 \index{list!new list of|)}
@@ -2419,16 +2419,16 @@ See \Sref{sec:chapter-precis} on page~\pageref{sec:chapter-precis}.
 
 % \index{chapter!precis|(}
 
-%    Some old style novels, and even some modern text 
+%    Some old style novels, and even some modern text
 %  books,\footnote{For example, Robert Sedgewick, \textit{Algorithms},
-%  Addison-Wesley, 1983.} include a short synopsis of the contents of 
+%  Addison-Wesley, 1983.} include a short synopsis of the contents of
 %  the chapter either immediately
 %  after the chapter heading\index{heading!chapter} or in the \toc, or in both places.
 
 % \begin{syntax}
 % \cmd{\chapterprecis}\marg{text} \\
 % \end{syntax}
-%      The command \cmd{\chapterprecis} prints its argument 
+%      The command \cmd{\chapterprecis} prints its argument
 %  both at the
 %  point in the document where it is called, and also adds it to the \file{.toc}
 %  file. For example:
@@ -2444,14 +2444,14 @@ See \Sref{sec:chapter-precis} on page~\pageref{sec:chapter-precis}.
 % \cmd{\chapterprecistoc}\marg{text} \\
 % \end{syntax}
 %  The \cmd{\chapterprecis} command calls these two commands to print the
-%  \meta{text} in the document (the \cmd{\chapterprecishere} command) 
-%  and to put it into the \toc{} (the \cmd{\chapterprecistoc} command). 
+%  \meta{text} in the document (the \cmd{\chapterprecishere} command)
+%  and to put it into the \toc{} (the \cmd{\chapterprecistoc} command).
 %  These can be used individually if required.
 
 % \begin{syntax}
 % \cmd{\prechapterprecis} \cmd{\postchapterprecis} \\
 % \end{syntax}
-% The \cmd{\chapterprecishere} macro is intended for use immediately after 
+% The \cmd{\chapterprecishere} macro is intended for use immediately after
 % a \cmd{\chapter}. The \meta{text} argument is typeset in
 % italics in a \Ie{quote} environment. The macro's definition is:
 % \begin{lcode}
@@ -2466,13 +2466,13 @@ See \Sref{sec:chapter-precis} on page~\pageref{sec:chapter-precis}.
 %   \begin{quote}\normalfont\itshape}
 % \newcommand{\postchapterprecis}{\end{quote}}
 % \end{lcode}
-% The \cmd{\prechapterprecis} and \cmd{\postchapterprecis} macros can be 
+% The \cmd{\prechapterprecis} and \cmd{\postchapterprecis} macros can be
 % changed if another style of typesetting is required.
 
 % \begin{syntax}
 % \cmd{\precistoctext}\marg{text} \cmd{\precistocfont} \\
 % \end{syntax}
-% The \cmd{\chapterprecistoc} macro puts the macro \cmd{\precistoctext} into 
+% The \cmd{\chapterprecistoc} macro puts the macro \cmd{\precistoctext} into
 % the \pixfile{toc} file. The default definition is
 % \begin{lcode}
 % \DeclareRobustCommand{\precistoctext}[1]{%
@@ -2481,7 +2481,7 @@ See \Sref{sec:chapter-precis} on page~\pageref{sec:chapter-precis}.
 %    \rightskip \@tocrmarg\relax
 %    \precistocfont #1\par}}
 % \end{lcode}
-% Effectively, in the \toc{} \cmd{\precistoctext} typesets its argument like 
+% Effectively, in the \toc{} \cmd{\precistoctext} typesets its argument like
 % a chapter title using the \cmd{\precistocfont} (default \cmd{\itshape}).
 
 % \index{chapter!precis|)}
@@ -2507,7 +2507,7 @@ just before the material you would like to pull out of the part tree.
 
 \LMnote{2010/06/09}{Heikos own recommendation}
 A better solution is the \Lpack{bookmark} package, add it to the
-preamble, and add 
+preamble, and add
 \begin{lcode}
   \bookmarksetup{startatroot}
 \end{lcode}
@@ -2518,9 +2518,9 @@ before the stuff you want to have moved out of, say, a part.
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

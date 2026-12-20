@@ -5,7 +5,7 @@
 % add patch to fink, such that \AtEndFile still work
 \makeatletter
 \AtEndFile{fink.sty}{
-  \typeout{patching fink} 
+  \typeout{patching fink}
   \renewcommand{\InputIfFileExists}[2]{%
     \IfFileExists{##1}%
     {##2\@addtofilelist{##1}%
