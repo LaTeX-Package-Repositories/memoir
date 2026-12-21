@@ -16,7 +16,7 @@ general solution, so this manual and code should be used more
 as a guide towards some solutions rather than providing a ready
 made solution for any particular piece of verse.
 
-    The doggerel used as illustrative material has been taken 
+    The doggerel used as illustrative material has been taken
 from~\cite{RUMOUR}.
 
     Note that for the examples in this section I have made no attempt
@@ -27,10 +27,10 @@ may cross onto the next page --- most undesirable for publication.
 \index{verse|(}
 \index{verse!typesetting environments|(}
 
-    The standard \ltx\ classes provide the \Ie{verse} environment which 
-is defined as a particular kind of list. Within the environment you 
-use \cmd{\\}\index{verse!end a line} to end a line, 
-and a blank line will end\index{verse!end a stanza}\index{stanza!end} a 
+    The standard \ltx\ classes provide the \Ie{verse} environment which
+is defined as a particular kind of list. Within the environment you
+use \cmd{\\}\index{verse!end a line} to end a line,
+and a blank line will end\index{verse!end a stanza}\index{stanza!end} a
 stanza. For example, here is the text of a single stanza poem:
 \begin{lcode}
 \newcommand{\garden}{
@@ -46,7 +46,7 @@ But now my love is dead \\
 For I found a bachelor's button \\
 In black-eyed Susan's bed.
 }
-When this is typeset as a normal \ltx\ paragraph\index{paragraph} 
+When this is typeset as a normal \ltx\ paragraph\index{paragraph}
 (with no paragraph indentation), i.e.,
 \begin{lcode}
 \noindent\garden
@@ -58,39 +58,39 @@ it looks like: \\[\baselineskip]
 
    Typesetting it within the \Ie{verse} environment produces:% \\[\baselineskip]
 
-\begin{verse}\index[lines]{I used to love my garden}  
+\begin{verse}\index[lines]{I used to love my garden}
 \garden
 \end{verse}
 
 %\ablankline
 
 The stanza could also be typeset within the \Ie{alltt} environment, defined
-in the standard \Lpack{alltt} package~\cite{ALLTT}, 
+in the standard \Lpack{alltt} package~\cite{ALLTT},
 using a normal font and no \cmd{\\} line endings.
 \begin{lcode}
 \begin{alltt}\normalfont
-I used to love my garden 
-But now my love is dead 
-For I found a bachelor's button 
+I used to love my garden
+But now my love is dead
+For I found a bachelor's button
 In black-eyed Susan's bed.
 \end{alltt}
 \end{lcode}
 which produces:
 
 \begin{alltt}\normalfont
-I used to love my garden 
-But now my love is dead 
-For I found a bachelor's button 
+I used to love my garden
+But now my love is dead
+For I found a bachelor's button
 In black-eyed Susan's bed.
 \end{alltt}
 
 The \Ie{alltt} environment is like the \Ie{verbatim} environment except that
-you can use LaTeX macros inside it. 
-   In the \Ie{verse} environment long lines\index{verse!long lines}  
+you can use LaTeX macros inside it.
+   In the \Ie{verse} environment long lines\index{verse!long lines}
 will be wrapped and indented
-but in the \Ie{alltt} environment there is no indentation. 
+but in the \Ie{alltt} environment there is no indentation.
 
-Some stanzas have certain lines\index{verse!indent line} indented, 
+Some stanzas have certain lines\index{verse!indent line} indented,
 often alternate ones. To
 typeset stanzas like this you have to add your own spacing. For
 instance:
@@ -103,7 +103,7 @@ Who married three wives at one time. \\
 And bigamy, sir, is a crime.'
 \end{verse}
 \end{lcode}
-is typeset as: 
+is typeset as:
 \begin{verse}\index[lines]{There was an old party of Lyme}
 There was an old party of Lyme \\
 Who married three wives at one time. \\
@@ -119,8 +119,8 @@ spaces. That is, this:
 \begin{alltt}\normalfont
 There was an old party of Lyme
 Who married three wives at one time.
-      When asked: `Why the third?' 
-      He replied: `One's absurd, 
+      When asked: `Why the third?'
+      He replied: `One's absurd,
 And bigamy, sir, is a crime.'
 \end{alltt}
 \end{lcode}
@@ -130,15 +130,15 @@ is typeset as
 \normalfont
 There was an old party of Lyme
 Who married three wives at one time.
-      When asked: `Why the third?' 
-      He replied: `One's absurd, 
+      When asked: `Why the third?'
+      He replied: `One's absurd,
 And bigamy, sir, is a crime.'
 \end{alltt}
 
-More exotically you could use the TeX \cmd{\parshape} 
+More exotically you could use the TeX \cmd{\parshape}
 command\footnote{See the \btitle{\tx book} for how to use this.}:
 \begin{lcode}
-\parshape = 5 0pt \linewidth 0pt \linewidth 
+\parshape = 5 0pt \linewidth 0pt \linewidth
               2em \linewidth 2em \linewidth 0pt \linewidth
 \noindent There was an old party of Lyme \\
 Who married three wives at one time. \\
@@ -150,7 +150,7 @@ which will be typeset as:
 
 \vspace*{\onelineskip}
 
-\parshape = 5 0pt \linewidth 0pt \linewidth 
+\parshape = 5 0pt \linewidth 0pt \linewidth
               2em \linewidth 2em \linewidth 0pt \linewidth
 \noindent There was an old party of Lyme \\
 Who married three wives at one time. \\
@@ -163,23 +163,23 @@ And bigamy, sir, is a crime.' \par
 
    This is about as much assistance as standard \alltx\ provides, except
 to note that in the \Ie{verse} environment the \cmd{\\*} version of \cmd{\\}
-will prevent\index{verse!prevent page break} a following page break. 
+will prevent\index{verse!prevent page break} a following page break.
 You can also make judicious use
 of the \cmd{\needspace} macro to keep things together.
 
 \index{verse!typesetting environments|)}
 
    Some books of poetry, and especially anthologies, have two or more
-indexes\index{index}\index{verse!multiple indexes}, one, say for the 
-poem titles and another for the 
-first lines, and maybe even a third for the poets' names. 
-If you are not using \Lclass{memoir} then 
+indexes\index{index}\index{verse!multiple indexes}, one, say for the
+poem titles and another for the
+first lines, and maybe even a third for the poets' names.
+If you are not using \Lclass{memoir} then
 the \Lpack{index}~\cite{INDEX} and \Lpack{multind}~\cite{MULTIND}
-packages provide support for multiple indexes\index{index!multiple} 
+packages provide support for multiple indexes\index{index!multiple}
 in one document.
 
 %\clearpage
-\section{Classy verse} 
+\section{Classy verse}
 
     The code provided by the \Lclass{memoir} class is meant to help
 with some aspects of typesetting poetry but does not, and cannot,
@@ -190,9 +190,9 @@ will arise.
 plain text are:
 \begin{itemize}
 \item Poems are usually visually centered\index{verse!centering} on the page.
-\item Some lines\index{verse!indent line} are indented, and often there 
+\item Some lines\index{verse!indent line} are indented, and often there
       is a pattern\index{verse!indent pattern} to the indentation.
-\item When a line is too wide\index{verse!long line} for the page it is 
+\item When a line is too wide\index{verse!long line} for the page it is
       broken and the
       remaining portion indented with respect to the original start
       of the line.
@@ -214,16 +214,16 @@ The \Ie{verse} environment provided by the class is an extension
 of the usual LaTeX environment. The environment takes one optional
 parameter, which is a length; for example \verb?\begin{verse}[4em]?.
 You may have noticed that the earlier verse examples are all
-near the left margin\index{margin!left}, whereas verses usually look better 
+near the left margin\index{margin!left}, whereas verses usually look better
 if they
 are typeset about the center of the page. The length parameter,
 if given, should be about the length of an average line, and then
-the entire contents\index{verse!centering} will be typeset with the mid 
+the entire contents\index{verse!centering} will be typeset with the mid
 point of the length centered horizontally on the page.
 
 The length \lnc{\versewidth} is provided as a convenience. It may be used,
 for example, to calculate the length of a line of text for use
-as the optional argument to the \Ie{verse} environment: 
+as the optional argument to the \Ie{verse} environment:
 \begin{lcode}
 \settowidth{\versewidth}{This is the average line,}
 \begin{verse}[\versewidth]
@@ -240,7 +240,7 @@ from the left of the typeblock by an amount \lnc{\leftmargini}, as is the
 text in many other environments based on the basic \ltx\ \Ie{list}
 environment. For the class's version of \Ie{verse} the default indent
 is set by the length \lnc{\vleftmargin} (which is initially set to
-\lnc{leftmargini}). For poems with particularly long 
+\lnc{leftmargini}). For poems with particularly long
 lines\index{verse!long line} it could perhaps be
 advantageous to eliminate any general indentation by:
 \begin{lcode}
@@ -255,7 +255,7 @@ If necessary the poem could even be moved into the left margin by giving
 \glossary(stanzaskip)%
   {\cs{stanzaskip}}%
   {Vertical space between verse stanzas.}
-    The vertical space\index{stanza!space} between stanzas is the 
+    The vertical space\index{stanza!space} between stanzas is the
 length \lnc{\stanzaskip}. It can be changed by the usual methods.
 
 \begin{syntax}
@@ -264,11 +264,11 @@ length \lnc{\stanzaskip}. It can be changed by the usual methods.
 \lnc{\vindent} \\
 \end{syntax}
 The command \cmd{\vin} is shorthand for \verb?\hspace*{\vgap}? for use
-at the start of an indented\index{verse!indent space} line of verse. 
+at the start of an indented\index{verse!indent space} line of verse.
 The length \lnc{\vgap}
 (initially 1.5em) can be changed by \cmd{\setlength} or \cmd{\addtolength}.
-When a verse line\index{verse!long line} is too long to fit within the 
-typeblock\index{typeblock} it is wrapped\index{verse!wrapped line indent} 
+When a verse line\index{verse!long line} is too long to fit within the
+typeblock\index{typeblock} it is wrapped\index{verse!wrapped line indent}
 to the next line with an initial indent given by the value of the length
 \lnc{vindent}. Its initial value is twice the default value of \lnc{\vgap}.
 
@@ -288,15 +288,15 @@ to the next line with an initial indent given by the value of the length
   {Ends a verse stanza, and adds \meta{length} vertical space.}
 
 Each line in the \Ie{verse} environment, except possibly for the last line
-in a stanza\index{stanza!last line}, 
+in a stanza\index{stanza!last line},
 must be ended by \cmd{\\}, which comes in several variants. In each variant
 the optional \meta{length} is the vertical space to be left before the next
-line. The \cmd{\\*} form prohibits a page 
-break\index{stanza!prevent page break} after the line. 
-The \pixslashbang\ form is to be used only for the last 
+line. The \cmd{\\*} form prohibits a page
+break\index{stanza!prevent page break} after the line.
+The \pixslashbang\ form is to be used only for the last
 line\index{stanza!last line!numbering} in a stanza
-when the lines are being numbered; this is because the line 
-numbers\index{line number} are incremented by the \cmd{\\} macro. 
+when the lines are being numbered; this is because the line
+numbers\index{line number} are incremented by the \cmd{\\} macro.
 It would normally be followed by a blank line.
 
 \begin{syntax}
@@ -311,16 +311,16 @@ It would normally be followed by a blank line.
   {\Vprint{\\>}\oarg{length}}%
   {Shorthand for \cs{verselinebreak}.}
 Using \cmd{\verselinebreak} will cause later\index{stanza!line break}
-text in the line to be typeset 
-indented\index{stanza!line break!indent} on the following line. 
+text in the line to be typeset
+indented\index{stanza!line break!indent} on the following line.
 If the optional \meta{length} is not given
 the indentation is twice \lnc{\vgap}, otherwise it is \meta{length}.
 The broken line will count as a single line as far as the \Ie{altverse}
 and \Ie{patverse} environments are concerned. The macro \cmd{\\>} is
 shorthand for \cmd{\verselinebreak}, and unlike other members of the \cmd{\\}
-family the optional \meta{length} is the indentation of the following 
-partial\index{stanza!line break!indent} line, not a vertical skip. 
-Also, the \cmd{\\>} macro does not increment any 
+family the optional \meta{length} is the indentation of the following
+partial\index{stanza!line break!indent} line, not a vertical skip.
+Also, the \cmd{\\>} macro does not increment any
 line number\index{line number}.
 
 \begin{syntax}
@@ -331,58 +331,58 @@ line number\index{line number}.
   {Leaves a space as wide as \meta{text}.}
 Verse lines are sometimes indented according to the space taken by
 the text on the previous line. The macro \cmd{\vinphantom} can be used
-at the start of a line\index{verse!indent space} to give an indentation 
+at the start of a line\index{verse!indent space} to give an indentation
 as though the
 line started with \meta{text}. For example here are a few lines from
 the portion of \textit{Fridthjof's Saga} where Fridthjof and Ingeborg part:
 \begin{egsource}{eg:fridthjof}
-\settowidth{\versewidth}{Nay, nay, I leave thee not, 
+\settowidth{\versewidth}{Nay, nay, I leave thee not,
                          thou goest too}
 \begin{verse}[\versewidth]
-\ldots \\* 
+\ldots \\*
 His judgement rendered, he dissolved the Thing. \\*
 \flagverse{Ingeborg} And your decision? \\*
-\flagverse{Fridthjof} \vinphantom{And your decision?} 
+\flagverse{Fridthjof} \vinphantom{And your decision?}
                       Have I ought to choose? \\*
 Is not mine honour bound by his decree? \\*
 And that I will redeem through Angantyr \\*
 His paltry gold doth hide in Nastrand's flood. \\*
 Today will I depart. \\*
-\flagverse{Ingeborg} \vinphantom{Today will I depart.} 
+\flagverse{Ingeborg} \vinphantom{Today will I depart.}
                      And Ingeborg leave? \\*
-\flagverse{Fridthjof} Nay, nay, I leave thee not, 
+\flagverse{Fridthjof} Nay, nay, I leave thee not,
                       thou goest too. \\*
 \flagverse{Ingeborg} Impossible! \\*
-\flagverse{Fridthjof} \vinphantom{Impossible!} 
+\flagverse{Fridthjof} \vinphantom{Impossible!}
                       O! hear me, ere thou answerest.
 \end{verse}
 \end{egsource}
 
 \begin{egresult}[Phantom text in verse]{eg:fridthjof}%
-\settowidth{\versewidth}{Nay, nay, I leave thee not, 
+\settowidth{\versewidth}{Nay, nay, I leave thee not,
                          thou goest too}%
 \begin{verse}[\versewidth]
 \ldots\index[lines]{His judgement rendered, he dissolved the Thing} \\*
 His judgement rendered, he dissolved the Thing. \\*
 \flagverse{Ingeborg} And your decision? \\*
-\flagverse{Fridthjof} \vinphantom{And your decision?} 
+\flagverse{Fridthjof} \vinphantom{And your decision?}
                       Have I ought to choose? \\*
 Is not mine honour bound by his decree? \\*
 And that I will redeem through Angantyr \\*
 His paltry gold doth hide in Nastrand's flood. \\*
 Today will I depart. \\*
-\flagverse{Ingeborg} \vinphantom{Today will I depart.} 
+\flagverse{Ingeborg} \vinphantom{Today will I depart.}
                       And Ingeborg leave? \\*
-\flagverse{Fridthjof} Nay, nay, I leave thee not, 
+\flagverse{Fridthjof} Nay, nay, I leave thee not,
                       thou goest too. \\*
 \flagverse{Ingeborg} Impossible! \\*
-\flagverse{Fridthjof} \vinphantom{Impossible!} 
+\flagverse{Fridthjof} \vinphantom{Impossible!}
                        O! hear me, ere thou answerest.
 \end{verse}
 \end{egresult}
 
     Use of \cmd{\vinphantom} is not restricted to the start of verse lines ---
-it may be used anywhere in text to leave some some 
+it may be used anywhere in text to leave some some
 blank\index{blank space} space.
 For example, compare the two lines below, which are produced by this code:
 \begin{lcode}
@@ -398,12 +398,12 @@ Come away with me \vinphantom{and be my love} --- Impossible.
 \glossary(vleftofline)%
   {\cs{vleftofline}\marg{text}}%
   {`Hanging left' \meta{text} at the start of a verse line.}
-A verse line may start with something, for example open quote marks, 
+A verse line may start with something, for example open quote marks,
 where it is desirable that it is ignored as far as the alignment of the
-rest of the line is concerned\footnote{Requested by Matthew 
+rest of the line is concerned\footnote{Requested by Matthew
 Ford\index{Ford, Matthew} who also provided the example text.} --- a sort
 of `hanging left punctuation'. When it is put at the start of a line
-in the \Ie{verse} environment the \meta{text} is typeset but ignored as 
+in the \Ie{verse} environment the \meta{text} is typeset but ignored as
 far as horizontal indentation is concerned.
 Compare the two examples.
 
@@ -455,8 +455,8 @@ And everyone who calls \ldots ''\,'
 
 \subsection{Indented lines}
 
-Within the \Ie{verse} environment stanzas are normally separated by a 
-blank line in the input. 
+Within the \Ie{verse} environment stanzas are normally separated by a
+blank line in the input.
 
 \begin{syntax}
 \senv{altverse} ... \eenv{altverse} \\
@@ -464,8 +464,8 @@ blank line in the input.
 \glossary(altverse)%
   {\senv{altverse}}%
   {Alternate lines in the stanza are indented.}
-Individual stanzas within \Ie{verse} may, however, 
-be enclosed in the \Ie{altverse}\index{stanza!indent alternate lines} 
+Individual stanzas within \Ie{verse} may, however,
+be enclosed in the \Ie{altverse}\index{stanza!indent alternate lines}
 environment. This has the effect of
 indenting the 2nd, 4th, etc., lines of the stanza by the length \lnc{\vgap}.
 
@@ -485,10 +485,10 @@ indenting the 2nd, 4th, etc., lines of the stanza by the length \lnc{\vgap}.
   {\cs{indentpattern}\marg{digits}}%
   {Stanza lines in \Pe{patverse} environment are indented according to
    the \meta{digits} pattern.}
-As an alternative to the \Ie{altverse} environment, 
+As an alternative to the \Ie{altverse} environment,
 individual stanzas within the \Ie{verse} environment may be enclosed
 in the \Ie{patverse} environment. Within this environment the indentation
-of each line is specified by an indentation\index{stanza!indent pattern} 
+of each line is specified by an indentation\index{stanza!indent pattern}
 pattern, which consists
 of an array of digits, \(d_{1}\) to \(d_{n}\), and the \(n\)th line is
 indented by \(d_{n}\) times \lnc{\vgap}. However, the first line is
@@ -531,12 +531,12 @@ The lines in a poem may be numbered.
   {\cs{setverselinenums}\marg{first}\marg{startat}}%
   {The first line of the following verse is number \marg{first} and the
    first printed line number should be \meta{startat}.}
-The declaration \cmd{\linenumberfrequency}\marg{nth} will cause every 
-\meta{nth} line\index{line number!frequency} 
-of succeeding verses to be numbered. 
-For example, 
+The declaration \cmd{\linenumberfrequency}\marg{nth} will cause every
+\meta{nth} line\index{line number!frequency}
+of succeeding verses to be numbered.
+For example,
 \verb?\linenumberfrequency{5}?
-will number every fifth line. The default is \verb?\linenumberfrequency{0}? 
+will number every fifth line. The default is \verb?\linenumberfrequency{0}?
 which prevents any numbering.
 
 \begin{Changed}[February 2024]
@@ -573,14 +573,14 @@ is what you will need.
   {\cs{thepoemline}}%
   {The numeric representation of verse line numbers (default arabic).}
     The \Icn{poemline} counter is used in numbering the lines, so the
-number representation is \cmd{\thepoemline}, which defaults to 
-arabic numerals, and they are typeset using the font 
+number representation is \cmd{\thepoemline}, which defaults to
+arabic numerals, and they are typeset using the font
 specified\index{line number!font}
-via \cmd{\linenumberfont}; the default is 
+via \cmd{\linenumberfont}; the default is
 \begin{lcode}
 \linenumberfont{\small\rmfamily}
 \end{lcode}
-for small numbers in the roman font. 
+for small numbers in the roman font.
 
 \begin{syntax}
 \cmd{\verselinenumbersright} \\
@@ -600,11 +600,11 @@ for small numbers in the roman font.
   {Verse line numbers are set distance \cs{vrightskip} into the margin.}
 Following the declaration
 \cmd{\verselinenumbersright}, which is the default, any verse line numbers
-will be set\index{line number!position} in the righthand margin. 
+will be set\index{line number!position} in the righthand margin.
 The \cmd{\verselinenumbersleft}
 declaration will set any subsequent line numbers to the left of the lines.
 The numbers are set at a distance
-\lnc{\vrightskip} (default 1em) into the margin. 
+\lnc{\vrightskip} (default 1em) into the margin.
 
 
 \section{Titles}
@@ -630,12 +630,12 @@ of poems.
 \glossary(thepoem)%
   {\cs{thepoem}}%
   {Typeset the current Poem Title number}%
-The \cmd{\PoemTitle} command takes the same arguments as the 
-\cmd{\chapter} command; it typesets the title for a poem\index{poem title} 
-and adds it to the ToC\index{poem title!in ToC}. 
+The \cmd{\PoemTitle} command takes the same arguments as the
+\cmd{\chapter} command; it typesets the title for a poem\index{poem title}
+and adds it to the ToC\index{poem title!in ToC}.
 Following the declaration \cmd{\NumberPoemTitle}
 the title is numbered but there is no numbering after the
-\cmd{\PlainPoemTitle} declaration. 
+\cmd{\PlainPoemTitle} declaration.
 
 \begin{syntax}
 \cmd{\poemtoc}\marg{sec} \\
@@ -643,8 +643,8 @@ the title is numbered but there is no numbering after the
 \glossary(poemtoc)%
   {\cs{poemtoc}}%
   {Kind of entry for a \cs{PoemTitle} in the ToC.}
-The kind of entry made in the \toc\ by\index{poem title!in ToC} 
-\cmd{\PoemTitle} is defined by \cmd{\poemtoc}. The initial definition is: 
+The kind of entry made in the \toc\ by\index{poem title!in ToC}
+\cmd{\PoemTitle} is defined by \cmd{\poemtoc}. The initial definition is:
 \begin{lcode}
 \newcommand{\poemtoc}{section}
 \end{lcode}
@@ -663,7 +663,7 @@ or \texttt{subsection} or \ldots.
   {Page style for a \cs{PoemTitle}.}
     The macro \cmd{\poemtitlemark}
 is called with the argument \meta{forhead} so that it may be used
-to set marks for use in a page header via the normal mark process. 
+to set marks for use in a page header via the normal mark process.
 The \cmd{\poemtitlepstyle}
 macro, which by default does nothing, is provided as a hook so that,
 for example, it can be redefined to specify a particular pagestyle that should
@@ -692,7 +692,7 @@ be used. For example:
 
     The \cmd{\PoemTitle*} command produces an unnumbered title that is
 not added to the ToC. Apart from that it operates in the same manner
-as the unstarred version. The \cmd{\poemtitlestarmark} and 
+as the unstarred version. The \cmd{\poemtitlestarmark} and
 \cmd{\poemtitlestarpstyle} can be redefined to set marks and pagestyles.
 
 \subsection{Main Poem Title layout parameters}
@@ -735,11 +735,11 @@ a \cmd{\PoemTitle} is:
 \afterPoemTitle
 \end{lcode}
 If the title is unnumbered then \cmd{\printPoemTitlenonum} is used
-instead of the \cmd{\printPoemTitlenum} and 
+instead of the \cmd{\printPoemTitlenum} and
 \cmd{\afterPoemTitlenum} pair of macros.
 
     The various elements of this can be modified to change the layout.
-By default the number is centered above the title, which is also typeset 
+By default the number is centered above the title, which is also typeset
 centered, and all in a \cmd{\large} font.
 
     The elements are detailed in the next section.
@@ -770,7 +770,7 @@ centered, and all in a \cmd{\large} font.
   {Font for the text of a poem title}
 
 
-As defined, \cmd{\PoemTitleheadstart} inserts vertical space 
+As defined, \cmd{\PoemTitleheadstart} inserts vertical space
 before a poem title. The default definition is:
 \begin{lcode}
 \newcommand*{\PoemTitleheadstart}{\vspace{\beforePoemTitleskip}}
@@ -792,7 +792,7 @@ when there is no number, is simply
 \newcommand*{\printPoemTitlenonum}{}
 \end{lcode}
 
-\cmd{\afterPoemTitlenum} is called between setting the number 
+\cmd{\afterPoemTitlenum} is called between setting the number
 and the title. It ends a paragraph (thus making sure any previous
 \cmd{\centering} is used) and then may add some vertical
 space. The default definition is:
@@ -809,7 +809,7 @@ It typesets the title centered and in a large font.
 \newcommand*{\PoemTitlefont}{\normalfont\large\centering}
 \end{lcode}
 
-The macro \cmd{\afterPoemTitle} finishes off the title 
+The macro \cmd{\afterPoemTitle} finishes off the title
 typesetting. The default definition is:
 \begin{lcode}
 \newcommand*{\afterPoemTitle}{\par\nobreak\vskip \afterPoemTitleskip}
@@ -840,7 +840,7 @@ But we don't call this cold in Quebec.'
 \end{lcode}
 which gets typeset as below. The \cmd{\poemtoc} is redefined
 to \texttt{subsection} so that the \cmd{\poemtitle} titles
-are entered\index{poem title!in ToC} into the \toc\ as 
+are entered\index{poem title!in ToC} into the \toc\ as
 subsections. The titles will not be numbered because of the
 \cmd{\PlainPoemTitle} declaration.
 
@@ -860,7 +860,7 @@ But we don't call this cold in Quebec.'
 %\ablankline
 
     Next is the Garden verse within the \Ie{altverse} environment. Unlike
-earlier renditions this one is titled\index{poem title} and centered. 
+earlier renditions this one is titled\index{poem title} and centered.
 \begin{lcode}
 \settowidth{\versewidth}{But now my love is dead}
 \PoemTitle{Love's lost}
@@ -870,7 +870,7 @@ earlier renditions this one is titled\index{poem title} and centered.
 \end{altverse}
 \end{verse}
 \end{lcode}
-Note how the alternate lines\index{stanza!indent alternate lines} 
+Note how the alternate lines\index{stanza!indent alternate lines}
 are automatically indented in the typeset result below.
 
 \settowidth{\versewidth}{But now my love is dead}
@@ -885,7 +885,7 @@ are automatically indented in the typeset result below.
 % \ablankline
 
 It is left up to you how you might want to add information about
-the author\index{poem!author} of a poem. Here is one example of a 
+the author\index{poem!author} of a poem. Here is one example of a
 macro for this:
 \begin{lcode}
 \newcommand{\attrib}[1]{%
@@ -920,11 +920,11 @@ Whoopee!
 \vspace{\onelineskip}
 %\ablankline
 
-The next example demonstrates the automatic line wrapping for 
+The next example demonstrates the automatic line wrapping for
 overlong\index{stanza!long line} lines.
 \begin{lcode}
 \PoemTitle{In the beginning}
-\settowidth{\versewidth}{And objects at rest tended to 
+\settowidth{\versewidth}{And objects at rest tended to
                          remain at rest}
 \begin{verse}[\versewidth]
 Then God created Newton, \\
@@ -955,7 +955,7 @@ And God saw that it was conservative.
 \vspace{\onelineskip}
 %\ablankline
 
-The following verse demonstrates the use of a forced\index{stanza!line break} 
+The following verse demonstrates the use of a forced\index{stanza!line break}
 linebreak; I have
 used the \cmd{\\>} command instead of the more descriptive,
 but discursive, \cmd{\verselinebreak}. It also
@@ -969,7 +969,7 @@ has a slightly different title\index{poem title!styling} style.
 In mathematics he was greater \\
 Than Tycho Brahe, or Erra Pater: \\
 For he, by geometric scale, \\
-Could take the size of pots of ale;\\ 
+Could take the size of pots of ale;\\
 \settowidth{\versewidth}{Resolve by}%
 Resolve, by sines \\>[\versewidth] and tangents straight, \\
 If bread or butter wanted weight; \\
@@ -988,7 +988,7 @@ The clock does strike, by Algebra.
 In mathematics he was greater \\
 Than Tycho Brahe, or Erra Pater: \\
 For he, by geometric scale, \\
-Could take the size of pots of ale;\\ 
+Could take the size of pots of ale;\\
 \settowidth{\versewidth}{Resolve by}%
 Resolve, by sines \\>[\versewidth] and tangents straight, \\
 If bread or butter wanted weight; \\
@@ -1001,9 +1001,9 @@ The clock does strike, by Algebra.
 %\ablankline
 %\clearpage
 
-Another limerick, but this time taking advantage of 
+Another limerick, but this time taking advantage of
 the \Ie{patverse}\index{verse!indent pattern}
-environment. If you are typesetting a series of limericks 
+environment. If you are typesetting a series of limericks
 a single \cmd{\indentpattern} will do for all of them.
 \begin{lcode}
 \settowidth{\versewidth}{There was a young lady of Ryde}
@@ -1020,7 +1020,7 @@ And made cider inside her inside.
 \end{patverse}
 \end{verse}
 \end{lcode}
-Note that I used the \cmd{\needspace} command to ensure that 
+Note that I used the \cmd{\needspace} command to ensure that
 the limerick will not get broken across a page.
 
 \settowidth{\versewidth}{There was a young lady of Ryde}
@@ -1040,9 +1040,9 @@ And made cider inside her inside.
 \vspace{\onelineskip}
 
 
-    The next example is a song you may have heard of. This uses 
-\cmd{\flagverse} for labelling\index{stanza!number} the stanzas, 
-and because the lines are numbered\index{line number} they can be referred to. 
+    The next example is a song you may have heard of. This uses
+\cmd{\flagverse} for labelling\index{stanza!number} the stanzas,
+and because the lines are numbered\index{line number} they can be referred to.
 
 \begin{lcode}
 \settowidth{\versewidth}{In a cavern, in a canyon,}
@@ -1095,9 +1095,9 @@ refers to the gold rush of 1849.
 
 %\ablankline
 
- The last example is a much more ambitious use\index{stanza!indent pattern} 
+ The last example is a much more ambitious use\index{stanza!indent pattern}
 of \cmd{\indentpattern}. In
-this case it is defined as: 
+this case it is defined as:
 \begin{lcode}
 \indentpattern{0135554322112346898779775545653222345544456688778899}
 \end{lcode}
@@ -1173,9 +1173,9 @@ and the result is shown on the next page.
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

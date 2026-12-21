@@ -34,7 +34,7 @@ free to send it to \verb?daleif@math.au.dk?.
 %   \textsc{ctt} by Heiko Oberdiek (2009/12/05, thread \textit{
 %     Memoir and mirrored pdf output })\fxnote[author=dlf,vadj=0em]{This is probably not compatible with current kernel, needs testing}
 %   \begin{lcode}
-%     \usepackage{atbegshi} 
+%     \usepackage{atbegshi}
 %     \usepackage{graphicx}
 %     \AtBeginShipout{%
 %       \sbox\AtBeginShipoutBox{%
@@ -44,7 +44,7 @@ free to send it to \verb?daleif@math.au.dk?.
 %           \kern\stockwidth
 %         }%
 %       }%
-%     } 
+%     }
 %   \end{lcode}
 % \end{sniplet}
 
@@ -57,14 +57,14 @@ free to send it to \verb?daleif@math.au.dk?.
   Easy, place the following in the preamble (compile at least twice):
   \begin{lcode}
     \AddToHook{begindocument/end}
-    {\ifnum\value{lastsheet}=1\thispagestyle{empty}\fi} 
+    {\ifnum\value{lastsheet}=1\thispagestyle{empty}\fi}
   \end{lcode}
   This version does not crumble if the contents ends with
   \cs{clearpage} or \cs{newpage}.
 \end{sniplet}
 
 \begin{sniplet}[A kind of draft note]\label{snip:veelo}
-  Bastiaan Veelo\index{Veelo, Bastiaan} has kindly provided example code 
+  Bastiaan Veelo\index{Veelo, Bastiaan} has kindly provided example code
   for another form of a side note, as follows.
 \begin{lcode}
 %% A new command that allows you to note down ideas or annotations in
@@ -119,12 +119,12 @@ achieved via
   \newlength\myextrafootnoteindent
   \setlength\myextrafootnoteindent{\parindent}
   \renewcommand\makefootmarkhook{%
-    \addtolength{\leftskip}{\myextrafootnoteindent}} 
+    \addtolength{\leftskip}{\myextrafootnoteindent}}
 \end{lcode}
 In this example we indent the footnotes to match the overall paragraph
 indentation. We need to save the current value of \verb?\parindent?
 since it is reset in the footnotes.
-  
+
 \end{sniplet}
 
 
@@ -144,7 +144,7 @@ since it is reset in the footnotes.
 % \usepackage{eso-pic}
 % ...
 % \end{lcode}
-  
+
 % \end{sniplet}
 
 
@@ -197,7 +197,7 @@ since it is reset in the footnotes.
     want to use \texttt{%
       \{%
       \cs{@chapapp@head}%
-      \cs{@cftbsnum} 
+      \cs{@cftbsnum}
       \#1%
       \cs{@cftasnum}%
       \}%
@@ -214,7 +214,7 @@ since it is reset in the footnotes.
 
   Handling \cmd{\section} and \cmd{\subsection} is slightly more
   tricky, as they both use \cmd{numberline}. Instead we rely on the
-  local value of the magic macro \cmd{\cftwhatismyname}. 
+  local value of the magic macro \cmd{\cftwhatismyname}.
   \begin{lcode}
     \newlength\widestsection
     \newlength\widestsubsection
@@ -281,11 +281,11 @@ since it is reset in the footnotes.
 \end{verbatim}
    where the first argument determines which macro is used to process
    the data. Each of these macros look at the value of the \Pcn{tocdepth}
-   counter to know whether to typeset or not. 
+   counter to know whether to typeset or not.
  \item Using some hooks we can insert local changes to \Pcn{tocdepth}
    in order to only typeset the sections from the current chapter.
  \end{enumerate}
- 
+
 The idea is to be able to add hooks at key points in the \toc{} data,
 and then use these hooks to enable and disable typesetting.
 
@@ -299,7 +299,7 @@ also write to the \toc{}.
 
 
 
- 
+
   First we define hooks that add hooks into the TOC. We use a counter
   to make each start and end hook unique. We add \emph{end markers}
   above the \toc{} entries for \cs{chapter}, \cs{part} and
@@ -336,7 +336,7 @@ of the code, explained via comments.
   \begingroup
   % store current value, to be restored later
   \setcounter{@memmarkcntra}{\value{tocdepth}}
-  % when ever \settocdepth is used, it adds the new value to the 
+  % when ever \settocdepth is used, it adds the new value to the
   % ToC data. This cause problems when we want to disable all
   % entries. Luckily the data is added via a special macro, we we
   % redefine it, remember we stored the original value earlier.
@@ -411,9 +411,9 @@ before \cmd{\tableofcontents*}.
 \chapter
 \chapter
 \end{verbatim}
-where the first \toc{} should just show until (and including) 
+where the first \toc{} should just show until (and including)
 \cmd{\appendixpage}, and \cmd{\appendixtableofcontents} should only
-list the appendices. 
+list the appendices.
 
 We also assume that no \cmd{\settocdepth}'s have been issued after
 \cmd{\appendixpage}.
@@ -452,9 +452,9 @@ Then the definition of the actual appendix \toc{}:
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

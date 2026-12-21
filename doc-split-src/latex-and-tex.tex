@@ -10,7 +10,7 @@
 \begin{note}
   This appendix will probably disappear in the future or at least be
   heavily rewritten, as the contents is not really within the scope of
-  this manual 
+  this manual
 
   Users are referred to materials such as \cite{USRGUIDE},
   \cite{CLSGUIDE}, \cite{TEXBYTOPIC} and \cite{TLC3}. And for the
@@ -21,14 +21,14 @@
 
 
 \noindent
-    Strictly speaking, \ltx\ is a set of macros built on top of 
-the \tx\ program originally developed by 
-Donald Knuth~\cite{TEXPROGRAM,TEXBOOK} 
+    Strictly speaking, \ltx\ is a set of macros built on top of
+the \tx\ program originally developed by
+Donald Knuth~\cite{TEXPROGRAM,TEXBOOK}
 in the early
 1980's. \tx\ is undoubtedly one of the most robust computer programs
-to date. 
+to date.
 
-    Leslie Lamport says that most \tx\ commands can be used with 
+    Leslie Lamport says that most \tx\ commands can be used with
 \ltx\ and lists those that cannot be used~\cite[Appendix E]{LAMPORT94}.
 Apart from this he says nothing about any \tx\ commands. I have used
 some \tx\ macros in the code examples and so I need to talk a little
@@ -40,15 +40,15 @@ macros as falling into one of several groups.
 
 \item \tx\ primitives. These are the basic constructs of the \tx\ language.
 
-\item \tx\ commands or macros. These are part of the plain \tx\ system 
+\item \tx\ commands or macros. These are part of the plain \tx\ system
       and are
       constructed from the \tx\ primitives.
 
 \item \ltx\ kernel commands or macros. These are defined in the \ltx\ kernel
-      and are based on plain \tx\ primitives or commands. In turn, some 
+      and are based on plain \tx\ primitives or commands. In turn, some
       higher level kernel macros are constructed from more basic aspects
       of the kernel. The kernel does redefine some of the plain \tx\ commands.
-      
+
 
 \item Class command. These are mainly built up on the kernel commands but
       may use some basic \tx.
@@ -63,7 +63,7 @@ macros as falling into one of several groups.
 \end{itemize}
 
     Although \tx\ is designed as a language for typesetting it is
-also a `Turing complete' 
+also a `Turing complete'
 language\index{Turing complete language}\index{Turing, Alan}
 which means that it can perform any function that can be programmed in
 any familiar programming language. For example, an interpreter for the
@@ -74,7 +74,7 @@ with plenty of time.} might consider.
     Nevertheless, you may have to, or wish to, write a typesetting function
 of your own. This chapter presents a few of the programming aspects that
 you may need for this, such as performing some simple arithmetic or comparing
-two lengths. For anything else you will have to read one or more of the 
+two lengths. For anything else you will have to read one or more of the
 \tx\ books or tutorials.
 
 
@@ -91,31 +91,31 @@ Than are dreamt of in your philosophy.
 \section{The \tx\ process}
 
     As we are delving deeper than normal and because at the bottom
-it is the \tx\ language that does all the work,  it is useful to 
-have an idea of how \tx\ processes a source file to produce a 
-\pixfile{dvi} file. It is all explained in detail by 
-Knuth~\cite{TEXBOOK} and also perhaps more accessibly by 
-Eijkhout~\cite{TEXBYTOPIC}; 
+it is the \tx\ language that does all the work,  it is useful to
+have an idea of how \tx\ processes a source file to produce a
+\pixfile{dvi} file. It is all explained in detail by
+Knuth~\cite{TEXBOOK} and also perhaps more accessibly by
+Eijkhout~\cite{TEXBYTOPIC};
 the following is a simplified description.
-Basically there are four processes involved and the output from one 
+Basically there are four processes involved and the output from one
 process is the input to the following one.
 
 \begin{description}
 \item[Input] The input process, which Knuth terms the `eyes', reads
   the source file and converts what it sees into \emph{tokens}\index{token}.
   There are essentially two kinds of token. A token is either a single
-  character such as a letter or a digit or a punctuation mark, or 
-  a token is a control sequence. 
+  character such as a letter or a digit or a punctuation mark, or
+  a token is a control sequence.
   A \emph{control sequence}\index{control sequence} consists of a backslash
   and either all the alphabetic characters immediately following it, or
-  the single non-alphabetic following it. Control sequence is the general 
+  the single non-alphabetic following it. Control sequence is the general
   term for what I have been calling a macro or a command.
 
 \item[Expansion] The expansion processor is what Knuth calls `\tx's mouth'.
   In this process some of the tokens from the input processor are expanded.
   Expansion replaces a token by other tokens or sometimes by no token.
   The expandable tokens include macros, conditionals, and a number of
-  \tx\ primitives. 
+  \tx\ primitives.
 
 \item[Execution] The execution process is \tx's `stomach'. This handles
   all the tokens output by the expansion processor. Control sequences
@@ -124,14 +124,14 @@ process is the input to the following one.
   neither expandable nor executable. It handles any macro definitions
   and also builds horizontal, vertical and mathematical lists.
 
-\item[Layout] The layout processor (\tx's `bowels') breaks horizontal 
-  lists into paragraphs, mathematical lists into formulae, and 
+\item[Layout] The layout processor (\tx's `bowels') breaks horizontal
+  lists into paragraphs, mathematical lists into formulae, and
   vertical lists into pages. The final output is the \pixfile{dvi} file.
 
 \end{description}
 
-    In spite of the sequential nature implied by this description the 
-overall process includes some feedback from a later process to an 
+    In spite of the sequential nature implied by this description the
+overall process includes some feedback from a later process to an
 earlier one which may affect what that does.
 
     It is probably the expansion processor that needs to be best understood.
@@ -141,13 +141,13 @@ is a sequence of different tokens.
     In outline, the expansion processor takes each input token in turn
 and sees if it is expandable; if it is not it simply passes it on to the
 output. If the token is expandable then it is replaced by its expansion.
-The most common expandable tokens are control sequences that have been 
+The most common expandable tokens are control sequences that have been
 defined as macros. If the macro takes no arguments then the macro's name
-is replaced by its definition. If the macro takes arguments, sufficient 
-tokens are collected to get the values of the arguments, and then the 
+is replaced by its definition. If the macro takes arguments, sufficient
+tokens are collected to get the values of the arguments, and then the
 macro name is replaced by the definition. The expansion processor then
 looks at the first token in the replacement, and if that is expandable
-it expands that, and so on. 
+it expands that, and so on.
 
     Nominally, the eventual output from the expansion
 processor is a stream of non-expandable tokens. There are ways,
@@ -161,7 +161,7 @@ As it reads your words it puts them one after another in a horizontal list.
 At the end of a paragraph it stops the horizontal list and adds it to the
 vertical list. At the beginning of the next paragraph it starts a new
 horizontal list and adds the paragraph's words to it. And so on. This
-results in a vertical list of horizontal lists of words, where each 
+results in a vertical list of horizontal lists of words, where each
 horizontal list contains the words of a paragraph.
 
     It then goes through each horizontal list in turn, breaking it up into
@@ -169,11 +169,11 @@ shorter horizontal lists, one for each line in the paragraph. These are
 put into another vertical list, so conceptually there is a vertical list
 of paragraphs, and each paragraph is a vertical list of lines, and each
 line is a horizontal list of words, or alternatively one vertical list
-of lines. Lastly it chops up the vertical list of lines into page sized 
+of lines. Lastly it chops up the vertical list of lines into page sized
 chunks and outputs them a page at a time.
 
     \tx\ is designed to handle arbitrary sized inserts, like those for
-maths, tables, sectional divisions and so forth, in an elegant manner. 
+maths, tables, sectional divisions and so forth, in an elegant manner.
 It does this by allowing
 vertical spaces on a page to stretch and shrink a little so that the
 actual height of the typeblock is constant. If a page consists only of
@@ -187,7 +187,7 @@ has been completely successful.
 
 
     \tx\ works somewhat more efficiently than I have described. Instead
-of reading the whole document before breaking paragraphs into lines, it 
+of reading the whole document before breaking paragraphs into lines, it
 does the line breaking at the end of each paragraph. After each paragraph
 it checks to see if it has enough material for a page, and outputs a page
 whenever it is full. However, \tx\ is also a bit lazy. Once it has broken
@@ -196,7 +196,7 @@ to split it at a page break. If you want to change, say, the width of the
 typeblock on a particular page, any paragraph that spills over from a
 previous page will not be reset to match the new measure. This asynchronous
 page breaking\index{page break!asynchronous} also has an unfortunate effect
-if you are trying to put a note in say, the outside margin, as the outside 
+if you are trying to put a note in say, the outside margin, as the outside
 is unknown until after the paragraph has been set, and so the note may end
 up in the wrong margin.
 
@@ -208,7 +208,7 @@ up in the wrong margin.
 run to the next and the process works roughly like this.
 \begin{itemize}
 \item The \pixfile{aux} file is read at the start of the \Ie{document}
-      environment. If \cmd{\nofiles} has not been specified a 
+      environment. If \cmd{\nofiles} has not been specified a
       new empty \pixfile{aux} file is then created which has the side
       effect of destroying the original \pixfile{aux} file.
 \item Within the \Ie{document} environment there may be macros that write
@@ -237,13 +237,13 @@ first two runs, the following events occur.
       file.
 
       During
-      the run sectional commands write information into the new 
+      the run sectional commands write information into the new
       \pixfile{aux} file. At the end of the \Ie{document} environment
       the \pixfile{aux} file
       is read. Contents information in the \pixfile{aux} file is written
       to the \pixfile{toc} file. Lastly all the output files are closed.
 
-\item For the second run the \pixfile{aux} file from the previous run is 
+\item For the second run the \pixfile{aux} file from the previous run is
       read at the start of the \Ie{document} environment; no information can
       be written to a \pixfile{toc} file because the \pixfile{toc} file
       is only made available by the \cmd{\tableofcontents} command.
@@ -258,11 +258,11 @@ first two runs, the following events occur.
          And so the process repeats itself.
 \end{enumerate}
 
-    The \pixfile{aux} file mechanism means that, except for the simplest 
+    The \pixfile{aux} file mechanism means that, except for the simplest
 of documents, \ltx\ has to be run at least
-twice in order to have all the information to hand for typesetting. 
-If sections are added or deleted, two runs are necessary afterwards 
-to ensure that everything is up to date. Sometimes three, or even more, 
+twice in order to have all the information to hand for typesetting.
+If sections are added or deleted, two runs are necessary afterwards
+to ensure that everything is up to date. Sometimes three, or even more,
 runs are necessary to guarantee that things are settled.
 
 
@@ -325,7 +325,7 @@ runs are necessary to guarantee that things are settled.
 
 \section{Syntax}
 
-    The \ltx\ syntax that you normally see is pretty regular. 
+    The \ltx\ syntax that you normally see is pretty regular.
 Mandatory arguments are enclosed in curly braces and optional
 arguments are enclosed in square brackets. One exception to this
 rule is in the \Ie{picture} environment where coordinate and direction
@@ -347,12 +347,12 @@ and you could then use either of the following calls:
 \cmd{M}{13} the alphabet. % prints: M is no. 13 of the alphabet
 \end{lcode}
 
-     A simplistic explanation of the first \tx\ call of \verb?\cmd? is as 
+     A simplistic explanation of the first \tx\ call of \verb?\cmd? is as
 follows. A control sequence starts with a backslash, followed by either
 a single character, or one or more of what \tx\ thinks of as letters
 (normally the 52 lower- and upper-case alphabetic characters);
 a space or any non-letter, therefore, ends a multiletter control
-sequence. \tx\ and \ltx\ discard any spaces after a macro name. 
+sequence. \tx\ and \ltx\ discard any spaces after a macro name.
 If the macro takes any arguments, and \verb?\cmd? takes two, \tx\ will
 then start looking for the first argument. An argument is either
 something enclosed in braces or a single token. In the example the first
@@ -383,28 +383,28 @@ result.
 
     I have used some \tx\ commands in the example code and it is now time
 to describe these. Only enough explanation is given to cover my use of
-them. Full explanations would require a doubling in the size of the book 
+them. Full explanations would require a doubling in the size of the book
 and a concomitant increase in the price, so for full details consult
-the \textit{\txbook} which is the definitive source, or one of the \tx\ 
+the \textit{\txbook} which is the definitive source, or one of the \tx\
 manuals listed in the Bibliography. I find \textit{\tx\ by Topic}
 particularly helpful.
 
     I have also used \ltx\ commands that are not mentioned by
 Lamport. \ltx\ uses a convention for command names; any name that
-includes the \texttt{@} character is an `internal' command and may be 
-subject to change, or even deletion. Normal commands are meant to be 
-stable --- the code implementing them may change but their effect will 
-remain unaltered. In the \ltx\ kernel, and in class and package files 
+includes the \texttt{@} character is an `internal' command and may be
+subject to change, or even deletion. Normal commands are meant to be
+stable --- the code implementing them may change but their effect will
+remain unaltered. In the \ltx\ kernel, and in class and package files
 the character \texttt{@} is automatically
-treated as a letter so it may be used as part of a command name. 
-Anywhere else you have to use 
-\cmd{\makeatletter} to make \texttt{@} be treated as a letter and 
+treated as a letter so it may be used as part of a command name.
+Anywhere else you have to use
+\cmd{\makeatletter} to make \texttt{@} be treated as a letter and
 \cmd{\makeatother} to make \texttt{@} revert to its other meaning.
-So, if you are defining or modifying or directly using any command 
+So, if you are defining or modifying or directly using any command
 that includes an \texttt{@}\idxatincode\
-sign then this must be done in either a \file{.sty} file or if in the 
-document itself it must be surrounded by \cmd{\makeatletter} and 
-\cmd{\makeatother}. 
+sign then this must be done in either a \file{.sty} file or if in the
+document itself it must be surrounded by \cmd{\makeatletter} and
+\cmd{\makeatother}.
 
     The implication is `don't use internal commands as they may be dangerous'.
 Climbing rocks is also dangerous but there are rock climbers; the live ones
@@ -413,27 +413,27 @@ Eiger without having first gained experience on friendlier rocks.
 
 The \ltx\ kernel is full of internal commands and a few are mentioned
 in Lamport. There is no place where you can go to get explanations of all
-the \ltx\ commands, but if you run \ltx\ on the \pixfile{source2e.tex} 
+the \ltx\ commands, but if you run \ltx\ on the \pixfile{source2e.tex}
 file which is in the standard \ltx\ distribution you will get the commented
 kernel code. The index of the commands runs to about 40 double column pages.
 Each class and package introduce new commands over and above those in the
-kernel. 
+kernel.
 
 
-\ltx\ includes \cmd{\newcommand}, \cmd{\providecommand} and 
-\cmd{\renewcommand} as means of (re-)defining a command, but \tx\ 
+\ltx\ includes \cmd{\newcommand}, \cmd{\providecommand} and
+\cmd{\renewcommand} as means of (re-)defining a command, but \tx\
 provides only one method.
 \begin{syntax}
 \cmd{\def}\meta{cmd}\meta{arg-spec}\marg{text} \\
 \end{syntax}
 \cmd{\def} specifies that within the local group\index{group}
 the command \verb?\cmd? is defined as \meta{text}, and any previous definitions
-of \meta{cmd} within the group are overwritten. Neither the 
+of \meta{cmd} within the group are overwritten. Neither the
 \meta{text} nor any arguments can include an end-of-paragraph.
 The \ltx\ equivalent to \cmd{\def} is the pair of commands
 \cmd{\providecommand*} followed by \cmd{\renewcommand*}.
 
-    The \meta{arg-spec} is a list of the argument numbers 
+    The \meta{arg-spec} is a list of the argument numbers
 (e.g., \verb?#1#2?)
  in sequential
 order, the list ending at the `\{' starting the \meta{text}. Any
@@ -451,13 +451,13 @@ then the \meta{text} and arguments may include paragraphs.
 The \ltx\ version of this is the unstarred \cmd{\providecommand}
 followed by \cmd{\renewcommand}.
 
-    To make a command global instead of local to the current group, 
-the \cmd{\global} qualifier can be used with \cmd{\def} 
+    To make a command global instead of local to the current group,
+the \cmd{\global} qualifier can be used with \cmd{\def}
 (as \verb?\global\def...?) when defining it;
 \cmd{\gdef} is provided as a shorthand for this common case.
 
     Normally any macros within the replacement \meta{text} of a command
-defined by \cmd{\def} are expanded when the command is called. 
+defined by \cmd{\def} are expanded when the command is called.
 The macro \cmd{\edef} also defines a command but in this case any macros
 in the replacement \meta{text} are expanded when the command is defined.
 Both \cmd{\long} and \cmd{\global} may be used to qualify \cmd{\edef},
@@ -494,7 +494,7 @@ have found that it does not work. \tx\ command names consists of either
 a single character or a name composed solely of what \tx\ thinks
 of as alphabetic characters. However, the \cmd{\csname} \cmd{\endcsname}
 pair turn the enclosed \meta{string} into the control sequence \verb?\string?,
-which means that you can create \verb?\cmd1? by 
+which means that you can create \verb?\cmd1? by
 \begin{lcode}
 \csname cmd1\endcsname
 \end{lcode}
@@ -504,9 +504,9 @@ Note that the resulting \verb?\cmd1? is not defined (as a macro).
 \cmd{\@namedef}\marg{string} \\
 \cmd{\@nameuse}\marg{string} \\
 \end{syntax}
-The kernel \cmd{\@namedef} macro expands to \verb?\def\<string>?, where 
+The kernel \cmd{\@namedef} macro expands to \verb?\def\<string>?, where
 \meta{string} can contain any characters. You can use this to
-define commands that include non-alphabetic characters. There is 
+define commands that include non-alphabetic characters. There is
 the matching \cmd{\@nameuse} macro which expands to \verb?\<string>?
 which then lets you use command names that include non-alphabetic
 characters. For example:
@@ -524,7 +524,7 @@ characters. For example:
 % \cmd{\newskip}\meta{cmd} \\
 % \end{syntax}
 % \tx\ has two kinds of lengths, called \emph{dimension}\index{dimension}
-% and \emph{glue}\index{glue}. In \ltx\ these are called 
+% and \emph{glue}\index{glue}. In \ltx\ these are called
 % \emph{fixed length}\index{fixed length}\index{length!fixed}
 % and
 % \emph{rubber length}\index{rubber length}\index{length!rubber}
@@ -544,12 +544,12 @@ characters. For example:
 % \mydimen 20pt
 % \end{lcode}
 % A glue is also set by giving it a length, which is possibly followed
-% by \Itt{plus} a length optionally followed by \Itt{minus} a length.  
+% by \Itt{plus} a length optionally followed by \Itt{minus} a length.
 % \begin{lcode}
 % \myskip = 20pt plus 5pt minus 2pt
 % \end{lcode}
 % The actual length will normally be the first specified length, but
-% the value is allowed to be no shorter than the given length less 
+% the value is allowed to be no shorter than the given length less
 % the \Itt{minus} length. The value is allowed, but only very reluctantly,
 % to be greater than the given length plus the \Itt{plus} length.
 % As in setting a dimension value the \Itt{=} sign is optional. In the example,
@@ -561,12 +561,12 @@ characters. For example:
 % \end{syntax}
 % \ltx\ supplies \cmd{\@plus} and \cmd{\@minus} which expand to \Itt{plus}
 % and \Itt{minus} respectively. Writing \cmd{\@plus} instead of \Itt{plus}
-% uses one instead of four tokens, saving three tokens, 
+% uses one instead of four tokens, saving three tokens,
 % and \cmd{\@minus} in place of \Itt{minus}
-% saves four tokens --- remember that a \tx\ token is either a control 
-% sequence (e.g. \cmd{\@minus}) or a single character (e.g., \verb?m?). 
+% saves four tokens --- remember that a \tx\ token is either a control
+% sequence (e.g. \cmd{\@minus}) or a single character (e.g., \verb?m?).
 % \tx's memory is not infinite --- it can only hold so many tokens --- and
-% it makes sense for kernel and class or package writers to use fewer 
+% it makes sense for kernel and class or package writers to use fewer
 % rather than more to leave sufficient space for any that authors might want
 % to create.
 
@@ -576,8 +576,8 @@ characters. For example:
 % \end{syntax}
 % \cmd{\z@} is a very useful \ltx\ command when specifying lengths.
 % Depending on the context it either stands for the number 0 (zero)
-% or 0pt (zero length). \tx\ has three kinds of infinitely stretchy 
-% length units that can be used in the \Itt{plus} or \Itt{minus} 
+% or 0pt (zero length). \tx\ has three kinds of infinitely stretchy
+% length units that can be used in the \Itt{plus} or \Itt{minus}
 % parts of a skip.
 % \Itt{fil} is infinitely more flexible than any fixed amount, but
 % \Itt{fill} is infitely more flexible than \Itt{fil} and \Itt{filll}
@@ -594,7 +594,7 @@ characters. For example:
 % \begin{syntax}
 % \cmd{\hfil} \cmd{\hfill} \cmd{\hfilneg} \cmd{\hss} \\
 % \end{syntax}
-% These commands are all \tx\ primitives and are equivalent to horizontal 
+% These commands are all \tx\ primitives and are equivalent to horizontal
 % skips with some kind of infinite glue, as indicated below (note the use
 % of \Itt{fil} as a length unit, it being preceded by a number):
 % \begin{lcode}
@@ -607,7 +607,7 @@ characters. For example:
 % \begin{syntax}
 % \cmd{\vfil} \cmd{\vfill} \cmd{\vfilneg} \cmd{\vss} \\
 % \end{syntax}
-% These commands are all \tx\ primitives and are equivalent to vertical 
+% These commands are all \tx\ primitives and are equivalent to vertical
 % skips with some kind of infinite glue, as indicated below:
 % \begin{lcode}
 % \vfil     -> \vskip 0pt plus 1fil
@@ -618,20 +618,20 @@ characters. For example:
 
 % \end{comment}
 
-    At any point in its processing \tx\ is in one of six 
+    At any point in its processing \tx\ is in one of six
 \emph{modes}\index{mode} which can be categorized into three groups:
 \begin{enumerate}
-\item horizontal and restricted 
+\item horizontal and restricted
       horizontal;\index{horizontal mode}\index{mode!horizontal}\index{mode!restricted horizontal}
-\item vertical and internal 
+\item vertical and internal
       vertical;\index{vertical mode}\index{mode!vertical}\index{mode!internal vertical}
-\item math and display 
+\item math and display
       math.\index{math mode}\index{mode!math}\index{mode!display math}
 \end{enumerate}
 More simply, \tx\ is in either horizontal, or vertical, or math mode.
 In horizontal mode \tx\ is typically building lines of text while in
-vertical mode it is typically stacking things on top of each other, 
-like the lines making up a paragraph. 
+vertical mode it is typically stacking things on top of each other,
+like the lines making up a paragraph.
 Math gets complicated, and who can do with more complications
 at this stage of the game?
 
@@ -648,11 +648,11 @@ depend on the size of the \meta{text}. The optional
 will report \Itt{overfull} or \Itt{underfull} warnings. \ltx\ supplies
 the \cmd{\hb@xt@} command as a shorthand for \cmd{\hbox}~\Itt{to}.
 
-    Inside a horizontal box \tx\ is in restricted horizontal 
+    Inside a horizontal box \tx\ is in restricted horizontal
 mode\index{mode!horizontal}
 which means that everything in the box is aligned horizontally.
-Inside a vertical box \tx\ is in internal vertical 
-mode\index{mode!vertical} and the contents are stacked up 
+Inside a vertical box \tx\ is in internal vertical
+mode\index{mode!vertical} and the contents are stacked up
 and aligned vertically.
 
 \begin{syntax}
@@ -667,7 +667,7 @@ The depth, height and width of a box are returned by the macros
 \tx\ may be in either vertical or horizontal mode and there are
 things that can be done in one mode while \tx\ reports an error if they
 are attempted in the other mode. When typesetting a paragraph \tx\
-is in horizontal mode. If \tx\ is in vertical mode, \cmd{\leavevmode} 
+is in horizontal mode. If \tx\ is in vertical mode, \cmd{\leavevmode}
 makes it switch to horizontal mode, but does nothing if \tx\ is already
 in horizontal mode. It is often used to make sure that \tx\ is in horizontal
 mode when it is unclear what state it might be in.
@@ -705,11 +705,11 @@ mode when it is unclear what state it might be in.
 % \cmd{\newif}\meta{ifcmd} \\
 % \end{syntax}
 % \cmd{\newif} creates a new conditional\index{conditional}, \meta{ifcmd}.
-% The \meta{ifcmd} must start with the three 
+% The \meta{ifcmd} must start with the three
 % characters \verb?\if?. Two other declarations are created at the same time.
-% These are called \verb?\cmdtrue? and \verb?\cmdfalse?. 
-% Using \verb?\cmdtrue? sets the result of \verb?\ifcmd? to be true and 
-% using \verb?\cmdfalse? sets the result of \verb?\ifcmd? to be false. 
+% These are called \verb?\cmdtrue? and \verb?\cmdfalse?.
+% Using \verb?\cmdtrue? sets the result of \verb?\ifcmd? to be true and
+% using \verb?\cmdfalse? sets the result of \verb?\ifcmd? to be false.
 % At creation time, \verb?\cmdfalse? is declared
 % so \verb?\ifcmd? is initially false. Here is an example.
 % \begin{lcode}
@@ -825,7 +825,7 @@ If the counter is to be used as the basis for a \cmd{\label}, its
 value must be set using \cmd{\refstepcounter}, neither \cmd{\stepcounter}
 nor \cmd{\setcounter} will work as expected in this case.
 
-    Internally, a \ltx\ \emph{counter} is represented by a \tx\ 
+    Internally, a \ltx\ \emph{counter} is represented by a \tx\
 \emph{count}\index{count} --- the \cmd{\newcounter} macro creates a
 \tx\ count named \cs{c@}\meta{counter}, and the other \cs{...counter}
 macros similarly operate on the \cs{c@}\meta{counter} count.
@@ -834,12 +834,12 @@ macros similarly operate on the \cs{c@}\meta{counter} count.
 \begin{syntax}
 \cmd{\newcount}\meta{count} \\
 \end{syntax}
-The \tx\ \cmd{\newcount} command creates a new count, \meta{count}, which 
+The \tx\ \cmd{\newcount} command creates a new count, \meta{count}, which
 \emph{does} include an initial backslash. For example
 \begin{lcode}
 \newcount\mycount
 \end{lcode}
-\tx's method of assigning a number to a count uses nothing like 
+\tx's method of assigning a number to a count uses nothing like
 \cmd{\setcounter}.
 \begin{syntax}
 \meta{count} [ \texttt{=} ] \meta{number} \\
@@ -847,19 +847,19 @@ The \tx\ \cmd{\newcount} command creates a new count, \meta{count}, which
 The [ and ] enclosing the \texttt{=} sign are there only
 to indicate that the \texttt{=} sign is optional. For example:
 \begin{lcode}
-\mycount = -24\relax  % \mycount has the value -24 
+\mycount = -24\relax  % \mycount has the value -24
 \mycount 36\relax     % now \mycount has the value 36
 \end{lcode}
 I have added \cmd{\relax} after the digits forming the number for safety
 and efficiency. When \tx\ is reading a number it keeps on looking until
-it comes across something that is not part of a number. There are things 
-that \tx\ will treat as part of a number which you might not think of, 
+it comes across something that is not part of a number. There are things
+that \tx\ will treat as part of a number which you might not think of,
 but \cmd{\relax} is definitely not part of a number. See, for example,
 \cite[chapter 7]{TEXBYTOPIC} for all the intricate details if you need them.
 
     There are some numbers that are used many times in the \ltx\ kernel
 and class codes. To save having to use \cmd{\relax} after such numbers,
-and for other reasons of efficiency, there are commands that can be used 
+and for other reasons of efficiency, there are commands that can be used
 instead of typing the digits. These are listed in \tref{tab:intmacnum}.
 The command \cmd{\z@} can be used both for the number zero and for a
 length of 0pt. Do not use the commands to print a number.
@@ -870,11 +870,11 @@ length of 0pt. Do not use the commands to print a number.
 \caption{Some internal macros for numbers} \label{tab:intmacnum}
 \begin{tabular}{lrclrclr} \toprule
 \cmd{\m@ne} & \makeatletter\the\m@ne\makeatother & &
-%\cmd{\z@}   & \makeatletter\strip@pt\the\z@\makeatother & & 
-\cmd{\z@}   & 0 & & 
+%\cmd{\z@}   & \makeatletter\strip@pt\the\z@\makeatother & &
+\cmd{\z@}   & 0 & &
 \cmd{\@ne}  & \makeatletter\the\@ne\makeatother \\
-\cmd{\tw@}  & \makeatletter\the\tw@\makeatother  & & 
-\cmd{\thr@@} & \makeatletter\the\thr@@\makeatother & & 
+\cmd{\tw@}  & \makeatletter\the\tw@\makeatother  & &
+\cmd{\thr@@} & \makeatletter\the\thr@@\makeatother & &
 \cmd{\sixt@@n} & \makeatletter\the\sixt@@n\makeatother \\
 \cmd{\@xxxii} & \makeatletter\the\@xxxii\makeatother & &
 \cmd{\@cclv} & \makeatletter\the\@cclv\makeatother & &
@@ -900,7 +900,7 @@ The syntax for these operations is:
 \cmd{\multiply}\meta{count} [ \pixkey{by} ] \meta{number} \\
 \cmd{\divide}\meta{count} [ \pixkey{by} ] \meta{number} \\
 \end{syntax}
-The \pixkey{by} is a \tx\ keyword and the brackets are 
+The \pixkey{by} is a \tx\ keyword and the brackets are
 just there
 to indicate that it can be missed out. Some examples:
 \begin{lcode}
@@ -917,19 +917,19 @@ command, e.g., \verb?\the\mycount?.
 
 \subsection{Lengths}
 
-    Every length\index{length} has an associated unit. For convenience I'll use 
-`\textit{dimension}'\index{dimension} as shorthand for a number and a length 
+    Every length\index{length} has an associated unit. For convenience I'll use
+`\textit{dimension}'\index{dimension} as shorthand for a number and a length
 unit.
 \begin{syntax}
 \textit{dimension}: \meta{number}\meta{length-unit} \\
 \end{syntax}
-For example, a \textit{dimension} may be \texttt{10pt}, or \texttt{23mm}, 
+For example, a \textit{dimension} may be \texttt{10pt}, or \texttt{23mm},
 or \texttt{1.3pc}.
 
     Unlike \ltx, \tx\ distinguishes two kinds of lengths. A \tx\
 \cmd{\dimen} is a length that is fixed; in \ltx's terms it is a
 \emph{rigid}\index{length!rigid} length. On the other hand a \tx\ \cmd{\skip}
-is a length that may stretch or shrink a little; it is what \ltx\ calls 
+is a length that may stretch or shrink a little; it is what \ltx\ calls
 a \emph{rubber}\index{length!rubber} length.
 \begin{syntax}
 \cmd{\newdimen}\meta{dimen} \cmd{\newskip}\meta{skip} \\
@@ -940,7 +940,7 @@ a new \meta{dimen} or a new \meta{skip}. For instance:
 \newdimen\mydimen
 \newskip\myskip
 \end{lcode}
-The value of a \cmd{\dimen} is a \textit{dimension} and the value of a 
+The value of a \cmd{\dimen} is a \textit{dimension} and the value of a
 \cmd{\skip} is what \tx\ calls \textit{glue}\index{glue}. It
 so happens that \ltx's \cmd{\newlength} always creates a new skip ---
 all \ltx\ lengths are created as rubber\index{length!rubber} lengths. Glue
@@ -948,29 +948,29 @@ has at least one and possibly as many as three parts.
 \begin{syntax}
 glue: \textit{dimension} [ \pixkey{plus} \textit{dimension} ] [ \pixkey{minus} \textit{dimension} ] \\
 \end{syntax}
-The optional \pixkey{plus} part is the amount that the glue can 
-stretch from its normal size and the optional \pixkey{minus} part 
-is the amount the glue can shrink below its normal size. 
+The optional \pixkey{plus} part is the amount that the glue can
+stretch from its normal size and the optional \pixkey{minus} part
+is the amount the glue can shrink below its normal size.
 Both \pixkey{plus} and \pixkey{minus} are \tx\ keywords.
-Glue can never shrink more than the \pixkey{minus} 
+Glue can never shrink more than the \pixkey{minus}
 \textit{dimension} and it normally does not stretch more than the
-\pixkey{plus} \textit{dimension}. 
+\pixkey{plus} \textit{dimension}.
 
 \begin{syntax}
 \cmd{\@plus} \cmd{\@minus} \\
 \end{syntax}
 \ltx\ supplies \cmd{\@plus} and \cmd{\@minus} which expand to \Itt{plus}
 and \Itt{minus} respectively. Writing \cmd{\@plus} instead of \Itt{plus}
-uses one instead of four tokens, saving three tokens, 
+uses one instead of four tokens, saving three tokens,
 and \cmd{\@minus} in place of \Itt{minus}
-saves four tokens --- remember that a \tx\ token is either a control 
-sequence (e.g. \cmd{\@minus}) or a single character (e.g., \verb?m?). 
+saves four tokens --- remember that a \tx\ token is either a control
+sequence (e.g. \cmd{\@minus}) or a single character (e.g., \verb?m?).
 \tx's memory is not infinite --- it can only hold so many tokens --- and
-it makes sense for kernel and class or package writers to use fewer 
+it makes sense for kernel and class or package writers to use fewer
 rather than more to leave sufficient space for any that authors might want
 to create.
 
-In \tx, assigning a value to a length (\cmd{\dimen} or \cmd{\skip}) is 
+In \tx, assigning a value to a length (\cmd{\dimen} or \cmd{\skip}) is
 rather different from the way it would be done in \ltx.
 \begin{syntax}
 \meta{dimen} [ \texttt{=} ] \meta{dimension} \\
@@ -987,17 +987,17 @@ to indicate that the \texttt{=} sign is optional. For example:
 \myskip = 10pt plus 3pt           % \myskip can vary between
                                   % 10pt and 13pt (or more)
 \myskip = 10pt minus 2pt          % \myskip can vary between
-                                  % 8pt and 10pt 
+                                  % 8pt and 10pt
 \myskip = 10pt                    % \myskip is fixed at 10pt
 \end{lcode}
 
-    Like counts, the value of a length can be typeset by prepending the 
+    Like counts, the value of a length can be typeset by prepending the
 length by the \cmd{\the} command, e.g., \verb?\the\myskip?.
 
     \tx's lengths can be manipulated in the same way as a count, using the
-\cmd{\advance}, \cmd{\multiply} and \cmd{\divide} macros. Ignoring some 
+\cmd{\advance}, \cmd{\multiply} and \cmd{\divide} macros. Ignoring some
 details, lengths can be added together but may only be multiplied or divided
-by an integer number. 
+by an integer number.
 
 
 \newdimen\Wdimen \newskip\Wskip
@@ -1036,17 +1036,17 @@ $\rhd$ \verb?\Wskip = 0.5\Wskip?  $\Rightarrow$ \\
     When \cmd{\multiply} or \cmd{\divide} is applied to a \cmd{\skip}
 all its parts are modified, both the fixed part and any elastic components.
 However, if a \cmd{\skip} is multiplied by a fractional number then it
-loses any elasticity it might have had. In the same vein, 
-if a \cmd{\skip} is added to a \cmd{\dimen} any elasticity is lost. 
+loses any elasticity it might have had. In the same vein,
+if a \cmd{\skip} is added to a \cmd{\dimen} any elasticity is lost.
 A \cmd{\skip} can be coerced into behaving like a \cmd{\dimen} but a
 \cmd{\dimen} is always rigid. For example, typing \\
-`\verb?\Wdimen = 10pt plus 2pt minus 1pt?' results in: 
+`\verb?\Wdimen = 10pt plus 2pt minus 1pt?' results in:
 `\Wdimen = 10pt plus 2pt minus 1pt'.
 
 \begin{syntax}
 \cmd{\newlength}\marg{len} \\
 \end{syntax}
-    \ltx's \cmd{\newlength} macro creates a new 
+    \ltx's \cmd{\newlength} macro creates a new
 rubber length\index{length!rubber} (internally it uses \cmd{\newskip});
 there is no \ltx\ specific macro to create a rigid length\index{length!rigid}
 (i.e., a \cmd{\dimen}).
@@ -1055,7 +1055,7 @@ there is no \ltx\ specific macro to create a rigid length\index{length!rigid}
 \begin{syntax}
 \cmd{\setlength}\marg{len}\marg{glue} \\
 \end{syntax}
-The \ltx\ \cmd{\setlength} macro assigns the value \meta{glue} to the 
+The \ltx\ \cmd{\setlength} macro assigns the value \meta{glue} to the
 rubber length \meta{len}.
 Some examples of this are: \newlength{\Wlen}
 
@@ -1065,14 +1065,14 @@ $\rhd$ \verb?\setlength{\Wlen}{10pt}?  $\Rightarrow$ \\
 \multicolumn{1}{r}{\setlength{\Wlen}{10pt} \texttt{Wlen} = \the\Wlen} \\
 $\rhd$ \verb?\setlength{\Wlen}{10pt plus 2pt}?  $ \Rightarrow $ \\
 \multicolumn{1}{r}{\setlength{\Wlen}{10pt plus 2pt} \texttt{Wlen} = \the\Wlen} \\
-$\rhd$ \verb?\setlength{\Wlen}{10pt minus 1pt}?  $ \Rightarrow $ \\ 
+$\rhd$ \verb?\setlength{\Wlen}{10pt minus 1pt}?  $ \Rightarrow $ \\
 \multicolumn{1}{r}{\setlength{\Wlen}{10pt minus 1pt} \texttt{Wlen} = \the\Wlen} \\
 $\rhd$ \verb?\setlength{\Wlen}{10mm plus 2pt minus 1pt}?  $ \Rightarrow $ \\
  \multicolumn{1}{r}{\setlength{\Wlen}{10mm plus 2pt minus 1pt} \texttt{Wlen} = \the\Wlen} \\
 \end{tabular}
 \end{center}
 
-    As shown in the last example above where both mm and pt are used as a 
+    As shown in the last example above where both mm and pt are used as a
 length unit, the \cmd{\the} applied to a length always prints the value
 in pt units.
 
@@ -1089,7 +1089,7 @@ width, height and depth respectively of the box.
 \end{syntax}
 \ltx's \cmd{\addtolength} macro is the equivalent of \tx's \cmd{\advance}
 command. There are no equivalents to \tx's \cmd{\multiply} or \cmd{\divide}
-but in any case a length can still be multiplied by prepending it with 
+but in any case a length can still be multiplied by prepending it with
 a fractional number.
 
 
@@ -1099,8 +1099,8 @@ a fractional number.
 \end{syntax}
 \cmd{\z@} is a very useful \ltx\ command when specifying lengths.
 Depending on the context it either stands for the number 0 (zero)
-or 0pt (zero length). \tx\ has three kinds of infinitely stretchy 
-length units that can be used in the \Itt{plus} or \Itt{minus} 
+or 0pt (zero length). \tx\ has three kinds of infinitely stretchy
+length units that can be used in the \Itt{plus} or \Itt{minus}
 parts of a skip.
 \Itt{fil} is infinitely more flexible than any fixed amount, but
 \Itt{fill} is infitely more flexible than \Itt{fil} and \Itt{filll}
@@ -1117,7 +1117,7 @@ and likewise \cmd{\vskip} inserts \meta{skip} vertical space.
 \begin{syntax}
 \cmd{\hfil} \cmd{\hfill} \cmd{\hfilneg} \cmd{\hss} \\
 \end{syntax}
-These commands are all \tx\ primitives and are equivalent to horizontal 
+These commands are all \tx\ primitives and are equivalent to horizontal
 skips with some kind of infinite glue, as indicated below (note the use
 of \Itt{fil} as a length unit, it being preceded by a number):
 \begin{lcode}
@@ -1130,7 +1130,7 @@ of \Itt{fil} as a length unit, it being preceded by a number):
 \begin{syntax}
 \cmd{\vfil} \cmd{\vfill} \cmd{\vfilneg} \cmd{\vss} \\
 \end{syntax}
-These commands are all \tx\ primitives and are equivalent to vertical 
+These commands are all \tx\ primitives and are equivalent to vertical
 skips with some kind of infinite glue, as indicated below:
 \begin{lcode}
 \vfil     -> \vskip 0pt plus 1fil
@@ -1155,9 +1155,9 @@ speaking, this is called an `if-then-else'\index{if-then-else} or
 \end{syntax}
 \tx\ has several kinds of `if-then-else' statements which have the general
 form shown above. The statement starts with an \cs{if...} and is finished
-by a matching \piif{fi}. As usual, the brackets enclose optional elements, 
+by a matching \piif{fi}. As usual, the brackets enclose optional elements,
 so there need be no \cs{else} portion. The \meta{true-text}, it it exists,
-is processed if the \meta{test} is \ptrue\ otherwise the 
+is processed if the \meta{test} is \ptrue\ otherwise the
 \meta{false-text}, if both the \piif{else} clause and \meta{false-text}
 are present, is processed.
 
@@ -1199,7 +1199,7 @@ The \meta{rel} in \piif{ifnum} and \piif{ifdim} is one of the three characters:
 \piif{ifdim} results in \ptrue\ if the two lengths are in the stated
 relationship otherwise it results in \pfalse. Similarly \piif{ifnum}
 is for the comparison of two integers. The \piif{ifodd} test is \ptrue\
-if the integer \meta{number} is an odd number, otherwise it results 
+if the integer \meta{number} is an odd number, otherwise it results
 in \pfalse.
 
     Among other things, the \ltx\ class code that organizes the page layout
@@ -1219,32 +1219,32 @@ calculations.
 \fi
 \end{lcode}
 
-    Changing the subject, on the off chance that you might want to see 
+    Changing the subject, on the off chance that you might want to see
 how the Fibonacci sequence
-progresses, the first thirty numbers in the sequence are: 
+progresses, the first thirty numbers in the sequence are:
 \fibseries{30}.
-I got \ltx\ to calculate those numbers for me, and it could have 
+I got \ltx\ to calculate those numbers for me, and it could have
 calculated many more. They were produced by just saying \verb?\fibseries{30}?.
-The French mathematician 
-\'{E}douard Lucas\index{Lucas, Edouard?Lucas, \'{E}douard} 
+The French mathematician
+\'{E}douard Lucas\index{Lucas, Edouard?Lucas, \'{E}douard}
 (1842--1891) studied sequences
 like this and was the one to give it the name Fibonacci. Lucas also
-invented the game called the Tower of Hanoi with  
-Henri de Parville\protect\index{Parville, Henri?de Parville, Henri} (1838--1909), 
+invented the game called the Tower of Hanoi with
+Henri de Parville\protect\index{Parville, Henri?de Parville, Henri} (1838--1909),
 supplying the accompanying fable~\cite{PARVILLE84,ROUSEBALL}:
 \begin{quotation}
 In the great temple at Benares beneath the dome that marks the center of
-the world, rests a brass plate in which are fixed three diamond needles, 
+the world, rests a brass plate in which are fixed three diamond needles,
 each a cubit high and as thick as the body of a bee. On one of these
-needles, at the creation, God placed sixty-four discs of pure gold, the 
-largest disc resting on the brass plate, and the others getting smaller 
+needles, at the creation, God placed sixty-four discs of pure gold, the
+largest disc resting on the brass plate, and the others getting smaller
 and smaller up to the top one. This is the tower of Bramah. Day and night
 unceasingly the priests transfer the discs from one diamond needle to
 another according to the fixed and immutable laws of Bramah, which require
 that the priest on duty must not move more than one disc at a time and
 that he must place this disc on a needle so that there is no smaller disc
 below. When the sixty-four discs shall have been thus transferred from the
-needle which at creation God placed them, to one of the other needles, 
+needle which at creation God placed them, to one of the other needles,
 tower, temple, and Brahmins alike will crumble into dust and with a
 thunderclap the world will vanish.
 \end{quotation}
@@ -1252,23 +1252,23 @@ thunderclap the world will vanish.
     The number of separate transfers of single discs is $2^{64} - 1$
 or just under eighteen and a half million million moves, give or take a few,
 to move the pile. At the rate of one disc per second, with no mistakes,
-it would take more than 58 million million years before we would have to 
+it would take more than 58 million million years before we would have to
 start being concerned.
 
-    In his turn, Lucas has a number sequence named after him. There are many 
-relationships between the Fibonacci 
+    In his turn, Lucas has a number sequence named after him. There are many
+relationships between the Fibonacci
 numbers $F_{n}$ and the Lucas numbers $L_{n}$, the simplest, perhaps, being
 \begin{eqnarray}
 L_{n} & = & F_{n-1} + F_{n+1} \\
 5F_{n} & = & L_{n-1} + L_{n+1}
 \end{eqnarray}
     The first 15 numbers in the Lucas sequence are:
-\gfibseries{2}{1}{15}. These were produced by saying 
+\gfibseries{2}{1}{15}. These were produced by saying
 \verb?\gfibseries{2}{1}{15}?. The Lucas numbers are produced in the same manner
 as the Fibonacci numbers, it's just the starting pairs that differ.
 
 However, it is the definition of the \cmd{\fibseries} and \cmd{\gfibseries}
-macros that might be more interesting in this context. 
+macros that might be more interesting in this context.
 
     First, create four new counts. \cs{fibtogo} is the number of terms to be
 calculated, \cs{fib} is the current term, and \cs{fibprev} and \cs{fibprevprev}
@@ -1281,7 +1281,7 @@ are the two prior terms.
 \end{lcode}
 The argument to \cmd{\fibseries} is the number of terms. The counts
 \cs{fibprevprev} and \cs{fibprev} are set to the starting pair in the sequence.
-Provided the number of terms requested is one or more the macro 
+Provided the number of terms requested is one or more the macro
 \cmd{\@fibseries} is called to do the work.
 \begin{lcode}
 \newcommand*{\fibseries}[1]{%
@@ -1292,7 +1292,7 @@ Provided the number of terms requested is one or more the macro
   \fi}
 \end{lcode}
 
-The macro \cmd{\@fibseries} calculates and prints the terms. 
+The macro \cmd{\@fibseries} calculates and prints the terms.
 \begin{lcode}
 \newcommand*{\@fibseries}[1]{%
   \fibtogo=#1\relax
@@ -1307,17 +1307,17 @@ them out.
       \the\fibprevprev{} and \the\fibprev
     \else
 \end{lcode}
-Three or more terms have to be calculated. We reduce the number to be 
+Three or more terms have to be calculated. We reduce the number to be
 calculated by 2, and print the first two terms.
 \begin{lcode}
       \advance\fibtogo by -\tw@
       \the\fibprevprev, \the\fibprev
 \end{lcode}
 We now have to calculate the rest of the terms, where each term is the sum of
-the two previous terms. 
+the two previous terms.
 The macro \cmd{\@fibnext} calculates the next term, prints it out and reduces
-the number of terms left to be calculated (\cmd{\fibtogo}) by one. 
-If there are terms left to be done then the process is repeated until 
+the number of terms left to be calculated (\cmd{\fibtogo}) by one.
+If there are terms left to be done then the process is repeated until
 they have all been printed.
 \begin{lcode}
       \loop
@@ -1328,7 +1328,7 @@ they have all been printed.
   \fi}
 \end{lcode}
 
-The \cmd{\@fibnext} macro calculates a term in the series, uses 
+The \cmd{\@fibnext} macro calculates a term in the series, uses
 \cmd{\printfibterm} to print it, and decrements the \cmd{\fibtogo} count.
 \begin{lcode}
 \newcommand*{\@fibnext}{%
@@ -1340,12 +1340,12 @@ The \cmd{\@fibnext} macro calculates a term in the series, uses
   \advance\fibtogo \m@ne}
 \end{lcode}
 
-The last of the macros, \cmd{\printfibterm}, typesets a term in the sequence. 
-If the term is the last one print an `and' otherwise print a `,', 
+The last of the macros, \cmd{\printfibterm}, typesets a term in the sequence.
+If the term is the last one print an `and' otherwise print a `,',
 then a space and the term.
 \begin{lcode}
 \newcommand*{\printfibterm}{%
-  \ifnum \fibtogo=\@ne \space and \else , \fi 
+  \ifnum \fibtogo=\@ne \space and \else , \fi
   \the\fib}
 \end{lcode}
 
@@ -1353,13 +1353,13 @@ then a space and the term.
 \piif{loop} construct. I find the syntax for this a little unusual.
 \begin{syntax}
 \piif{loop} \meta{text1} \cs{if...} \meta{text2} \piif{repeat} \\
-\end{syntax} 
+\end{syntax}
 The construct starts with \piif{loop} and is ended by \piif{repeat};
 the \cs{if...} is any conditional test, but without the closing \piif{fi}.
 \tx\ processes \meta{text1}, then if the \cs{if...} is \ptrue\
 it processes \meta{text2} and repeats the sequence again starting
 with \meta{text1}. On the other hand, as soon as the result of the
-\cs{if...} is 
+\cs{if...} is
 \pfalse\ the loop stops (i.e., \tx\ jumps over \meta{text2}
 and goes on to do whatever is after the \piif{repeat}).
 
@@ -1376,7 +1376,7 @@ of terms; so \verb?\gfibseries{1}{1}{...}? is equivalent to
     \@fibseries{#3}%
   \fi}
 \end{lcode}
-    The calculation of the terms in the Fibonacci and in the generalised 
+    The calculation of the terms in the Fibonacci and in the generalised
 sequences is the same so \cmd{\@fibseries} can be used again.
 
     I used the \tx\ \piif{loop} construct in the \cmd{\@fibseries} macro
@@ -1390,7 +1390,7 @@ As long as the appropriate \meta{test} is \ptrue\ the \meta{body} is processed.
     In \cmd{\@fibseries} I used \cs{ifnum}s to check for 3 possible values.
 There is another \cs{if...} form that can be used for this type of work.
 \begin{syntax}
-\piif{ifcase} \meta{number} \meta{text for 0} \piif{or} \meta{text for 1} 
+\piif{ifcase} \meta{number} \meta{text for 0} \piif{or} \meta{text for 1}
   \piif{or} \meta{text for 2} \\
 ... \\
 \piif{or} \meta{text for N} [ \piif{else} \meta{text for anything else} ] \piif{fi} \\
@@ -1400,7 +1400,7 @@ If the \meta{number} is 0 then \meta{text for 0} is processed, but if
 is \ldots Each \meta{text for ...} is separated by an \piif{or}. If \meta{number}
 is anything other than the specified cases (i.e., less than zero or greater
 than N) then if the \piif{else} is present \meta{text for anything else} is
-processed. 
+processed.
 
 Here's another version of the \cmd{\@fibseries} macro using \piif{ifcase}
 and \cmd{\@whilenum}.
@@ -1434,9 +1434,9 @@ but in this case the best place to look for further information is in the
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

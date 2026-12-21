@@ -9,8 +9,8 @@ you have to be careful about any code that you might write.\fxnote[author=dlf,va
 
 \section{Class/package name clash} \label{sec:nameclash}
 
-    A typical indication of a problem is an error message saying that a 
-command has already been defined\index{Command \cs{...} already defined ...} 
+    A typical indication of a problem is an error message saying that a
+command has already been defined\index{Command \cs{...} already defined ...}
 (see \pref{alreadydefined}).
 
 When the class and a package both use the same name for a macro that
@@ -52,7 +52,7 @@ difficulty.%\footnote{In many places one would see the command copying
 \let\classfoo\foo   % save the class' definition
 \let\foo\relax      % `undefine' \foo
 \usepackage{pack}   % defines \foo
-\let\packfoo\foo    % rename pack's \foo 
+\let\packfoo\foo    % rename pack's \foo
 \let\foo\classfoo   % restore \foo to the class definition
 ...
 \foo...             % the class \foo
@@ -73,30 +73,30 @@ difficulty.%\footnote{In many places one would see the command copying
 \end{enumerate}
 
     A potential problem with these options can occur after the package is
-loaded and there are class or package commands that you use that, 
-knowingly or not, 
+loaded and there are class or package commands that you use that,
+knowingly or not,
 call \cs{foo} expecting to get the class or the package definition, one of
 which is now not available (except under a different name).
 
     The \Ppack{memoir} class has been available since 2001. It seems likely
 that if older packages clash with \Ppack{memoir} then, as eight years have
-gone by, the authors are unlikely to do anything about it. If a newer 
-package clashes then contact the author of the package. 
+gone by, the authors are unlikely to do anything about it. If a newer
+package clashes then contact the author of the package.
 
     If all else fails, ask for help on the \pixctt\ newsgroup.
 
 \section{Support for bidirectional typesetting}
 
-    The \Lpack{bidi} system~\cite{BIDI} provides means of bidirectional 
-typesetting. The class has built in support for \Lpack{bidi} but this means 
-that if you are defining your own macros there are some things you need 
+    The \Lpack{bidi} system~\cite{BIDI} provides means of bidirectional
+typesetting. The class has built in support for \Lpack{bidi} but this means
+that if you are defining your own macros there are some things you need
 to be aware of.
 
-    When dealing with bidirectional texts the left-to-right\index{LTR} 
+    When dealing with bidirectional texts the left-to-right\index{LTR}
 (LTR) direction
 is the familiar one and \ltx\ is set up for this. When typesetting
-right-to-left (RTL)\index{RTL} \Lpack{bidi} interchanges left and right. 
-The support in \Ppack{memoir} consists of replacing many, but not all, of 
+right-to-left (RTL)\index{RTL} \Lpack{bidi} interchanges left and right.
+The support in \Ppack{memoir} consists of replacing many, but not all, of
 the right- and left-specific constructs. The replacement macros are:
 
 \begin{syntax}
@@ -146,7 +146,7 @@ macros in any of your code. If you might ever be producing a bidirectional
 document then you may have to use the \cs{memRTL...} versions of the standard
 commands in your code. To determine where you might have to use them
 you will have to consult the \Lpack{bidi} documentation as not every use
-of the standard commands needs to be replaced. 
+of the standard commands needs to be replaced.
 
 
 
@@ -155,9 +155,9 @@ of the standard commands needs to be replaced.
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

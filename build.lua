@@ -1,8 +1,8 @@
 
 module = "memoir"
 
-version = "v3.8.5"
-versiondate = "2026-11-25"
+version = "v3.9.1"
+versiondate = "2026-12-19"
 
 textfiles    = {"README.md","CHANGELOG.md"}
 installfiles = {"*.clo","*.cls","*.sty"}
@@ -236,9 +236,9 @@ tagfiles = {
 function update_tag (file,content,tagname,tagdate)
  if string.match (file, "memoir%.dtx$" ) then
   content = string.gsub (content,
-                         "%% \\title{The LaTeX \\Lpack{memoir} class",
+                         "%% \\title{The \\LaTeX\\ \\Lpack{memoir} class",
                          "%% \\def\\fileversion{" .. tagname .. "}          \\def\\filedate{" .. tagdate .. "}" ..
-			  "\n%% \\title{The LaTeX \\Lpack{memoir} class"
+			  "\n%% \\title{The \\LaTeX\\ \\Lpack{memoir} class"
 			 )
   content = string.gsub(content,
               "%%<class>  %[%d%d%d%d.%d%d.%d%d v[%S]*",

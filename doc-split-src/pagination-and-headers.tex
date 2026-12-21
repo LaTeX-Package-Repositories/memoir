@@ -9,17 +9,17 @@
 
 %\section{Introduction}
 
-    The focus of this chapter is on marking the pages 
+    The focus of this chapter is on marking the pages
 with signposts so that the reader can more readily navigate through
 the document.
 
 \section{Pagination and folios}
 
-    Every page in a \ltx\ document is included in the 
+    Every page in a \ltx\ document is included in the
 pagination\index{pagination}. That is,
 there is a number associated with every page and this is the value of
-the \Icn{page} counter. This value\index{pagination!changing} 
-can be changed at any time via either \cmd{\setcounter} or 
+the \Icn{page} counter. This value\index{pagination!changing}
+can be changed at any time via either \cmd{\setcounter} or
 \cmd{\addtocounter}.
 
 \begin{syntax}
@@ -28,27 +28,27 @@ can be changed at any time via either \cmd{\setcounter} or
 \end{syntax}
 \glossary(pagenumbering)%
   {\cs{pagenumbering}\marg{rep}}%
-  {Resets the page number to 1, and causes the folios (page numbers) to be 
+  {Resets the page number to 1, and causes the folios (page numbers) to be
    printed using the \meta{rep}
    representation (e.g., \texttt{arabic}, \texttt{roman}, \ldots)}
 \glossary(pagenumbering*)%
   {\cs{pagenumbering*}\marg{rep}}%
   {Like \cs{pagenumbering} except that the page number is not reset.}
-The macros \cmd{\pagenumbering} and \cmd{\pagenumbering*} cause 
-the folios\index{folio}\index{folio!changing representation} 
-to be printed using the 
+The macros \cmd{\pagenumbering} and \cmd{\pagenumbering*} cause
+the folios\index{folio}\index{folio!changing representation}
+to be printed using the
 counter representation\index{counter representation}
-\meta{rep} for the page number, where \meta{rep} can be one of: 
-\pixcrep{Alph}, \pixcrep{alph}, \pixcrep{arabic}, \pixcrep{Roman} or 
+\meta{rep} for the page number, where \meta{rep} can be one of:
+\pixcrep{Alph}, \pixcrep{alph}, \pixcrep{arabic}, \pixcrep{Roman} or
 \pixcrep{roman} for uppercase and lowercase letters, arabic numerals, and
-uppercase and lowercase Roman numerals, 
+uppercase and lowercase Roman numerals,
 respectively.\index{alphabetic numbering}\index{roman numerals} As there
 are only 26~letters, \pixcrep{Alph} or \pixcrep{alph} can only be
 used for a limited number of pages. Effectively, the macros redefine
-\cmd{\thepage} to be \verb?\rep{page}?. 
+\cmd{\thepage} to be \verb?\rep{page}?.
 
     Additionally, the \cmd{\pagenumbering}\index{pagination!changing}
-command resets the \Icn{page} counter to one; the starred version does not 
+command resets the \Icn{page} counter to one; the starred version does not
 change the counter.
     It is usual to reset the page number back to one each time the style
 is changed, but sometimes it may be desirable to have a continuous sequence
@@ -87,10 +87,10 @@ the page anchors for pages 1 and 2 are already defined (the
   {Sets the page number to that saved by the most recent \cs{savepagenumber}.}
 The macro \cmd{\savepagenumber} saves the current page number, and the
 macro \cmd{\restorepagenumber} sets the page number to the saved value.
-This pair of commands may be used to apparently 
+This pair of commands may be used to apparently
 interrupt\index{pagination!interrupt} the pagination.
-For example, perhaps some full page illustrations\index{illustration} 
-will be electronically tipped in\index{tip in} to the document and 
+For example, perhaps some full page illustrations\index{illustration}
+will be electronically tipped in\index{tip in} to the document and
 pagination is not required for these.
 This could be done along the lines of:
 \begin{lcode}
@@ -103,13 +103,13 @@ This could be done along the lines of:
 \restorepagenumber
 ...
 \end{lcode}
-If you try this sort of thing, you may have to adjust the restored page 
+If you try this sort of thing, you may have to adjust the restored page
 number by one.
 \begin{lcode}
 \restorepagenumber
 % perhaps \addtocounter{page}{1} or \addtocounter{page}{-1}
 \end{lcode}
-Depending on the timing of the \cs{...pagenumber} commands and \tx's 
+Depending on the timing of the \cs{...pagenumber} commands and \tx's
 decisions on page breaking, this may or may not be necessary.
 
 
@@ -118,18 +118,18 @@ decisions on page breaking, this may or may not be necessary.
 
 \index{pagestyle!specifying|(}
 
-    The class provides a selection of pagestyles that you can use and if 
+    The class provides a selection of pagestyles that you can use and if
 they don't suit, then there are means to define your own.
 
-    These facilities were inspired by the \Lpack{fancyhdr} 
+    These facilities were inspired by the \Lpack{fancyhdr}
 package~\cite{FANCYHDR}, although the command set is different.
 
-    The standard classes provide for a footer\index{footer} and 
-header\index{header} for odd and even 
+    The standard classes provide for a footer\index{footer} and
+header\index{header} for odd and even
 pages. Thus there are four elements to be specified for a pagestyle.
-This class partitions the headers\index{header} and footers\index{footer} 
+This class partitions the headers\index{header} and footers\index{footer}
 into left, center and right
-portions, so that overall there is a total of 12 elements that have 
+portions, so that overall there is a total of 12 elements that have
 to be specified
 for a pagestyle. You may find, though, that one of the built in pagestyles
 meets your needs so you don't have to worry about all these specifications.
@@ -152,10 +152,10 @@ the one page.
     Some of the class' commands automatically call \cmd{\thispagestyle}.
 For example:
 \begin{itemize}
-\item the \Ie{titlingpage} environment calls 
+\item the \Ie{titlingpage} environment calls
       \begin{lcode}
 \thispagestyle{titlingpagestyle}
-      \end{lcode} 
+      \end{lcode}
 \item if \cmd{\cleardoublepage} will result in an empty verso page it calls
       \begin{lcode}
 \thispagestyle{cleared}
@@ -170,33 +170,33 @@ For reference, the full list is given in \tref{tab:callthispagestyle}.
 \item[\pstyle{empty}] The headers\index{header} and footers\index{footer} are empty.
 \item[\pstyle{plain}] The header\index{header} is empty and the folio\index{folio} (page number)
      is centered at the bottom of the page.
-\item[\pstyle{headings}] The footer\index{footer} is empty. The header\index{header} contains 
+\item[\pstyle{headings}] The footer\index{footer} is empty. The header\index{header} contains
      the folio\index{folio} at the outer side of the page; on verso
      pages the chapter name, number and title, in slanted uppercase is
      set at the spine margin and on recto pages the section number
      and uppercase title is set by the spine margin.
 \item[\pstyle{myheadings}] Like the \pstyle{headings} style the footer
      is empty. You have to specify what is to go in the headers\index{header}.
-\item[\pstyle{simple}] The footer\index{footer} is empty and the 
+\item[\pstyle{simple}] The footer\index{footer} is empty and the
      header\index{header} contains the folio\index{folio} (page number)
      at the outer side of the page. It is like the \pstyle{headings}
      style but without any title texts.
-\item[\pstyle{ruled}] The footer\index{footer} contains the 
+\item[\pstyle{ruled}] The footer\index{footer} contains the
      folio\index{folio} at the outside. The header\index{header}
      on verso pages contains the chapter number and title in small caps
      at the outside; on recto pages the section title is typeset at the
      outside using the normal font. A line is drawn
      underneath the header\index{header}.
-\item[\pstyle{Ruled}] This is like the \pstyle{ruled} style except that 
-     the headers\index{header} and footers\index{footer} extend into 
+\item[\pstyle{Ruled}] This is like the \pstyle{ruled} style except that
+     the headers\index{header} and footers\index{footer} extend into
      the \foredge\ margin\index{margin!foredge?\foredge}.
-\item[\pstyle{companion}] This is a copy of the pagestyle in the 
+\item[\pstyle{companion}] This is a copy of the pagestyle in the
      \textit{Companion} series (e.g., see~\cite{COMPANION}). It is
      similar to the \pstyle{Ruled} style in that the header has a rule which
-     extends to the outer edge of the marginal notes. The folios are set 
+     extends to the outer edge of the marginal notes. The folios are set
      in bold at the outer ends of the header. The chapter title is set in
-     a bold font flushright in the verso headers, and the section number 
-     and title, again in bold, flushleft in the recto headers\index{header}. 
+     a bold font flushright in the verso headers, and the section number
+     and title, again in bold, flushleft in the recto headers\index{header}.
      There are no footers\index{footer}.
 \item[\pstyle{book}] This is the same as the \pstyle{plain} pagestyle.
 \item[\pstyle{chapter}]  This is the same as the \pstyle{plain} pagestyle.
@@ -257,11 +257,11 @@ automatically uppercased.
 
 
     For the \pstyle{myheadings} pagestyle above, you have to define your own
-titles to go into the header\index{header}. Each sectioning command, 
-say \cs{sec}, 
+titles to go into the header\index{header}. Each sectioning command,
+say \cs{sec},
 calls a macro called \cs{secmark}. A pagestyle usually defines this command
 so that it picks up the title, and perhaps the number, of the \cs{sec}. The
-pagestyle can then use the information for its own purposes. 
+pagestyle can then use the information for its own purposes.
 
 \begin{syntax}
 \cmd{\markboth}\marg{left}\marg{right} \\
@@ -275,7 +275,7 @@ pagestyle can then use the information for its own purposes.
   {\cs{markright}\marg{right}}%
   {Sets value of one marker to \meta{right} (see \cs{rightmark}).}
     \cmd{\markboth} sets the values of two \emph{markers}\index{markers}
-to \meta{left} and \meta{right} respectively, at the point in the text 
+to \meta{left} and \meta{right} respectively, at the point in the text
 where it is called. Similarly, \cmd{\markright} sets the value of a
 marker to \meta{right}.
 
@@ -296,11 +296,11 @@ contains the value of the \meta{right} argument of the \emph{first}
 \cmd{\markboth} or \cmd{\markright} on the page, or if there is not one it
 contains the value of the most recent \meta{right} argument.
 
-    A pagestyle can define the \cs{secmark} commands in terms of 
+    A pagestyle can define the \cs{secmark} commands in terms of
 \cmd{\markboth} or \cmd{\markright}, and then use \cmd{\leftmark} and/or
-\cmd{\rightmark} in the headers\index{header} or footers\index{footer}. 
+\cmd{\rightmark} in the headers\index{header} or footers\index{footer}.
 I'll show examples of how this
-works later, and this is often how the \pstyle{myheadings} style gets 
+works later, and this is often how the \pstyle{myheadings} style gets
 implemented.
 
     All the division commands include a macro that you can define to set
@@ -332,10 +332,10 @@ Main macro & default mark definition \\ \midrule
 \end{tabular}
 \end{table}
 
-The \cs{...mark} commands are listed in \tref{tab:markmacros}. When they are 
+The \cs{...mark} commands are listed in \tref{tab:markmacros}. When they are
 called by the relevant main macro, those that take an argument are called with
 the `title' as the argument's value. For example, the \cmd{\chapter} macro
-calls \cmd{\chaptermark} with the value of the title specified as being 
+calls \cmd{\chaptermark} with the value of the title specified as being
 for the header.
 
 Please remember that the macros listed in \tref{tab:markmacros} are
@@ -350,9 +350,9 @@ have defined \cmd{\sectionmark}.
 \section{Making headers and footers}
 
     As mentioned, the class provides for left, center, and right slots in
-even and odd headers\index{header} and footers\index{footer}. 
-This section describes how you can make 
-your own pagestyle using these 12 slots. The 6 slots for a page 
+even and odd headers\index{header} and footers\index{footer}.
+This section describes how you can make
+your own pagestyle using these 12 slots. The 6 slots for a page
 are diagrammed in \fref{lay:header}.
 
 \begin{figure}
@@ -369,8 +369,8 @@ the \pstyle{plain} pagestyle is defined as
 \makeevenfoot{plain}{}{\thepage}{}
 \makeoddfoot{plain}{}{\thepage}{}
 \end{lcode}
-which centers the page number at the bottom of the page. 
-    
+which centers the page number at the bottom of the page.
+
 
 \begin{syntax}
 \cmd{\makepagestyle}\marg{style} \\
@@ -402,8 +402,8 @@ the code
 The \cmd{\copypagestyle} command creates a new pagestyle called \meta{copy}
 using the \meta{original} pagestyle specification.
 
-    If an alias and a copy pagestyle are created based on the same 
-\meta{original} and later the \meta{original} is modified, 
+    If an alias and a copy pagestyle are created based on the same
+\meta{original} and later the \meta{original} is modified,
 the alias and copy behave differently.
 The appearance of the alias pagestyle will continue to match the
 modified \meta{original} but the copy pagestyle is unaffected by any change
@@ -433,12 +433,12 @@ modify a copy pagestyle.
   {Defines the \meta{left}, \meta{center} and \meta{right} parts of the
    odd (recto) page footer of the \meta{style} pagetstyle.}
 The macro \cmd{\makeevenhead} defines the \meta{left}, \meta{center}, and
-\meta{right} portions of the \meta{style} pagestyle header\index{header} 
-for even numbered (verso) pages. 
+\meta{right} portions of the \meta{style} pagestyle header\index{header}
+for even numbered (verso) pages.
 Similarly \cmd{\makeoddhead}, \cmd{\makeevenfoot}, and
 \cmd{\makeoddfoot} define the \meta{left}, \meta{center} and \meta{right}
-portions of the \meta{style} header\index{header} for odd numbered 
-(recto) pages, and the footers\index{footer} for verso and recto pages. 
+portions of the \meta{style} header\index{header} for odd numbered
+(recto) pages, and the footers\index{footer} for verso and recto pages.
 These commands for \meta{style}
 should be used after the corresponding \cmd{\makepagestyle} for \meta{style}.
 
@@ -461,10 +461,10 @@ present, then the footer width is set to that, otherwise to \meta{headwidth}.
 The header width is stored as the length \cs{\meta{style}headrunwidth}
 and the footer width as \cs{\meta{style}footrunwidth}.
 
-The \cmd{\makepagestyle} initialises the widths to be the textwidth, 
+The \cmd{\makepagestyle} initialises the widths to be the textwidth,
 so the macro need only be used if some
 other width is desired. The length \lnc{\headwidth} is provided as a
-(scratch) length that may be used for headers\index{header} or 
+(scratch) length that may be used for headers\index{header} or
 footers\index{footer}, or any other purpose.
 
 \begin{syntax}
@@ -478,24 +478,24 @@ footers\index{footer}, or any other purpose.
    headers of the \meta{style} pagestyle.}%
 \glossary(makefootrule)%
   {\cs{makefootrule}\marg{style}\marg{width}\marg{thickness}\marg{skip}}%
-  {Specifies the \meta{width} and \meta{thickness} of the rule drawn 
+  {Specifies the \meta{width} and \meta{thickness} of the rule drawn
   \meta{skip} (see \cs{footskip}) above the footers of the
-  \meta{style} pagestyle.}% 
+  \meta{style} pagestyle.}%
 \glossary(makeheadfootruleprefix)
 {\cs{makeheadfootruleprefix}\marg{style}\marg{for headrule}\marg{for
     footrule}}%
 {Can be used to add alternative colors to the head/foot rule}%
-A header\index{header} may have a rule drawn between it and the top of 
-the typeblock\index{typeblock}, and similarly a rule may be drawn 
-between the bottom of the typeblock\index{typeblock} and the 
-footer\index{footer}. 
+A header\index{header} may have a rule drawn between it and the top of
+the typeblock\index{typeblock}, and similarly a rule may be drawn
+between the bottom of the typeblock\index{typeblock} and the
+footer\index{footer}.
 The \cmd{\makeheadrule} macro specifies the \meta{width}
-and \meta{thickness} of the rule below the \meta{style} pagestyle 
-header\index{header}, and the \cmd{\makefootrule} does the same for 
+and \meta{thickness} of the rule below the \meta{style} pagestyle
+header\index{header}, and the \cmd{\makefootrule} does the same for
 the rule above the footer\index{footer}; the
 additional \meta{skip} argument is a distance that specifies the vertical
 positioning of the foot rule (see \cmd{\footruleskip}).
-The \cmd{\makepagestyle} macro initialises the \meta{width} to the 
+The \cmd{\makepagestyle} macro initialises the \meta{width} to the
 \lnc{\textwidth} and the \meta{thickness} to 0pt, so by default no rules
 are visible. The macro \cmd{\makeheadfootruleprefix} is intended for
 adding alternative colors to the head/foot rules, e.g.
@@ -510,11 +510,11 @@ adding alternative colors to the head/foot rules, e.g.
 \glossary(normalrulethickness)%
   {\cs{normalrulethickness}}%
   {The normal thickness of a visible rule (default 0.4pt).}
-\lnc{\normalrulethickness} is the normal\index{rule!thickness} 
-thickness of a visible rule, by 
-default 0.4pt. It can be changed using \cmd{\setlength}, although I suggest 
-that you do not unless perhaps when using at least the \Lopt{14pt} class 
-option. 
+\lnc{\normalrulethickness} is the normal\index{rule!thickness}
+thickness of a visible rule, by
+default 0.4pt. It can be changed using \cmd{\setlength}, although I suggest
+that you do not unless perhaps when using at least the \Lopt{14pt} class
+option.
 
 \begin{syntax}
 \cmd{\footruleheight} \\
@@ -528,11 +528,11 @@ option.
   {Macro specifying a distance sufficient to ensure that a rule above a footer
    will lie in the space between the footer and the typeblock.}
 The macro \cmd{\footruleheight} is the height of a normal
-rule above a footer\index{footer} (default zero). 
-\cmd{\footruleskip} is a distance 
+rule above a footer\index{footer} (default zero).
+\cmd{\footruleskip} is a distance
 sufficient to ensure that a foot rule will be placed between the bottom
-of the typeblock\index{typeblock} and the footer\index{footer}. 
-Despite appearing to be lengths, if you really need to change the values 
+of the typeblock\index{typeblock} and the footer\index{footer}.
+Despite appearing to be lengths, if you really need to change the values
 use \cmd{\renewcommand}, not \cmd{\setlength}.
 
 \begin{syntax}
@@ -544,12 +544,12 @@ use \cmd{\renewcommand}, not \cmd{\setlength}.
   {Specifies the horizontal positioning of the even and odd headers and
    footers respectively for the \meta{style} pagestyle.}
 The \cmd{\makeheadposition} macro specifies the horizontal positioning
-of the even and odd headers\index{header} and footers\index{footer}, 
-respectively, for the \meta{style} pagestyle. 
+of the even and odd headers\index{header} and footers\index{footer},
+respectively, for the \meta{style} pagestyle.
 Each of the \meta{...pos} arguments may be \texttt{flushleft}, \texttt{center},
-or \texttt{flushright}, with the obvious meanings. An empty, or unrecognised, 
-argument is equivalent to \texttt{center}. This macro is really only of use 
-if the header/footer\index{header}\index{footer} width is not the 
+or \texttt{flushright}, with the obvious meanings. An empty, or unrecognised,
+argument is equivalent to \texttt{center}. This macro is really only of use
+if the header/footer\index{header}\index{footer} width is not the
 same as the \lnc{\textwidth}.
 
 \begin{syntax}
@@ -602,9 +602,9 @@ macros:
   \meta{marks} is \texttt{left}, \texttt{both} or \texttt{right}.}
 \glossary(createmark)%
   {\cs{createmark}\marg{sec}\marg{marks}\marg{show}\marg{prefix}\marg{postfix}}%
-  {Defines the \cs{secmark} macro where \meta{show} (\texttt{shownumber} 
+  {Defines the \cs{secmark} macro where \meta{show} (\texttt{shownumber}
    or \texttt{nonumber}) controls whether the division number will be
-   displayed within \cs{mainmatter}, \meta{marks} is \texttt{left}, 
+   displayed within \cs{mainmatter}, \meta{marks} is \texttt{left},
    \texttt{both} or \texttt{right}, and \meta{prefix} and \meta{postfix}
    are affixed before and after the \meta{sec} (division) number.}
 \glossary(memUChead)%
@@ -630,7 +630,7 @@ defines a new macro \verb?\?\meta{sec}\verb?mark? that will take one argument, w
   header text. The terms \texttt{shownumber}, \texttt{nonumber}
   control whether the number is displayed within \cmd{\mainmatter}
   (under \cmd{\frontmatter} no numbers are displayed.
-  
+
   The term \texttt{notitle} (which implies \texttt{shownumber}) will
   only show the number part (including the \meta{postfix} and
   \meta{prefix} parts described below) and \emph{no} title.
@@ -649,7 +649,7 @@ is equivalent to, respectively
 \def\sectionmark#1{\markboth{\memUChead{#1}}{\memUChead{#1}}}
 \def\sectionmark#1{\markright{\memUChead{#1}}}
 \end{lcode}
-whereas 
+whereas
 \begin{lcode}
 \createmark{section}{left}{shownumber}{}{}
 \end{lcode}
@@ -662,11 +662,11 @@ is equivalent to the following pseudo code
         prefix \thesection postfix
       fi
     fi
-    #1% aka the section title  
+    #1% aka the section title
   }
 }{}}
 \end{lcode}
-and 
+and
 \begin{lcode}
 \createmark{section}{left}{notitle}{}{}
 \end{lcode}
@@ -758,7 +758,7 @@ already defined page style? Use this:
   {Inserts \meta{prepend} and \meta{append} before and after the current
    definition of \cs{makepsmarks} for \meta{pagestyle}.}
 Here \meta{prepend} and \meta{append} is inserted
-\emph{before} and \emph{after} the current definition of \cs{makepsmarks} 
+\emph{before} and \emph{after} the current definition of \cs{makepsmarks}
 for \meta{pagestyle}. So to answer our question we could use
 \begin{lcode}
 \addtopsmarks{headings}{}{%
@@ -778,7 +778,7 @@ for \meta{pagestyle}. So to answer our question we could use
 }
 \makeatother
 \pagestyle{headings}
-\end{lcode} 
+\end{lcode}
 \end{note}
 
 
@@ -793,7 +793,7 @@ even if we do not change it.  This is both a good and a bad thing. To
 help users redefine these marks to doing nothing we provide
 \begin{syntax}
 \cmd{\clearplainmark}\marg{type}\\
-\cmd{\clearmark}\marg{type}\\  
+\cmd{\clearmark}\marg{type}\\
 \end{syntax}
 The used types are the same as for \cmd{\createplainmark} and \cmd{\createmark}.
 
@@ -804,8 +804,8 @@ The used types are the same as for \cmd{\createplainmark} and \cmd{\createmark}.
 \subsection{Example pagestyles}
 
     Perhaps when preparing drafts you want to note on each page
-that it is a draft\index{draft document} document. Assuming that 
-you are using the 
+that it is a draft\index{draft document} document. Assuming that
+you are using the
 \pstyle{headings} page style and that the default \pstyle{plain}
 page style is used on chapter openings, then you could define
 the following in the preamble (\piif{ifdraftdoc} is provided by
@@ -851,11 +851,11 @@ but note that the class does not use this!
       ##1}}}}
 \end{lcode}
 You don't need to understand this but in outline the first three lines specify
-the contents of the footers and headers, and the remainder of the code sets 
+the contents of the footers and headers, and the remainder of the code sets
 the marks that will be used in the headers. The \cmd{\leftmark} is specified to be
-the word `chapter', 
+the word `chapter',
 followed by the number if it is in the \cmd{\mainmatter} and the \texttt{secnumdepth}
-is such that chapters are numbered, followed by the chapter's title; all this 
+is such that chapters are numbered, followed by the chapter's title; all this
 is made to be in upper case (via the \cmd{\MakeUppercase} macro). Similarly
 the other mark, \cmd{\rightmark}, is the section number, if there is one, and
 the section's title, again all in upper case.
@@ -925,9 +925,9 @@ this code can be reduced to
 %   \meta{marks} is \texttt{left}, \texttt{both} or \texttt{right}.}
 % \glossary(createmark)%
 %   {\cs{createmark}\marg{sec}\marg{marks}\marg{show}\marg{prefix}\marg{postfix}}%
-%   {Defines the \cs{secmark} macro where \meta{show} (\texttt{shownumber} 
+%   {Defines the \cs{secmark} macro where \meta{show} (\texttt{shownumber}
 %    or \texttt{nonumber}) controls whether the division number will be
-%    displayed within \cs{mainmatter}, \meta{marks} is \texttt{left}, 
+%    displayed within \cs{mainmatter}, \meta{marks} is \texttt{left},
 %    \texttt{both} or \texttt{right}, and \meta{prefix} and \meta{postfix}
 %    are affixed before and after the \meta{sec} (division) number.}
 % \glossary(memUChead)%
@@ -942,9 +942,9 @@ this code can be reduced to
 %   {Defines \cs{memUChead} as \cs{relax} (i.e., do nothing).}
 
 
-% The macro \cmd{\createplainmark} defines the \verb?\<type>mark?, where 
+% The macro \cmd{\createplainmark} defines the \verb?\<type>mark?, where
 % \meta{type} is an unnumbered division-like head, such as \texttt{toc},
-% \texttt{lof}, \texttt{index}, using \meta{text} as the mark value, and 
+% \texttt{lof}, \texttt{index}, using \meta{text} as the mark value, and
 % \meta{marks} is \texttt{left}, \texttt{both} or \texttt{right}. For example:
 % \begin{lcode}
 % \createplainmark{toc}{left}{\contentsname}
@@ -958,8 +958,8 @@ this code can be reduced to
 % \def\lofmark{\markboth{\memUChead{\bibname}}{\memUChead{\bibname}}}
 % \end{lcode}
 
-%     Following the declaration \cmd{\uppercaseheads} the \cmd{\memUChead} 
-% command is equivalent to \cmd{\MakeTextUppercase} but after the 
+%     Following the declaration \cmd{\uppercaseheads} the \cmd{\memUChead}
+% command is equivalent to \cmd{\MakeTextUppercase} but after the
 % \cmd{\nouppercaseheads} it is equivalent to \cmd{\relax} (which does nothing).
 % The \cmd{\createplainmark} macro wraps \cmd{\memUChead} around the \meta{text}
 % argument within the generated \cs{mark(both/right)} macro. By using the
@@ -978,10 +978,10 @@ reload the page style, for example with the default page style in \theclass\
 
 %     The macro \cmd{\createmark}\marg{sec}\marg{marks}\marg{show}\marg{prefix}\marg{postfix}
 % defines the \verb?\<sec>mark? macro where \meta{sec} is a sectional division
-% such as \texttt{part}, \texttt{chapter}, \texttt{section}, etc., 
+% such as \texttt{part}, \texttt{chapter}, \texttt{section}, etc.,
 % and \meta{show} (\texttt{shownumber}, \texttt{nonumber} or
 % \texttt{notitle} (implies \texttt{shownumber})) controls whether the division number will be
-% displayed within \cs{mainmatter}. The \meta{marks} argument is \texttt{left}, 
+% displayed within \cs{mainmatter}. The \meta{marks} argument is \texttt{left},
 % \texttt{both} or \texttt{right}, and \meta{prefix} and \meta{postfix}
 % are affixed before and after the division number. For example:
 % \begin{lcode}
@@ -1001,10 +1001,10 @@ reload the page style, for example with the default page style in \theclass\
 % \cmd{\createplainmark} does not.
 
 
-%     Using these macros \Mname's current definition of 
-% \verb?\makepsmarks{headings}? is much simpler (it also leads to a 
+%     Using these macros \Mname's current definition of
+% \verb?\makepsmarks{headings}? is much simpler (it also leads to a
 % slightly different result as the \texttt{toc} etc., marks set both
-% the \cmd{\leftmark} and \cmd{\rightmark} instead of just the 
+% the \cmd{\leftmark} and \cmd{\rightmark} instead of just the
 % \cmd{\leftmark}):
 % \begin{lcode}
 % \makepsmarks{headings}{%
@@ -1025,8 +1025,8 @@ reload the page style, for example with the default page style in \theclass\
 \PWnote{2009/07/30}{Added sections on Document title and Part title in headers}
 \subsubsection{Header with the document title}
 
-    As mentioned before, some publishers like the title of the book 
-to be in the header. A simple header is probably all that is needed 
+    As mentioned before, some publishers like the title of the book
+to be in the header. A simple header is probably all that is needed
 as it is unlikely to be a technical publication. Here is a
 use for \pstyle{myheadings}.
 \begin{lcode}
@@ -1051,23 +1051,23 @@ to accomplish this by simply resetting the marks for part and chapter:
   \createplainmark{index}{both}{\indexname}
   \createplainmark{glossary}{both}{\glossaryname}}
 \end{lcode}
-  
+
 
 \subsubsection{The Companion pagestyle}
 
     This example demonstrates most of the page styling commands.
-In the \textit{\ltx\ Companion} series of 
-books~\cite{COMPANION,GCOMPANION,WCOMPANION} the header\index{header} is wider 
-than the typeblock\index{typeblock}, sticking out into the outer 
-margin\index{margin!outer}, and has a rule underneath it. 
-The page number is in 
+In the \textit{\ltx\ Companion} series of
+books~\cite{COMPANION,GCOMPANION,WCOMPANION} the header\index{header} is wider
+than the typeblock\index{typeblock}, sticking out into the outer
+margin\index{margin!outer}, and has a rule underneath it.
+The page number is in
 bold and at the outer end of the header\index{header}.
-Chapter titles are in verso headers\index{header} and section titles 
-in recto headers\index{header}, both in bold font and at the inner 
+Chapter titles are in verso headers\index{header} and section titles
+in recto headers\index{header}, both in bold font and at the inner
 margin\index{margin!inner}. The footers\index{footer} are empty.
 
-    The first thing to do in implementing this style is to calculate 
-the width of the headers\index{header}, which extend to cover any 
+    The first thing to do in implementing this style is to calculate
+the width of the headers\index{header}, which extend to cover any
 marginal\index{marginalia} notes.
 \begin{lcode}
 \setlength{\headwidth}{\textwidth}
@@ -1080,36 +1080,36 @@ it by specifying the new header\index{header} and footer\index{footer} width:
 \makepagestyle{companion}
 \makerunningwidth{companion}{\headwidth}
 \end{lcode}
-and specify the width and thickness for the header\index{header} rule, 
+and specify the width and thickness for the header\index{header} rule,
 otherwise it will be invisible.
 \begin{lcode}
 \makeheadrule{companion}{\headwidth}{\normalrulethickness}
 \end{lcode}
 
-    In order to get the header\index{header} to stick out into the \foredge\ 
-margin\index{margin!foredge?\foredge}, verso headers\index{header} 
-have to be flushright 
-(raggedleft) and recto headers\index{header} to be flushleft (raggedright). 
+    In order to get the header\index{header} to stick out into the \foredge\
+margin\index{margin!foredge?\foredge}, verso headers\index{header}
+have to be flushright
+(raggedleft) and recto headers\index{header} to be flushleft (raggedright).
 As the footers\index{footer} are empty, their position is immaterial.
 \begin{lcode}
 \makeheadposition{companion}{flushright}{flushleft}{}{}
 \end{lcode}
 
-    The current chapter and section titles are obtained from the 
+    The current chapter and section titles are obtained from the
 \cmd{\leftmark} and \cmd{\rightmark} macros which are defined via the
 \cmd{\chaptermark} and \cmd{\sectionmark} macros. Remember that
 \cmd{\leftmark} is the last \meta{left} marker and \cmd{\rightmark}
 is the first \meta{right} marker\index{markers} on the page.
 
 Chapter numbers are not
-put into the header\index{header} but the section number, 
+put into the header\index{header} but the section number,
 if there is one, is put into
 the header\index{header}. We have to make sure that
-the correct definitions are used for these as well as for the 
-\toc\footnote{The \toc\ and friends are described in detail 
-in \protect\Cref{chap:toc}.} 
-and other similar elements, and this is where the 
-\cmd{\makepsmarks} macro comes into play. 
+the correct definitions are used for these as well as for the
+\toc\footnote{The \toc\ and friends are described in detail
+in \protect\Cref{chap:toc}.}
+and other similar elements, and this is where the
+\cmd{\makepsmarks} macro comes into play.
 \begin{lcode}
 \makepsmarks{companion}{%
   \nouppercaseheads
@@ -1124,7 +1124,7 @@ and other similar elements, and this is where the
 \end{lcode}
 
     The preliminaries have all been completed, and it just remains to specify
-what goes into each header\index{header} and footer\index{footer} slot 
+what goes into each header\index{header} and footer\index{footer} slot
 (but the footers\index{footer} are empty).
 \begin{lcode}
 \makeevenhead{companion}%
@@ -1135,7 +1135,7 @@ what goes into each header\index{header} and footer\index{footer} slot
    \normalfont\bfseries\thepage}
 \end{lcode}
 
-    Now issuing the command \verb?\pagestyle{companion}? will produce pages 
+    Now issuing the command \verb?\pagestyle{companion}? will produce pages
 typeset with \pstyle{companion} pagestyle headers\index{header}. This pagestyle
 is part of the class.
 
@@ -1147,8 +1147,8 @@ is part of the class.
 %   {Inserts \meta{prepend} and \meta{append} before and after the current
 %    definition of \cs{makepsmarks} for \meta{pagestyle}.}
 % \cmd{\addtopsmarks}\marg{pagestyle}\marg{prepend}\marg{append} is the last
-% of this group of helper macros. It inserts \meta{prepend} and \meta{append} 
-% before and after the current definition of \cs{makepsmarks} 
+% of this group of helper macros. It inserts \meta{prepend} and \meta{append}
+% before and after the current definition of \cs{makepsmarks}
 % for \meta{pagestyle}.
 For instance, if you wanted \cs{subsection} titles to appear
 in the page headers of the \pstyle{companion} pagestyle then this would be a way
@@ -1162,13 +1162,13 @@ of doing it:
 \subsubsection{The ruled pagestyle}
 
     For practical reasons I prefer a page style with headings
-where the chapter title is at least in the center 
+where the chapter title is at least in the center
 of the page, and for technical works is at the \foredge. I also prefer the
 page number to be near the outside edge. When picking up a book and skimming
 through it, either to get an idea of what is in it or to find something more
 specific, I hold it in one hand at the spine and use the other for flicking
 the pages. The book is half closed while doing this and it's much easier
-to spot things at the \foredge\ than those nearer the spine. 
+to spot things at the \foredge\ than those nearer the spine.
 The \pstyle{ruled} page style is like this. The general plan is defined as:
 \begin{lcode}
 \makepagestyle{ruled}
@@ -1204,7 +1204,7 @@ code sets these up, as well as the marks for the other document elements.
 
 \index{pagestyle!index pages|(}
 
-    If you look at the Index\index{index} you will see that the header\index{header} 
+    If you look at the Index\index{index} you will see that the header\index{header}
 shows the first and last entries on the page.
 A main entry in the index\index{index} looks like:
 \begin{lcode}
@@ -1218,8 +1218,8 @@ This typesets the entry and also uses the entry as markers so that
 the first entry on a page is held in \cmd{\rightmark} and the last
 is in \cmd{\leftmark}.
 
-    As index\index{index} entries are usually very short, the 
-Index\index{index} is set in two columns\index{column!double}. 
+    As index\index{index} entries are usually very short, the
+Index\index{index} is set in two columns\index{column!double}.
 Unfortunately \ltx's marking mechanism can be very
 fragile on twocolumn\index{column!double} pages.\footnote{This was
   fixed in the \LaTeX{} kernel, but including the functionality from
@@ -1230,7 +1230,7 @@ fragile on twocolumn\index{column!double} pages.\footnote{This was
 \clearpage
 \pagestyle{index}
 \renewcommand{\preindexhook}{%
-The first page number is usually, but not always, 
+The first page number is usually, but not always,
 the primary reference to
 the indexed topic.\vskip\onelineskip}
 \printindex
@@ -1253,9 +1253,9 @@ this example, is defined here as:
   \makeevenfoot{index}{\thepage}{}{}
   \makeoddfoot{index}{}{}{\thepage}
 \end{lcode}
-This, as you can hopefully see, puts the first and last index\index{index} 
-entries on the page into the header\index{header} at the left and right, 
-with the folios\index{folio} in the footers\index{footer} at the 
+This, as you can hopefully see, puts the first and last index\index{index}
+entries on the page into the header\index{header} at the left and right,
+with the folios\index{folio} in the footers\index{footer} at the
 outer margin\index{margin!outer}.
 
 \index{pagestyle!index pages|)}
@@ -1272,12 +1272,12 @@ outer margin\index{margin!outer}.
   {\cs{ifonlyfloats}\marg{yes}\marg{no}}%
   {Processes \meta{yes} on a page containing only floats, otherwise process
   \meta{no}.}
-    There are occasions when it is desirable to have different 
-headers\index{header} on pages that only contain figures\index{figure} 
+    There are occasions when it is desirable to have different
+headers\index{header} on pages that only contain figures\index{figure}
 or tables\index{table}. If the command \piif{ifonlyfloats}
 is issued on a page that contains no text and only floats then the \meta{yes}
 argument is processed, otherwise on a normal page the \meta{no} argument
-is processed. The command is most useful when defining a pagestyle that 
+is processed. The command is most useful when defining a pagestyle that
 should be different on a float-only page\index{page!of floats}.
 
     For example, assume that the \pstyle{companion} pagestyle is to be
@@ -1302,15 +1302,15 @@ specification this can be accomplished like:
 \makeevenfoot{floatcomp}{}{\ifonlyfloats{\thepage}{}}{}
 \makeoddfoot{floatcomp}{}{\ifonlyfloats{\thepage}{}}{}
 \end{lcode}
-The code above for the \pstyle{floatcomp} style should be compared with 
+The code above for the \pstyle{floatcomp} style should be compared with
 that for the earlier \pstyle{companion} style.
 
-    The headrule is invisible\index{rule!thickness}\index{rule!invisible} 
-on float pages by giving it zero thickness, 
-otherwise it has the \cmd{\normalrulethickness}. The head position is 
+    The headrule is invisible\index{rule!thickness}\index{rule!invisible}
+on float pages by giving it zero thickness,
+otherwise it has the \cmd{\normalrulethickness}. The head position is
 identical for both pagestyles. However, the headers\index{header} are empty for
-\pstyle{floatcomp} and the footers\index{footer} have centered page numbers 
-on float pages; on ordinary pages the footers\index{footer} are empty 
+\pstyle{floatcomp} and the footers\index{footer} have centered page numbers
+on float pages; on ordinary pages the footers\index{footer} are empty
 while the headers\index{header}
 are the same as the \pstyle{companion} headers\index{header}.
 
@@ -1323,7 +1323,7 @@ I have used this knowledge in the line:
 \begin{lcode}
 \makepsmarks{floatcomp}{\companionpshook}
 \end{lcode}
-which avoids retyping the code from 
+which avoids retyping the code from
 \verb?\makepsmarks{companion}{...}?,
 and ensures that the code is actually the same for the two pagestyles.
 
@@ -1332,13 +1332,13 @@ and ensures that the code is actually the same for the two pagestyles.
 \end{syntax}
     If you have two pre-existing pagestyles, one that will be used for
 text pages and the other that can be used for float pages, then the
-\cmd{\mergepagefloatstyle} command provides a simpler means of 
+\cmd{\mergepagefloatstyle} command provides a simpler means of
 combining\index{pagestyle!combining}
 them than the above example code for \pstyle{floatcomp}. The argument
 \meta{style} is the name of the pagestyle being defined. The
 argument \meta{textstyle}
 is the name of the pagestyle for text pages and \meta{floatstyle} is the
-name of the pagestyle for float-only pages. Both of these must have been 
+name of the pagestyle for float-only pages. Both of these must have been
 defined before calling \cmd{\mergepagefloatstyle}. So, instead of the long
 winded, and possibly tricky, code I could have simply said:
 \begin{lcode}
@@ -1346,17 +1346,17 @@ winded, and possibly tricky, code I could have simply said:
 \end{lcode}
 
 
-    One author thought it would be nice to be able to have different 
+    One author thought it would be nice to be able to have different
 page headings according
-to whether the page was a float page, or there was a float at the top of 
-the page, or a float at the bottom of a page or there was text at the 
+to whether the page was a float page, or there was a float at the top of
+the page, or a float at the bottom of a page or there was text at the
 top and bottom.
 
-    This, I think, is not a common requirement and, further, that to provide 
+    This, I think, is not a common requirement and, further, that to provide
 this involves changing parts of the LaTeX output routine --- something only
 to be tackled by the bravest of the brave. If it were to be done then were
 best done in a package that could be easily ignored. The following is an
-outline of what might be done; I do not recommend it and if you try this 
+outline of what might be done; I do not recommend it and if you try this
 and all your work disappears then on your own head be it.
 
 \begin{lcode}
@@ -1413,7 +1413,7 @@ and all your work disappears then on your own head be it.
 
 \endinput
 \end{lcode}
-\cs{floatattop} is probably set \ptrue\ if there is a float at the 
+\cs{floatattop} is probably set \ptrue\ if there is a float at the
 top of the page and
 \cs{floatatbot} is probably set \ptrue\ if there is a float at the bottom
 of the page.
@@ -1425,9 +1425,9 @@ of the page.
 \section{The showlocs pagestyle}
 
     The \pstyle{showlocs} pagestyle is somewhat special as it is meant to be
-used as an aid when designing a page layout. Lines are drawn showing the 
+used as an aid when designing a page layout. Lines are drawn showing the
 vertical positions of the headers and footers and a box is drawn around
-the textblock. It is implemented using two 
+the textblock. It is implemented using two
 zero-sized\index{zero-sized picture} pictures.\verbfootnote{A
 zero-sized picture starts off with \verb?begin{picture}(0,0)...?.}
 \begin{syntax}
@@ -1439,7 +1439,7 @@ zero-sized picture starts off with \verb?begin{picture}(0,0)...?.}
 \end{syntax}
 \glossary(framepichead)%
   {\cs{framepichead}}%
-  {Used by the \Ppstyle{showlocs} pagestyle to draw a line at the header 
+  {Used by the \Ppstyle{showlocs} pagestyle to draw a line at the header
    location.}
 \glossary(framepictextfoot)%
   {\cs{framepictextfoot}}%
@@ -1457,12 +1457,12 @@ zero-sized picture starts off with \verb?begin{picture}(0,0)...?.}
   {Prevents \cs{framepichead} and \cs{framepictextfoot} from drawing
    lines at the header and footer locations.}
 %
-The macro \cmd{\framepichead} creates a zero-sized\index{zero-sized picture} 
-picture that draws a line at the header location, and the macro 
-\cmd{\framepictextfoot} creates a zero-sized\index{zero-sized picture} 
+The macro \cmd{\framepichead} creates a zero-sized\index{zero-sized picture}
+picture that draws a line at the header location, and the macro
+\cmd{\framepictextfoot} creates a zero-sized\index{zero-sized picture}
 picture that draws a line at the footer location
 and also draws a box around the typeblock. Following the declaration
-\cmd{\showheadfootlocoff} the macros \cmd{\framepichead} and 
+\cmd{\showheadfootlocoff} the macros \cmd{\framepichead} and
 \cmd{\framepictextfoot} do not draw lines showing the header and footer
 locations. The declaration \cmd{\showtextblockoff} prevents
 \cmd{\framepictextfoot} from drawing a box around the textblock.
@@ -1504,7 +1504,7 @@ like:
     \put(0,-10){%
       \tiny%
       \expandafter\@ifmtarg\expandafter{\svnfiledate}{}{%
-        \textcolor{darkgray}{Chapter last updated 
+        \textcolor{darkgray}{Chapter last updated
           \svnfileyear/\svnfilemonth/\svnfileday
          \enspace \svnfilehour:\svnfileminute\ (revision \svnfilerev)}
      }%
@@ -1514,7 +1514,7 @@ like:
 \makeatother
 % chapter is normally an alias to the plain style, we want to change
 % it, so make it a real pagestyle
-\makepagestyle{chapter} 
+\makepagestyle{chapter}
 \makeoddfoot{chapter}{\addRevisionData}{\thepage}{}
 \makeevenfoot{chapter}{\addRevisionData}{\thepage}{}
 \end{lcode}
@@ -1524,9 +1524,9 @@ like:
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

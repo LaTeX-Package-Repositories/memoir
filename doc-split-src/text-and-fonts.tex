@@ -15,65 +15,65 @@ use and how text appears on a page.
 \section{Fonts} \label{sec:fonts}
 
     \alltx{} comes with a standard set of fonts, designed by Donald Knuth,
-and known as the Computer Modern\index{font!Computer Modern} font family. 
+and known as the Computer Modern\index{font!Computer Modern} font family.
 The Knuthian
-fonts\index{font!metafont?\metafont} were created via the \metafont{} 
+fonts\index{font!metafont?\metafont} were created via the \metafont{}
 program~\cite{METAFONT,CM}\index{metafont?\metafont}
 and are in the form of bitmaps\index{bitmap}
 (i.e., each character is represented as a bunch of tiny dots). Fonts of
 this kind are called \emph{bitmap fonts}\indextwo{bitmap}{font}.
- There is also a wide range of \metafont{} fonts available, created by 
+ There is also a wide range of \metafont{} fonts available, created by
 many others, in addition to the standard set.  More modern
-digital fonts, such as \pscript\indexsupsubmain{font}{PostScript} or 
+digital fonts, such as \pscript\indexsupsubmain{font}{PostScript} or
 TrueType\indexsupsubmain{font}{TrueType} fonts are represented in terms
 of the curves outlining the character, and it is the job of the printing
 machine to fill in the outlines (with a bunch of tiny dots). Fonts of
 this type are called \emph{outline fonts}\indextwo{outline}{font}.
 
 \metafont\ fonts
-are designed for a particular display resolution and cannot reasonably 
-be scaled to match an arbitrary display device, whereas outline fonts can be 
+are designed for a particular display resolution and cannot reasonably
+be scaled to match an arbitrary display device, whereas outline fonts can be
 scaled before they are physically displayed.
 
 \PWnote{2009/04/27}{Extended the font use/installation references}
     There is an excessive number of \pscript\indexsupsubmain{font}{PostScript}
 and TrueType\indexsupsubmain{font}{TrueType}
-fonts available 
+fonts available
 and these can all, with some amount of effort, be used with \ltx. How to do
 that is outside the scope of this work; Alan Hoenig has written an excellent
-book on the subject~\cite{HOENIG98} and there is the invaluable 
-\btitle{The \ltx\ Companion} \cite[Chapter 7 Fonts and Encodings]{COMPANION}. 
+book on the subject~\cite{HOENIG98} and there is the invaluable
+\btitle{The \ltx\ Companion} \cite[Chapter 7 Fonts and Encodings]{COMPANION}.
 The original \btitle{The \ltx\ Graphics Companion} had chapters on PostScript
 fonts and tools but these were dropped in the second edition to keep it below
 an overwhelming size. This material has been updated and is available
-free from \url{http://xml.cern.ch/lgc2}; you can also get a 
-`work in progress'\pagenote[`work in progress']{\pixxetx\ enables you to 
-use Opentype fonts with \ltx, and supports both left-to-right and 
+free from \url{http://xml.cern.ch/lgc2}; you can also get a
+`work in progress'\pagenote[`work in progress']{\pixxetx\ enables you to
+use Opentype fonts with \ltx, and supports both left-to-right and
 right-to-left typesetting. It has become very popular with those involved
 in linguistics and non-Latin scripts.}
-about \pixxetx, Unicode\index{Unicode}, and 
+about \pixxetx, Unicode\index{Unicode}, and
 Opentype\indexsupsubmain{font}{Opentype}
-fonts from the same source. 
-There is less detailed, but also free, 
-information available via \pixctan, for example Philipp Lehman's 
-\textit{Font Installation Guide}~\cite{FONTINST}; even if you are not 
+fonts from the same source.
+There is less detailed, but also free,
+information available via \pixctan, for example Philipp Lehman's
+\textit{Font Installation Guide}~\cite{FONTINST}; even if you are not
 interested in
 installing \pscript\ fonts this is well worth looking at just as an
 example of the kind of elegant document that can be achieved with \ltx.
 If you choose one of the popular
-\pscript\indexsupsubmain{font}{PostScript} fonts, such as those built 
-into \ixpscript\ printers, you may 
+\pscript\indexsupsubmain{font}{PostScript} fonts, such as those built
+into \ixpscript\ printers, you may
 well find that the work has been done for you and it's just a question
-of using the appropriate 
+of using the appropriate
 package.%
 \pagenote[using the appropriate package]{I have found Christopher
 League's\index{League, Christopher} \textit{\tx\ support for the FontSite
-500 CD}, obtainable from \url{http:contrapunctus.net/fs500tex}, 
-extremely useful in providing packages for a wide range of 
-\pscript\indexsupsubmain{font}{PostScript} fonts for me to use. You do have 
+500 CD}, obtainable from \url{http:contrapunctus.net/fs500tex},
+extremely useful in providing packages for a wide range of
+\pscript\indexsupsubmain{font}{PostScript} fonts for me to use. You do have
 to buy a CD containing the sources of the fonts from FontSite
 (\url{http://www.fontsite.com}); it cost me
-a total of \$37.12, including taxes and shipping, in 2002 for 512 
+a total of \$37.12, including taxes and shipping, in 2002 for 512
 \pscript\ and TrueType\indexsupsubmain{font}{TrueType} professional
 quality fonts that are legal and very reasonably priced.
 
@@ -95,8 +95,8 @@ Rosslaire\facesubseeidx{Rosslaire}.
 
 \item[Geralde/Venetian]\typesubidx{Geralde}\typesubidx{Venetian}
 Bergamo\facesubseeidx{Bergamo} (also known as Bembo\facesubseeidx{Bembo}),
-Caslon\facesubseeidx{Caslon}, 
-Garamond\facesubseeidx{Garamond}, 
+Caslon\facesubseeidx{Caslon},
+Garamond\facesubseeidx{Garamond},
 Goudy Old Style\facesubseeidx{Goudy Old Style},
 Jenson Recut\facesubseeidx{Jenson Recut} (also known as Centaur\facesubseeidx{Centaur}),
 URW Palladio\facesubseeidx{URW Palladio} (also known as Palatino\facesubseeidx{Palatino}),
@@ -106,7 +106,7 @@ University Old Style\facesubseeidx{University Old Style}, and
 Vendome\facesubseeidx{Vendome}.
 
 \item[Transitional]\typesubidx{Transitional}
-URW Antiqua\facesubseeidx{URW Antiqua}, 
+URW Antiqua\facesubseeidx{URW Antiqua},
 Baskerville\facesubseeidx{Baskerville},
 Century Old Style\facesubseeidx{Century Old Style},
 ATF Clearface\facesubseeidx{ATF Clearface},
@@ -132,7 +132,7 @@ Lydian\facesubseeidx{Lydian}.
 
 \item[Sans Serif]\typesubidx{Sans Serif}
 There are over 20 in this category but some of the ones I am most familiar
-with are: 
+with are:
 Chantilly\facesubseeidx{Chantilly} (also known as Gill Sans\facesubseeidx{Gill Sans}),
 Franklin Gothic\facesubseeidx{Franklin Gothic},
 Function\facesubseeidx{Function} (also known as  Futura\facesubseeidx{Futura}),
@@ -163,12 +163,12 @@ arrows, borders, fleurons\index{fleuron} and various icons.
 \end{description}
 }  % end pagenote
 
-    A standard \ltx\ distribution includes some 
+    A standard \ltx\ distribution includes some
 \pscript\indexsupsubmain{font}{PostScript} fonts and the packages to support
 them are in the \Ppack{psnfss}\index{psnfss?\Ppack{psnfss}}
 bundle. Most of the fonts are for normal text work but two supply
 symbols rather than characters. \tref{tab:palatinoglyphs}, although it
-is specifically for Palatino\facesubseeidx{Palatino}, shows the glyphs 
+is specifically for Palatino\facesubseeidx{Palatino}, shows the glyphs
 typically available. \tref{tab:symbolglyphs} and~\ref{tab:dingglyphs}
 show the glyphs in the two symbol fonts.
 
@@ -197,10 +197,10 @@ show the glyphs in the two symbol fonts.
 These supplied \pscript\ fonts, their respective \ltx\ fontfamily\index{fontfamily} names,
 and running text examples of each, are:
 \begin{description}
-\item[ITC Avant Garde Gothic\facesubseeidx{Avant Garde Gothic}] {\LXfont{pag} 
-  is a geometric sans type designed 
-  by Herb Lubalin\index{Lubalin, Herb} and Tom Carnase\index{Carnase, Tom} and 
-  based on the logo of the \textit{Avant Garde} magazine. 
+\item[ITC Avant Garde Gothic\facesubseeidx{Avant Garde Gothic}] {\LXfont{pag}
+  is a geometric sans type designed
+  by Herb Lubalin\index{Lubalin, Herb} and Tom Carnase\index{Carnase, Tom} and
+  based on the logo of the \textit{Avant Garde} magazine.
 The fontfamily name is \pfontfam{pag}.
 
 \vspace{0.5\onelineskip}
@@ -208,11 +208,11 @@ The fontfamily name is \pfontfam{pag}.
 \vspace{0.5\onelineskip}
 }
 
-\item[ITC Bookman\facesubseeidx{Bookman}] {\LXfont{pbk} was originally 
-sold in 1860 by the Miller \&  Richard\index{Miller \& Richard} foundry 
-in Scotland; it was designed by 
+\item[ITC Bookman\facesubseeidx{Bookman}] {\LXfont{pbk} was originally
+sold in 1860 by the Miller \&  Richard\index{Miller \& Richard} foundry
+in Scotland; it was designed by
 Alexander Phemister\index{Phemister, Alexander}. The ITC revival is by
-Ed Benguiat\index{Benguiat, Ed}. 
+Ed Benguiat\index{Benguiat, Ed}.
 The fontfamily name is \pfontfam{pbk}.
 
 
@@ -242,10 +242,10 @@ The fontfamily name is \pfontfam{pcr}.
 \vspace{0.5\onelineskip}
 }
 
-\item[Helvetica\facesubseeidx{Helvetica}] {\LXfont{phv} was originally 
+\item[Helvetica\facesubseeidx{Helvetica}] {\LXfont{phv} was originally
 designed for the Haas
 foundry in Switzerland by Max Miedinger\index{Miedinger, Max}; it was later
-extended by the Stempel foundry and further refined by 
+extended by the Stempel foundry and further refined by
 Linotype\index{Linotype}.
 The fontfamily name is \pfontfam{phv}.
 
@@ -254,7 +254,7 @@ The fontfamily name is \pfontfam{phv}.
 \vspace{0.5\onelineskip}
 }
 
-\item[New Century Schoolbook\facesubseeidx{New Century Schoolbook}] 
+\item[New Century Schoolbook\facesubseeidx{New Century Schoolbook}]
   {\LXfont{pnc}
 was designed by Morris Benton\index{Benton, Morris} for ATF (American
 Type Founders) in the early 20th century. As its name implies it was designed
@@ -266,8 +266,8 @@ The fontfamily name is \pfontfam{pnc}.
 \vspace{0.5\onelineskip}
 }
 
-\item[Palatino\facesubseeidx{Palatino}] 
-  {\LXfont{ppl} was designed by Hermann 
+\item[Palatino\facesubseeidx{Palatino}]
+  {\LXfont{ppl} was designed by Hermann
 Zapf\index{Zapf, Hermann} and is one of the most popular typefaces today.
 The fontfamily name is \pfontfam{ppl}.
 
@@ -276,9 +276,9 @@ The fontfamily name is \pfontfam{ppl}.
 \vspace{0.5\onelineskip}
 }
 
-\item[Times Roman\facesubseeidx{Times Roman}] 
+\item[Times Roman\facesubseeidx{Times Roman}]
   {\LXfont{ptm} is Linotype's version
-of the Times New Roman\facesubseeidx{Times New Roman} face designed by 
+of the Times New Roman\facesubseeidx{Times New Roman} face designed by
 Stanley Morison\index{Morison, Stanley} for the
 Monotype Corporation for printing \emph{The Times} newspaper.
 The fontfamily name is \pfontfam{ptm}.
@@ -288,9 +288,9 @@ The fontfamily name is \pfontfam{ptm}.
 \vspace{0.5\onelineskip}
 }
 
-\item[Utopia\facesubseeidx{Utopia}] 
-  {\LXfont{put} was designed by Robert 
-Slimbach\index{Slimbach, Robert} and combines 
+\item[Utopia\facesubseeidx{Utopia}]
+  {\LXfont{put} was designed by Robert
+Slimbach\index{Slimbach, Robert} and combines
 Transitional\indextwo{type}{Transitional} features and contemporary details.
 The fontfamily name is \pfontfam{put}.
 
@@ -299,8 +299,8 @@ The fontfamily name is \pfontfam{put}.
 \vspace{0.5\onelineskip}
 }
 
-\item[ITC Zapf Chancery\facesubseeidx{Zapf Chancery}] 
-  {\LXfont{pzc} is a 
+\item[ITC Zapf Chancery\facesubseeidx{Zapf Chancery}]
+  {\LXfont{pzc} is a
 Script\indextwo{type}{Script} type fashioned after the chancery
 handwriting styles of the Italian Renaissance. It was created by
 Hermann Zapf\index{Zapf, Hermann}.
@@ -312,7 +312,7 @@ The fontfamily name is \pfontfam{pzc}.
 }
 
 \item[Symbol\facesubseeidx{Symbol}]
-  {\LXfont{psy} contains various symbols and Greek letters for 
+  {\LXfont{psy} contains various symbols and Greek letters for
   mathematical work; these are most easily accessible via
   the \Lpack{pifont} package.
 The fontfamily name is \pfontfam{psy}.
@@ -322,7 +322,7 @@ The fontfamily name is \pfontfam{psy}.
 
 \item[Zapf Dingbats]\facesubseeidx{Zapf Dingbats}
   {\LXfont{pzd} contains a variety of dingbats which, like the Symbol
-   characters, are most easily 
+   characters, are most easily
    accessible via the \Lpack{pifont} package.
 The fontfamily name is \pfontfam{pzd}.
 
@@ -353,9 +353,9 @@ commands\index{font commands} to access the different font categories.
 \textmd{Medium series}     & \cmd{\textmd}\verb?{Medium series}? \\
 \textbf{Bold series}       & \cmd{\textbf}\verb?{Bold series}? \\ \addlinespace
 \multicolumn{2}{c}{Family}\index{font characteristic!family} \\ \addlinespace
-\textrm{Roman family}      & \cmd{\textrm}\verb?{Roman family}? \\ 
-\textsf{Sans serif family} & \cmd{\textsf}\verb?{Sans serif family}? \\ 
-\texttt{Typewriter family} & \cmd{\texttt}\verb?{Typewriter family}? \\ 
+\textrm{Roman family}      & \cmd{\textrm}\verb?{Roman family}? \\
+\textsf{Sans serif family} & \cmd{\textsf}\verb?{Sans serif family}? \\
+\texttt{Typewriter family} & \cmd{\texttt}\verb?{Typewriter family}? \\
 \bottomrule
 \end{tabular}
 \glossary(textup)%
@@ -387,7 +387,7 @@ commands\index{font commands} to access the different font categories.
   {Typeset \meta{text} with a Typewriter (monospaced) font.}
 \end{table}
 
-    The normal body font\index{body font} --- the font used for the bulk 
+    The normal body font\index{body font} --- the font used for the bulk
 of the text ---
 is an upright, medium, roman font of a size specified by the font size
 option for the \cmd{\documentclass}.
@@ -397,12 +397,12 @@ option for the \cmd{\documentclass}.
 \glossary(normalfont)%
   {\cs{normalfont}}%
   {Declaration setting the font to the normal body font (upright, Roman,
-and medium weight).} 
+and medium weight).}
 The declaration \cmd{\normalfont} sets the font to be the normal body font.
 
     There is a set of font declarations\index{font declarations}, as shown in \tref{tab:fontdecl},
 that correspond to the commands listed in \tref{tab:fontcat}. The commands
-are most useful when changing the font for a word or two, while the 
+are most useful when changing the font for a word or two, while the
 declarations are more convenient when you want to typeset longer passages
 in a different font.
 
@@ -419,9 +419,9 @@ in a different font.
 \textmd{Medium series}     & \verb?{?\cmd{\mdseries} \verb?Medium series}? \\
 \textbf{Bold series}       & \verb?{?\cmd{\bfseries} \verb?Bold series}? \\ \addlinespace
 \multicolumn{2}{c}{Family}\index{font characteristic!family} \\ \addlinespace
-\textrm{Roman family}      & \verb?{?\cmd{\rmfamily} \verb?Roman family}? \\ 
-\textsf{Sans serif family} & \verb?{?\cmd{\sffamily} \verb?Sans serif family}? \\ 
-\texttt{Typewriter family} & \verb?{?\cmd{\ttfamily} \verb?Typewriter family}? \\ 
+\textrm{Roman family}      & \verb?{?\cmd{\rmfamily} \verb?Roman family}? \\
+\textsf{Sans serif family} & \verb?{?\cmd{\sffamily} \verb?Sans serif family}? \\
+\texttt{Typewriter family} & \verb?{?\cmd{\ttfamily} \verb?Typewriter family}? \\
 \bottomrule
 \end{tabular}
 \glossary(upshape)%
@@ -458,13 +458,13 @@ your work as in \eref{egbadmf}.
 
 \begin{egsource}{egbadmf}
 Mixing \textbf{different series, \textsf{families}} and
-\textsl{\texttt{shapes,}} \textsc{especially in one sentence,} 
+\textsl{\texttt{shapes,}} \textsc{especially in one sentence,}
 is usually \emph{highly inadvisable!}
 \end{egsource}
 \index{mixing fonts}
 \begin{egresult}[Badly mixed fonts]{egbadmf}
 Mixing \textbf{different series, \textsf{families}} and
-\textsl{\texttt{shapes,}} \textsc{especially in one sentence,} 
+\textsl{\texttt{shapes,}} \textsc{especially in one sentence,}
 is usually \emph{highly inadvisable!}
 \end{egresult}
 
@@ -520,7 +520,7 @@ But where are the snows of yesteryear?
 \glossary(emph)%
   {\cs{emph}\marg{text}}%
   {Use a change in font to emphasise \meta{text}.}
-The \cmd{\emph}\index{emphasis} command is a font changing command that 
+The \cmd{\emph}\index{emphasis} command is a font changing command that
 does not fit
 into the above scheme of things. What it does is to typeset its \meta{text}
 argument using a different font than the surrounding text. By default,
@@ -528,16 +528,16 @@ argument using a different font than the surrounding text. By default,
 commands can be nested to produce effects like those in the next example.
 
 \begin{egsource}{eg:emph}
-The \verb?\emph? command is used to produce some text that 
+The \verb?\emph? command is used to produce some text that
 should be \emph{emphasised for some reason and can be
-\emph{infrequently interspersed} with some further emphasis} 
+\emph{infrequently interspersed} with some further emphasis}
 just like in this sentence.
 \end{egsource}
- 
+
 \begin{egresult}[Emphasis upon emphasis]{eg:emph}
-The \cmd{\emph} command is used to produce some text that 
+The \cmd{\emph} command is used to produce some text that
 should be \emph{emphasised for some reason and can be
-\emph{infrequently interspersed} with some further emphasis} 
+\emph{infrequently interspersed} with some further emphasis}
 just like in this sentence.
 \end{egresult}
 
@@ -549,7 +549,7 @@ just like in this sentence.
   {\cs{eminnershape}\marg{shape}}%
   {Font shape for emphasized text within emphasized text.}%
 If the \cmd{\emph} command is used within italic text then the
-newly emphasized text will be typeset using the 
+newly emphasized text will be typeset using the
 \cmd{\eminnershape} font shape. The default definition is:
 \begin{lcode}
 \newcommand*{\eminnershape}{\upshape}
@@ -562,25 +562,25 @@ which you can change if you wish.\footnote{The maintainer often sets
 
 \section{Font sizes}
 
-    The Computer Modern \metafont{} fonts come in a fixed number of 
+    The Computer Modern \metafont{} fonts come in a fixed number of
 sizes\index{font size}, with
 each size being subtly different in shape so that they blend harmoniously.
 Traditionally, characters were designed for each size to be cut, and
 Computer Modern follows the traditional type design. For example, the smaller
 the size the more likely that the characters will have a relatively larger
 width.
-Outline fonts\indextwo{outline}{font} can be scaled to any size, 
-but as the scaling is typically 
+Outline fonts\indextwo{outline}{font} can be scaled to any size,
+but as the scaling is typically
 linear, different sizes do not visually match quite as well.
 
     Computer Modern fonts come in twelve sizes which, rounded to a point,
 are: 5, 6, 7, 8, 9, 10, 11, 12, 14, 17, 20 and 25pt.
    In \ltx\ the size for a particular font is specified by a macro name like
-\cs{scriptsize} and not by points; for example \cs{scriptsize}, not 
+\cs{scriptsize} and not by points; for example \cs{scriptsize}, not
 7pt.\footnote{It is possible to use points but that is outside the scope
-of this manual.} 
+of this manual.}
 The actual size of, say, \cs{scriptsize} characters, is not fixed but depends
-on the type size option given for the document. 
+on the type size option given for the document.
 
 \begin{table}
 \centering
@@ -597,9 +597,9 @@ on the type size option given for the document.
 
  Standard
 \ltx\ provides ten
-declarations, illustrated in \tref{tab:fontsize}, for setting the type size, 
+declarations, illustrated in \tref{tab:fontsize}, for setting the type size,
 which means that two of the sizes are
-not easily accessible. Which two depend on the class and the 
+not easily accessible. Which two depend on the class and the
 selected point size option. However, for normal typesetting four different
 sizes should cover the majority of needs, so there is plenty of scope with
 a mere ten to choose from.
@@ -613,42 +613,42 @@ Class option        & 10pt & 11pt & 12pt \\ \midrule
 \cmd{\scriptsize}   &  7pt &  8pt &  8pt \\
 \cmd{\footnotesize} &  8pt &  9pt & 10pt \\
 \cmd{\small}        &  9pt & 10pt & 11pt \\
-\cmd{\normalsize}   & 10pt & 11pt & 12pt \\ 
+\cmd{\normalsize}   & 10pt & 11pt & 12pt \\
 \cmd{\large}        & 12pt & 12pt & 14pt \\
 \cmd{\Large}        & 14pt & 14pt & 17pt \\
 \cmd{\LARGE}        & 17pt & 17pt & 20pt \\
 \cmd{\huge}         & 20pt & 20pt & 25pt \\
-\cmd{\Huge}         & 25pt & 25pt & 25pt \\ 
+\cmd{\Huge}         & 25pt & 25pt & 25pt \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-    The \cmd{\normalsize} is the size that is set as the class 
-option\index{class option} and is the size used for the body\index{body font} 
+    The \cmd{\normalsize} is the size that is set as the class
+option\index{class option} and is the size used for the body\index{body font}
 text. The \cmd{\footnotesize} is the size normally
-used for typesetting footnotes\index{footnote}. The standard classes 
-use the other sizes, usually the larger ones, for typesetting certain 
-aspects of a document, for example sectional headings. 
+used for typesetting footnotes\index{footnote}. The standard classes
+use the other sizes, usually the larger ones, for typesetting certain
+aspects of a document, for example sectional headings.
 
-With respect to the standard classes, the \Mname\ class 
+With respect to the standard classes, the \Mname\ class
 provides a wider range of the document class type size options and
 adds two extra font size declarations, namely \cmd{\miniscule}
 and \cmd{\HUGE}, one at each end of the range.
 
-    The \Mname\ class font size declarations names are given in 
-\tref{tab:fsizenames} together with the name set in the specified size 
+    The \Mname\ class font size declarations names are given in
+\tref{tab:fsizenames} together with the name set in the specified size
 relative to the manual's \cs{normalsize} font.
 font. The corresponding actual sizes are given in \tref{tab:fsizepoints}.
 
 \begin{table}
-\centering 
+\centering
 \caption{The \Mname\ class font size declarations} \label{tab:fsizenames}
 \begin{tabular}{llll} \toprule
 \cmd{\miniscule} & {\miniscule miniscule} & \cmd{\tiny} & {\tiny tiny} \\
 \cmd{\scriptsize} & {\scriptsize scriptsize} & \cmd{\footnotesize} & {\footnotesize footnotesize} \\
 \cmd{\small} & {\small small} & \cmd{\normalsize} & {\normalsize normalsize} \\
-\cmd{\large} & {\large large} & \cmd{\Large} & {\Large\strut Large} \\ 
-\cmd{\LARGE} & {\LARGE LARGE} & \cmd{\huge} & {\huge\strut huge} \\ 
+\cmd{\large} & {\large large} & \cmd{\Large} & {\Large\strut Large} \\
+\cmd{\LARGE} & {\LARGE LARGE} & \cmd{\huge} & {\huge\strut huge} \\
 \cmd{\Huge} & {\Huge Huge}    & \cmd{\HUGE} & {\HUGE\strut HUGE} \\ \bottomrule
 \end{tabular}
 \end{table}
@@ -659,7 +659,7 @@ font. The corresponding actual sizes are given in \tref{tab:fsizepoints}.
 \caption{The \Mname\ class font sizes} \label{tab:fsizepoints}
 \begin{tabular}{lrrrrrrrrrrrr}\toprule
 Class option & \Lopt{9pt} & \Lopt{10pt} & \Lopt{11pt} & \Lopt{12pt} & \Lopt{14pt} & \Lopt{17pt} & \Lopt{20pt} & \Lopt{25pt} & \Lopt{30pt} & \Lopt{36pt} & \Lopt{48pt} & \Lopt{60pt} \\ \midrule
-\cmd{\miniscule}    &  4pt &  5pt &  6pt &  7pt &  8pt &  9pt & 
+\cmd{\miniscule}    &  4pt &  5pt &  6pt &  7pt &  8pt &  9pt &
                       10pt & 11pt & 12pt & 14pt & 17pt & 20pt \\
 \cmd{\tiny}         &  5pt &  6pt &  7pt &  8pt &  9pt & 10pt &
                       11pt & 12pt & 14pt & 17pt & 20pt & 25pt \\
@@ -681,13 +681,13 @@ Class option & \Lopt{9pt} & \Lopt{10pt} & \Lopt{11pt} & \Lopt{12pt} & \Lopt{14pt
                       48pt & 60pt & 72pt & 84pt & 96pt & 108pt \\
 \cmd{\Huge}         & 17pt & 20pt & 25pt & 30pt & 36pt & 48pt &
                       60pt & 72pt & 84pt & 96pt & 108pt & 120pt \\
-\cmd{\HUGE}         & 20pt & 25pt & 30pt & 36pt & 48pt & 60pt & 
+\cmd{\HUGE}         & 20pt & 25pt & 30pt & 36pt & 48pt & 60pt &
                       72pt & 84pt & 96pt & 108pt & 120pt & 132pt \\ \bottomrule
 \end{tabular}
 \end{adjustwidth}
 \end{table}
 
-    Whereas the standard font sizes range from 5pt to 25pt, \Mname\  
+    Whereas the standard font sizes range from 5pt to 25pt, \Mname\
 provides for fonts ranging from 4pt to 132pt. That is: \par
 {\fontsize{4}{5}\selectfont from the 4pt size (the 9pt \cs{miniscule} size)} \par
 {\fontsize{9}{10}\selectfont through the 9pt normal size\raggedright\par}% \par
@@ -745,7 +745,7 @@ the following page?
   {\cs{traditionalparskip}}%
   {Sets the interparagraph spacing to its traditional value.}
 In the input text the end of a paragraph is indicated either by leaving
-a blank line, or by the \cs{par} command. 
+a blank line, or by the \cs{par} command.
 The length \lnc{\parskip} is the inter-paragraph spacing, and is normally 0pt.
 You can change this by saying, for example:
 \begin{lcode}
@@ -755,16 +755,16 @@ but you are likely to find that many things have changed that you
 did not expect, because \ltx\ uses the \cs{par} command in many
 places that are not obvious.
 
-If, in any event, you wish to do a disservice to your readers you can use 
+If, in any event, you wish to do a disservice to your readers you can use
 \cmd{\abnormalparskip} to set the inter-paragraph spacing to
 a value of your own choosing. Using the \cmd{\nonzeroparskip} will set
 the spacing to  what might be a reasonable non-zero value.\footnote{Except
-that all values except zero are unreasonable.} 
+that all values except zero are unreasonable.}
 Both these macros try and eliminate the worst of the side effects that occur
 if you just simply change \lnc{\parskip} directly.
 
-Following the \cmd{\traditionalparskip} declaration all will be returned 
-to their traditional values. 
+Following the \cmd{\traditionalparskip} declaration all will be returned
+to their traditional values.
 
     I based the code for these functions upon the NTG classes~\cite{NTG}
 which indicated some of the pitfalls in increasing the spacing. The difficulty
@@ -803,32 +803,32 @@ harder to read\footnote{I certainly found them so when I was having to read
 them before examining the candidates for their degrees. The writers of the
 regulations, which were invariably single spaced, seemed immune to any
 suggestions.} but perhaps that is the purpose, or maybe they have stock
-(shares) in papermills and lumber companies, as the theses were usually 
+(shares) in papermills and lumber companies, as the theses were usually
 required to be printed single sided as well.
 
 \begin{syntax}
 \lnc{\baselineskip} \lnc{\onelineskip} \\
 \end{syntax}
-The length \lnc{\baselineskip} is the space, or 
-leading\index{leading}, between the baselines of adjacent text lines, 
+The length \lnc{\baselineskip} is the space, or
+leading\index{leading}, between the baselines of adjacent text lines,
 and is constant
 throughout a paragraph. The value  may change
-depending on the size of the current font. More precisely, the 
-\cmd{\baselineskip} depends on the font being used at the \emph{end} of 
+depending on the size of the current font. More precisely, the
+\cmd{\baselineskip} depends on the font being used at the \emph{end} of
 the paragraph. The class also provides the length \lnc{\onelineskip}
 which is the default leading for the normal body font.\footnote{That
   is \cmd{\onelineskip} is set in the \text{memX.clo} file
   corresponding to the font size class option. For \texttt{10pt}, the
   size is set via \texttt{mem10.clo}.} As far as the class
 is concerned this is a constant value; that is, unlike \lnc{\baselineskip},
-it never alters \lnc{\onelineskip}. You can use (fractions) of 
-\lnc{\onelineskip} to specify vertical spaces in terms of normal text 
+it never alters \lnc{\onelineskip}. You can use (fractions) of
+\lnc{\onelineskip} to specify vertical spaces in terms of normal text
 lines.
 
-    The following is heavily based on the \Lpack{setspace} 
+    The following is heavily based on the \Lpack{setspace}
 package~\cite{SETSPACE}, but
-the names have been changed to avoid any clashes. Like the nonzero 
-\lnc{\parskip}, the \lnc{\baselineskip} rears its head in many places, and 
+the names have been changed to avoid any clashes. Like the nonzero
+\lnc{\parskip}, the \lnc{\baselineskip} rears its head in many places, and
 it is hard for a package to get at the internals of the overlying class
 and kernel code. This is not to say that all is well with trying to deal
 with it at the class level.
@@ -894,7 +894,7 @@ with it at the class level.
   {Change the baselineskip by \meta{factor}.}
 The \cmd{\setSingleSpace} command is meant to be used to
 adjust \emph{slightly} the normal spacing between lines, perhaps because
-the font being used looks too cramped or loose. The effect is that the 
+the font being used looks too cramped or loose. The effect is that the
 normal \lnc{\baselineskip} spacing will be multiplied by \meta{factor}, which
 should be close to 1.0. Using \cmd{\setSingleSpace} will also reset
 the float and page note spacings.
@@ -968,9 +968,9 @@ earlier, for when you want to change the spacing locally.
 
 
 If you have increased the interlinear space in the text you may wish, or be
-required, to increase it around displays (of maths). 
-The declaration \cmd{\setDisplayskipStretch} will increase the before 
-and after displayskips by \meta{fraction}, which must be at least 0.0. 
+required, to increase it around displays (of maths).
+The declaration \cmd{\setDisplayskipStretch} will increase the before
+and after displayskips by \meta{fraction}, which must be at least 0.0.
 More precisely, it defines \cmd{\memdskipstretch} to be \meta{fraction}.
 The \cmd{\noDisplayskipStretch} declaration
 sets the skips back to their normal values. It is equivalent to
@@ -988,7 +988,7 @@ redefine \cmd{\memdskips} to do nothing. Its original specification is:
   \advance\belowdisplayshortskip \memdskipstretch\belowdisplayshortskip}
 \end{lcode}
 
-    If you need to use a \Ie{minipage} as a stand-alone item in a widely 
+    If you need to use a \Ie{minipage} as a stand-alone item in a widely
 spaced text then you
 may need to use the \Ie{vminipage} environment instead to get the before and
 after spacing correct.
@@ -1003,7 +1003,7 @@ after spacing correct.
 \index{space!interword|(}
 
 
-    \tx\ tries very hard to keep text lines justified while keeping the 
+    \tx\ tries very hard to keep text lines justified while keeping the
 interword spacing as constant as possible, but sometimes fails and complains
 about an overfull hbox.
 
@@ -1018,35 +1018,35 @@ about an overfull hbox.
   {Declaration for \tx\ to minimise interword space variations in justified text lines.}
 \glossary(sloppy)%
   {\cs{sloppy}}%
-  {Declaration for \tx\ to allow large interword space variations in justified 
+  {Declaration for \tx\ to allow large interword space variations in justified
    text lines.}%
 \glossary(sloppypar)%
   {\senv{sloppypar}}%
   {Typeset contents of the enclosed paragraph(s) using \cs{sloppy}.}%
 \glossary(midsloppy)%
   {\cs{midsloppy}}%
-  {Declaration for \tx\ to allow moderate interword space variations in justified 
+  {Declaration for \tx\ to allow moderate interword space variations in justified
    text lines.}%
 \glossary(midsloppypar)%
   {\senv{midsloppypar}}%
   {Typeset contents of the enclosed paragraph(s) using \cs{midsloppy}.}%
 
-    The default mode for \ltx\ typesetting is \cmd{\fussy} where 
-the (variation of) interword spacing in justified text is kept to a 
+    The default mode for \ltx\ typesetting is \cmd{\fussy} where
+the (variation of) interword spacing in justified text is kept to a
 minimum. Following the \cmd{\sloppy}
-declaration there may be a much looser setting of justified text. 
+declaration there may be a much looser setting of justified text.
 The \Ie{sloppypar} environment is equivalent to:
 \begin{lcode}
 {\par \sloppy ... \par}
 \end{lcode}
 
     Additionally the class provides the \cmd{\midsloppy} declaration (and the
-\Ie{midsloppypar} environment) which allows a setting somewhere between 
-\cmd{\fussy} and \cmd{\sloppy}. Using \cmd{\midsloppy} you will get fewer 
-overfull lines compared with \cmd{\fussy} and fewer obvious large 
+\Ie{midsloppypar} environment) which allows a setting somewhere between
+\cmd{\fussy} and \cmd{\sloppy}. Using \cmd{\midsloppy} you will get fewer
+overfull lines compared with \cmd{\fussy} and fewer obvious large
 interword spaces than with \cmd{\sloppy}.
-I have used \cmd{\midsloppy} for this manual; it hasn't prevented 
-overfull lines or noticeably different interword spaces, but has markedly 
+I have used \cmd{\midsloppy} for this manual; it hasn't prevented
+overfull lines or noticeably different interword spaces, but has markedly
 reduced them compared with \cmd{\fussy} and \cmd{\sloppy} respectively.
 
 \index{overfull lines|)}
@@ -1055,13 +1055,13 @@ reduced them compared with \cmd{\fussy} and \cmd{\sloppy} respectively.
 \section{Sloppybottom}
 
 \indextwo{widow}{line}\indextwo{orphan}{line}
-    \tx\ does its best to avoid widow and orphan lines --- a widow is where 
-the last line of a paragraph ends up at the top of a page, and an 
+    \tx\ does its best to avoid widow and orphan lines --- a widow is where
+the last line of a paragraph ends up at the top of a page, and an
 orphan\footnote{Knuth uses the term `club' instead of the normal typographers'
-terminology.} 
+terminology.}
 is when the first line of a paragraph is at the bottom of a page.
 
-    The following is the generally suggested method of eliminating widows 
+    The following is the generally suggested method of eliminating widows
 and orphans, but it may well result in some odd looking pages, especially
 if \cmd{\raggedbottom} is not used.
 \begin{lcode}
@@ -1092,7 +1092,7 @@ same page. \\
 \hfill /iaw (from \ctt, \textit{widow handling?}, May 2006)
 \end{quote}
 
-As so often happens, Donald Arseneau\index{Arseneau, Donald} 
+As so often happens, Donald Arseneau\index{Arseneau, Donald}
 came up with a solution.
 
 \begin{syntax}
@@ -1103,7 +1103,7 @@ came up with a solution.
   {Declaration for \tx\ to allow an extra line at the bottom of a page.
    The \cs{topskip} must have been increased beforehand.}%
 The declaration \cmd{\sloppybottom} lets \tx\ put an extra line at
-the bottom of a page to avoid a widow on the following page. 
+the bottom of a page to avoid a widow on the following page.
 
     The \lnc{\topskip} must have been increased beforehand for this to
 work (a 60\% increase is reasonable) and this will push the text
@@ -1116,7 +1116,7 @@ may reduce the number of lines per page). For example, in the preamble:
 \end{lcode}
 
 \indextwo{widow}{line}\indextwo{orphan}{line}
-    The late Michael Downes\index{Downes, Michael} provided the following 
+    The late Michael Downes\index{Downes, Michael} provided the following
 (from \ctt\ \textit{widow/orphan control package (for 2e)?}, 1998/08/31):
 \begin{quote}
     For what it's worth here are the penalty values that I use when I don't
@@ -1130,7 +1130,7 @@ package form and post it to CTAN. \\
 \begin{lcode}
 % set \clubpenalty, etc. to distinctive values for use
 % in tracing page breaks. These values are chosen so that
-% no single penalty will absolutely prohibit a page break, but 
+% no single penalty will absolutely prohibit a page break, but
 % certain combinations of two or more will.
 \clubpenalty=9996
 \widowpenalty=9999
@@ -1150,10 +1150,10 @@ package form and post it to CTAN. \\
 \end{lcode}
 
 \indextwo{widow}{line}\indextwo{orphan}{line}
-    As you can see, perfect automatic widow/orphan control is problematic 
+    As you can see, perfect automatic widow/orphan control is problematic
 though typographers are typically more concerned about widows than orphans ---
 a single line of a paragraph somehow looks worse at the top of a page than
-at the bottom. If all else fails, the solution is either to live with the 
+at the bottom. If all else fails, the solution is either to live with the
 odd line or to reword the text.
 
 \section{Text case}
@@ -1185,17 +1185,17 @@ like \Lpack{textcase} for this.
   {\cs{MakeTextLowercase}\marg{text}}
   {Lower case \meta{text} by leave math, references, citations and
     \cs{NoCaseChange}\marg{text} alone.}
-Thus 
+Thus
 \begin{verbatim}
-\MakeUppercase{abc\ae\ \( a = b \)  and $\alpha \neq a$ 
+\MakeUppercase{abc\ae\ \( a = b \)  and $\alpha \neq a$
   or even \ensuremath{x=y} and $\ensuremath{x=y}$}
 \end{verbatim}
 Should produce (the upper is \cs{MakeUppercase} the latter line is manually typed):
 \begin{quotation}
-\MakeUppercase{abc\ae\ \( a = b \)  and $\alpha \neq a$ 
+\MakeUppercase{abc\ae\ \( a = b \)  and $\alpha \neq a$
   or even \ensuremath{x=y} and $\ensuremath{x=y}$}
 
-ABC\AE\ \( a = b \)  AND $\alpha \neq a$ 
+ABC\AE\ \( a = b \)  AND $\alpha \neq a$
   OR EVEN \ensuremath{x=y} AND $\ensuremath{x=y}$
 \end{quotation}
 
@@ -1209,12 +1209,12 @@ In case you have some text should should \emph{not} be altered, use
    or \cs{MakeTextLowercase}.}
 Example
 \begin{verbatim}
-\MakeTextUppercase{% 
+\MakeTextUppercase{%
    The new \NoCaseChange{iPhone} yet more text}
 \end{verbatim}
 which produces
 \begin{quotation}
-\MakeTextUppercase{% 
+\MakeTextUppercase{%
    The new \NoCaseChange{iPhone} yet more text}
 \end{quotation}
 
@@ -1320,9 +1320,9 @@ See \cite[\sectionrefname 7]{USRGUIDE} for more.
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

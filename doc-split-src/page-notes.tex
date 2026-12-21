@@ -16,7 +16,7 @@ for fixed marginal notes and sidebars.
 \index{footnote|(}
 
 
-    A footnote can be considered to be a special kind of float\index{float} 
+    A footnote can be considered to be a special kind of float\index{float}
 that is put at the bottom of a page.
 
 \begin{syntax}
@@ -46,10 +46,10 @@ it is used anywhere else (like in a \Ie{tabular}).
   {Typesets a footnote mark.}
 \glossary(footnotetext)%
   {\cs{footnotetext}\oarg{num}\marg{text}}%
-  {Typesets \meta{text} as a footnote at the bottom of the page but does 
+  {Typesets \meta{text} as a footnote at the bottom of the page but does
    not put a mark in the main text.}
     You can use \cmd{\footnotemark} to put a marker in the main text; the value
-is determined just like that for \cmd{\footnote}. Footnote text can be put 
+is determined just like that for \cmd{\footnote}. Footnote text can be put
 at the bottom of the page via \cmd{\footnotetext}; if the optional \meta{num}
 is given it is used as the mark's value, otherwise the value of the
 \Icn{footnote} counter is used.
@@ -58,7 +58,7 @@ defined like:
 \begin{lcode}
 \newcommand{\footnote}[1]{\footnotemark\footnotetext{#1}}
 \end{lcode}
-In any event, you can use a combination of \cmd{\footnotemark} and 
+In any event, you can use a combination of \cmd{\footnotemark} and
 \cmd{\footnotetext} to do footnoting where \ltx\ would normally get upset.
 
 
@@ -70,8 +70,8 @@ In any event, you can use a combination of \cmd{\footnotemark} and
   {\cs{footref}{labstr}}%
   {Reference a labelled footnote.}
     On occasions it may be desirable to make more than one reference
-to the text of a footnote\index{footnote!reference}. This can be done by 
-putting a \cmd{\label} in the footnote and then using \cmd{\footref} to refer 
+to the text of a footnote\index{footnote!reference}. This can be done by
+putting a \cmd{\label} in the footnote and then using \cmd{\footref} to refer
 to the label; this prints the footnote mark. For example:
 % \begin{comment}
 % %%% in memdesign, not memman
@@ -109,10 +109,10 @@ In this manual, the last line above prints:
 \glossary(multfootsep)%
   {\cs{multfootsep}}%
   {Separator between adjacent footnote marks.}
-In the standard classes if two or more footnotes are applied 
+In the standard classes if two or more footnotes are applied
 sequentially\footnote{One footnote}\footnote{Immediately followed by another}
 then the markers in the text are just run together. The class, like the
-\Lpack{footmisc}~\cite{FOOTMISC} and \Lpack{ledmac} packages, inserts a 
+\Lpack{footmisc}~\cite{FOOTMISC} and \Lpack{ledmac} packages, inserts a
 separator\index{footnote!marker separator}
 between the marks. In the class the macro \cmd{\multfootsep} is used as
 the separator. Its default definition is:
@@ -133,10 +133,10 @@ the separator. Its default definition is:
   {Typeset footnotes below bottom floats.}
 In the standard classes, footnotes on a page that has a float at the
 bottom are typeset before the float. I think that this looks
-peculiar. Following the \cmd{\feetbelowfloat} declaration footnotes 
-will be typeset at the bottom of the page below any bottom 
-floats;\index{footnote!bottom float} 
-they will also be typeset at the bottom of \cmd{\raggedbottom} pages 
+peculiar. Following the \cmd{\feetbelowfloat} declaration footnotes
+will be typeset at the bottom of the page below any bottom
+floats;\index{footnote!bottom float}
+they will also be typeset at the bottom of \cmd{\raggedbottom} pages
 as opposed to being
 put just after the bottom line of text. The standard positioning is
 used following the \cmd{\feetabovefloat} declaration, which is the default.
@@ -170,21 +170,21 @@ used following the \cmd{\feetabovefloat} declaration, which is the default.
   {\cs{verbfootnote}\oarg{num}\marg{text}}%
   {Like \cs{footnote} except that \meta{text} can contain verbatim material.}
  The macro \cmd{\verbfootnote} is like the normal \cmd{\footnote}
-except that its \meta{text} argument\index{footnote!verbatim text} 
+except that its \meta{text} argument\index{footnote!verbatim text}
 can contain verbatim material.
 For example, the next two paragraphs are typeset by this code:
  \begin{lcode}
     Below, footnote~\ref{fn1} is a \verb?\footnote? while
 footnote~\ref{fn2} is a \verb?\verbfootnote?.
 
-    The \verb?\verbfootnote? command should 
+    The \verb?\verbfootnote? command should
 appear\footnote{There may be some problems if color is
 		 used.\label{fn1}}
-to give identical results as the normal \verb?\footnote?, 
-but it can include some verbatim 
-text\verbfootnote{The \verb?\footnote? macro, like all 
-                  other macros except for \verb?\verbfootnote?, 
-                  can not contain verbatim text in its 
+to give identical results as the normal \verb?\footnote?,
+but it can include some verbatim
+text\verbfootnote{The \verb?\footnote? macro, like all
+                  other macros except for \verb?\verbfootnote?,
+                  can not contain verbatim text in its
                   argument.\label{fn2}}
 in the \meta{text} argument.
 \end{lcode}
@@ -192,11 +192,11 @@ in the \meta{text} argument.
      Below, footnote~\ref{fn1} is a \verb?\footnote? while
  footnote~\ref{fn2} is a \verb?\verbfootnote?.
 
-     The \verb?\verbfootnote? command should 
+     The \verb?\verbfootnote? command should
  appear\footnote{There may be some problems if color is
 		 used.\label{fn1}}
  to give identical results as the normal \verb?\footnote?, but it
- can include some verbatim 
+ can include some verbatim
  text\verbfootnote{The \verb?\footnote? macro, like all other macros
 		   except for \verb?\verbfootnote?, can not contain
 		   verbatim text in its argument.\label{fn2}}
@@ -223,17 +223,17 @@ in the \meta{text} argument.
   {\cs{paragraphfootnotes}}%
   {Typeset footnotes as a single paragraph.}
 
-Normally, each footnote\index{footnotes!as paragraphs} 
+Normally, each footnote\index{footnotes!as paragraphs}
 starts a new paragraph. The class provides three
-other\index{footnote!styles} styles, making four in all. 
+other\index{footnote!styles} styles, making four in all.
 Following the \cmd{\twocolumnfootnotes}\index{footnotes!as two columns}
 declaration footnotes will be typeset in two columns, and similarly
-they are typeset in three columns\index{footnotes!as three columns} 
+they are typeset in three columns\index{footnotes!as three columns}
 after the \cmd{\threecolumnfootnotes}
-declaration. Footnotes are run together as a single 
+declaration. Footnotes are run together as a single
 paragraph\index{footnotes!as a paragraph} after the
 \cmd{\paragraphfootnotes} declaration. The default style is used after
-the \cmd{\plainfootnotes} declaration. 
+the \cmd{\plainfootnotes} declaration.
 
 \begin{caveat}
   Following \cmd{\paragraphfootnotes} the footnotes should only be a
@@ -241,11 +241,11 @@ the \cmd{\plainfootnotes} declaration.
 \end{caveat}
 
 
-   The style can be changed at any 
+   The style can be changed at any
 time but there may be odd effects if the change is made in the middle of
 a page when there are footnotes before and after the declaration. You may
-find it interesting to try changing styles in an article type document 
-that uses \cmd{\maketitle} and \cmd{\thanks}, and some footnotes on the 
+find it interesting to try changing styles in an article type document
+that uses \cmd{\maketitle} and \cmd{\thanks}, and some footnotes on the
 page with the title:
 \begin{lcode}
 \title{...\thanks{...}}
@@ -264,7 +264,7 @@ page with the title:
 \glossary(footfudgefiddle)%
   {\cs{footfudgefiddle}}%
   {Integer number (default 64) to help when typesetting \cs{paragraphfootnotes}.}
-Paragraphed footnotes may overflow\index{footnote!too long} 
+Paragraphed footnotes may overflow\index{footnote!too long}
 the bottom of a page. \tx\ has
 to estimate the amount of space that the paragraph will require once
 all the footnotes are assembled into it. It then chops off the main text
@@ -277,7 +277,7 @@ fix most overruns.
 \begin{lcode}
 \renewcommand*{\footfudgefiddle}{70}
 \end{lcode}
-You must use an integer in the redefinition as the command is going to be 
+You must use an integer in the redefinition as the command is going to be
 used in a place where \tx\ expects an integer.
 
 \LMnote{2010/09/17}{removed the text below, I see no reason for adding
@@ -297,13 +297,13 @@ this to memoir, so it is now removed from the manual}
 %   {\cs{footnoteC}\marg{text}}%
 %   {A series C footnote.}
 %
-%     In addition to the regular \cmd{\footnote} the class provides 
-% three further\index{footnote!series} series 
+%     In addition to the regular \cmd{\footnote} the class provides
+% three further\index{footnote!series} series
 % of footnotes, namely the `A', `B', and `C' series which are
 % distinguished by appending the series' uppercase letter at the end of
 % the command, like \cmd{\footnoteB} for the `B' series.
-% Perhaps the normal footnotes are required, 
-% marked\index{footnote!marker} flagged with arabic numerals, and another 
+% Perhaps the normal footnotes are required,
+% marked\index{footnote!marker} flagged with arabic numerals, and another
 % kind of footnote flagged with roman numerals. Each series has its own
 % \cmd{\footnotemarkB}, \cmd{\footnotetextB} and so on matching the regular
 % commands.
@@ -335,8 +335,8 @@ this to memoir, so it is now removed from the manual}
     If you need further series you can create you own.
 A new footnote series\index{footnote!new series} is
 created by the \cmd{\newfootseries} macro, where \meta{series} is an
-alphabetic identifier for the series. This is most conveniently a 
-single (upper case) letter, for example \texttt{P}. 
+alphabetic identifier for the series. This is most conveniently a
+single (upper case) letter, for example \texttt{P}.
 
     Calling, say, \verb?\newfootnoteseries{Q}? creates a set of macros
 equivalent to those for the normal \cmd{\footnote} but with the \meta{series}
@@ -348,7 +348,7 @@ appended. These include \cs{footnoteQ}, \cs{footnotemarkQ},
 of a paragraph per note. The series' style can be changed by using one
 of the \cs{...footstyle} commands.\index{footnote!style}
 
-    For example, to have a `P' (for paragraph) series using roman numerals 
+    For example, to have a `P' (for paragraph) series using roman numerals
 as markers which, in the main text are superscript with a closing parenthesis
 and at the foot are on the baseline followed by an endash, and the text is
 set in italics at the normal footnote size:
@@ -363,7 +363,7 @@ set in italics at the normal footnote size:
 \end{lcode}
 This can then be used like:
 \begin{lcode}
-.... this sentence\footnoteP{A `p' footnote\label{fnp}} 
+.... this sentence\footnoteP{A `p' footnote\label{fnp}}
 includes footnote~\footrefP{fnp}.
 \end{lcode}
 
@@ -372,14 +372,14 @@ of the footnote-related length commands, such as \lnc{\footmarkwidth}
 and \lnc{\footmarksep}, nor does it create versions of \cmd{\footnoterule}.
 
    At the foot of the page footnotes are grouped according to their series;
-all ordinary footnotes are typeset, then all the first series footnotes 
+all ordinary footnotes are typeset, then all the first series footnotes
 (if any), then the second series, and so on. The ordering corresponds to
 the order of \cmd{\newfootnoteseries} commands.
 
      If you can't specify a particular footnote style using the
 class facilities the \Lpack{footmisc}
-package~\cite{FOOTMISC} provides a range of styles. 
-A variety of styles also comes with the \Lpack{ledmac} package~\cite{LEDMAC} 
+package~\cite{FOOTMISC} provides a range of styles.
+A variety of styles also comes with the \Lpack{ledmac} package~\cite{LEDMAC}
 which additionally provides several classes of footnotes that can be mixed
 on a page.
 
@@ -388,7 +388,7 @@ on a page.
 \subsection{Styling}
 
 \index{footnote!styling|(}
-     The parameters controlling the vertical spacing of footnotes are 
+     The parameters controlling the vertical spacing of footnotes are
  illustrated in \fref{fig:fn}.
 
  \begin{figure}
@@ -401,16 +401,16 @@ on a page.
 
      There is a discussion in \Sref{sec:thanks} starting on
 \pref{sec:thanks} about how to style the \cmd{\thanks} command; footnotes
-can be similarly styled. 
+can be similarly styled.
 
-    The \cmd{\footnote} macro (and its relations) essentially does three 
+    The \cmd{\footnote} macro (and its relations) essentially does three
 things:
 \begin{itemize}
-\item Typesets a marker\index{footnote!marker} at the point where 
+\item Typesets a marker\index{footnote!marker} at the point where
       \cmd{\footnote} is called;
-\item Typesets a marker\index{footnote!marker} at the bottom of the page 
+\item Typesets a marker\index{footnote!marker} at the bottom of the page
       on which \cmd{\footnote} is called;
-\item Following the marker at the bottom of the page, typesets the 
+\item Following the marker at the bottom of the page, typesets the
       text \index{footnote!text} of the footnote.
 \end{itemize}
 
@@ -428,8 +428,8 @@ things:
 The \cmd{\footnote} macro calls the kernel command \cmd{\@makefnmark} to
 typeset the footnote marker at the point where \cmd{\footnote} is called
 (the value of the marker is kept in the macro \cmd{\@thefnmark}
-which is defined by the \cmd{\footnote} or \cmd{\footnotemark} macros). 
-The default definition typesets the mark\index{footnote!marker!styling} 
+which is defined by the \cmd{\footnote} or \cmd{\footnotemark} macros).
+The default definition typesets the mark\index{footnote!marker!styling}
 as a superscript and is effectively
 \LMnote{2014/05/07}{\cs{@makefnmark} does not take arguments}
 \begin{lcode}
@@ -467,7 +467,7 @@ The class macro for typesetting the marker at the foot of the page is
 \end{lcode}
 where the \verb?#1? indicates the position of \cmd{\@thefnmark} in the style.
 The default results in the mark being set as a superscript.
-For example, to have the marker set on the baseline 
+For example, to have the marker set on the baseline
 and followed by a right parenthesis, do
 \begin{lcode}
 \footmarkstyle{#1) }
@@ -488,11 +488,11 @@ and followed by a right parenthesis, do
 The mark is typeset in a box of width \lnc{\footmarkwidth}
 If this is negative, the mark is outdented
 into the margin, if zero the mark is flush left, and when positive
-the mark is indented. The mark is followed by the 
+the mark is indented. The mark is followed by the
 text\index{footnote!text} of the footnote. Second and later lines of the
 text are offset by the length \lnc{\footmarksep} from the end of the box.
 The first line of a paragraph within a footnote is indented by
-\lnc{\footparindent}. 
+\lnc{\footparindent}.
  The default values for these lengths are:
 \begin{lcode}
 \setlength{\footmarkwidth}{1.8em}
@@ -507,11 +507,11 @@ The first line of a paragraph within a footnote is indented by
 \glossary(foottextfont)%
   {\cs{foottextfont}}%
   {Font for footnote text.}
-The text in the footnote\index{footnote!text!font} is typeset using 
+The text in the footnote\index{footnote!text!font} is typeset using
 the \cmd{\foottextfont} font. The default is \cmd{\footnotesize}.
 
 \leavevmode\Added{Summer 2023} In case you wanted the footnotes to be
-typeset ragged right you can use 
+typeset ragged right you can use
 \begin{lcode}
   \renewcommand\foottextfont{\footnotesize\raggedright}
 \end{lcode}
@@ -531,12 +531,12 @@ used with paragraph footnotes.
 \setlength{\footparindent}{1em}
 \newcommand{\foottextfont}{\footnotesize}
 \end{lcode}
-to replicate the standard footnote layout. 
+to replicate the standard footnote layout.
 
     You might like to try the
 combinations of \lnc{\footmarkwidth} and \lnc{\footmarksep} listed
 in \tref{tab:fnstyle} to see which you might prefer.
-Not listed in the \tablerefname, to get the marker flushleft and then 
+Not listed in the \tablerefname, to get the marker flushleft and then
 the text set as a block paragraph you can try:
 \begin{lcode}
 \setlength{\footmarkwidth}{1.8em}
@@ -569,37 +569,37 @@ flush against the text
 \end{table}
 
     As an example of a rather different scheme, in at least one discipline
-the footnoted text in the main body has a 
-marker\index{footnote!marker!multiple} at each end. It is possible 
+the footnoted text in the main body has a
+marker\index{footnote!marker!multiple} at each end. It is possible
 to define a macro to do this:
 \begin{lcode}
 \newcommand{\wrapfootnote}[1]{\stepcounter\@mpfn%
   %  marks in the text
-  \protected@xdef\@thefnmark{\thempfn}% 
+  \protected@xdef\@thefnmark{\thempfn}%
   \@footnotemark #1\@footnotemark%
   %  marks at the bottom
-  \protected@xdef\@thefnmark{\thempfn--\thempfn}% 
+  \protected@xdef\@thefnmark{\thempfn--\thempfn}%
   \@footnotetext}
 \end{lcode}
 \makeatletter
 \newcommand{\wrapfootnote}[1]{\stepcounter\@mpfn%
   % marks in the text
-  \protected@xdef\@thefnmark{\thempfn}% 
+  \protected@xdef\@thefnmark{\thempfn}%
   \@footnotemark #1\@footnotemark%
   % marks at the bottom
   \protected@xdef\@thefnmark{\thempfn--\thempfn}%
   \@footnotetext}
 \makeatother
-The macro is based on a posting to \ctt{} by Donald 
-Arseneau\index{Arseneau, Donald} in November 2003, 
+The macro is based on a posting to \ctt{} by Donald
+Arseneau\index{Arseneau, Donald} in November 2003,
 and is used like this:
 \begin{lcode}
-Some 
-\wrapfootnote{disciplines}{For example, Celtic studies.} 
+Some
+\wrapfootnote{disciplines}{For example, Celtic studies.}
 require double marks in the text.
 \end{lcode}
-Some 
-\wrapfootnote{disciplines}{For example, Celtic studies.} 
+Some
+\wrapfootnote{disciplines}{For example, Celtic studies.}
 require double marks in the text.
 
 
@@ -624,24 +624,24 @@ require double marks in the text.
 \setlength{\footmarksep}{-\footmarkwidth}
 \footmarkstyle{#1}
 
-The \cmd{\fnsymbol} macro typesets the representation of the 
-counter \meta{counter} like a footnote\index{footnote!symbol} symbol. 
-Internally it uses the kernel \cmd{\@fnsymbol} macro which converts 
+The \cmd{\fnsymbol} macro typesets the representation of the
+counter \meta{counter} like a footnote\index{footnote!symbol} symbol.
+Internally it uses the kernel \cmd{\@fnsymbol} macro which converts
 a positive integer \meta{num} to a symbol. If you are not fond of
-the standard ordering\index{footnote!symbol!order} of the footnote 
+the standard ordering\index{footnote!symbol!order} of the footnote
 symbols, this is the macro to change. Its
 original definition is:
 \begin{lcode}
 \def\@fnsymbol#1{\ensuremath{%
-  \ifcase#1\or *\or \dagger\or \ddagger\or 
-  \mathsection\or \mathparagraph\or \|\or **\or 
+  \ifcase#1\or *\or \dagger\or \ddagger\or
+  \mathsection\or \mathparagraph\or \|\or **\or
   \dagger\dagger \or \ddagger\ddagger \else\@ctrerr\fi}}
 \end{lcode}
 \makeatletter
 \let\m@mold@fnsymbol\@fnsymbol
 \def\@fnsymbol#1{\ensuremath{%
-  \ifcase#1\or *\or \dagger\or \ddagger\or 
-  \mathsection\or \mathparagraph\or \|\or **\or 
+  \ifcase#1\or *\or \dagger\or \ddagger\or
+  \mathsection\or \mathparagraph\or \|\or **\or
   \dagger\dagger \or \ddagger\ddagger \else\@ctrerr\fi}}
 \makeatother
 This, as shown by \verb?\@fnsymbol{1},...\@fnsymbol{9}? produces the series:
@@ -657,7 +657,7 @@ This, as shown by \verb?\@fnsymbol{1},...\@fnsymbol{9}? produces the series:
 \@fnsymbol{8}, and
 \@fnsymbol{9}.
 %\@fnsymbol{10}  % out of bounds
-\makeatother 
+\makeatother
 \end{center}
 
 \makeatletter
@@ -666,7 +666,7 @@ This, as shown by \verb?\@fnsymbol{1},...\@fnsymbol{9}? produces the series:
   \mathsection\or \|\or \mathparagraph\or **\or \dagger\dagger
   \or \ddagger\ddagger \else\@ctrerr\fi}}
 \makeatother
-    Robert Bringhurst quotes the following as the traditional 
+    Robert Bringhurst quotes the following as the traditional
 ordering\index{footnote!symbol!order} (at least up
 to \makeatletter\@fnsymbol{6}\makeatother):
 \begin{center}
@@ -680,7 +680,7 @@ to \makeatletter\@fnsymbol{6}\makeatother):
 \@fnsymbol{7},
 \@fnsymbol{8}, and
 \@fnsymbol{9}.
-\makeatother 
+\makeatother
 \end{center}
 You can obtain this sequence by redefining \cmd{\@fnsymbol} as:
 \begin{lcode}
@@ -711,7 +711,7 @@ or to use roman numerals instead of the regular arabic numbers:
 {\cs{footnoterule}}%
 {Rule separating footnotes from the main text.}
 
-    The rule separating footnotes from the main text is specified 
+    The rule separating footnotes from the main text is specified
 by \cmd{\footnoterule}:
 \begin{lcode}
 \newcommand*{\footnoterule}{%
@@ -727,7 +727,7 @@ If you don't want a rule (but you might later), then the easiest method is:
 and if you later want rules you can write:
 \begin{lcode}
 \let\footnoterule\oldfootnoterule
-\end{lcode} 
+\end{lcode}
 
 
 \fancybreak{}
@@ -758,7 +758,7 @@ Internally \cmd{\setfootins} also sets the skips being used by
 \section{Marginal notes}
 
 
- 
+
 \LMnote{2010/01/**}{added a reference back to \cs{setmarginnotes}}
 Some marginalia can also be considered to be kinds of floats.  The
 class provides the standard margin notes\index{margin note} via
@@ -790,12 +790,12 @@ to another is controlled by \cmd{\setmarginnotes}, see
   {Sets the normal margins used by \cs{marginpar}(the default).}
  Just as a reminder, the \cmd{\marginpar} macro puts \meta{text} into
 the margin alongside the typeblock --- the particular margin depends
-on the document style and the particular page. 
+on the document style and the particular page.
 
 \LMnote{2010/01/**}{explained why the need for the
   \cs{marginparmargin} macro}
 The interface for specifying which margin \cmd{\marginpar} (and
-friends) write to, have long been quite cluttered, so we have in 2010 
+friends) write to, have long been quite cluttered, so we have in 2010
 adopted a more textual and natural interface. For \cmd{\marginpar} the
 macro is named \cmd{\marginparmargin}\marg{placement} with possible
 placements: \emph{left}, \emph{right}, \emph{outer}, and
@@ -816,9 +816,9 @@ The default corresponds to \verb?\marginparmargin{outer}?.
      \small
     \item[Two column document] If the note is placed in the first
       column, to the left, otherwise  to the right, irrespective the
-      document being one- or two-side and of the users choices. 
+      document being one- or two-side and of the users choices.
 \item[One sided document] If user specified \emph{left}, notes are
-  placed to the left, otherwise to the right. 
+  placed to the left, otherwise to the right.
 \item[Two sided document] depends on whether a recto or verso page:
    \begin{description}
    \item[Recto (odd) page] note is placed on the right if the user
@@ -833,7 +833,7 @@ The default corresponds to \verb?\marginparmargin{outer}?.
   \caption{Interpretation of the arguments to the \cs{Xmargin}
     commands for specifying the side in which to place side note like
     material. \texttt{X} here equals \texttt{marginpar},
-    \texttt{sidepar}, \texttt{sidebar}, or \texttt{sidefoot}.} 
+    \texttt{sidepar}, \texttt{sidebar}, or \texttt{sidefoot}.}
   \label{fig:xmargin}
 \end{figure}
 
@@ -868,7 +868,7 @@ is used will prevent this, at the cost of at least one additional
 
 \section{Side notes}
 
-    The vertical position of margin notes\index{margin note!moved} 
+    The vertical position of margin notes\index{margin note!moved}
 specified via \cmd{\marginpar}
 is flexible so that adjacent notes are prevented from overlapping.
 
@@ -898,8 +898,8 @@ is flexible so that adjacent notes are prevented from overlapping.
 {Macro holding placement like \cs{raggedright} and such.}
 
     The \cmd{\sidepar} macro is similar to \cmd{\marginpar} except that
-it produces side notes\index{side note} that do not float --- 
-they may overlap. 
+it produces side notes\index{side note} that do not float ---
+they may overlap.
 
 The same spacing is used for both \cmd{\marginpar} and \cmd{\sidepar},
 namely the lengths \lnc{\marginparsep} and \lnc{\marginparwidth}. See
@@ -907,7 +907,7 @@ namely the lengths \lnc{\marginparsep} and \lnc{\marginparwidth}. See
 \pref{sec:head-foot-marg}.
 
 The length
-\lnc{\sideparvshift} can be used to make vertical 
+\lnc{\sideparvshift} can be used to make vertical
 adjustments\index{side note!adjust position} to the
 position of \cmd{\sidepar} notes. By default this is set to a value
 of 0pt which should align the top of the note with the text line.
@@ -944,16 +944,16 @@ corresponds to \verb?\sideparmargin{left}?.\footnote{As not to change
   existing documents, we have decided to leave it like that.}
 
 
-    By default the \meta{right} argument is put in the 
+    By default the \meta{right} argument is put in the
 %right
 left%
 \index{side note!text for particular margin} margin. When
 the \Lopt{twoside} option is used the \meta{right} argument is put into
-the %left 
-right 
+the %left
+right
 margin on the verso (even numbered) pages; however, for these pages
 the optional \meta{left} argument is used instead if it is present. For
-two column text the relevant argument is put into the `outer' margin with 
+two column text the relevant argument is put into the `outer' margin with
 respect to the column.
 
 \fancybreak{}
@@ -974,15 +974,15 @@ can read all about them in \texttt{memoir.dtx}.
   {Forces a new paragraph, but with no apparent break in the text.}
     When \ltx\  is deciding where to place the side notes it checks whether
 it is on an odd or even page and sometimes TeX doesn't realise that it has just
-moved onto the next page. Effectively TeX typesets paragraph by paragraph 
+moved onto the next page. Effectively TeX typesets paragraph by paragraph
 (including any side notes) and at the end of each paragraph sees if there
 should have been a page break in the middle of the paragraph. If there was
 it outputs the first part of the paragraph, inserts the page break, and retains
 the second part of the paragraph, without retypesetting it, for eventual
 output at the top of the new page. This means that side notes for any given
 paragraph are in the same margin, either left or right. A side note at the
-end of a paragraph may then end up in the wrong margin. The macro 
-\cmd{\parnopar} forces a new paragraph\index{paragraph break!invisible} 
+end of a paragraph may then end up in the wrong margin. The macro
+\cmd{\parnopar} forces a new paragraph\index{paragraph break!invisible}
 but without appearing to (the first
 line in the following paragraph follows immediately after the last element
 in the prior paragraph with no line break). You can use \cmd{\parnopar}
@@ -997,15 +997,15 @@ example code for another form of a side note, the code is shown in
     Bastiaan also noted that it provided an example of using the
 \lnc{\foremargin} length.
     If you want to try it out, either put the code in your preamble,
-or put it into a package (i.e., \file{.sty} file) without the 
-\cs{makeat...} commands. 
+or put it into a package (i.e., \file{.sty} file) without the
+\cs{makeat...} commands.
 
 
 \section{Sidebars}
 
-    Sidebars\index{sidebar} are typeset in the margin and usually 
-contain material that is ancillary to the main text. They may be long 
-and extend for more than one page.\footnote{Donald 
+    Sidebars\index{sidebar} are typeset in the margin and usually
+contain material that is ancillary to the main text. They may be long
+and extend for more than one page.\footnote{Donald
 Arseneau's\index{Arseneau, Donald} help has been invaluable in getting
 the sidebar code to work.}
 
@@ -1054,13 +1054,13 @@ definition is
 \begin{lcode}
 \newcommand{\sidebarfont}{\normalsize\normalfont}
 \end{lcode}
-Sidebars\index{sidebar!styling} are normally narrow so the text is 
-set raggedright\index{raggedright} to 
+Sidebars\index{sidebar!styling} are normally narrow so the text is
+set raggedright\index{raggedright} to
 reduce hyphenation\index{hyphenation}
-problems and stop items in environments like \Ie{itemize} from overflowing. 
+problems and stop items in environments like \Ie{itemize} from overflowing.
 \LMnote{2010/02/05}{added description of \cs{sidebarform}}
 \LMnote{2010/02/06}{fixed typo}
-More accurately, the text is set according to \cmd{\sidebarform} which is 
+More accurately, the text is set according to \cmd{\sidebarform} which is
 defined as:
 \begin{lcode}
   \newcommand*{\sidebarform}{%
@@ -1088,7 +1088,7 @@ ragged setup which enables hyphenation. This can be achieved by
 
 
 
-    You may run into problems if the \cmd{\sidebar} command comes near 
+    You may run into problems if the \cmd{\sidebar} command comes near
 a pagebreak, or if the sidebar text gets typeset alongside main text that
 has non-uniform line spacing (like around a \cmd{\section}). Further,
 the contents of sidebars may not be typeset if they are too near to the
@@ -1106,7 +1106,7 @@ end of the document.
 \glossary(sidebarvsep)%
   {\cs{sidebarvsep}}%
   {Vertical space between sidebars that fall on the same page.}
-The \meta{text} of a \cmd{\sidebar} is typeset in a column of width 
+The \meta{text} of a \cmd{\sidebar} is typeset in a column of width
 \lnc{\sidebarwidth} and there is a horizontal gap of \lnc{\sidebarhsep}
 between the main text and the sidebar. The length \lnc{\sidebarvsep}
 is the vertical gap between sidebars that fall on the same page; it also
@@ -1129,7 +1129,7 @@ of a sidebar. The default is 0pt which aligns it with the top of the
 typeblock.
 The command \cmd{\setsidebarheight} sets the height of sidebars to
 \meta{height}, without making any allowance for \lnc{\sidebartopsep}.
-The \meta{length} argument should be equivalent to an integral number 
+The \meta{length} argument should be equivalent to an integral number
 of lines. For example:
 \begin{lcode}
 \setsidebarheight{15\onelineskip}
@@ -1148,11 +1148,11 @@ will do the job:
 
     The alignment of the text in a sidebar with the main text may not
 be particularly good and you may wish to do some experimentation
-(possibly through a combination of \lnc{\sidebarvsep} and 
+(possibly through a combination of \lnc{\sidebarvsep} and
 \cmd{\setsidebarheight}) to improve matters.
 
     Although you can set the parameters for your sidebars individually it
-is more efficient to use the \cmd{\setsidebars} command; it \emph{must} be 
+is more efficient to use the \cmd{\setsidebars} command; it \emph{must} be
 used if you change the font and/or the height.
 \begin{syntax}
 \cmd{\setsidebars}\marg{hsep}\marg{width}\marg{vsep}\marg{topsep}\marg{font}\marg{height} \\
@@ -1164,7 +1164,7 @@ used if you change the font and/or the height.
 The \cmd{\setsidebars} command can be used to set the sidebar parameters.
 \lnc{\sidebarhsep} is set to \meta{hsep}, \lnc{\sidebarwidth} is set to
 \meta{width}, \lnc{\sidebarvsep} is set to \meta{vsep}, \lnc{\sidebartopsep}
-is set to \meta{topsep}, \cmd{\sidebarfont} is set to \meta{font}, 
+is set to \meta{topsep}, \cmd{\sidebarfont} is set to \meta{font},
 and finally \cmd{\setsidebarheight} is used to set the height to \meta{height}.
 The default is:
 \LMnote{2010/02/07}{the default was wrong compared to the class}
@@ -1173,9 +1173,9 @@ The default is:
             {0pt}{\normalsize\normalfont}{\textheight}
 \end{lcode}
 Any, or all, of the arguments can be a \verb?*?, in which case the parameter
-corresponding to that argument is unchanged. Repeating the above example of 
-changing the topskip and the height, assuming that the other defaults are 
-satisfactory except that the width should be 3cm and an italic font should 
+corresponding to that argument is unchanged. Repeating the above example of
+changing the topskip and the height, assuming that the other defaults are
+satisfactory except that the width should be 3cm and an italic font should
 be used:
 \begin{lcode}
 \setsidebars{*}{3cm}{*}{2\onelineskip}{\itshape}%
@@ -1187,8 +1187,8 @@ will not affect the sidebar parameters.
 
    Note that \cmd{\checkandfixthelayout} neither checks nor fixes any of
 the sidebar parameters. This means, for instance, that if you change the
-\lnc{\textheight} from its default value and you want sidebars to have 
-the same height then after changing the \lnc{\textheight} you have to 
+\lnc{\textheight} from its default value and you want sidebars to have
+the same height then after changing the \lnc{\textheight} you have to
 call \cmd{\checkandfixthelayout}  and then call \cmd{\setsidebars} with
 the (new) \lnc{\textheight}. For instance:
 \begin{lcode}
@@ -1201,7 +1201,7 @@ the (new) \lnc{\textheight}. For instance:
 
     Unfortunately if a sidebar is on a double column page that either includes
 a double column float or starts a new chapter then the top of the sidebar
-comes below the float or the chapter title. I have been unable to eliminate 
+comes below the float or the chapter title. I have been unable to eliminate
 this `feature'.
 
 
@@ -1251,7 +1251,7 @@ following in the preamble:
 
 
 \subsection{Setting the layout for
-  \texorpdfstring{\cs{sidefootnote}}{sidefootnote}} 
+  \texorpdfstring{\cs{sidefootnote}}{sidefootnote}}
 \label{sec:sett-layo-texorpdfst}
 
 
@@ -1259,7 +1259,7 @@ following in the preamble:
 There are several possibilities to change the appearance of the
 \cmd{\sidefootnote}:
 
-Specifying the margin in which the side footnote should go, is done by 
+Specifying the margin in which the side footnote should go, is done by
 \begin{syntax}
   \cmd{\sidefootmargin}\marg{keyword}\\
 \end{syntax}
@@ -1308,8 +1308,8 @@ following default
 It is recommended to use this macro along with the other macros in the
 preamble to specify document layout.
 
-\subsection{Styling 
-  \texorpdfstring{\cs{sidefootnote}}{sidefootnote}} 
+\subsection{Styling
+  \texorpdfstring{\cs{sidefootnote}}{sidefootnote}}
 
 
 \begin{syntax}
@@ -1324,7 +1324,7 @@ footnote. The default is
 The mark is typeset in a box of width \lnc{\sidefootmarkwidth}
 If this is negative, the mark is outdented
 into the margin, if zero the mark is flush left, and when positive
-the mark is indented. The mark is followed by the 
+the mark is indented. The mark is followed by the
 text\index{side footnote!text} of the footnote. Second and later lines of the
 text are offset by the length \lnc{\sidefootmarksep} from the end of the box.
 The first line of a paragraph within a footnote is indented by
@@ -1355,10 +1355,10 @@ error. One way to get pass this problem it the following
 \begingroup% keep font change local
 \sidefoottextfont
 \global\setlength\sidefootparindent{1em}
-\endgroup  
+\endgroup
 \end{lcode}
 Then it will store the value of em corresponding to the font being
-used. 
+used.
 
 
 \LMnote{2010/02/07}{explained the rest, left the side footnote hook
@@ -1367,7 +1367,7 @@ used.
   \cmd{\sidefoottextfont}\\
 \end{syntax}
 holds the font being used by the side footnote, default
-\verb+\normalfont\footnotesize+. 
+\verb+\normalfont\footnotesize+.
 \begin{syntax}
   \cmd{\sidefootform}\\
 \end{syntax}
@@ -1395,13 +1395,13 @@ Which does something similar.
 In the margin you will find the result of the following code:
 \begin{verbatim}
   Testing\sidefootnote{This is test} bottom aligned
-  footnotes.\sidefootnote{This is another side 
+  footnotes.\sidefootnote{This is another side
   footnote, spanning several lines.
 
   And several paragraphs}\sidefootnote{And number three}
 \end{verbatim}
   Testing\sidefootnote{This is test} bottom aligned
-  footnotes.\sidefootnote{This is another side 
+  footnotes.\sidefootnote{This is another side
   footnote, spanning several lines.
 
   And several paragraphs}\sidefootnote{And number three}
@@ -1421,16 +1421,16 @@ In the margin you will find the result of the following code:
 
 
     Endnotes are often used instead of footnotes so as not to interrupt the
-flow of the main text. Although endnotes are normally put at the end of 
+flow of the main text. Although endnotes are normally put at the end of
 the document, they may instead be put at the end of each chapter.
 
     The \Lpack{endnotes} package already uses the command \cmd{\endnote} for
-an endnote, so the class uses \cmd{\pagenote} for an endnote so as not 
-to clash if you prefer to use the package. 
+an endnote, so the class uses \cmd{\pagenote} for an endnote so as not
+to clash if you prefer to use the package.
 \LMnote{2011/01/23}{The implementation has nothing to do with the
   current pagenote package, thus the remark is removed}
 % The following was originally supplied as the \Lpack{pagenote}
-% package~\cite{PAGENOTE}. 
+% package~\cite{PAGENOTE}.
 
 \begin{syntax}
 \cmd{\makepagenote} \\
@@ -1442,19 +1442,19 @@ to clash if you prefer to use the package.
   {Preamble command for enabling page/end notes.}%
 \glossary(printpagenotes)%
   {\cs{printpagenotes}}%
-  {Input the pagenote \file{ent} file for printing, then close it to any 
+  {Input the pagenote \file{ent} file for printing, then close it to any
    more notes.}%
 \glossary(printpagenotes*)%
   {\cs{printpagenotes*}}%
-  {Input the pagenote \file{ent} file for printing, then empty it ready for 
+  {Input the pagenote \file{ent} file for printing, then empty it ready for
    further notes.}%
 
    The general principle is that notes are written out to a file which
-is then input at the place where the notes are to be printed. The note 
+is then input at the place where the notes are to be printed. The note
 file has an \pixfile{ent} extension, like the table of contents file
 has a \pixfile{toc} extension.
 
-    You have to put \cmd{\makepagenote} in your preamble if you want 
+    You have to put \cmd{\makepagenote} in your preamble if you want
 endnotes. This will open the \pixfile{ent} note file which is called
 \verb?\jobname.ent?.
 
@@ -1462,10 +1462,10 @@ endnotes. This will open the \pixfile{ent} note file which is called
 as you would use \cmd{\footnote} to create a footnote. In the books that I have
 checked there are two common methods of identifying an endnote:
 \begin{enumerate}
-\item Like a footnote, put a number in the text at the location 
+\item Like a footnote, put a number in the text at the location
 of the note and use the same number to identify the note when it
 finally gets printed.\label{pagenote:id1}
-\item Put no mark in the text, but when it is finally 
+\item Put no mark in the text, but when it is finally
       printed\pagenote[Put no mark \ldots finally printed]{This manual uses
       both footnotes and endnotes. For identifying the endnotes I have used the
       `words' method for identifying the parent location of an endnote, so as not
@@ -1478,9 +1478,9 @@ is often used as well with this method.\label{pagenote:id2}
 The \meta{text} argument of \cmd{\pagenote} is the contents of the note and
 if the optional \meta{id} argument is not used the
 result is similar to having used \cmd{\footnote} --- a number in the main text
-and the corresponding number in the endnotes listing (as 
-in \ref{pagenote:id1} above). For the second reference style 
-(\ref{pagenote:id2} above) use the 
+and the corresponding number in the endnotes listing (as
+in \ref{pagenote:id1} above). For the second reference style
+(\ref{pagenote:id2} above) use the
 optional \meta{id} argument for the `few words', and no mark will be put
 into the main text but \meta{id} will be used as the identification in
 the listing.
@@ -1495,7 +1495,7 @@ the listing.
 \end{note}
 
 
-   For one set of endnotes covering the whole document put 
+   For one set of endnotes covering the whole document put
 \cmd{\printpagenotes} where you want them printed, typically before
 any bibliography or index. The \cmd{\printpagenotes} macro inputs the
 \pixfile{ent} endnote file for printing and then closes it to any further
@@ -1574,7 +1574,7 @@ For notes at the end of each chapter:
 \glossary(notepageref)%
   {\cs{notepageref}}%
   {Declaration that page numbers are available to notes in the endnote listing.}
-   The \Icn{pagenote} counter is used for the notes. By default the endnotes 
+   The \Icn{pagenote} counter is used for the notes. By default the endnotes
 are numbered per chapter. If you want the numbering
 to be continuous throughout the document use the \cmd{\continuousnotenums}
 declaration. Normally the information on which page a note was created is
@@ -1613,7 +1613,7 @@ with
   \newcommand*{\notesname}{Notes}
 \end{lcode}
 In other words, it will print out a heading for the notes that will be read
-from the \file{ent} file. \verb?\print...? then closes the \pixfile{ent} file 
+from the \file{ent} file. \verb?\print...? then closes the \pixfile{ent} file
 for writing and after this \verb?\input?s it to get and process the notes.
 
 
@@ -1632,8 +1632,8 @@ for writing and after this \verb?\input?s it to get and process the notes.
 The \Icn{pagenote} counter is used for pagenotes. The macro
 \cmd{\notenumintext} is called by \cmd{\pagenote} with the value of the
 \Icn{pagenote} counter as the \meta{num} argument to print the
-value of the \Icn{pagenote} counter in the main text. By default it is 
-printed as a 
+value of the \Icn{pagenote} counter in the main text. By default it is
+printed as a
 superscript, but this can be changed, or even eliminated.
 \begin{lcode}
 \newcommand*{\notenumintext}[1]{\textsuperscript{#1}}
@@ -1642,7 +1642,7 @@ superscript, but this can be changed, or even eliminated.
 \subsubsection{In the page note list}
 \label{sec:page-note-list}
 
-  
+
 \LMnote{2011/01/23}{Added to make the formatting code easier to understand}
 
 To better understand how a page note entry is formatted in the page
@@ -1683,7 +1683,7 @@ indentation
 
 
 The \cmd{\noteidinnotes} calls \cmd{\idtextinnotes} to print the note \meta{id}
-if it was given as the optional argument to \cmd{pagenote}, 
+if it was given as the optional argument to \cmd{pagenote},
 otherwise it calls \cmd{\notenuminnotes} to print the note number.
 \begin{syntax}
 \cmd{\noteidinnotes}\marg{notenum}\marg{id} \\
@@ -1712,10 +1712,10 @@ nothing by default. But if \cmd{\notepageref} is issued in the
 preamble two things happen, (1) each page note issues a label such
 that we can refer back to its page, and (2) \cmd{\pageinnotes} calls
 \cmd{\printpageinnotes} (or if \Lpack{hyperref} is loaded
-\cmd{\printpageinnoteshyperref}) 
+\cmd{\printpageinnoteshyperref})
 \begin{syntax}
 \cmd{\pageinnotes}\marg{auto generated note label key}\\
-\cmd{\printpageinnotes}\marg{auto generated note label key}\\  
+\cmd{\printpageinnotes}\marg{auto generated note label key}\\
 \cmd{\printpageinnoteshyperref}\marg{auto generated note label key}\\
 \cmd{\pagerefname}
 \end{syntax}
@@ -1760,7 +1760,7 @@ will be the text of a hyperlink.
 The actual text part of the page note is enclosed by
 \cmd{\prenotetext} and \cmd{postnotetext}. By default they do nothing,
 but could easily be redefined such that (only) the entry text would be
-in italic: 
+in italic:
 \begin{lcode}
 \renewcommand\prenotetext{\begingroup\itshape}
 \renewcommand\postnotetext{\endgroup}
@@ -1803,12 +1803,12 @@ in italic:
 % \glossary(postnoteinnotes)%
 %   {\cs{postnoteinnotes}}%
 %   {Called by \cs{noteentry} to finish the printing of an endnote.}
-% The \cmd{\pagenote} macro writes \cmd{\noteentry}, with the appropriate 
-% values for the arguments, to the \pixfile{ent} file, 
+% The \cmd{\pagenote} macro writes \cmd{\noteentry}, with the appropriate
+% values for the arguments, to the \pixfile{ent} file,
 % where \meta{notenum} is the note number (from the \Icn{pagenote} counter),
 % \meta{id} and \meta{text} are as supplied to
-% \cmd{\pagenote}, and if the \cmd{\notepageref} declaration option is used, 
-% \meta{pagenum} is the page number, otherwise it is empty. 
+% \cmd{\pagenote}, and if the \cmd{\notepageref} declaration option is used,
+% \meta{pagenum} is the page number, otherwise it is empty.
 % The \cmd{\noteentry} macro controls the typesetting of the note.
 
 % The default definition of \cmd{\noteentry} is
@@ -1823,7 +1823,7 @@ in italic:
 % \newcommand{\prenoteinnotes}{\par\noindent}
 % \newcommand{\postnoteinnotes}{\par}
 % \end{lcode}
-% so that (the first paragraph of) each note is printed as a non-indented 
+% so that (the first paragraph of) each note is printed as a non-indented
 % paragraph.
 
 %     If you would prefer, say, hanging paragraphs try:
@@ -1843,7 +1843,7 @@ in italic:
 %   {\cs{idtextinnotes}\marg{id}}%
 %   {Prints an endnote's \meta{id} text}%
 % The \cmd{\noteidinnotes} calls \cmd{\idtextinnotes} to print the note \meta{id}
-% if it was given as the optional argument to \cmd{pagenote}, 
+% if it was given as the optional argument to \cmd{pagenote},
 % otherwise it calls \cmd{\notenuminnotes} to print the note number.
 % These are defined respectively as:
 % \begin{lcode}
@@ -1861,7 +1861,7 @@ in italic:
 % \glossary(printpageinnotes)%
 %   {\cs{printpageinnotes}\marg{pagenum}}%
 %   {Prints an endnote's page reference number.}%
-% The macro \cmd{\pageinnotes} controls the printing of a note's page 
+% The macro \cmd{\pageinnotes} controls the printing of a note's page
 % reference. If the
 % \cmd{\notepageref} declaration has been used it calls
 % \cmd{\printpageinnotes} to do the actual printing. Its definition is:
@@ -1897,7 +1897,7 @@ in italic:
   {\cs{addtonotes}\marg{text}}%
   {Inserts \meta{text} into the endnotes \file{ent} file.}%
 The macro \cmd{\addtonotes} inserts \meta{text} into the \pixfile{ent}
-file. 
+file.
 
 \begin{note}
   As the argument to \cmd{\pagenote} and \cmd{\addtonotes} is moving
@@ -1917,7 +1917,7 @@ unnumbered chapters. The actual text is provided using
 \end{syntax}
 \glossary(pagenotesubhead)%
   {\cs{pagenotesubhead}\marg{chapapp}\marg{num}\marg{title}}%
-  {Typesets a subheading for notes from chapter or appendix \meta{chapapp} 
+  {Typesets a subheading for notes from chapter or appendix \meta{chapapp}
    \meta{num} called \meta{title}.}%
 \glossary(pagenotesubheadstarred)%
   {\cs{pagenotesubheadstarred}\marg{chapapp}\marg{num}\marg{title}}%
@@ -1929,7 +1929,7 @@ unnumbered chapters. The actual text is provided using
 \glossary(pnschap)%
 {\cs{pnschap}}%
 {Starred chapter title for \cs{pagenotesubhead}. Defaults to the regular title.}
-  
+
 The macro \cmd{\pagenotesubhead} typesets the subheadings in an
 endnote list.  The \meta{chapapp} argument is normally
 \cmd{\chaptername} but if the notes are from an appendix then
@@ -1946,7 +1946,7 @@ simply:
 \end{lcode}
 By default this means that the header for starred chapters will be
 something like >>Chapter Title<<, which may look odd. In that case
-redefine \cmd{\pagenotesubheadstarred} to something similar to 
+redefine \cmd{\pagenotesubheadstarred} to something similar to
 \begin{lcode}
 \renewcommand\pagenotesubheadstarred[3]{\section*{#3}}
 \end{lcode}
@@ -2009,9 +2009,9 @@ ignored as for \cmd{\pagenote} it can be arbitrary text whereas for
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

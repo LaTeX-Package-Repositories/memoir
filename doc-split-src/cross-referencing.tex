@@ -7,18 +7,18 @@
 %\section{Introduction}
 
     A significant aspect of \ltx\ is that it provides a variety of
-cross referencing\index{cross reference} methods, many of 
+cross referencing\index{cross reference} methods, many of
 which are automatic. An example
 of an automatic\index{cross reference!automatic} cross reference is the way in which a \cmd{\chapter}
 command automatically adds its title and page number to the \toc,
 or where a \cmd{\caption} adds itself to a \listofx.
 
-    Some cross references have to be 
+    Some cross references have to be
 specifically\index{cross reference!specified} specified, such as
 a reference in the text to a particular chapter number, and for
 these \ltx\ provides a general mechanism that does not require you
 to remember the particular number and more usefully does not require
-you to remember to change the reference if the chapter number is later 
+you to remember to change the reference if the chapter number is later
 changed.
 
 \section{Labels and references} \label{sec:lab&ref}
@@ -42,32 +42,32 @@ changed.
   {\cs{pageref}\marg{labstr}}%
   {Prints the page number associated with \meta{labstr}
    from a \cs{label}.}
-You can put a \cmd{\label} command where you want to label\index{label} 
+You can put a \cmd{\label} command where you want to label\index{label}
 some numbered
 element in case you might want to refer to the number from elsewhere in
-the document. The \meta{labstr} argument is a sequence of letters, digits, 
+the document. The \meta{labstr} argument is a sequence of letters, digits,
 and punctuation symbols; upper and lower case letters are different.
-The \cmd{\ref} macro prints the number\index{reference!to label} 
-associated with \meta{labstr}. 
-The \cmd{\pageref} macro prints the number of the 
+The \cmd{\ref} macro prints the number\index{reference!to label}
+associated with \meta{labstr}.
+The \cmd{\pageref} macro prints the number of the
 page\index{reference!to page} where the
 \cmd{\label} specifying the \meta{labstr} was placed.
 
     The \cmd{\label} and \cmd{\ref} mechanism is simple to use and
 works well but
-on occasions you might be surprised\index{reference!unexpected result}  
+on occasions you might be surprised\index{reference!unexpected result}
 at what \cmd{\ref} prints.
 
-    \ltx\ maintains a current \textit{ref} 
-value\index{reference!current value} which is 
+    \ltx\ maintains a current \textit{ref}
+value\index{reference!current value} which is
 set\index{reference!set current value} by
 the \cmd{\refstepcounter} command. This command is used by the sectioning
 commands, by \cmd{\caption}, by numbered environments like
 \Ie{equation}, by \cmd{\item} in an \Ie{enumerate} environment, and
-so on. The \cmd{\label} command\index{label} writes an entry in the 
-\pixfile{aux} file consisting of the \meta{labstr}, the current 
-\textit{ref} value\index{reference!current value} and the current 
-page\index{page!current number} number. 
+so on. The \cmd{\label} command\index{label} writes an entry in the
+\pixfile{aux} file consisting of the \meta{labstr}, the current
+\textit{ref} value\index{reference!current value} and the current
+page\index{page!current number} number.
 A \cmd{\ref} command picks up the \textit{ref}
 value for \meta{labstr} and prints it. Similarly \cmd{\pageref} prints
 the page number for \meta{labstr}.
@@ -75,7 +75,7 @@ the page number for \meta{labstr}.
     The critical point is that the \cmd{\label} command picks up the
 value set by the \emph{most recent} visible\footnote{Remember, a
 change within a group, such as an environment, is not visible
-outside the group.}  \cmd{\refstepcounter}. 
+outside the group.}  \cmd{\refstepcounter}.
 \begin{itemize}
 \item A \cmd{\label} after a \cmd{\section} picks up the \cmd{\section}
       number, not the \cmd{\chapter} number.
@@ -84,8 +84,8 @@ outside the group.}  \cmd{\refstepcounter}.
       sectional number.
 \end{itemize}
 If you are defining your own macro that sets a counter, the counter value
-will be invisible to any \cmd{\label} unless it is 
-set\index{reference!set current value} using \cmd{\refstepcounter}. 
+will be invisible to any \cmd{\label} unless it is
+set\index{reference!set current value} using \cmd{\refstepcounter}.
 
 % ***
 
@@ -113,22 +113,22 @@ set\index{reference!set current value} using \cmd{\refstepcounter}.
 % \glossary(pagerefname)%
 %   {\cs{pagerefname}}%
 %   {Name for a page used by \cs{pref}.}
-%     The class provides these more particular named\index{reference!to figure} 
+%     The class provides these more particular named\index{reference!to figure}
 % references to a figure\index{figure!reference},
-% table\index{table!reference}\index{reference!to table} or 
-% page\index{page!reference}\index{reference!to page}. For example the 
-% default definitions of \cmd{\fref} and 
+% table\index{table!reference}\index{reference!to table} or
+% page\index{page!reference}\index{reference!to page}. For example the
+% default definitions of \cmd{\fref} and
 % \cmd{\pref} are
 % \begin{lcode}
 % \newcommand{\fref}[1]{\figurerefname~\ref{#1}}
 % \newcommand{\pref}[1]{\pagerefname~\pageref{#1}}
 % \end{lcode}
-% and can be used as 
+% and can be used as
 % \begin{lcode}
-% \ldots footnote parameters are shown in~\fref{fig:fn} 
+% \ldots footnote parameters are shown in~\fref{fig:fn}
 % on~\pref{fig:fn}.
 % \end{lcode}
-% which in this document prints as: 
+% which in this document prints as:
 % \begin{syntax}
 % \ldots footnote parameters are shown in~\fref{fig:fn} on~\pref{fig:fn}. \\
 % \end{syntax}
@@ -170,12 +170,12 @@ set\index{reference!set current value} using \cmd{\refstepcounter}.
 % \glossary(sectionrefname)%
 %   {\cs{sectionrefname}}%
 %   {Name for a section used by \cs{Sref}.}
-% Similarly, specific commands are supplied for referencing sectional 
+% Similarly, specific commands are supplied for referencing sectional
 % divisions; \cmd{\Aref}\index{reference!to appendix} for \appendixrefname,
 % \cmd{\Bref}\index{reference!to book} for \bookrefname,
-% \cmd{\Pref}\index{reference!to part} for \partrefname, 
+% \cmd{\Pref}\index{reference!to part} for \partrefname,
 % \cmd{\Cref}\index{reference!to chapter} for \chapterrefname,
-% and \cmd{\Sref}\index{reference!to section} for divisions 
+% and \cmd{\Sref}\index{reference!to section} for divisions
 % below \chapterrefname. For example:
 % \begin{lcode}
 % This is \Sref{sec:lab&ref} in \Cref{chap:xref}.
@@ -190,7 +190,7 @@ set\index{reference!set current value} using \cmd{\refstepcounter}.
   As the precise setup of these macros often varies from project to
   project, we decided it was better to leave the definition to the
   users. This they were removed from the class in June 2026.
-  
+
   Users are encouraged to define the macros manually in your preamble. The default versions were
 \begin{verbatim}
 \newcommand*{\fref}[1]{\figurerefname~\ref{#1}}
@@ -251,7 +251,7 @@ The chapter \textit{\titleref{chap:bringhurst}} describes \ldots
 \end{syntax}
 \glossary(titleref)%
   {\cs{titleref}\marg{labstr}}%
-  {Prints the (section, or other) title of the number associated 
+  {Prints the (section, or other) title of the number associated
    with \meta{labstr} from a \cs{label}.}%
 \glossary(titleref*)%
   {\cs{titleref*}\marg{labstr}}%
@@ -277,10 +277,10 @@ two macros does the same thing.
 % ...
 % \item Items in numbered lists, etc. \ldots \label{sec:nxref:5}
 % \end{enumerate}
-% Item \ref{sec:nxref:1} in section \textit{\titleref{sec:nxref}} 
-% mentions sections while item \titleref{sec:nxref:5}, on page 
+% Item \ref{sec:nxref:1} in section \textit{\titleref{sec:nxref}}
+% mentions sections while item \titleref{sec:nxref:5}, on page
 % \pageref{sec:nxref:5} in the same section, mentions things like
-% items in enumerated lists that should not be referenced 
+% items in enumerated lists that should not be referenced
 % by \verb?\titleref?.
 % \end{egsource}
 
@@ -293,11 +293,11 @@ two macros does the same thing.
 % \item Poem titles
 % \item Items in numbered lists, etc. \ldots \label{sec:nxref:5}
 % \end{enumerate}
-% Item \ref{sec:nxref:1} in section \textit{\titleref{sec:nxref}} 
-% mentions sections while item\index{reference!unexpected result} 
-% \titleref{sec:nxref:5}, on page 
+% Item \ref{sec:nxref:1} in section \textit{\titleref{sec:nxref}}
+% mentions sections while item\index{reference!unexpected result}
+% \titleref{sec:nxref:5}, on page
 % \pageref{sec:nxref:5} in the same section, mentions things like
-% items in enumerated lists 
+% items in enumerated lists
 % that should not be referenced by \verb?\titleref?.
 % \end{egresult}
 
@@ -329,7 +329,7 @@ header (if available) when preparing the title for the label.
 
 \fancybreak{}
 
-  
+
 \Note{} In general it is \emph{not} recommended to place
 \cmd{\label} inside an argument for a \cmd{\chapter}, \cmd{\section},
 \cmd{\caption}, etc., command. At that point there is not title data
@@ -354,9 +354,9 @@ available to use for the label.
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

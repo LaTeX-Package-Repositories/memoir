@@ -30,21 +30,21 @@
 
 
     By now we have covered most aspects of typesetting. As far as
-the class is concerned this chapter describes the slightly more fun 
+the class is concerned this chapter describes the slightly more fun
 task of typesetting epigraphs\index{epigraph}.
 
-     Some authors like to add an interesting quotation\index{quotation} 
+     Some authors like to add an interesting quotation\index{quotation}
 at either the start or end of a chapter. The class provides commands
-to assist in the typesetting of a single epigraph. Other authors like to 
-add many such quotations\index{quotation} and the class provides 
+to assist in the typesetting of a single epigraph. Other authors like to
+add many such quotations\index{quotation} and the class provides
 environments to cater for these as well.
-Epigraphs can be typeset at either the left, the center or the right of 
+Epigraphs can be typeset at either the left, the center or the right of
 the typeblock\index{typeblock}. A few example epigraphs are exhibited here, and
 others can be found in an article by
 Christina Thiele~\cite{TTC199} where she reviewed the \Lpack{epigraph}
 package~\cite{EPIGRAPH} which is included in the class.
 
- \section{Epigraphs} 
+ \section{Epigraphs}
 \index{epigraph|(}
 
 % \tepi{The whole is more than the sum of the parts.}
@@ -66,7 +66,7 @@ package~\cite{EPIGRAPH} which is included in the class.
  The command \cmd{\epigraph}  typesets
  an epigraph using \meta{text} as the main text of the epigraph and
  \meta{source} being the original author (or book, article, etc.)
- of the quoted text. By default the epigraph is placed at the right hand 
+ of the quoted text. By default the epigraph is placed at the right hand
  side of the typeblock\index{typeblock}, and the \meta{source} is typeset at the bottom
  right of the \meta{text}.
 
@@ -82,17 +82,17 @@ package~\cite{EPIGRAPH} which is included in the class.
   {Environment for several epigraphs.}
 \glossary(qitem)%
   {\cs{qitem}\marg{text}\marg{source}}%
-  {Typesets the \meta{text} and \meta{source} of an epigraph in an 
+  {Typesets the \meta{text} and \meta{source} of an epigraph in an
    \texttt{epigraphs} environment.}
  The \Ie{epigraphs} environment typesets a list of epigraphs, and by default
  places them at the right hand side of the typeblock\index{typeblock}.
-  Each epigraph in an \Ie{epigraphs} environment is specified by a 
+  Each epigraph in an \Ie{epigraphs} environment is specified by a
  \cmd{\qitem} (analogous to the \cmd{\item}
  command in ordinary list environments).
  By default, the \meta{source} is typeset at the bottom right of the
- \meta{text}. 
+ \meta{text}.
 
- 
+
  \section{General}
 
  \tepi{Example is the school of mankind, and they will learn at no other.}
@@ -100,7 +100,7 @@ package~\cite{EPIGRAPH} which is included in the class.
 
    The commands described in this section apply to both the \cmd{\epigraph}
 command and the \Ie{epigraphs} environment. But first of all, note that an
-epigraph immediately after a heading\index{heading} will cause the 
+epigraph immediately after a heading\index{heading} will cause the
 first paragraph\index{paragraph!indentation}
 of the following text to be indented. If you want the initial paragraph
 to have no indentation, then start it with the \cmd{\noindent} command.
@@ -115,16 +115,16 @@ to have no indentation, then start it with the \cmd{\noindent} command.
 \glossary(epigraphposition)%
   {\cs{epigraphposition}\marg{flush}}%
   {Sets the horizontal placement of epigraphs.}
-  The epigraphs are typeset in a minipage of width \lnc{\epigraphwidth}. 
-The default value for this can be changed using the \cmd{\setlength} command. 
-Typically,  epigraphs are typeset in a measure much less than the width of 
+  The epigraphs are typeset in a minipage of width \lnc{\epigraphwidth}.
+The default value for this can be changed using the \cmd{\setlength} command.
+Typically,  epigraphs are typeset in a measure much less than the width of
 the typeblock\index{typeblock}. The horizontal position of an epigraph
-in relation to the main typeblock is controlled by 
+in relation to the main typeblock is controlled by
 the \meta{flush} argument to the \cmd{\epigraphposition} declaration.
 The default value is \texttt{flushright}, so that epigraphs are set
 at the right hand side of the typeblock. This can be changed
 to \texttt{flushleft} for positioning at the left hand side or to
-\texttt{center} for positioning at the center of the 
+\texttt{center} for positioning at the center of the
 typeblock\index{typeblock}.
 
 \begin{syntax}
@@ -133,10 +133,10 @@ typeblock\index{typeblock}.
 \glossary(epigraphtextposition)%
   {\cs{epigraphtextposition}\marg{flush}}
   {Sets the justification for epigraph text.}
- In order to avoid bad line breaks, the epigraph \meta{text} is normally 
-typeset raggedright. 
-    The \meta{flush} argument to the \cmd{\epigraphtextposition} 
-declaration controls the \meta{text} typesetting style. By default this is 
+ In order to avoid bad line breaks, the epigraph \meta{text} is normally
+typeset raggedright.
+    The \meta{flush} argument to the \cmd{\epigraphtextposition}
+declaration controls the \meta{text} typesetting style. By default this is
 \texttt{flushleft} (which produces raggedright text). The sensible values
 are \texttt{center} for centered text, \texttt{flushright} for raggedleft
 text, and \texttt{flushleftright} for normal justified text.
@@ -151,7 +151,7 @@ a new environment like:
 \begin{lcode}
 \newenvironment{myparastyle}{\setlength{\parindent}{1em}}{}
 \end{lcode}
- and use it as: 
+ and use it as:
 \begin{lcode}
 \epigraphtextposition{myparastyle}
 \end{lcode}
@@ -163,7 +163,7 @@ a new environment like:
   {\cs{epigraphsourceposition}\marg{flush}}%
   {Sets the placement of the source within an epigraph.}
  The \meta{flush} argument to the \cmd{\epigraphsourceposition}
-declaration controls the position 
+declaration controls the position
 of the \meta{source}.
  The default value is \texttt{flushright}. It can be changed to
  \texttt{flushleft}, \texttt{center} or \texttt{flushleftright}.
@@ -214,7 +214,7 @@ it to, say \cmd{\footnotesize} by:
   {Vertical space after an epigraph.}
  The two \verb?...skip? commands specify the amount of vertical space inserted
  before and after typeset epigraphs. Again, these can be changed by
- \cmd{\setlength}. It is desirable that the sum of their values should be an 
+ \cmd{\setlength}. It is desirable that the sum of their values should be an
  integer multiple of the \lnc{\baselineskip}.
 
  Note that you can use normal LaTeX commands in the \meta{text} and
@@ -242,31 +242,31 @@ it to, say \cmd{\footnotesize} by:
  first thing that a \cmd{\chapter} command does is to start off a new page,
  so another mechanism is provided for placing an epigraph just before
  a chapter heading\index{heading!chapter}.
-    
+
 \begin{syntax}
  \cmd{\epigraphhead}\oarg{distance}\marg{text} \\
 \end{syntax}
 \glossary(epigraphhead)%
   {\cs{epigraphhead}\oarg{distance}\marg{text}}%
   {Stores \meta{text} for printing at \meta{distance} below the page header.}
-  The \cmd{\epigraphhead} macro  stores \meta{text} 
+  The \cmd{\epigraphhead} macro  stores \meta{text}
  for printing at \meta{distance} below the header\index{header} on a page.
  \meta{text} can be ordinary text or, more likely, can be either an
- \cmd{\epigraph} command or an \Ie{epigraphs} environment. By default, the 
+ \cmd{\epigraph} command or an \Ie{epigraphs} environment. By default, the
  epigraph will be typeset at the righthand margin\index{margin!right}.
- If the command is immediately preceded by a \cmd{\chapter} or \cmd{\chapter*} 
+ If the command is immediately preceded by a \cmd{\chapter} or \cmd{\chapter*}
  command, the epigraph is typeset on the chapter title page.
 
     The default value for the optional \meta{distance} argument is set so
- that an \cmd{\epigraph} consisting of a single line of 
+ that an \cmd{\epigraph} consisting of a single line of
 quotation\index{quotation} and a single
 line denoting the source is aligned with the bottom of the `Chapter X'
-line produced by the \cmd{\chapter} command using the \cstyle{default} 
+line produced by the \cmd{\chapter} command using the \cstyle{default}
 chapterstyle. In other cases you will
 have to experiment with the \meta{distance} value. The value for
 \meta{distance} can be either a integer or a real number. The units
 are in terms of the current value for \lnc{\unitlength}. A typical value
-for \meta{distance} for a single line quotation\index{quotation} and 
+for \meta{distance} for a single line quotation\index{quotation} and
 source for a \cmd{\chapter*} might be about 70 (points). A positive value
 of \meta{distance} places the epigraph below the page heading and a negative
 value will raise it above the page heading.
@@ -307,9 +307,9 @@ to do some work yourself.
   {A zero-sized picture holding the result of \cs{epigraphforheader}.}
 The \cmd{\epigraphforheader} macro takes the same arguments as
 \cmd{\epigraphhead} but puts \meta{text} into a zero-sized picture at
-the coordinate position \verb?(0,-<distance>)?; the macro 
+the coordinate position \verb?(0,-<distance>)?; the macro
 \cmd{\epigraphpicture}
-holds the resulting picture. This can then be used as part of a 
+holds the resulting picture. This can then be used as part of a
 chapter pagestyle, as in
 \begin{lcode}
 \makepagestyle{mychapterpagestyle}
@@ -328,11 +328,11 @@ be an \cs{epigraph}, it can be arbitrary text.
   {Lowers subsequent chapter heads by \meta{length}.}
 \glossary(undodrop)%
   {\cs{undodrop}}%
-  {Following a \cs{dropchapter} restores subsequent chapter heads to their 
+  {Following a \cs{dropchapter} restores subsequent chapter heads to their
    normal position.}
  If a long epigraph is placed before a chapter title it is possible that the
  bottom of the epigraph may interfere with the chapter title. The command
- \cmd{\dropchapter} will lower any subsequent chapter titles by 
+ \cmd{\dropchapter} will lower any subsequent chapter titles by
  \meta{length}; a negative \meta{length} will raise the titles.
  The command \cmd{\undodrop} restores subsequent chapter titles to their default
  positions. For example:
@@ -354,14 +354,14 @@ be an \cs{epigraph}, it can be arbitrary text.
    \meta{text} is put on the skipped page (if there is one).}
  On occasions it may be desirable to put something (e.g., an epigraph, a map,
  a picture) on the page facing the start
- of a chapter, where the something belongs to the chapter that is about to 
- start rather than the chapter that has just ended. In order to do this 
+ of a chapter, where the something belongs to the chapter that is about to
+ start rather than the chapter that has just ended. In order to do this
  in a document that is going to be printed
- doublesided, the chapter must start on an odd numbered page and the 
+ doublesided, the chapter must start on an odd numbered page and the
  pre-chapter material put on the immediately preceding even numbered page.
  The \cmd{\cleartoevenpage} command is like \cmd{\cleardoublepage} except
  that the page following the command will be an even numbered page, and the
- command takes an optional argument 
+ command takes an optional argument
  which is applied to the skipped page (if any).
 
     Here is an example:
@@ -374,10 +374,10 @@ be an \cs{epigraph}, it can be arbitrary text.
  \chapter{Next chapter}
 \end{lcode}
  If the style is such that chapter headings\index{heading!chapter} are put at the top of the pages,
- then it would be advisable to include \verb?\thispagestyle{empty}? 
+ then it would be advisable to include \verb?\thispagestyle{empty}?
 (or perhaps \texttt{plain})
  immediately after \cmd{\cleartoevenpage} to avoid a heading related to the
- previous chapter from appearing on the page. 
+ previous chapter from appearing on the page.
 
  If the something is like a figure\index{figure} with a numbered caption and the numbering
  depends on the chapter numbering, then the numbers have to be hand set (unless
@@ -397,7 +397,7 @@ be an \cs{epigraph}, it can be arbitrary text.
  \chapter{Next chapter}     % increments chapter & resets figure numbers
  \addtocounter{figure}{1}   % to account for pre-chapter figure
 \end{lcode}
- 
+
 
  \subsection{Epigraphs on book or part pages}
 
@@ -411,15 +411,15 @@ after typesetting the title.
    One method is to put the epigraph into the page header as for epigraphs
 before \cmd{\chapter} titles. By suitable adjustments the epigraph can be
 placed anywhere on the page, independently of whatever else is on the page.
-     A similar scheme may be used for epigraphs on other kinds of pages. 
+     A similar scheme may be used for epigraphs on other kinds of pages.
  The essential
  trick is to make sure that the \pstyle{epigraph} pagestyle is used for
  the page.
-    For an epigraphed bibliography\index{bibliography} 
+    For an epigraphed bibliography\index{bibliography}
 or index\index{index}, the macros \cmd{\prebibhook}
 or \cmd{\preindexhook} can be appropriately modified to do this.
 
-    The other method is to subvert the \cmd{\beforepartskip} command 
+    The other method is to subvert the \cmd{\beforepartskip} command
 for epigraphs before the title, or the \cmd{\afterpartskip} command
 for epigraphs after the title (or the equivalents for \cmd{\book} pages).
 
@@ -448,9 +448,9 @@ for epigraphs after the title (or the equivalents for \cmd{\book} pages).
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

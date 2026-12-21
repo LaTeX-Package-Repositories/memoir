@@ -7,28 +7,28 @@
 the title page(s) for your work, as the \cmd{\maketitle} command
 is principally aimed at generating a title for an article in a technical
 journal; it provides little for titles for works like theses, reports or
-books. For these I recommend that you design your own title page 
-layout\footnote{If you are producing a thesis you are probably told 
+books. For these I recommend that you design your own title page
+layout\footnote{If you are producing a thesis you are probably told
 just how it must look.}
 using the regular \ltx\ commands to lay it out, and ignore \cmd{\maketitle}.
 
-    Quoting from Ruari McLean~\cite[p. 148]{MCLEAN80} in reference to the 
+    Quoting from Ruari McLean~\cite[p. 148]{MCLEAN80} in reference to the
 title page he says:
 \begin{quotation}
-    The title-page states, in words, the actual title (and sub-title, if 
+    The title-page states, in words, the actual title (and sub-title, if
 there is one) of the book and the name of the author and publisher, and
 sometimes also the number of illustrations, but it should do more than that.
 From the designer's point of view, it is the most important page in the
 book: it sets the style. It is the page which opens communication with the
 reader\ldots
 
-    If illustrations play a large part in the book, the title-page opening 
-should, or may, express this visually. If any form of decoration is used 
+    If illustrations play a large part in the book, the title-page opening
+should, or may, express this visually. If any form of decoration is used
 inside the book, e.g., for chapter openings, one would expect this to be
 repeated or echoed on the title-page.
 
     Whatever the style of the book, the title-page should give a foretaste
-of it. If the book consists of plain text, the title-page should at least 
+of it. If the book consists of plain text, the title-page should at least
 be in harmony with it. The title itself should not exceed the width of the
 type area, and will normally be narrower\ldots
 \end{quotation}
@@ -45,8 +45,8 @@ type area, and will normally be narrower\ldots
 
 
 % \begin{comment}
-% Figures~\ref{fig:titleTH} and~\ref{fig:titleDB}, for example, 
-% show title pages created using normal \ltx, without bothering 
+% Figures~\ref{fig:titleTH} and~\ref{fig:titleDB}, for example,
+% show title pages created using normal \ltx, without bothering
 % with \cmd{\maketitle}.
 % \end{comment}
 
@@ -54,7 +54,7 @@ type area, and will normally be narrower\ldots
 within the \ltx\ standard classes. This class
 provides a set of formatting commands that can be used to modify
 the appearance of the title\index{title} information; that is, the contents of
-the \cmd{\title}, \cmd{\author} and \cmd{\date} commands. 
+the \cmd{\title}, \cmd{\author} and \cmd{\date} commands.
 It also keeps the values
 of these commands so that they may be printed again later in the
 document.
@@ -102,7 +102,7 @@ for both the marker symbol and the layout of the thanks\index{thanks} notes.
 
     Generally speaking, if you want anything other than minor variations
 on the \cmd{\maketitle} layout then it is better to ignore \cmd{\maketitle}
-and take the whole layout into your own hands so you can place everything 
+and take the whole layout into your own hands so you can place everything
 just where you want it on the page.
 
 \section{Styling the titling}
@@ -114,33 +114,33 @@ just where you want it on the page.
 catering for the kind of titles of articles published in technical journals.
 They can also be used as a quick and dirty method for typesetting titles
 on reports, but for serious work, such as a title page for a book or thesis,
-each title page\index{title page} should be handcrafted. 
+each title page\index{title page} should be handcrafted.
 For instance, a student of mine, Donald Sanderson\index{Sanderson, Donald}
-used \ltx\ to typeset his doctoral thesis, and \fref{figure:titleDS} shows 
+used \ltx\ to typeset his doctoral thesis, and \fref{figure:titleDS} shows
 the title page style mandated by Rensselear Polytechnic Institute as of 1994.
 Many other examples of title pages, together with the code to create them,
 are in~\cite{TITLEPAGES}.
 
-    Another handcrafted title page\index{title page} from~\cite{TITLEPAGES} is 
-shown in \fref{figure:titleRB}. This one is based on an old booklet I found 
-that was 
-published towards the end of the 19th century and exhibits the love of 
+    Another handcrafted title page\index{title page} from~\cite{TITLEPAGES} is
+shown in \fref{figure:titleRB}. This one is based on an old booklet I found
+that was
+published towards the end of the 19th century and exhibits the love of
 Victorian printers in displaying a variety of types; the rules are
-an integral part of the title page. For the purposes of this manual I 
-have used New Century\index{New Century Schoolbook} Schoolbook, which 
+an integral part of the title page. For the purposes of this manual I
+have used New Century\index{New Century Schoolbook} Schoolbook, which
 is part of the regular
-\ltx\ distribution, rather than my original choice of 
+\ltx\ distribution, rather than my original choice of
 Century Old Style\index{Century Old Style}
-which is one of the commercial FontSite\index{FontSite} fonts licensed from 
-the 
-SoftMaker/ATF library, supported for \ltx\ through 
+which is one of the commercial FontSite\index{FontSite} fonts licensed from
+the
+SoftMaker/ATF library, supported for \ltx\ through
 Christopher\index{League, Christopher}
 League's estimable work~\cite{TEXFONTSITE}.
 
-    The title page in \fref{figure:titleDB} follows the style of 
+    The title page in \fref{figure:titleDB} follows the style of
 of \textit{The Design of Books}~\cite{ADRIANWILSON93}
-and a page similar to Nicholas Basbanes \textit{A Gentle Madness: Bibliophiles, 
-Bibliomanes, and the Eternal Passion for Books} is illustrated in 
+and a page similar to Nicholas Basbanes \textit{A Gentle Madness: Bibliophiles,
+Bibliomanes, and the Eternal Passion for Books} is illustrated in
 \fref{figure:titleGM}. These are all from~\cite{TITLEPAGES} and handcrafted.
 
 In contrast the following code produces the standard \cmd{\maketitle} layout.
@@ -148,7 +148,7 @@ In contrast the following code produces the standard \cmd{\maketitle} layout.
 \begin{egsource}{eg:maketitle}
 \title{MEANDERINGS}
 \author{T. H. E. River \and
-        A. Wanderer\thanks{Supported by a grant from the 
+        A. Wanderer\thanks{Supported by a grant from the
         R. Ambler's Fund}\\
         Dun Roamin Institute, NY}
 \date{1 April 1993\thanks{First drafted on 29 February 1992}}
@@ -195,7 +195,7 @@ Dun Roamin Institute, NY \\
 package~\cite{TITLING}.
 
 The class provides a configurable \cmd{\maketitle} command.
-The \cmd{\maketitle} command as defined by the class 
+The \cmd{\maketitle} command as defined by the class
 is essentially
 \begin{lcode}
 \newcommand{\maketitle}{%
@@ -222,31 +222,31 @@ The various macros used within \cmd{\maketitle} are described below.
 \end{syntax}
 \glossary(pretitle)%
   {\cs{pretitle}\marg{text}}%
-  {Command processed before the \cs{title} in \cs{maketitle}.} 
+  {Command processed before the \cs{title} in \cs{maketitle}.}
 \glossary(posttitle)%
   {\cs{postitle}\marg{text}}%
-  {Command processed after the \cs{title} in \cs{maketitle}.} 
+  {Command processed after the \cs{title} in \cs{maketitle}.}
 \glossary(preauthor)%
   {\cs{preauthor}\marg{text}}%
-  {Command processed before the \cs{author} in \cs{maketitle}.} 
+  {Command processed before the \cs{author} in \cs{maketitle}.}
 \glossary(postauthor)%
   {\cs{postauthor}\marg{text}}%
-  {Command processed after the \cs{author} in \cs{maketitle}.} 
+  {Command processed after the \cs{author} in \cs{maketitle}.}
 \glossary(predate)%
   {\cs{predate}\marg{text}}%
-  {Command processed before the \cs{date} in \cs{maketitle}.} 
+  {Command processed before the \cs{date} in \cs{maketitle}.}
 \glossary(postate)%
   {\cs{postdate}\marg{text}}%
-  {Command processed after the \cs{date} in \cs{maketitle}.} 
+  {Command processed after the \cs{date} in \cs{maketitle}.}
 These six commands each have a single argument, \meta{text},
-which controls the typesetting of the 
+which controls the typesetting of the
 standard elements of the document's \cmd{\maketitle}
-command. The \cmd{\title} is effectively processed between the 
+command. The \cmd{\title} is effectively processed between the
 \cmd{\pretitle} and \cmd{\posttitle} commands; that is, like:
 \begin{lcode}
 {\pretitle \title \posttitle}
 \end{lcode}
-and similarly for the \cmd{\author} and \cmd{\date} commands. The 
+and similarly for the \cmd{\author} and \cmd{\date} commands. The
 commands are initialised to mimic the normal result of \cmd{\maketitle}
 typesetting in the \Lclass{report} class.
 That is, the default definitions of the commands are:
@@ -277,11 +277,11 @@ date:
 \glossary(droptitle)%
   {\cs{droptitle}}%
   {Length controlling the position of \cs{maketitle} on the page (default 0pt).}
- The \cmd{\maketitle} command puts the title at a particular height on the 
-page. 
+ The \cmd{\maketitle} command puts the title at a particular height on the
+page.
  You can change the vertical position of the title via the length
 \lnc{\droptitle}. Giving this a positive value will lower the title and a
-negative value will raise it. The default definition is: 
+negative value will raise it. The default definition is:
 \begin{lcode}
 \setlength{\droptitle}{0pt}
 \end{lcode}
@@ -318,7 +318,7 @@ which will then be automatically printed by \cmd{\maketitle}.
 \end{lcode}
 You can then say:
 \begin{lcode}
-\published{Originally published in 
+\published{Originally published in
           \textit{The Journal of ...}\thanks{Reprinted with permission}}
 ...
 \maketitle
@@ -348,7 +348,7 @@ in the argument to the new \cmd{\published} command.
     \cs{cleardoublepage} and \cs{clearpage}.}
 When one of the standard classes is used with the \Lopt{titlepage}
 option, \cmd{\maketitle} puts the title elements on an unnumbered page
-and then starts a new page numbered page 1. 
+and then starts a new page numbered page 1.
 The standard classes also provide
 a \Ie{titlepage} environment which starts a new unnumbered page and at the
 end starts a new page numbered 1. You are entirely responsible
@@ -360,10 +360,10 @@ will start yet another page.
 a \Ie{titlepage} environment; instead it provides the \Ie{titlingpage}
 environment which falls between the \Lopt{titlepage}
 option and the \Ie{titlepage} environment. Within the \Ie{titlingpage}
-environment you can use the \cmd{\maketitle} command, and any others 
-you wish. The \pstyle{titlingpage} pagestyle is used, and 
+environment you can use the \cmd{\maketitle} command, and any others
+you wish. The \pstyle{titlingpage} pagestyle is used, and
 at the end it starts another ordinary page numbered one
-(\senv{titlingpage*} does note reset the page number). 
+(\senv{titlingpage*} does note reset the page number).
 The \pstyle{titlingpage} pagestyle is initially defined to be the same
 as the \pstyle{empty} pagestyle.
 
@@ -380,7 +380,7 @@ better choice might be to just let it follow \cs{clearforchapter}:
 -- using this value, \Ie{titlingpage} will work as expected with \Lopt{openany}.
 
 
-   For example, to put both the title and an abstract\index{abstract} 
+   For example, to put both the title and an abstract\index{abstract}
 on a title page,
 with a \pstyle{plain} pagestyle:
 \begin{lcode}
@@ -428,7 +428,7 @@ The macro \cmd{\settitlingpagenumbering} can be used to control how
 default we cannot see any page numbers, but \Lpack{hyperref} can, and
 we often see this warning:
 \begin{lcode}
-pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 \end{lcode}
 This is because \Lpack{hyperref} does make targets on each page and it
@@ -473,12 +473,12 @@ argument, which will be given the name of a counter, here
 
    In the usual document classes, the contents (\meta{text}) of
 the \cmd{\title}, \cmd{\author} and \cmd{\date}
-macros used for \cmd{\maketitle} are unavailable once \cmd{\maketitle} 
+macros used for \cmd{\maketitle} are unavailable once \cmd{\maketitle}
 has been
 issued. The class provides the \cmd{\thetitle},
 \cmd{\theauthor} and \cmd{\thedate} commands that can be used for printing
-these elements of the title later in the document, 
-if desired. 
+these elements of the title later in the document,
+if desired.
 
 \begin{syntax}
 \cmd{\and} \cmd{\andnext} \\
@@ -498,7 +498,7 @@ are replaced by a comma.
    The class does not follow the standard classes' habit
 of automatically killing the titling
 commands after \cmd{\maketitle} has been issued. You can have multiple
-\cmd{\title}, \cmd{\author}, \cmd{\date} and \cmd{\maketitle} 
+\cmd{\title}, \cmd{\author}, \cmd{\date} and \cmd{\maketitle}
 commands in your
 document if you wish. For example, some reports are issued with
 a title page, followed by an executive summary, and then they
@@ -540,11 +540,11 @@ The \cmd{\keepthetitle} command performs a similar function, except that
 it keeps the \cmd{\thetitle}, \cmd{\theauthor} and \cmd{\thedate} commands,
  while killing everything else.
 
-The \cmd{\emptythanks} command discards any text from prior use of 
+The \cmd{\emptythanks} command discards any text from prior use of
 \cmd{\thanks}.
 This command is useful when \cmd{\maketitle} is used multiple times ---
 the \cmd{\thanks} commands in each use just stack up the texts for output
-at each use, so each subsequent use of \cmd{\maketitle} will output all 
+at each use, so each subsequent use of \cmd{\maketitle} will output all
 previous \cmd{\thanks} texts together with any new ones. To avoid this,
 put \cmd{\emptythanks} before each \cmd{\maketitle} after the first.
 
@@ -568,13 +568,13 @@ put \cmd{\emptythanks} before each \cmd{\maketitle} after the first.
 \glossary(symbolthanksmark)%
   {\cs{symbolthanksmark}}
   {Set the thanks marks to be printed using the footnote series of symbols.}
- Any \cmd{\thanks} are marked with symbols in the 
+ Any \cmd{\thanks} are marked with symbols in the
 titling and footnotes\index{footnote}.
-The command \cmd{\thanksmarkseries} 
+The command \cmd{\thanksmarkseries}
 can be used to change the marking style. The \meta{format} argument
-is the name of one of the formats for printing a counter. The name 
+is the name of one of the formats for printing a counter. The name
 is the same as that of a counter format but without the backslash.
-To have the \cmd{\thanks} marks as lowercase letters instead of symbols 
+To have the \cmd{\thanks} marks as lowercase letters instead of symbols
 do:
 \begin{lcode}
 \thanksmarkseries{alph}
@@ -582,8 +582,8 @@ do:
 Just for convenience the \cmd{\symbolthanksmark} command sets the series
 to be footnote\index{footnote} symbols.
 Using this class the potential names for \meta{format} are:
-\texttt{arabic}, \texttt{roman}, \texttt{Roman}, \texttt{alph}, 
-\texttt{Alph}, and \texttt{fnsymbol}. 
+\texttt{arabic}, \texttt{roman}, \texttt{Roman}, \texttt{alph},
+\texttt{Alph}, and \texttt{fnsymbol}.
 
 \begin{syntax}
 \cmd{\continuousmarks} \\
@@ -591,10 +591,10 @@ Using this class the potential names for \meta{format} are:
 \glossary(continuousmarks)%
   {\cs{continuousmarks}}%
   {Specifies that the thanks/footnote marker is not zeroed after titling.}
-The \cmd{\thanks} command uses the \Icn{footnote} counter, 
+The \cmd{\thanks} command uses the \Icn{footnote} counter,
 and normally the counter
 is zeroed after the titling so that the footnote marks\index{footnote!mark} start from 1.
-If the counter should not be zeroed, then just specify 
+If the counter should not be zeroed, then just specify
 \cmd{\continuousmarks}.
 This might be required if numerals are used as the thanks markers.
 
@@ -622,7 +622,7 @@ For example, to put parentheses round the titling markers do:
   {Prints a thanks mark identical to the n'th (previously) printed mark.}
 It is sometimes desirable to have the same thanks text be applied to,
 say, four out of six authors, these being the first 3 and the last one.
-The command \cmd{\thanksmark}\marg{n} is similar to 
+The command \cmd{\thanksmark}\marg{n} is similar to
 \cmd{\footnotemark}\oarg{n} in that it prints a thanks mark identical
 to that of the \meta{n}'th  \cmd{\thanks} command. No changes are made
 to any thanks in the footnotes\index{footnote}. For instance, in the following
@@ -630,26 +630,26 @@ the authors Alpha and Omega will have the same mark:
 \begin{lcode}
 \title{The work\thanks{Draft}}
 \author{Alpha\thanks{ABC},
-        Beta\thanks{XYZ} and 
-        Omega\thanksmark{2}} 
+        Beta\thanks{XYZ} and
+        Omega\thanksmark{2}}
 \maketitle
 \end{lcode}
 
 %\begin{syntax}
 %\cmd{\thanksgap}\marg{length} \\
 %\end{syntax}
-%The marks in the titling block printed by the 
+%The marks in the titling block printed by the
 %\cmd{\thanks} and \cmd{\thanksmark}
 %commands take zero space. This is acceptable if they come at the end of
-%a line, but not in the middle of a line. Use the 
+%a line, but not in the middle of a line. Use the
 %\cmd{\thanksgap} command immediately after a mid-line
 %\cmd{\thanks} or \cmd{\thanksmark} command to add \meta{length} amount of
 %space before the next word. For example, if there are three authors
 %from two different institutions:
 %\begin{lcode}
 %\author{Alpha\thanks{ABC},
-%        Omega\thanks{XYZ}\thanksgap{1ex} and 
-%        Beta\thanksmark{1}} 
+%        Omega\thanks{XYZ}\thanksgap{1ex} and
+%        Beta\thanksmark{1}}
 %\end{lcode}
 
 \begin{syntax}
@@ -680,7 +680,7 @@ mark and typeset it at normal size on the baseline:
   {Width of box for the thanks marks at the foot.}
  The thanks mark in the footnote\index{footnote} is typeset right justified in a box
 of width \lnc{\thanksmarkwidth}. The first line of the thanks text starts
-after this box. The initialisation is 
+after this box. The initialisation is
 \begin{lcode}
 \setlength{\thanksmarkwidth}{1.8em}
 \end{lcode}
@@ -695,15 +695,15 @@ giving the default position.
 The value of the length
  \lnc{\thanksmarksep} controls the indentation the
 second and subsequent lines of the thanks text, with respect to
-the end of the mark box. As examples: 
+the end of the mark box. As examples:
 \begin{lcode}
 \setlength{\thanksmarksep}{0em}
 \end{lcode}
- will align the left hand ends of of a multiline thanks text, while: 
+ will align the left hand ends of of a multiline thanks text, while:
 \begin{lcode}
 \setlength{\thanksmarksep}{-\thanksmarkwidth}
 \end{lcode}
-will left justify any second and subsequent lines of the thanks text. 
+will left justify any second and subsequent lines of the thanks text.
 This last
 setting is the initialised value, giving the default appearance.
 
@@ -722,7 +722,7 @@ The code for this is roughly:
      \thanksscript{\thefootnote}}}
 \end{lcode}
 You should not need to change the definition
-of \cmd{\thanksfootmark} 
+of \cmd{\thanksfootmark}
 but you may want to change the default definitions of one or more
 of the macros it uses.
 
@@ -732,7 +732,7 @@ of the macros it uses.
 \glossary(thanksfootmark)%
   {\cs{thanksfootmark}}%
   {Handle the inner part of the thanks mark at the foot.}
-This is initially defined as: 
+This is initially defined as:
 \begin{lcode}
 \newcommand{\thanksscript}[1]{\textsuperscript{#1}}
 \end{lcode}
@@ -747,14 +747,14 @@ is the default for thanks notes.
 % \cmd{\thanksscript}\marg{text} \\
 % \end{syntax}
 % Note that the thanks mark, together with the \verb?\...pre? and \verb?\...post?
-% commands form the \meta{text} argument to the \cmd{\thanksscript} command. 
-% This is initially defined as: 
+% commands form the \meta{text} argument to the \cmd{\thanksscript} command.
+% This is initially defined as:
 % \begin{lcode}
 % \newcommand{\thanksscript}[1]{\textsuperscript{#1}}
 % \end{lcode}
 % so that \cmd{\thanksscript} typesets its argument as a superscript, which
 % is the default for thanks notes. If you would prefer the mark to be
-% set at the baseline instead, for example, just do: 
+% set at the baseline instead, for example, just do:
 % \begin{lcode}
 % \renewcommand{\thanksscript}[1]{#1}
 % \end{lcode}
@@ -763,7 +763,7 @@ is the default for thanks notes.
 % \renewcommand{\thanksscript}[1]{\tiny #1}
 % \end{lcode}
 
-% Alternatively 
+% Alternatively
 % \begin{lcode}
 % \renewcommand{\thanksscript}[1]{#1}
 % \thanksfootextra{\bfseries}{.}
@@ -783,7 +783,7 @@ is the default for thanks notes.
 %          \verb?\thanksmargin{0em}? puts the baseline mark in the margin\index{margin}
 %          and the text left justified.
 %    \item Using \verb?\thanksscript{#1}?, \verb?\thanksmarkwidth{1em}? and \\
-%          \verb?\thanksmargin{-\thanksmarkwidth}? makes the baseline mark 
+%          \verb?\thanksmargin{-\thanksmarkwidth}? makes the baseline mark
 %          and text left adjusted.
 %    \item \verb?\thanksscript{#1}?, \verb?\thanksmarkwidth{1em}? and
 %          \verb?\thanksmargin{0em}? puts the baseline mark left adjusted
@@ -791,16 +791,16 @@ is the default for thanks notes.
 %          sentence is typeset.
 %    \end{itemize}
 
-% \item Setting \verb?\thanksfootextra{ }? and \verb?\thanksscript{#1}? 
+% \item Setting \verb?\thanksfootextra{ }? and \verb?\thanksscript{#1}?
 %       right justifies the baseline mark and a space in the mark box:
 %    \begin{itemize}
 %    \item The normal style is
 %          defined by \verb?\thanksmarkwidth{1.8em}? and \\
-%          \verb?\thanksmargin{-\thanksmarkwidth}? which put the mark 
+%          \verb?\thanksmargin{-\thanksmarkwidth}? which put the mark
 %          indented and the text left adjusted, like a normal indented
 %          paragraph\index{paragraph!indentation}.
 %    \item \verb?\thanksmarkwidth{1.8em}? and
-%          \verb?\thanksmargin{0em}? put the mark indented 
+%          \verb?\thanksmargin{0em}? put the mark indented
 %          and the text indented and aligned.
 %    \end{itemize}
 
@@ -822,10 +822,10 @@ is the default for thanks notes.
   {Code hook into \cs{makethanksmark}.}
 The macro \cmd{\makethanksmark} typesets both the thanks marker (via
 \cmd{\thanksfootmark}) and the thanks text. You probably will not need
-to change its default definition. Just in case, though, 
+to change its default definition. Just in case, though,
 \cmd{\makethanksmark}
 calls the macro \cmd{\makethanksmarkhook} before it does any typesetting.
-The default definition of this is: 
+The default definition of this is:
 \begin{lcode}
 \newcommand{\makethanksmarkhook}{}
 \end{lcode}
@@ -836,7 +836,7 @@ example, if you wanted a slightly bigger baseline skip you could do:
 \begin{lcode}
 \renewcommand{\makethanksmarkhook}{\fontsize{8}{11}\selectfont}
 \end{lcode}
-where the numbers \texttt{8} and \texttt{11} specify the point size of the font 
+where the numbers \texttt{8} and \texttt{11} specify the point size of the font
 and the baseline skip
 respectively. In this example 8pt is the normal \cmd{\footnotesize} in
 a 10pt document, and 11pt is the baselineskip for \cmd{\footnotesize}
@@ -854,31 +854,31 @@ adjust these numbers to suit.
   {The rule to be typeset before the thanks in the foot.}
 \glossary(usethanksrule)%
   {\cs{usethanksrule}}%
-  {Specifies that the \cs{thanksrule} is to be typeset in the 
+  {Specifies that the \cs{thanksrule} is to be typeset in the
    \texttt{titlingpage} environment.}
 \glossary(cancelthanksrule)%
   {\cs{cancelthanksrule}}%
   {Specifies that the \cs{footnoterule} is to be used from now on.}
 By default, there is no rule above \cmd{\thanks}
 text that appears in a \Ie{titlingpage} environment.
-If you want a rule in that environment, put \cmd{\usethanksrule} 
+If you want a rule in that environment, put \cmd{\usethanksrule}
 before the \cmd{\maketitle} command, which will then print a rule according
 to the current definition of \cmd{\thanksrule}.
-\cmd{\thanksrule} is initialised to be a copy of \cmd{\footnoterule} as it 
+\cmd{\thanksrule} is initialised to be a copy of \cmd{\footnoterule} as it
 is defined at the
 end of the preamble\index{preamble}. The definition of \cmd{\thanksrule} can be changed
 after \verb?\begin{document}?. If the definition of \cmd{\thanksrule} is modified
 and a \cmd{\usethanksrule} command has been issued, then the redefined
-rule may also be used for footnotes\index{footnote}. Issuing the command 
+rule may also be used for footnotes\index{footnote}. Issuing the command
 \cmd{\cancelthanksrule} will cause the normal \cmd{\footnoterule} definition
 to be used from thereon; another \cmd{\usethanksrule}
 command can be issued later
 if you want to swap back again.
 
-The parameters for the vertical positioning of footnotes\index{footnote} 
+The parameters for the vertical positioning of footnotes\index{footnote}
 and thanks notes, and the default \cmd{\footnoterule} are the same
 (see \fref{fig:fn} on \pref{fig:fn}).
-You will have to change one or more of these if the vertical spacings of 
+You will have to change one or more of these if the vertical spacings of
 footnotes\index{footnote}
 and thanks notes are meant to be different.
 
@@ -888,9 +888,9 @@ and thanks notes are meant to be different.
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

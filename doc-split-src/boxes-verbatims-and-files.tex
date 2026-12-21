@@ -9,18 +9,18 @@
 \chapter{Boxes, verbatims and files} \label{chap:bvf}\label{chap:boxes}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-    The title of this chapter indicates that it deals with three 
+    The title of this chapter indicates that it deals with three
 disconnected topics, but there is method in the seeming peculiarity.
 By the end of the chapter you will be able to write \ltx\ code that
 lets you put things in your document source at one place and have them
 typeset at a different place, or places. For example, if you are writing
-a text book that includes questions and answers then you could write 
+a text book that includes questions and answers then you could write
 a question and answer together yet have the answer typeset at the
-end of the book. 
+end of the book.
 
     Writing in one place and printing in another is based on outputting
-stuff to a file\index{file!write} and then inputting 
-it\index{file!read} for processing at another place 
+stuff to a file\index{file!write} and then inputting
+it\index{file!read} for processing at another place
 or time. This is just how \ltx\ produces the \toc. It is often important
 when writing to a file that \ltx\ does no processing of any macros, which
 implies that we need to be able to write verbatim. One use of verbatim
@@ -28,37 +28,37 @@ in \ltx\ is to typeset computer code or the like, and to clearly
 distinguish the code from the main text it is often typeset within a box.
 Hence the chapter title.
 
-    The class extends the kinds of boxes\index{box} normally provided, 
-extends the default verbatims\index{verbatim}, and provides a simple means 
+    The class extends the kinds of boxes\index{box} normally provided,
+extends the default verbatims\index{verbatim}, and provides a simple means
 of writing\index{file!write} and reading\index{file!read} files.
 
-    One problem with verbatims\index{verbatim!in argument} is that they 
+    One problem with verbatims\index{verbatim!in argument} is that they
 can not be used as part of
-an argument to a command. For example to typeset something in a 
+an argument to a command. For example to typeset something in a
 framed\index{frame!minipage}
 \Ie{minipage} the obvious way is to use the \Ie{minipage} as the argument
 to the \cmd{\fbox} macro:
 \begin{lcode}
-\fbox{\begin{minipage}{6cm} 
-      Contents of framed minipage 
+\fbox{\begin{minipage}{6cm}
+      Contents of framed minipage
       \end{minipage}}
 \end{lcode}
 This works perfectly well until the contents includes some verbatim
-material, whereupon you will get nasty 
-error\index{\cs{verb} illegal in command argument} messages. However this 
+material, whereupon you will get nasty
+error\index{\cs{verb} illegal in command argument} messages. However this
 particular conundrum is solvable, even if the solution is not particularly
 obvious. Here it is.
 
     We can put things into a box, declared via \cmd{\newsavebox}, and typeset
 the contents of the box later via \cmd{\usebox}. The most common way
 of putting things into a save box is by the \cmd{\sbox} or \cmd{\savebox}
-macros, but as the material for saving is one of the arguments to these 
+macros, but as the material for saving is one of the arguments to these
 macros this approach fails. But, \Ie{lrbox} is an environment form of
 \cmd{\sbox}, so it can handle verbatim material. The code below,
-after getting a new save box, defines a new \Ie{framedminipage} 
-environment\index{frame!minipage!verbatim} which is used just 
-like the standard \Ie{minipage}. 
-The \Ie{framedminipage} 
+after getting a new save box, defines a new \Ie{framedminipage}
+environment\index{frame!minipage!verbatim} which is used just
+like the standard \Ie{minipage}.
+The \Ie{framedminipage}
 starts an \Ie{lrbox} environment and then
 starts a \Ie{minipage} environment, after which comes the contents.
 At the end it closes the two environments and calls \cmd{\fbox} with its
@@ -107,18 +107,18 @@ extends the available kinds of boxes.
 \glossary(snugshade)%
   {\senv{snugshade}}%
   {Like \Pe{shaded} but does not bleed into the margins.}
-The \Ie{framed}, \Ie{shaded}, and \Ie{snugshade}  
-environments, which were created by Donald Arseneau\index{Arseneau, Donald} 
+The \Ie{framed}, \Ie{shaded}, and \Ie{snugshade}
+environments, which were created by Donald Arseneau\index{Arseneau, Donald}
 as part of his \Lpack{framed} package~\cite{FRAMED},
 put their contents
-into boxes\index{box!include pagebreak} that break across pages. 
+into boxes\index{box!include pagebreak} that break across pages.
 The \Ie{framed} environment delineates
 the box by drawing a rectangular frame. If there is a pagebreak in
 the middle of the box, frames are drawn on both pages.
 
-    The \Ie{shaded} environment typesets the box with a 
+    The \Ie{shaded} environment typesets the box with a
 shaded\index{box!shaded background} or
-colored background. This requires the use of the \Lpack{color} 
+colored background. This requires the use of the \Lpack{color}
 package~\cite{COLOR}, which is one of the required \ltx\ packages,
 or the \Lpack{xcolor} package~\cite{XCOLOR}.
 The shading color is \texttt{shadecolor}, which you have to define before
@@ -199,11 +199,11 @@ above the baseline at the top of a page; its initial definition is:
   {\cs{FrameRestore}}%
   {Restores settings after a `frame'.}
 Internally, the environments are specified using the \Ie{MakeFramed}
-environment. The \meta{setting} should contain any adjustments to the 
+environment. The \meta{setting} should contain any adjustments to the
 text width
 (applied to \lnc{\hsize} and using the \lnc{\width} of the frame itself)
 and a `restore' command, which is normally the provided \cmd{\FrameRestore}
-macro. The frame itself is drawn via the 
+macro. The frame itself is drawn via the
 \cmd{\FrameCommand}, which can be changed to obtain other boxing styles. The
 default definition equates to an \cmd{\fbox} and is:
 \begin{lcode}
@@ -211,7 +211,7 @@ default definition equates to an \cmd{\fbox} and is:
   \setlength{\fboxrule}{\FrameRule}\setlength{\fboxsep}{\FrameSep}%
   \fbox}
 \end{lcode}
-For example, the \Ie{framed}, \Ie{shaded} and \Ie{snugshade} environments 
+For example, the \Ie{framed}, \Ie{shaded} and \Ie{snugshade} environments
 are defined as
 \begin{lcode}
 \newenvironment{framed}{% % uses default \FrameCommand
@@ -227,7 +227,7 @@ are defined as
   {\par\unskip\endMakeFramed}
 \end{lcode}
 
-    If you wanted a narrow, centered, framed\index{frame!narrow box} 
+    If you wanted a narrow, centered, framed\index{frame!narrow box}
 environment you could do something like this:
 \begin{lcode}
 \newenvironment{narrowframed}{%
@@ -242,10 +242,10 @@ where \texttt{22pc} will be the width of the new framed environment.
 \end{syntax}
 \glossary(leftbar)%
   {\senv{leftbar}}%
-  {Draws a thick vertical line in the left margin alongside the contents 
+  {Draws a thick vertical line in the left margin alongside the contents
    of the environment.}
 
-The \Ie{leftbar} environment draws a thick vertical line at the 
+The \Ie{leftbar} environment draws a thick vertical line at the
 left\index{rule!in margin} of the text. It is defined as
 \begin{lcode}
 \newenvironment{leftbar}{%
@@ -256,9 +256,9 @@ left\index{rule!in margin} of the text. It is defined as
 
     By changing the \meta{setting} for \cmd{\MakeFramed} and the
 definition of \cmd{\FrameCommand} you can obtain a variety of framing
-styles. For instance, to have rounded corners to the 
+styles. For instance, to have rounded corners to the
 frame\index{frame!rounded corners} instead of
-the normal sharp ones, you can use the \Lpack{fancybox} 
+the normal sharp ones, you can use the \Lpack{fancybox}
 package~\cite{FANCYBOX} and the following code:
 \begin{lcode}
 \usepackage{fancybox}
@@ -276,13 +276,13 @@ package~\cite{FANCYBOX} and the following code:
 from the surrounding text. A title for the environment may be useful, and
 if there was a pagebreak in the middle, a title on the continuation could
 be desirable. Doing this takes a bit more work than I have shown so far.
-This first part was inspired by a posting to \ctt\ by 
+This first part was inspired by a posting to \ctt\ by
 Donald Arseneau\index{Arseneau, Donald}.\footnote{On 2003/10/24 in the thread
-\textit{framed.sty w/heading?}. The particulars are no longer applicable as 
+\textit{framed.sty w/heading?}. The particulars are no longer applicable as
 the framing code in question then has since been revised.}.
 \PWnote{2009/06/25}{Rewrote section and code for titled frames.}
 % \begin{comment}
-% This first part is from a posting to \ctt\ by 
+% This first part is from a posting to \ctt\ by
 % Donald Arseneau\index{Arseneau, Donald}.\footnote{On 2003/10/24 in the thread
 % \textit{framed.sty w/heading?}}.
 
@@ -343,7 +343,7 @@ argument is given then \meta{cont-title} is used as the title on
 any succeeding pages, otherwise the phrase `\meta{title} (cont.)' is used
 for the continuation title.
 
-    If you would like the titles centered, replace the line 
+    If you would like the titles centered, replace the line
 marked `left justified' in the code for \cmd{\FrameTitle} with the line:
 \begin{lcode}
 \rlap{\centerline{\strut#1}}\nobreak\nointerlineskip% centered
@@ -351,15 +351,15 @@ marked `left justified' in the code for \cmd{\FrameTitle} with the line:
 
     The code for the \Ie{frametitle} environment is not obvious. The difficulty
 in creating the environment was that the underlying framing code goes through
-the `stuff' to be framed by first trying to fit it all onto one page 
+the `stuff' to be framed by first trying to fit it all onto one page
 (\cs{FrameCommand}). If it does not fit, then it takes as much as will fit
-and typesets that using \cs{FirstFrameCommand}, then tries to typeset the 
+and typesets that using \cs{FirstFrameCommand}, then tries to typeset the
 remainder on the next page. If it all fits then it uses \cs{LastFrameCommand}.
-If it doesn't fit, it typesets as much as it can using \cs{MidFrameCommand}, 
+If it doesn't fit, it typesets as much as it can using \cs{MidFrameCommand},
 and then tries to set the remainder on the following page. The process repeats
 until all has been set.
 
-    If you would prefer to have the title at the top outside the frame the 
+    If you would prefer to have the title at the top outside the frame the
 above code needs adjusting.
 % \begin{comment}
 % \begin{lcode}
@@ -424,7 +424,7 @@ in \cmd{\TitleFrame} by
 \end{lcode}
 
     You can adjust the code for the \Ie{framewithtitle} and \Ie{titledframe}
-environments to suit your own purposes, especially as they are not 
+environments to suit your own purposes, especially as they are not
 part of the class so you would have to type them in yourself anyway
 if you wanted to use them, using whatever names you felt suitable.
 
@@ -439,7 +439,7 @@ from the \Lpack{framed} package.
 
    When used within, say, a \Ie{quotation} environment, the \Ie{framed}
 and \Ie{shaded} environments do not closely box the indented text. The
-\Ie{qframe} and \Ie{qshade} environments do provide close 
+\Ie{qframe} and \Ie{qshade} environments do provide close
 boxing.\footnote{Donald Arseneau has said that he may put something similar
 in a later version the \Ie{framed} package.}
 The difference can be seen in the following \Ie{quotation}.
@@ -449,12 +449,12 @@ This is the start of a \Ie{quotation} environment. It forms the basis showing
 the difference between the \Ie{framed} and \Ie{qframe} environments.
 
 \begin{qframe}
-This is the second paragraph in the \Ie{quotation} environment and in turn it 
+This is the second paragraph in the \Ie{quotation} environment and in turn it
 is within the \Ie{qframe} environment.
 \end{qframe}
 
 \begin{framed}
-This is the third paragraph in the \Ie{quotation} environment and in turn it 
+This is the third paragraph in the \Ie{quotation} environment and in turn it
 is within the \Ie{framed} environment.
 \end{framed}
 
@@ -485,11 +485,11 @@ chunks of code.\footnote{Though most modern \LaTeX{} editors has a
   {\senv{comment}}%
   {Skip over the environment.}
 \index{comment out text}
-As an extreme form of font changing, although it doesn't actually work that 
+As an extreme form of font changing, although it doesn't actually work that
 way, anything in a \Ie{comment} environment will not appear in the
 document; effectively, \ltx\ throws it all away. This can be useful
 to temporarily discard chunks of stuff instead of having to mark each line
-with the \% comment character. 
+with the \% comment character.
 \begin{note}
   One thing to remember with the \Ie{comment}, is that your editing
   programme might not recognise the enclosed code as being ``commented
@@ -517,7 +517,7 @@ with the \% comment character.
 \glossary(commentson)%
   {\cs{commentson}\marg{name}}%
   {Skip contents of the \meta{name} comment environment.}
-The class lets you define your own comment environment via the 
+The class lets you define your own comment environment via the
 \cmd{\newcomment} command which defines a comment environment called
 \meta{name}. In fact the class itself uses \verb?\newcomment{comment}? to
 define the \Ie{comment} environment. A comment environment \meta{name}
@@ -526,7 +526,7 @@ may be switched off so that its contents are not ignored by using the
 \cmd{\commentson} declaration. In either case \meta{name} must have
 been previously declared as a comment environment via \cmd{\newcomment}.
 
-    Suppose, for example, that you are preparing a draft document for 
+    Suppose, for example, that you are preparing a draft document for
 review by some others and you want to include some notes for the reviewers.
 Also, you want to include some private comments in the source for yourself.
 You could use the \Ie{comment} environment for your private comments and
@@ -548,7 +548,7 @@ Remember to finagle the wingle!
 ...
 \end{lcode}
 
-    Comment environments cannot be nested, nor can they overlap. 
+    Comment environments cannot be nested, nor can they overlap.
 The environments in the code below will not work in the manner that might
 be expected:
 \begin{lcode}
@@ -592,7 +592,7 @@ Do note that due to most syntax highlighting not being aware of your
 for typesetting short pieces of text verbatim, short because they
 cannot include a linebreak. For longer verbatim texts the
 \Ie{verbatim} or \Ie{verbatim*} environments can be used. The star forms
-indicate spaces in the verbatim text by outputting a \verb*? ? mark for 
+indicate spaces in the verbatim text by outputting a \verb*? ? mark for
 each space. The class extends the standard verbatims in various ways.
 
 \index{verbatim!short}
@@ -613,13 +613,13 @@ the \cmd{\verb}, or \cmd{\verb*}, ends the verbatim processing.
   {Makes \meta{char} a shorthand for \cs{verb*}\meta{char}.}
 \glossary(DeleteShortVerb)%
   {\cs{DeleteShortVerb}\marg{backslash-char}}%
-  {Returns \meta{char} to its normal meaning instead of being a shorthand 
+  {Returns \meta{char} to its normal meaning instead of being a shorthand
    for \cs{verb}\meta{char}.}
 The \cmd{\MakeShortVerb} macro takes a character preceded by a backslash
-as its argument, say \verb?\!?, and makes that character equivalent to 
-\verb?\verb!?. Using the character a second time will stop the verbatim 
+as its argument, say \verb?\!?, and makes that character equivalent to
+\verb?\verb!?. Using the character a second time will stop the verbatim
 processing.
-Doing, for example \verb?\MakeShortVerb{\!}?, lets you then use 
+Doing, for example \verb?\MakeShortVerb{\!}?, lets you then use
 \verb?!verbatim text!?
 instead of the longer winded \verb?\verb!verbatim text!?.
 The \cs{MakeShortVerb*} makes a version that uses \verb?\verb*? internally.
@@ -646,19 +646,19 @@ which is automatically loaded by the class.
 \glossary(setverbatimfont)%
   {\cs{setverbatimfont}\marg{fontspec}}%
   {Sets the font to be used for verbatim text.}
-The default font\index{verbatim!changing font} for verbatims is the normal 
+The default font\index{verbatim!changing font} for verbatims is the normal
 sized monospaced font. The declaration
 \cmd{\setverbatimfont} can be used to specify a different font.
-The class default is 
+The class default is
 \begin{lcode}
 \setverbatimfont{\normalfont\ttfamily}
 \end{lcode}
-To use a smaller version simply say 
+To use a smaller version simply say
 \begin{lcode}
 \setverbatimfont{\normalfont\ttfamily\small}
 \end{lcode}
 
-    A monospaced font is normally chosen as verbatim text is often used 
+    A monospaced font is normally chosen as verbatim text is often used
 to present program code or typewritten text. If you want a more exotic
 font, try this
 \begin{lcode}
@@ -668,7 +668,7 @@ and your verbatim text will then look like %%
 \setverbatimfont{\fontencoding{T1}\fontfamily{cmss}\selectfont}
 \begin{verbatim}
 We are no longer using the boring old typewriter font
-for verbatim text. We used the T1 encoding 
+for verbatim text. We used the T1 encoding
 to make sure that characters that are often ligatures
 like ``, or '', or ---, or <, or >, print as expected.
 After this we will switch back to the default verbatim font via
@@ -722,10 +722,10 @@ indicated with a \verb*? ? mark.
 %    default 4.}
 % \glossary(tabsoff)%
 %   {\cs{tabsoff}}%
-%   {Ignore extra TAB spaces in a verbatim.} 
+%   {Ignore extra TAB spaces in a verbatim.}
 % \index{verbatim!with tab spaces}
 % The standard \Ie{verbatim} environment ignores any TAB characters; with
-% the class's environment after calling the \cmd{\tabson} declaration 
+% the class's environment after calling the \cmd{\tabson} declaration
 % the environment will handle TAB characters. By default 4 spaces are used
 % to represent a TAB; the optional \meta{number} argument to the declaration
 % will set the number of spaces for a TAB to be \meta{number}.
@@ -752,7 +752,7 @@ indicated with a \verb*? ? mark.
 %   {\cs{verbatimbreakchar}}%
 %   {Character indicating a verbatim line is being wrapped.}
 % As noted, whatever is written in a \Ie{verbatim} environment is output
-% just as written, even if lines are too long\index{verbatim!wrap long lines} 
+% just as written, even if lines are too long\index{verbatim!wrap long lines}
 % to fit on the page. The
 % declaration \cmd{\wrappingon} lets the environment break lines so that they
 % do not overflow. The declaration \cmd{\wrappingoff} restores the normal
@@ -770,7 +770,7 @@ indicated with a \verb*? ? mark.
 % by the length \lnc{\verbatimindent}. The value can be changed by the usual
 % length changing commands. The end of each line that has been wrapped is marked
 % with the \meta{char} character of the \cmd{\verbatimbreakchar} macro.
-% The class default is \verb?\char`\%?, so that lines are 
+% The class default is \verb?\char`\%?, so that lines are
 % marked with \verb?%?.
 % To put a `/' mark at the end of wrapped lines you can do
 % \begin{lcode}
@@ -811,7 +811,7 @@ put the code in a box, or to number the code lines, or perhaps both.
 \glossary(fboxverbatim)%
   {\senv{fboxverbatim}}%
   {Puts a frame around the verbatim material. Page breaks are not allowed.}
-The \Ie{fboxverbatim} environment\index{frame!verbatim}\index{verbatim!frame} 
+The \Ie{fboxverbatim} environment\index{frame!verbatim}\index{verbatim!frame}
 typesets its contents verbatim and
 puts a tightly fitting frame around the result; in a sense it is similar
 to the \cmd{\fbox} command.
@@ -832,7 +832,7 @@ The \Ie{boxedverbatim} and \Ie{boxedverbatim*} environments are like
 the \Ie{verbatim} and \Ie{verbatim*} environments except that a box,
 allowing page breaks, may be put around the verbatim text and the lines
 of text\index{line number} may be numbered.\index{boxed verbatim}\index{numbered lines}
-The particular format of the output can be 
+The particular format of the output can be
 controlled as described below.
 \begin{syntax}
 \cmd{\bvbox} \cmd{\bvtopandtail} \cmd{\bvsides} \cmd{\nobvbox} \\
@@ -857,12 +857,12 @@ Four styles of boxes are provided and you can extend these. Following
 the \cmd{\bvbox} declaration, a box is drawn round the verbatim text, breaking
 at page boundaries if necessary; this is the default style. Conversely,
 no boxes are drawn after the \cmd{\nobvbox} declaration. With the
-\cmd{\bvtopandtail} declaration horizontal lines are drawn at the start and 
+\cmd{\bvtopandtail} declaration horizontal lines are drawn at the start and
 end of the verbatim text, and with the \cmd{\bvsides} declarations, vertical
 lines are drawn at the left and right of the text. The separation between
 the lines and the text is given by the length \lnc{\bvboxsep}.
 
-    The following hooks are provided to set your own 
+    The following hooks are provided to set your own
 boxing\index{frame!verbatim!styling}\index{verbatim!frame!styling} style.
 \begin{syntax}
 \cmd{\bvtoprulehook} \cmd{\bvtopmidhook} \cmd{\bvendrulehook} \\
@@ -904,15 +904,15 @@ It can be used to add some space if \cmd{\bvtoprulehook} is empty.
   {Do not mark page breaks in a \Pe{boxedverbatim}.}
 \glossary(bvtopofpage)%
   {\cs{bvtopofpage}\marg{text}}%
-  {Use \meta{text} as the \Pe{boxedverbatim} page break marker at the top of 
+  {Use \meta{text} as the \Pe{boxedverbatim} page break marker at the top of
    a page.}
 \glossary(bvendofpage)%
   {\cs{bvendofpage}\marg{text}}%
-  {Use \meta{text} as the \Pe{boxedverbatim} page break marker at the bottom 
+  {Use \meta{text} as the \Pe{boxedverbatim} page break marker at the bottom
    of a page.}
 The command \cmd{\bvperpagetrue} indicates
 that a box should be visibly broken at a pagebreak, while there should
-be no visible break for \cmd{\bvperpagefalse}. 
+be no visible break for \cmd{\bvperpagefalse}.
 If the box continues on to another page then it may be advantageous
 to place some sort of heading before the verbatim continues. Following
 the declaration \cmd{\bvperpagetrue} the \meta{text} argument to
@@ -921,7 +921,7 @@ could set:
 \begin{lcode}
 \bvtopofpage{continued}
 \end{lcode}
-to print `continued' in the normal text font. 
+to print `continued' in the normal text font.
 
 By default, the class sets
 \begin{lcode}
@@ -941,8 +941,8 @@ will eliminate the rule.
 As examples of the use of
 these hooks, here is how some of the boxed verbatim styles are defined.
 
-The default style is \cmd{\bvbox}, 
-which puts separate full boxes on each page. 
+The default style is \cmd{\bvbox},
+which puts separate full boxes on each page.
 \begin{lcode}
 \newcommand{\bvbox}{%
   \bvperpagetrue
@@ -983,37 +983,37 @@ manner.
   {Resets the \Pe{boxedverbatim} line number to zero.}
 \glossary(setbvlinenums)%
   {\cs{setbvlinenums}\marg{first}\marg{startat}}%
-  {The first line of the following \Pe{boxedverbatim} is number \marg{first} 
+  {The first line of the following \Pe{boxedverbatim} is number \marg{first}
    and the
    first printed line number should be \meta{startat}.}
 \glossary(linenumberfont)%
   {\cs{linenumberfont}\marg{fontspec}}%
   {Specify the font for line numbers.}
 
-The command \cmd{\linenumberfrequency} controls the 
+The command \cmd{\linenumberfrequency} controls the
 numbering\index{line number!frequency} of lines in
-a \Ie{boxedverbatim} --- every \meta{nth} line will be numbered. 
-If \meta{nth} is 0 or less, 
+a \Ie{boxedverbatim} --- every \meta{nth} line will be numbered.
+If \meta{nth} is 0 or less,
 then no lines are numbered, if \meta{nth} is 1 then each line is numbered,
-and if \meta{nth} is \texttt{n}, where \texttt{n} is 2 or more, then 
-only every \texttt{n}th line is numbered. Line numbering is continuous 
+and if \meta{nth} is \texttt{n}, where \texttt{n} is 2 or more, then
+only every \texttt{n}th line is numbered. Line numbering is continuous
 from one instance
 of the \Ie{boxedverbatim} environment to the next. Outside the environment
-the line numbers\index{line number!reset} can be reset at any time by the 
+the line numbers\index{line number!reset} can be reset at any time by the
 command \cmd{\resetbvlinenumber}.
 
 The \cmd{\setbvlinenums} macro can be
-used to specify that the number of the first line of the following 
+used to specify that the number of the first line of the following
 \Ie{boxedverbatim}
 shall be \meta{first} and the first printed number shall be \meta{startat}.
 
 The \cmd{\linenumberfont} declaration sets
-\meta{font declaration} as the font\index{line number!font} for the 
+\meta{font declaration} as the font\index{line number!font} for the
 line numbers. The default specification for this is:
 \begin{lcode}
 \linenumberfont{\footnotesize\rmfamily}
 \end{lcode}
-Line numbers\index{line number!position} are always set at the left of 
+Line numbers\index{line number!position} are always set at the left of
 the lines because there
 is no telling how long a line might be and it might clash with a line number
 set at the right.
@@ -1027,7 +1027,7 @@ set at the right.
 \glossary(bvnumbersoutside)%
   {\cs{bvnumbersoutside}}%
   {Line numbers typeset outside a \Pe{boxedverbatim} box.}
-Line numbers are typeset inside the box after the declaration 
+Line numbers are typeset inside the box after the declaration
 \cmd{\bvnumberinside} and are typeset outside the box after the
 declaration \cmd{\bvnumbersoutside}. The default is to print
 the numbers inside the box.
@@ -1044,7 +1044,7 @@ environment.
 own kind of verbatim environment. Unfortunately this is not quite
 as simple as saying
 \begin{lcode}
-\newverbatim{myverbatim}{...}{...} 
+\newverbatim{myverbatim}{...}{...}
 \end{lcode}
 as you can for defining normal environments. Instead, the general scheme
 is
@@ -1068,8 +1068,8 @@ and this won't work either
 And, as with the standard \Ie{verbatim} environment, you cannot use
 the new one in the definition of a new command.
 
-    For an example of something that does work, this next little piece of 
-typesetting was done in a new verbatim environment I have called 
+    For an example of something that does work, this next little piece of
+typesetting was done in a new verbatim environment I have called
 \texttt{verbexami}, which starts and ends with a horizontal rule, and it
 shows the definition of \texttt{verbexami}.
 \newenvironment{verbexami}%
@@ -1087,7 +1087,7 @@ shows the definition of \texttt{verbexami}.
     And this is a variation on the theme, with the environment again being
 enclosed by horizontal rules.
 \newenvironment{verbexamii}%
-  {\vspace{0.5\baselineskip}\hrule 
+  {\vspace{0.5\baselineskip}\hrule
    \vspace{0.2\baselineskip} Verbexamii \verbatim \textsc{Is this fun?}}%
   {\endverbatim\hrule\vspace{0.3\baselineskip}}
 
@@ -1107,7 +1107,7 @@ that passes muster.
 
     I will give some more useful examples, but mainly based on environments
 for writing verbatim files as I think that these provide a broader
-scope. 
+scope.
 
 
 \subsection{Example: the \texttt{lcode} environment}
@@ -1115,10 +1115,10 @@ scope.
     In this manual all the example \ltx\ code has been typeset in
 the \Ie{lcode} environment; this is a verbatim environment defined
 especially for the purpose. Below I describe the
-code for defining my \Ie{lcode} environment, but first here 
-is a simple definition of a verbatim environment, which I will 
+code for defining my \Ie{lcode} environment, but first here
+is a simple definition of a verbatim environment, which I will
 call \texttt{smallverbatim},
-that uses the \cmd{\small} font\index{verbatim!font} instead of the 
+that uses the \cmd{\small} font\index{verbatim!font} instead of the
 normalsize font.
 \begin{lcode}
 \newenvironment{smallverbatim}%
@@ -1129,7 +1129,7 @@ normalsize font.
 
     The \Ie{verbatim} environment is implemented as a kind of \Ie{trivlist},
 and lists usually have extra vertical space before and after them. For
-my environment I did not want any extra spacing\index{list!spaces} 
+my environment I did not want any extra spacing\index{list!spaces}
 so I defined the
 macro \cmd{\@zeroseps} to zero the relevant list spacings. I also wanted
 the code lines to be inset a little, so I defined a new length
@@ -1162,8 +1162,8 @@ definition.
 \def\verbatim{%
   \verbatim@font
   % for each line, until \end{verbatim}
-    \verbatim@startline 
-    % collect the characters in \verbatim@line 
+    \verbatim@startline
+    % collect the characters in \verbatim@line
     \verbatim@processline{\the\verbatim@line\par}
     % repeat for the next line
 }
@@ -1173,12 +1173,12 @@ Then, for each line it does the following:
 \begin{itemize}
 \item Calls the macro \cmd{\verbatim@startline} to start
       off the output version of the line.
-\item Collects all the characters comprising the line 
+\item Collects all the characters comprising the line
       as a single token called \cmd{\verbatim@line}.
 \item If the characters are the string `\verb?\end{verbatim}?' it finishes
       the verbatim environment.
-\item Otherwise it calls the macro \cmd{\verbatim@processline} whose 
-      argument is the characters in the 
+\item Otherwise it calls the macro \cmd{\verbatim@processline} whose
+      argument is the characters in the
       line, treated as a paragraph. It then starts all over again with
       the next line.
 \end{itemize}
@@ -1186,7 +1186,7 @@ Then, for each line it does the following:
     I configured the \cmd{\verbatim@startline}
 macro to indent the line of text using a horizontal skip of \lnc{\gparindent}.
 The rest of the initialisation code, before calling \cmd{\verbatim}
-to do the real processing, just sets up the vertical spacing. 
+to do the real processing, just sets up the vertical spacing.
 
 
 \index{verbatim!new|)}
@@ -1203,10 +1203,10 @@ to do the real processing, just sets up the vertical spacing.
     \ltx\ reads and writes various files as it processes a document.
 Obviously it reads the document source file, or files, and it writes
 the \pixfile{log} file recording what it has done. It also reads and writes
-the \pixfile{aux} file, and may read and write other files like a 
-\pixfile{toc} file. 
+the \pixfile{aux} file, and may read and write other files like a
+\pixfile{toc} file.
 
-    On occasions it can be useful to get \ltx\ to read and/or write 
+    On occasions it can be useful to get \ltx\ to read and/or write
 other files of your own choosing. Unfortunately standard \ltx\ does
 not provide any easy method for doing this. The \Mname\ class
 tries to rectify this.
@@ -1225,16 +1225,16 @@ stores the name of this file (\texttt{fred}) in the macro \cmd{\jobname}.
 
 \index{stream|(}
 
-    \tx\ can read from 16 input streams\index{stream!limited number} 
+    \tx\ can read from 16 input streams\index{stream!limited number}
 and can write to 16 output
-streams. Normally an input stream\index{stream!input} is allocated for each 
-kind of file that will be read\index{file!read} and an 
+streams. Normally an input stream\index{stream!input} is allocated for each
+kind of file that will be read\index{file!read} and an
 output\index{stream!output} stream for each kind of file that will
-be written\index{file!write}. On the input side, then, at least two 
-streams are allocated, one for the source \pixfile{tex} file and 
-one for the \pixfile{aux} file. 
-On the output side again at least two streams are allocated, one for 
-the \pixfile{log} file and one for the \pixfile{aux} file. 
+be written\index{file!write}. On the input side, then, at least two
+streams are allocated, one for the source \pixfile{tex} file and
+one for the \pixfile{aux} file.
+On the output side again at least two streams are allocated, one for
+the \pixfile{log} file and one for the \pixfile{aux} file.
 When \pixfile{toc} and other similar
 files are also part of the \ltx\ process you can see that many of the
 16 input and output streams may be allocated before you can get to use one
@@ -1251,12 +1251,12 @@ yourself.
   {\cs{newinputstream}\marg{stream}}%
   {Creates a new input stream called \meta{stream}.}
 The macros \cmd{\newoutputstream} and \cmd{\newinputstream} respectively
-create a new output\index{stream!new output} and input\index{stream!new input} 
+create a new output\index{stream!new output} and input\index{stream!new input}
 stream called \meta{stream}, where \meta{stream}
-should be a string of alphabetic characters, like \texttt{myout} or 
+should be a string of alphabetic characters, like \texttt{myout} or
 \texttt{myin}.
-The \meta{stream} names must be unique, you cannot use the same name 
-for two streams even if one is a input stream and the other is an output 
+The \meta{stream} names must be unique, you cannot use the same name
+for two streams even if one is a input stream and the other is an output
 stream. If all the 16 streams of the given type have already been allocated
 \tx\ will issue a message telling you about this, of the form:%
 \index{No room for a new write}\index{No room for a new read}
@@ -1266,8 +1266,8 @@ No room for a new read    % for an input stream
 \end{lcode}
 
     The two \cs{new...stream} commands also provide two empty macros called
-\verb?\atstreamopen<stream>? and \verb?\atstreamclose<stream>?. 
-If these macros already exist then they are left undisturbed. 
+\verb?\atstreamopen<stream>? and \verb?\atstreamclose<stream>?.
+If these macros already exist then they are left undisturbed.
 For example if you do:
 \begin{lcode}
 \newcommand{\atstreamopenmyout}{...}
@@ -1291,7 +1291,7 @@ wish.
   {If \meta{stream} is open then the \meta{yes} argument is processed
    otherwise the \meta{no} argument is processed.}
 The macro \cmd{\IfStreamOpen} checks whether or not the \meta{stream}
-stream\index{stream!check open} is open. If it is then 
+stream\index{stream!check open} is open. If it is then
 the \meta{true-code} argument is processed,
 while when it is not open the \meta{false-code} argument is processed.
 
@@ -1312,17 +1312,17 @@ simultaneously.
 \glossary(closeoutputstream)%
   {\cs{closeoutputstream}\marg{stream}}%
   {Detaches and closes the file associated with the output \meta{stream}.}
-The command \cmd{\openoutputfile} opens\index{file!open} the file 
+The command \cmd{\openoutputfile} opens\index{file!open} the file
 called \meta{filename},
 either creating it if it does not exist, or emptying it if it already exists.
-It then attaches the file to the output\index{stream!output} 
+It then attaches the file to the output\index{stream!output}
 stream called \meta{stream} so that
-it can be written to, and then finally calls the macro 
-named \verb?\atstreamopen<stream>?. 
+it can be written to, and then finally calls the macro
+named \verb?\atstreamopen<stream>?.
 
     The command \cmd{\closeoutputstream} firstly calls the macro named
 \verb?\atstreamclose<stream>? then closes\index{stream!close output} the
-output stream \meta{stream}, and finally detaches and 
+output stream \meta{stream}, and finally detaches and
 closes\index{file!close} the associated file.
 
 \begin{syntax}
@@ -1337,7 +1337,7 @@ stream. The \meta{stream} must be open. Any commands within the \meta{text}
 argument will be processed before being written. To prevent command
 expansion, precede the command in question with \cmd{\protect}.
 
-    Writing\index{file!write!verbatim} verbatim text to a file is 
+    Writing\index{file!write!verbatim} verbatim text to a file is
 treated specially as it is likely
 to be the most common usage.
 \begin{syntax}
@@ -1346,21 +1346,21 @@ to be the most common usage.
 \end{syntax}
 \glossary(verbatimoutput)%
   {\senv{verbatimoutput}\marg{file}}%
-  {The contents of the environment are written verbatim to the \meta{file} 
+  {The contents of the environment are written verbatim to the \meta{file}
    file, overwriting anything previously in the file.}
 \glossary(writeverbatim)%
   {\senv{writeverbatim}\marg{stream}}%
-  {The contents of the environment are written verbatim to the \meta{stream} 
+  {The contents of the environment are written verbatim to the \meta{stream}
    stream.}
 The text within a \Ie{verbatimoutput} environment is written verbatim
 to the \meta{file} file. Alternatively, the contents of the
-\Ie{writeverbatim} environment are written verbatim to the \meta{stream} 
-stream. 
+\Ie{writeverbatim} environment are written verbatim to the \meta{stream}
+stream.
 
     Specifically, \Ie{verbatimoutput} opens the specified file, writes
 to it, and then closes the file. This means that if \Ie{verbatimoutput}
 is used more than once to write to a given
-file, then only the contents of the last of these outputs is captured 
+file, then only the contents of the last of these outputs is captured
 in the file.
 On the other hand, you can use \Ie{writeverbatim} several times to write
 to the file attached to the stream and, providing the stream has not
@@ -1385,17 +1385,17 @@ simultaneously.
 \glossary(closeinputstream)%
   {\cs{closeinputstream}\marg{stream}}%
   {Detaches and closes the file associated with the input \meta{stream}.}
-The command \cmd{\openinputfile} opens\index{file!open} the file 
+The command \cmd{\openinputfile} opens\index{file!open} the file
 called \meta{filename}
-and attaches it to the input\index{stream!input} stream called 
+and attaches it to the input\index{stream!input} stream called
 \meta{stream} so that
-it can be read from. Finally it calls the macro named 
+it can be read from. Finally it calls the macro named
 \verb?\atstreamopen<stream>?.
 It is an error if \meta{filename} can not be found.
 
     The command \cmd{\closeinputstream} calls the macro named
 \verb?\atstreamclose<stream>?, closes\index{stream!close input} the
-output stream \meta{stream}, and then detaches and closes\index{file!close} 
+output stream \meta{stream}, and then detaches and closes\index{file!close}
 the associated file.
 
 \begin{syntax}
@@ -1414,7 +1414,7 @@ provides the same functionality as \cmd{\input}\marg{filename}.
 \glossary(readaline)%
   {\cs{readaline}\marg{stream}}%
   {Reads a single line from the file associated with the input \meta{stream}.}
-The \cmd{\readaline} reads\index{file!read!single line} what \tx\ 
+The \cmd{\readaline} reads\index{file!read!single line} what \tx\
 considers to be one line from
 the file that is currently associated with the input stream \meta{stream}.
 
@@ -1422,7 +1422,7 @@ Multiple lines can be read by calling \cmd{\readaline} multiple times.
 A warning is issued if there are no more lines to be read (i.e., the
 end of the file has been reached).
 
-Just as for writing, reading files\index{file!read!verbatim} 
+Just as for writing, reading files\index{file!read!verbatim}
 verbatim is treated specially.
 \begin{syntax}
 \cmd{\verbatiminput}\marg{file} \cmd{\verbatiminput*}\marg{file} \\
@@ -1444,22 +1444,22 @@ verbatim is treated specially.
   {Acts like \Pe{boxedverbatim*} except the contents is read from the \meta{file} file.}
 \glossary(readverbatim)%
   {\cs{readverbatim}\marg{stream}}%
-  {Acts like \Pe{verbatim} except the contents is read from the file 
+  {Acts like \Pe{verbatim} except the contents is read from the file
    associated with the input \meta{stream}.}
 \glossary(readverbatim*)%
   {\cs{readverbatim*}\marg{stream}}%
-  {Acts like \Pe{verbatim*} except the contents is read from the file 
+  {Acts like \Pe{verbatim*} except the contents is read from the file
    associated with the input \meta{stream}.}
 \glossary(readboxedverbatim)%
   {\cs{readboxedverbatim}\marg{stream}}%
-  {Acts like \Pe{boxedverbatim} except the contents is read from the file 
+  {Acts like \Pe{boxedverbatim} except the contents is read from the file
    associated with the input \meta{stream}.}
 \glossary(readboxedverbatim*)%
   {\cs{readboxedverbatim*}\marg{stream}}%
-  {Acts like \Pe{boxedverbatim*} except the contents is read from the file 
+  {Acts like \Pe{boxedverbatim*} except the contents is read from the file
    associated with the input \meta{stream}.}
-The commands \cmd{\verbatiminput} and 
-\cmd{\boxedverbatiminput},\index{frame!verbatim}\index{verbatim!frame} 
+The commands \cmd{\verbatiminput} and
+\cmd{\boxedverbatiminput},\index{frame!verbatim}\index{verbatim!frame}
  and their
 starred versions, act like the \Ie{verbatim} and \Ie{boxedverbatim}
 environments, except that they get their text from the \meta{file} file.
@@ -1481,7 +1481,7 @@ It is an error if \meta{stream} is not open for input.
   example as to how one could make endnotes. The example is now
   irrelevant, since \theclass\ contain something similar to end notes
   called page notes, see \Sref{sec:endnotes} on
-  page~\pageref{sec:endnotes}. 
+  page~\pageref{sec:endnotes}.
 
   Those interested in the code from the old example, can find it in
   the manual source (it has just been commented out).
@@ -1498,18 +1498,18 @@ It is an error if \meta{stream} is not open for input.
 %     Typically endnotes come in one of two forms: they are like a normal
 % footnote, except that the note text is on another page, or; there is
 % no mark in the body of the text and the note is identified via a small
-% quote from the text and its page number. 
+% quote from the text and its page number.
 % The example is for the footnote-like form and for endnotes collected
 % at the end of the document, with an appropriate heading to distinguish
 % notes from different chapters.
 
 %      We have to be careful in choosing names for the macros we will be
 % defining for endnotes. Remember, you cannot use \cmd{\newcommand}
-% to define a new command whose name starts \cs{end...}, so \cs{endnote} 
+% to define a new command whose name starts \cs{end...}, so \cs{endnote}
 % appears to be out.
 % However, the \tx\ primitive \cmd{\def} command does let you define
-% a command starting with \cs{end...}. The syntax of the \cmd{\def} command, 
-% like 
+% a command starting with \cs{end...}. The syntax of the \cmd{\def} command,
+% like
 % that of many of \tx\ macros, looks strange to \ltx\ eyes. The major
 % disadvantage in using \cmd{\def} is that it will merrily overwrite any
 % previous definition with the same name (the \ltx\ \cmd{\newcommand} won't
@@ -1523,7 +1523,7 @@ It is an error if \meta{stream} is not open for input.
 % rather than the more evocative \cs{endnote}.
 
 %     We need a new counter for the endnotes, starting afresh with each chapter,
-% and to print in arabic numerals. 
+% and to print in arabic numerals.
 % \begin{lcode}
 % \newcounter{enote}[chapter]
 %   \renewcommand{\theenote}{\arabic{enote}}
@@ -1537,15 +1537,15 @@ It is an error if \meta{stream} is not open for input.
 % \end{lcode}
 % This makes sure that it starts a new non-indented paragraph, then typesets
 % the first argument (the number) as a superscript and then processes the
-% second argument (the text of the note). After that it makes sure that 
+% second argument (the text of the note). After that it makes sure that
 % any paragraph is ended and puts some vertical space in case there is
 % another note following.
 
 %     The basic idea is to define a command, \cs{enote}\marg{text}, like
-% \cmd{\footnote}, that will write \meta{text} to a file\index{file!write} 
-% which will be read in later to typeset the \meta{text}. 
+% \cmd{\footnote}, that will write \meta{text} to a file\index{file!write}
+% which will be read in later to typeset the \meta{text}.
 
-%     To this end, we need an output stream, and we will use a file with 
+%     To this end, we need an output stream, and we will use a file with
 % extension \pixfile{ent}, the first
 % part of the file name being the name of the \ltx\ source file; this is
 % available via the \cmd{\jobname} macro.
@@ -1557,7 +1557,7 @@ It is an error if \meta{stream} is not open for input.
 %   \input{\jobname.ent}}
 % \end{lcode}
 % The \cmd{\printendnotes} macro can be called at the appropriate place in the
-% document to print any endnotes. It closes the output file and 
+% document to print any endnotes. It closes the output file and
 % then inputs it\index{file!read} to print the endnotes.
 
 %     As well as putting the notes into the file we are also going to
@@ -1569,7 +1569,7 @@ It is an error if \meta{stream} is not open for input.
 %   \subsection*{Notes for chapter #1}}
 % \end{lcode}
 % The argument to the \cs{enotehead} macro is the number of a chapter. Also
-% needed is a method for determining when this heading should be added to 
+% needed is a method for determining when this heading should be added to
 % the endnote file. One simple way is using a counter holding the chapter
 % number. Initialise the counter to something that is an invalid
 % chapter number.
@@ -1591,7 +1591,7 @@ It is an error if \meta{stream} is not open for input.
 %   \fi
 %   \addtostream{notesout}{\enotetext{\theenote}{#1}}}
 % \end{lcode}
-% \cs{enote}, which is used just like \cmd{\footnote}, increments the 
+% \cs{enote}, which is used just like \cmd{\footnote}, increments the
 % counter for endnotes, typesets that as a superscript, and then writes
 % the \cs{enotetext} command to the endnotes file. Entries in the \pixfile{ent}
 % file will look like:
@@ -1605,14 +1605,14 @@ It is an error if \meta{stream} is not open for input.
 
 %     You can try this, perhaps changing the definition of \cs{enotetext}
 % to give a better looking presentation of an endnote. There is, however,
-% a caveat if you use \cs{enote}. 
+% a caveat if you use \cs{enote}.
 
 % \vspace{\onelineskip}
 % \noindent\textbf{Question 3.} What is the caveat?
 
 % If you can't
 % think what it might be, don't worry as it will be dealt with in another
-% example. 
+% example.
 
 % \index{endnotes|)}
 % \end{comment}
@@ -1623,11 +1623,11 @@ It is an error if \meta{stream} is not open for input.
 
     There are some documents where all figures are required to be grouped
 in one place, for instance at the end of the document or perhaps at the
-end of each chapter. Grouping at the end of a document with 
+end of each chapter. Grouping at the end of a document with
 chapters is harder, so we'll tackle that one.
 
-   The basic idea is to write out verbatim\index{verbatim!write} 
-each figure environment and then read them all back in at the end. 
+   The basic idea is to write out verbatim\index{verbatim!write}
+each figure environment and then read them all back in at the end.
 We will use a stream,\index{stream} let's call
 it \texttt{tryout}, and call our file for figures \file{tryout.fig}.
 \begin{lcode}
@@ -1649,13 +1649,13 @@ it \texttt{tryout}, and call our file for figures \file{tryout.fig}.
 
     By default figure captions are numbered per chapter, and are preceded
 by the chapter number; more precisely, the definition of a figure number
-is 
+is
 \begin{lcode}
 \thechapter.\arabic{figure}
 \end{lcode}
-If we simply lump all the figures at 
+If we simply lump all the figures at
 the end, then they
-will all be numbered as if they were in the final chapter. 
+will all be numbered as if they were in the final chapter.
 For the sake of argument assume that the last chapter is number 10.
 The nth figure will then be numbered 10.n.
 One thing that we
@@ -1666,7 +1666,7 @@ another counter, let's call it \texttt{pseudo}, instead of the chapter.
   \renewcommand{\thepseudo}{\arabic{pseudo}}
 \renewcommand{\thefigure}{\thepseudo.\arabic{figure}}
 \end{lcode}
-Now, all we should have to do is arrange that the proper value of 
+Now, all we should have to do is arrange that the proper value of
 \texttt{pseudo}
 is available before each figure is typeset at the end. The code around
 the \Ie{figure} environments might then look like this
@@ -1683,8 +1683,8 @@ and a part of the file might then look like
 \end{lcode}
 The \cmd{\protect} before the \cmd{\setcounter} command will stop it
 from expanding before it is written to the file, while the \cmd{\thechapter}
-command \emph{will} be expanded to give the actual number of the current 
-chapter. This looks better as now at least the figure will be numbered 4.n 
+command \emph{will} be expanded to give the actual number of the current
+chapter. This looks better as now at least the figure will be numbered 4.n
 instead of 10.n.
 
     There is one last snag --- figure numbers are reset at the start of each
@@ -1694,7 +1694,7 @@ because of the \texttt{pseudo} process,
 the second part of the number will just increase continuously. It looks
 as though we should write out a change to the chapter counter at the start
 of each chapter. If we do that, then we should be able to get rid of the
-\texttt{pseudo} counter, which sounds good. But, and this is almost the 
+\texttt{pseudo} counter, which sounds good. But, and this is almost the
 last but,
 what if there are chapters after we have read in the figure file? To
 cater for this the chapter number of the last chapter before the file must
@@ -1704,7 +1704,7 @@ be saved, and then restored after the figures have been processed.
 wrapped up in an environment that handled all the messy stuff?
 
     Here is the final code that I am going to produce which, by the way,
-is displayed in the \Ie{boxedverbatim} environment\index{line number} 
+is displayed in the \Ie{boxedverbatim} environment\index{line number}
 with line numbers and the following settings, just in case there is
 a page break in the middle of the box.
 \begin{lcode}
@@ -1754,27 +1754,27 @@ a page break in the middle of the box.
 }
 \end{boxedverbatim}
 \linenumberfrequency{0}
-    The above code should be either put in the preamble\index{preamble} 
+    The above code should be either put in the preamble\index{preamble}
 or in a separate package\index{package} file.
 
    The first four lines of the code perform the initial setup described
-earlier. Lines 1 and 2 set up for outputting\index{file!write} to a file 
+earlier. Lines 1 and 2 set up for outputting\index{file!write} to a file
 \verb?\jobname.fig?, which
-is where the figures will be collected. Lines 3 and 4 create the 
+is where the figures will be collected. Lines 3 and 4 create the
 new counter\index{new!counter}
 we need and change the construction of the figure number. The rest of the code
-defines a new environment\index{new!environment} \Ie{writefigure} 
-which is to be used instead 
-of the \Ie{figure} environment. It writes its content out to the 
+defines a new environment\index{new!environment} \Ie{writefigure}
+which is to be used instead
+of the \Ie{figure} environment. It writes its content out to the
 \texttt{tryout} stream.
 
-    In line 6 a check is made to see if the current values of the 
-\Icn{chapter} and \Icn{pseudo} counters are the same; 
+    In line 6 a check is made to see if the current values of the
+\Icn{chapter} and \Icn{pseudo} counters are the same;
 nothing is done if they are. If they are
 different, it means that this is the first figure in the chapter and we have
 to put appropriate information into the figure file. Line 7 sets the
-\Icn{pseudo} counter to the value of the \Icn{chapter} counter 
-(if there is another \Ie{writefigure} in the chapter it will then 
+\Icn{pseudo} counter to the value of the \Icn{chapter} counter
+(if there is another \Ie{writefigure} in the chapter it will then
 skip over the code in lines 7 to 11).
 The next lines put (where N is the number of the current chapter):
 \begin{lcode}
@@ -1782,21 +1782,21 @@ The next lines put (where N is the number of the current chapter):
 \addtocounter{chapter}{-1}
 \setcounter{pseudo}{N}
 \end{lcode}
-into the figure file. Stepping the chapter number (by one) resets the 
+into the figure file. Stepping the chapter number (by one) resets the
 following figure number, and then subtracting one from the stepped number
-returns the chapter number to its original value. 
-Finally the counter \Icn{pseudo} is set to the number of the 
+returns the chapter number to its original value.
+Finally the counter \Icn{pseudo} is set to the number of the
 current chapter.
 
     Line 13 puts
 \begin{lcode}
 \begin{figure}
 \end{lcode}
-into the figure file, and line 14 starts the 
+into the figure file, and line 14 starts the
 \Ie{writeverbatim}\index{verbatim!write} environment.
 
-    For the end of the \Ie{writefigure} environment (line 15), the 
-\Ie{writeverbatim} environment is ended and after that the 
+    For the end of the \Ie{writefigure} environment (line 15), the
+\Ie{writeverbatim} environment is ended and after that the
 \cmd{\finishwritefigure} macro
 is called. This is defined in lines 16 and 17, and simply writes
 \begin{lcode}
@@ -1805,11 +1805,11 @@ is called. This is defined in lines 16 and 17, and simply writes
 out to the figure file. The \cmd{\endwriteverbatim}, and any other kind of
 \cs{end...verbatim}, command is very sensitive to anything that follows it,
 and in this case did not like to be immediately followed by an
-\verb?\addtostream{...}?, but did not mind it being wrapped up in 
+\verb?\addtostream{...}?, but did not mind it being wrapped up in
 the \cmd{\finishwritefigure} macro.
 
     The \cmd{\printfigures} macro defined in the last three lines of the code
-simply closes the output stream\index{stream!output} and then inputs the 
+simply closes the output stream\index{stream!output} and then inputs the
 figures\index{file!read} file.
 
     As an example of how this works, if we have the following source code:
@@ -1824,7 +1824,7 @@ figures\index{file!read} file.
 %% another illustration and caption
 \end{writefigure}
 \end{lcode}
-then the figure file will contain the following (shown verbatim in the 
+then the figure file will contain the following (shown verbatim in the
 \Ie{fboxverbatim}\index{framed!verbatim} environment).
 
 \begin{fboxverbatim}
@@ -1852,13 +1852,13 @@ During the draft stages of such a book it is useful to keep the
 questions and answers together in the source and paper drafts, only removing
 or repositioning the answers towards the end of the writing process.
 
-    This example provides an outline for meeting these desires. For 
+    This example provides an outline for meeting these desires. For
 pedagogical purposes I use a \cmd{\label} and \cmd{\ref} technique although
 there are better methods. The example also shows that not
 everything works as expected --- it is a reasonably accurate rendition
 of the process that I actually went through in designing it.
 
-    First we need a counter for the questions and we'll use an 
+    First we need a counter for the questions and we'll use an
 environment\index{environment!new}
 for questions as these may be of any complexity. The environment takes one
 argument --- a unique key to be used in a \cmd{\label}.
@@ -1870,12 +1870,12 @@ argument --- a unique key to be used in a \cmd{\label}.
    \par\noindent\textbf{Question \thequestion:}\label{#1}}%
   {\par}
 \end{lcode}
-I have used \cmd{\refstepcounter} to increment\index{counter!increment} 
+I have used \cmd{\refstepcounter} to increment\index{counter!increment}
 the counter so that
 the \cmd{\label} will refer to it, and not some external counter.
 
     We will use a file, called \verb?\jobname.ans? to collect the answers
-and this will be written\index{file!write} to by a stream.\index{stream} 
+and this will be written\index{file!write} to by a stream.\index{stream}
 There is also a convenience
 macro, \cmd{\printanswers}, for the user to call to print the answers.
 \begin{lcode}
@@ -1883,12 +1883,12 @@ macro, \cmd{\printanswers}, for the user to call to print the answers.
 \end{lcode}
 
 
-    A matching environment\index{environment!new} for answers is required. 
+    A matching environment\index{environment!new} for answers is required.
 The argument to the environment is the key of the question.
 
    In \Lopt{draft} mode it is simple, just typeset the answer and no need to
-bother with any file printing (remember that \piif{ifdraftdoc} is \ptrue\ for a 
-\Lopt{draft} mode document). 
+bother with any file printing (remember that \piif{ifdraftdoc} is \ptrue\ for a
+\Lopt{draft} mode document).
 \begin{lcode}
 \ifdraftdoc                       % when in draft mode
 \newenvironment{answer}[1]%
@@ -1898,7 +1898,7 @@ bother with any file printing (remember that \piif{ifdraftdoc} is \ptrue\ for a
 \else                             % when not in draft mode
 \end{lcode}
 
-   In \Lopt{final} mode the \Ie{answer} environment must write its contents 
+   In \Lopt{final} mode the \Ie{answer} environment must write its contents
 verbatim to the \pixfile{ans} file for printing by \cmd{\printanswers}.
 Dealing with these in reverse order, this is the definition of
 \cmd{\printanswer} when not in \Lopt{draft} mode.
@@ -1907,9 +1907,9 @@ Dealing with these in reverse order, this is the definition of
   \closeoutputstream{ansout}
   \input{\jobname.ans}}
 \end{lcode}
- 
+
     Now for the tricky bit, the \Ie{answer} environment. First define an
-environment\index{environment!new} that makes sure our 
+environment\index{environment!new} that makes sure our
 output\index{stream!output} stream is open, and which then
 writes the answer title to the stream.
 \begin{lcode}
@@ -1921,10 +1921,10 @@ writes the answer title to the stream.
   }{\@esphack}
 \end{lcode}
 The macros \cmd{\@bsphack} and \cmd{\@esphack} are \ltx\ kernel macros
-that will gobble\index{space!gobble} extraneous spaces around the 
+that will gobble\index{space!gobble} extraneous spaces around the
 environment. In other words,
 this environment will take no space in the typeset result. The
-\cmd{\IfStreamOpen} macro is used to test whether or not the stream is open, 
+\cmd{\IfStreamOpen} macro is used to test whether or not the stream is open,
 and if it isn't then it opens it. The answer title is then written
 out to the stream. Now we can define the \Ie{answer} environment so that
 its contents get written out\index{write!verbatim} verbatim.
@@ -1940,33 +1940,33 @@ from \ltx\ the first time around, but it worked fine when I processed the
 source a second time! The problem lies in the code line
 \begin{lcode}
 \addtostream{ansout}{\par\noindent\textbf{Answer \ref{#1}:}}%
-\end{lcode}  
+\end{lcode}
 
     The first time around, \ltx\ processed the \cmd{\ref} command and of
 course it was undefined. In this case \cmd{\ref} gets replaced by the
 code to print the error message, which involves macros that have \texttt{@}
 in their names, which \ltx\ only understands under special circumstances.
 The second time around \cmd{\ref} gets replaced by the question number
-and all is well. I then remembered that some commands need 
+and all is well. I then remembered that some commands need
 protecting\index{protect}
 when they are written out, so I tried (I've wrapped the line to fit)
 \begin{lcode}
 \addtostream{ansout}{\par\noindent
-  \protect\makeatletter\textbf{Answer 
+  \protect\makeatletter\textbf{Answer
   \protect\ref{#1}:}\protect\makeatother}%
-\end{lcode}  
+\end{lcode}
 which did work but seemed very clumsy.
 
     I then took another line of attack, and looked at the definition
 of \cmd{\ref} to see if I could come up with something that didn't
 expand into \texttt{@} names. The result of this was
 \begin{lcode}
-\addtostream{ansout}{\par\noindent\textbf{Answer 
+\addtostream{ansout}{\par\noindent\textbf{Answer
                                           \quietref{#1}:}}%
-\end{lcode}  
+\end{lcode}
 In the kernel file \file{ltxref.dtx} I found the definition of \cmd{\ref}
 and it used a macro \cmd{\@setref} (shown below) to do its work.
-My \cmd{\quietref} locally changes the definition of \cmd{\@setref} 
+My \cmd{\quietref} locally changes the definition of \cmd{\@setref}
 and then calls \cmd{\ref}, which will then use the modified \cmd{\@setref}.
 \begin{lcode}
 \def\@setref#1#2#3{%        %% kernel definition
@@ -1990,9 +1990,9 @@ and then calls \cmd{\ref}, which will then use the modified \cmd{\@setref}.
     Having gone all round the houses, the simplest solution was actually
 one that I had skipped over
 \begin{lcode}
-\addtostream{ansout}{\par\noindent\textbf{Answer 
+\addtostream{ansout}{\par\noindent\textbf{Answer
                                           \protect\ref{#1}:}}%
-\end{lcode}  
+\end{lcode}
 
     The advantage of using the \cmd{\label} and \cmd{\ref} mechanism is that
 a question and its answer need not be adjacent in the source; I think that
@@ -2003,7 +2003,7 @@ a separate document.
     The real answer to all the problems is force an answer to come immediately
 after the question in the source and to use the \Icn{question} counter
 directly, as in the endnotes\index{endnotes} example. In the traditional manner,
-this is left as an exercise for the 
+this is left as an exercise for the
 reader.
 
 \index{questions and answers|)}
@@ -2014,12 +2014,12 @@ reader.
 
 \section{Answers}
 
-\noindent\textbf{Question 1.} As a convenience, the 
-argument\index{argument!optional} to the 
+\noindent\textbf{Question 1.} As a convenience, the
+argument\index{argument!optional} to the
 environment could be made optional, defaulting, say, to the current
 line width. If the default width is used the frame will be wider
 than the line width, so we really ought to make the width argument
-specify the width of the frame instead of the minipage. This 
+specify the width of the frame instead of the minipage. This
 means calculating a reduced width for the minipage based on
 the values of \lnc{\fboxsep} and \lnc{\fboxrule}.
 \begin{lcode}
@@ -2027,7 +2027,7 @@ the values of \lnc{\fboxsep} and \lnc{\fboxrule}.
 \newlength{\minilength}
 \newenvironment{framedminipage}[1][\linewidth]{%
   \setlength{\minilength}{#1}
-  \addtolength{\minilength}{-2\fboxsep} 
+  \addtolength{\minilength}{-2\fboxsep}
   \addtolength{\minilength}{-2\fboxrule}
   \begin{lrbox}{\minibox}\begin{minipage}{\minilength}}%
   {\end{minipage}\end{lrbox}\fbox{\usebox{\minibox}}}
@@ -2048,8 +2048,8 @@ In increasing or decreasing order of probability (your choice) they are:
 \LMnote{2010/10/28}{Removed this answer as we have removed the question}
 % \vspace{\onelineskip}
 % \noindent\textbf{Question 3.} If \ltx\ writes text out to an external
-% file which will be read by \ltx\ at some time, any 
-% fragile\index{fragile} commands 
+% file which will be read by \ltx\ at some time, any
+% fragile\index{fragile} commands
 % in the text must be \cmd{\protect}ed.\index{protect}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2059,9 +2059,9 @@ In increasing or decreasing order of probability (your choice) they are:
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

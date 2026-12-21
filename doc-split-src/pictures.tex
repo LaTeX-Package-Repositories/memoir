@@ -37,13 +37,13 @@ eepic. All packages are available from \ctan.
 \fancybreak{}
 
 
-    This chapter describes how to draw diagrams\index{diagram} and 
+    This chapter describes how to draw diagrams\index{diagram} and
 pictures\index{picture} using \ltx.
-Pictures are drawn in the \Ie{picture} environment. You can draw\index{draw} 
+Pictures are drawn in the \Ie{picture} environment. You can draw\index{draw}
 straight
 lines, arrows and circles; you can also put text into your pictures.
 
-    Most often pictures are drawn within a \Ie{figure}\index{figure} 
+    Most often pictures are drawn within a \Ie{figure}\index{figure}
 environment, but
 they may also be drawn as part of the normal text.
 
@@ -52,20 +52,20 @@ they may also be drawn as part of the normal text.
 
 \section{Basic principles}
 
-    The positions of picture elements are specified in terms of a 
-two-dimensional cartesian coordinate\index{coordinate system} system. 
+    The positions of picture elements are specified in terms of a
+two-dimensional cartesian coordinate\index{coordinate system} system.
 A \emph{coordinate}\index{coordinate} is a
 number, such as \texttt{7}, \texttt{-21} or \texttt{1.78}. In the cartesian coordinate
 system, a pair of coordinates (i.e., a pair of numbers) specifies a
 position relative to the position designated as \texttt{(0,0)}. This special
-position is called the \emph{origin}. 
+position is called the \emph{origin}.
 The first of the coordinate pair\index{coordinate pair}
 gives the value of the horizontal distance from the origin to the position.
 A positive coordinate is an offset to the right and a negative number is
 an offset to the left. The first value of a coordinate pair is called the
-\emph{x coordinate}\index{coordinate}. 
+\emph{x coordinate}\index{coordinate}.
 The second value of a coordinate pair is called the
-\emph{y coordinate}\index{coordinate} 
+\emph{y coordinate}\index{coordinate}
 and gives the vertical offset from the origin (positive
 upwards and negative downwards).
 
@@ -76,7 +76,7 @@ upwards and negative downwards).
 {\cs{unitlength}}{The unit of length in a picture environment. Default 1pt.}
     To draw a picture we also need to specify the units of measurement.
 By default, \ltx\ takes the printer's point (there are 72.27 points to
-an inch) as the measurement of length. The value of the unit of 
+an inch) as the measurement of length. The value of the unit of
 length\index{unit length} measurement
 within a \Ie{picture} environment is actually given by the value
 of the \lnc{\unitlength} length declaration.
@@ -156,16 +156,16 @@ by a comma, and enclosed in parentheses.
 \glossary(thicklines)
 {\cs{thicklines}}{Picture declaration for lines to be thick.}
 \glossary(linethickness)
-{\cs{linethickness}\marg{len}}{Picture declaration for vertical and 
+{\cs{linethickness}\marg{len}}{Picture declaration for vertical and
   horizontal lines to be \meta{len} thick.}
 
-   In general, \ltx\ can draw lines of only two 
-thicknesses\indextwo{thickness}{line}, 
+   In general, \ltx\ can draw lines of only two
+thicknesses\indextwo{thickness}{line},
 thin and thick. The required
 thickness is specified via either a \cmd{\thicklines} or a \cmd{\thinlines}
-declaration, with the latter being the default. 
+declaration, with the latter being the default.
 
-There is another declaration, \cmd{\linethickness}, which can be used 
+There is another declaration, \cmd{\linethickness}, which can be used
 to change the thickness of horizontal and vertical lines only.
 It sets the thickness of these lines to \meta{len}, but has no effect on
 any sloping lines.
@@ -174,22 +174,22 @@ any sloping lines.
 specifies the width and height of the picture, in terms of the value
 of \cmd{\unitlength}.
 \begin{syntax}
-\senv{picture}\parg{width, height} 
-\meta{contents} 
+\senv{picture}\parg{width, height}
+\meta{contents}
 \eenv{picture} \\
-\senv{picture}\parg{width, height}\parg{llx, lly} 
-\meta{contents} 
+\senv{picture}\parg{width, height}\parg{llx, lly}
+\meta{contents}
 \eenv{picture} \\
 \end{syntax}
 \glossary(picture)
-{\senv{picture}\parg{width, height}}{Creates a box of \meta{width} times 
+{\senv{picture}\parg{width, height}}{Creates a box of \meta{width} times
   \meta{height} (in terms of \cs{unitlength}) in which you can use drawing
    commands. The origin is at (0,0).}
 \glossary(picturex)
-{\senv{picture}\parg{width, height}\parg{llx,lly}}{Creates a box of \meta{width} times 
+{\senv{picture}\parg{width, height}\parg{llx,lly}}{Creates a box of \meta{width} times
   \meta{height} (in terms of \cs{unitlength}) in which you can use drawing
   commands. The origin is at (\meta{llx},\meta{lly}).}
- The environment creates a box\indextwo{box}{picture} 
+ The environment creates a box\indextwo{box}{picture}
 of size \meta{width} by \meta{height}, which will not be
 split\index{box!unbreakable} across pages. The default position of
 the origin in this environment is at the lower left hand corner of the box.
@@ -207,13 +207,13 @@ lower left hand corner of the box if you do not want the default origin.
 specifies a picture box of width 80 and height 160, as before, but with
 the bottom left hand corner having coordinates of \texttt{(10,20)}. Thus, the
 top right hand corner will have coordinates \texttt{(90,180)}. Note that the
-optional argument is enclosed in parentheses not square brackets as is 
+optional argument is enclosed in parentheses not square brackets as is
 ordinarily the case. Typically, the optional argument is used when you
 want to shift everything in the picture. \ltx\ uses the required argument
-to determine the space required for typesetting the result. 
+to determine the space required for typesetting the result.
 
-    You are not limited to drawing within the box, but if you do draw 
-outside the box the result might run into other text on the page, or even 
+    You are not limited to drawing within the box, but if you do draw
+outside the box the result might run into other text on the page, or even
 run off the page altogether. \ltx\ only reserves the space you specify
 for the picture and does not know if anything protrudes. In particular
 \begin{lcode}
@@ -226,13 +226,13 @@ things on the page.
 
 \LMnote{2010/02/17}{fixed typo from Adriano Pascoletti}
     Within the \Ie{picture} environment, \ltx\ is in a special \emph{picture}
-mode\indextwo{mode}{picture} (which is a restricted form of LR 
+mode\indextwo{mode}{picture} (which is a restricted form of LR
 mode\indextwo{mode}{LR}).
-The only commands that can appear in picture mode are  \cmd{\put}, 
+The only commands that can appear in picture mode are  \cmd{\put},
 \cmd{\multiput} and \cmd{\qbezier} commands, and a few
 declarations such as the type style and the thickness declarations.
 By the way,
-you should only change the value of \cmd{\unitlength} outside 
+you should only change the value of \cmd{\unitlength} outside
 picture mode\indextwo{mode}{picture}
 otherwise \ltx\ will get confused about its measurements.
 
@@ -245,26 +245,26 @@ its \cmd{\multiput} variant) command.
 \end{syntax}
 \glossary(put)
 {\cs{put}\parg{x,y}\marg{object}}{Drawing command to place \meta{object}
-at coordinates (\meta{x,y}). In the simplest case \meta{object} 
+at coordinates (\meta{x,y}). In the simplest case \meta{object}
 is just text.}
-\cmd{\put} places \meta{object} in the picture with the 
+\cmd{\put} places \meta{object} in the picture with the
 object's \emph{reference point}\index{reference point}
  at position \parg{x, y}.
 
-    The following sections describe the various picture 
+    The following sections describe the various picture
 objects\index{picture object}.
 
 \subsection{Text}
 
-    Text\index{picture object!text} is the simplest kind of picture object. 
-This is typeset in LR mode\indextwo{mode}{LR} and the 
-reference point\index{reference point!text} is at 
+    Text\index{picture object!text} is the simplest kind of picture object.
+This is typeset in LR mode\indextwo{mode}{LR} and the
+reference point\index{reference point!text} is at
 the lower left hand corner of the text.
 \begin{egsource}{eg:pic1}
 \setlength{\unitlength}{1mm}  % measurements in millimeters
 \begin{picture}(30,10)        % define size of picture
 \put(0,0){\framebox(30,10){}} % draw frame around picture
-\put(10,5){Some text}         % place text 
+\put(10,5){Some text}         % place text
 \thicklines
 \put(10,5){\vector(1,1){0}}   % mark reference point
 \end{picture}
@@ -283,20 +283,20 @@ the lower left hand corner of the text.
 \setlength{\unitlength}{1pt}
 \end{egresult}
 
-    In the diagram, and those following, 
+    In the diagram, and those following,
 the reference point is indicated by an arrow. Also, a
 box is drawn round the diagram at the same size as the \Ie{picture}
 environment.
 
 \subsection{Boxes} \label{slpic:boxes}
 
-    A box\index{picture object!box} picture object is made with one of 
+    A box\index{picture object!box} picture object is made with one of
 the box\index{box} commands. When used
-in picture mode\indextwo{mode}{picture}, the box commands have a slightly 
+in picture mode\indextwo{mode}{picture}, the box commands have a slightly
 different form than when
 in normal text. The first argument of a box command is a size pair
 that specifies the width and height of the box. The last argument is the
-text to be placed in the box. The reference point\indextwo{reference point}{box} 
+text to be placed in the box. The reference point\indextwo{reference point}{box}
 of a box is the lower left hand corner.
 \begin{syntax}
 \cmd{\framebox}\parg{width, height}\oarg{pos}\marg{text} \\
@@ -304,13 +304,13 @@ of a box is the lower left hand corner.
 \end{syntax}
 \glossary(framebox)
 {\cs{framebox}\parg{width,height}\oarg{pos}\marg{text}}{A picture
-object framing \meta{text} (at position \meta{pos}) in a box \meta{width} 
+object framing \meta{text} (at position \meta{pos}) in a box \meta{width}
 by \meta{height}.}
 \glossary(makebox)
 {\cs{makebox}\parg{width,height}\oarg{pos}\marg{text}}{A picture
-object putting \meta{text} (at position \meta{pos}) in a box \meta{width} 
+object putting \meta{text} (at position \meta{pos}) in a box \meta{width}
 by \meta{height}.}
-    The \cmd{\framebox} command draws a 
+    The \cmd{\framebox} command draws a
 framed box\indextwo{box}{framed}\index{picture object!framed box}
 of the specified \parg{width, height} dimensions around
 the text.
@@ -346,11 +346,11 @@ the text.
 \setlength{\unitlength}{1pt}
 \end{egresult}
 
-    The default position\index{picture object!framed box!text position} 
-of the \textit{text} is centered in the box. 
+    The default position\index{picture object!framed box!text position}
+of the \textit{text} is centered in the box.
 However, this can
 be changed via an optional argument (which is enclosed in square brackets),
-placed between the coordinate pair and the text argument. This argument 
+placed between the coordinate pair and the text argument. This argument
 consists of either one or two of the following letters.
 \begin{itemize}
 \item[\pixposarg{l}] (left) Places the contents at the left of the box.
@@ -361,15 +361,15 @@ consists of either one or two of the following letters.
 These place the text in the corresponding position in the box. In a two-letter
 argument the order of the letters is immaterial. For example, \verb?[tr]?
 and \verb?[rt]? will both result in the text being placed at the top right
-hand corner of the box. Unlike the normal \cmd{\framebox} command, a 
+hand corner of the box. Unlike the normal \cmd{\framebox} command, a
 \cmd{\framebox} in a \Ie{picture} environment does not add any extra space
 around the text.
 
-    Corresponding to the \cmd{\framebox} there is a \cmd{\makebox} 
+    Corresponding to the \cmd{\framebox} there is a \cmd{\makebox}
 command\index{picture object!unframed box} which
 does not draw a frame around its contents. The \cmd{\makebox} command takes the
 same arguments as the \cmd{\framebox}. Particularly interesting is when you
-specify a zero sized\index{picture object!unframed box!zero size} 
+specify a zero sized\index{picture object!unframed box!zero size}
 \cmd{\makebox}. A \verb?\makebox(0,0){text}?
 command will make the reference point the center of \texttt{text}. Similarly,
 the other positioning arguments\index{picture object!unframed box!text position}
@@ -408,14 +408,14 @@ in a picture.
 \setlength{\unitlength}{1pt}
 \end{egresult}
 
-    You can draw a dashed box\index{picture object!dashed box} 
+    You can draw a dashed box\index{picture object!dashed box}
 with the \cmd{\dashbox} command.
 \begin{syntax}
 \cmd{\dashbox}\marg{len}\parg{width, height}\oarg{pos}\marg{text} \\
 \end{syntax}
 \glossary(dashbox)
 {\cs{dashbox}\marg{len}\parg{width,height}\oarg{pos}\marg{text}}{A picture
-object framing \meta{text} (at position \meta{pos}) in a dashed box 
+object framing \meta{text} (at position \meta{pos}) in a dashed box
 \meta{width} by \meta{height}. The dashes and spaces are each \meta{len} long.}
  The first argument
 of this command specifies the length of each dash. The following arguments
@@ -446,12 +446,12 @@ are the same as for the other box commands.
 
     The appearance of the box is best when the width and height of the
 box are integer multiples of the dash length. In the example the dash length
-has been set to \texttt{0.5} with the width and height set as \texttt{(5,2)}; thus 
+has been set to \texttt{0.5} with the width and height set as \texttt{(5,2)}; thus
 the width and height are respectively ten and four times the dash length.
 
-    The \cmd{\frame}\index{picture object!frame} command draws a 
+    The \cmd{\frame}\index{picture object!frame} command draws a
 frame around the contents of the
-box that exactly fits the contents. 
+box that exactly fits the contents.
 \begin{syntax}
 \cmd{\frame}\marg{contents} \\
 \end{syntax}
@@ -484,23 +484,23 @@ which is the contents.
 \end{egresult}
 
 
-    The \cmd{\shortstack} command\index{picture object!stack} 
-enables you to stack\index{stacking!text} text vertically. It 
+    The \cmd{\shortstack} command\index{picture object!stack}
+enables you to stack\index{stacking!text} text vertically. It
 produces a box with a single column of text. As with the other boxes, the
 reference point\indextwo{reference point}{stack} is at the lower left hand corner,
-although no frame is 
+although no frame is
 drawn around the stack. The \cmd{\shortstack} command is an ordinary
-box making command, but it is not often used outside picture 
+box making command, but it is not often used outside picture
 mode\indextwo{mode}{picture}.
 \begin{syntax}
 \cmd{\shortstack}\oarg{pos}\marg{text} \\
 \end{syntax}
 \glossary(shortstack)
-{\cs{shortstack}\oarg{pos}\marg{text}}{Vertically stacks each line of 
+{\cs{shortstack}\oarg{pos}\marg{text}}{Vertically stacks each line of
 \meta{text} into a column, normally centered but can be left or
- right aligned via \meta{pos}. Usually used as a picture object, 
+ right aligned via \meta{pos}. Usually used as a picture object,
 but can be used outside the environment.}
-    Each line of \meta{text}, except for the last, is 
+    Each line of \meta{text}, except for the last, is
 ended\indextwo{end}{line} by a \cmd{\\} command.
 The default is to center each text line within the column. However, there
 is an optional positioning argument.
@@ -543,7 +543,7 @@ text and a value of \pixposarg{r} will right align the text.
 \setlength{\unitlength}{1pt}
 \end{egresult}
 
-    The rows in a stack\index{stacking!text!vertical spacing} 
+    The rows in a stack\index{stacking!text!vertical spacing}
 are not evenly spaced. The spacing between two
 rows can be changed in one of two ways.
 \begin{enumerate}
@@ -566,28 +566,28 @@ rows can be changed in one of two ways.
 \end{syntax}
 \glossary(savebox)
 {\cs{savebox}\meta{box}\parg{width, height}\oarg{pos}\marg{text}}{Picture
- command to save 
+ command to save
  \meta{text} in a (pre-existing) storage box \meta{box} making it
- size \meta{width} times \meta{height}. The optional 
+ size \meta{width} times \meta{height}. The optional
   argument controls the position of the \meta{text}.}
 
 \LMnote{2010/02/17}{fixed typo from Adriano Pascoletti}
-    Just as in normal text you can save and reuse boxes. 
+    Just as in normal text you can save and reuse boxes.
 The \cmd{\savebox}\index{box!saved object}
 macro in picture mode\indextwo{mode}{picture} is a variant of the normal
-text version, but the other three commands are the same in both 
+text version, but the other three commands are the same in both
 picture\indextwo{mode}{picture} and paragraph\indextwo{mode}{paragraph} modes,
 and are described in \Cref{chap:boxes}. In picture mode you have to
-specify the size of the storage box when saving it, via the 
+specify the size of the storage box when saving it, via the
 \parg{width, height} argument to \cmd{\savebox}.
 
     A \cmd{\savebox} command can be used within a picture to store a picture
 object. The first argument of \cmd{\savebox} is the name of the
 storage bin to be used. The following arguments are the same as the
 \cmd{\makebox} command.
-The result is stored, not drawn. When you have saved 
+The result is stored, not drawn. When you have saved
 something it can be drawn in either the same or other pictures via the
-\cmd{\usebox}\index{box!using saved object} command. 
+\cmd{\usebox}\index{box!using saved object} command.
 This command takes one argument, which is the name
 of the storage bin.
 
@@ -623,25 +623,25 @@ of the storage bin.
 \end{egresult}
 
     It can take \ltx\ a long time to draw something. When a box is saved
-it actually contains the typeset contents, which then just get 
+it actually contains the typeset contents, which then just get
 printed out when the box is
 used. It can save processing time if something which appears several times
 is saved and then used as and where required. On the other hand, a saved
 box can use up a significant amount of \ltx's internal storage space.
 The \cmd{\sbox} command with an empty text argument can be used to delete
-the contents of a bin. For example, 
+the contents of a bin. For example,
 \begin{lcode}
 \sbox{\Mybox}{}
 \end{lcode}
-will empty the \verb?\Mybox? box. Note that this does not delete the 
+will empty the \verb?\Mybox? box. Note that this does not delete the
 storage box itself.
 
 \subsection{Lines}
 
-    \ltx\ can draw straight 
-lines\index{picture object!line|seealso{line}}\index{line|seealso{picture object}}, 
+    \ltx\ can draw straight
+lines\index{picture object!line|seealso{line}}\index{line|seealso{picture object}},
 but the range of slopes\index{line!restricted slope} for lines is
-somewhat restricted. Further, very short lines\index{line!short} cannot 
+somewhat restricted. Further, very short lines\index{line!short} cannot
 be drawn.
 \begin{syntax}
 \cmd{\line}\parg{i, j}\marg{distance} \\
@@ -649,10 +649,10 @@ be drawn.
 \glossary(line)
 {\cs{line}\parg{dx,dy}\marg{distance}}{Picture object of a line, slope
   \meta{dx,dy} and coordinate length \meta{distance}.}
-The pair \parg{i, j} specifies the 
-\emph{slope}\index{slope}\indextwo{line}{slope} of the line, and \meta{distance} 
+The pair \parg{i, j} specifies the
+\emph{slope}\index{slope}\indextwo{line}{slope} of the line, and \meta{distance}
 is a value that controls the length\index{line!length} of the line. The line
-starts at its reference point\indextwo{reference point}{line} 
+starts at its reference point\indextwo{reference point}{line}
 (i.e., the place where it is \cmd{\put}).
 The slope\index{slope} of the line is such that if a point on the line is slid along the
 line, then for every $i$ units the point moves in the horizontal direction
@@ -669,7 +669,7 @@ what if the line is vertical (i.e., $i=0$)? In this case only, \meta{distance}
 specifies the vertical length of the line. The \meta{distance} argument must
 be a non-negative value. For horizontal and vertical lines only, the actual
 length of the line is \meta{distance}. \fref{flpic:spec}, which is
-produced from the code below, diagrams the line 
+produced from the code below, diagrams the line
 specification arguments.
 
 \begin{lcode}
@@ -684,9 +684,9 @@ specification arguments.
   \put(0,0){\vector(1,0){60}} \put(63,0){x}
   \put(0,0){\vector(0,1){50}} \put(0,53){y}
               % draw i and j vectors
-  \put(20,25){\vector(1,0){20}} 
+  \put(20,25){\vector(1,0){20}}
   \put(30,22){\makebox(0,0)[t]{$i$}}
-  \put(40,25){\vector(0,1){10}} 
+  \put(40,25){\vector(0,1){10}}
   \put(42,30){\makebox(0,0)[l]{$j$}}
               % draw distance vector
   \put(30,10){\vector(-1,0){20}}
@@ -723,7 +723,7 @@ specification arguments.
 \label{flpic:spec}
 \end{figure}
 
-    Only a fixed number of slopes\index{line!restricted slope} 
+    Only a fixed number of slopes\index{line!restricted slope}
 are available. This is because \ltx\ uses
 a special font for drawing lines --- a line actually consists of little bits
 of angled rules joined together. Thus, there is only a limited number of
@@ -731,7 +731,7 @@ values for $i$ and $j$. They must both be integers and in the range
 $-6 \leq i,j \leq 6$. Also, they must have no common divisor other than 1.
 In other words, the ratio between $i$ and $j$ must be in its simplest form.
 You cannot, for example, have $(3,6)$; instead it would have to be $(1,2)$.
-The shortest line that \ltx\ can draw is about ten points 
+The shortest line that \ltx\ can draw is about ten points
 (1/7 inch approximately) in overall length. You can, though, draw lines that
 are too long to fit on the page.
 
@@ -743,9 +743,9 @@ with the $j/i$ ratio which gives the slope of the line as a decimal number.
 
 \subsection{Arrows}
 
-    As shown in \fref{flpic:lslope} you can also draw a line with an 
-arrowhead\index{line!arrowhead|see{vector}}\index{arrow|see{vector}} 
-on it. These are specified 
+    As shown in \fref{flpic:lslope} you can also draw a line with an
+arrowhead\index{line!arrowhead|see{vector}}\index{arrow|see{vector}}
+on it. These are specified
 by the \cmd{\vector}\index{vector|seealso{picture object}}\index{picture object!vector|seealso{vector}}
 command.
 \begin{syntax}
@@ -753,11 +753,11 @@ command.
 \end{syntax}
 \glossary(vector)
 {\cs{vector}\parg{dx,dy}\marg{distance}}{Picture object of a line with an
-arrowhead at the end, slope   \meta{dx,dy} and coordinate 
+arrowhead at the end, slope   \meta{dx,dy} and coordinate
 length \meta{distance}.}
  This works exactly
 like the \cmd{\line} command and the arrowhead is put on the line at the
-end away from the reference point\indextwo{reference point}{vector}. 
+end away from the reference point\indextwo{reference point}{vector}.
 That is, the arrow points away from the
 reference point. If the \meta{distance} argument is too small (zero,
 for instance) the arrowhead only is drawn, with its point at the position
@@ -835,8 +835,8 @@ where it is \cmd{\put}.
 \end{figure}
 
     \ltx\ is even more restrictive in the number of slopes that it can draw
-with arrows\index{vector!restricted slope}\indextwo{slope}{vector} 
-than it is with lines. 
+with arrows\index{vector!restricted slope}\indextwo{slope}{vector}
+than it is with lines.
 The $(i,j)$ slope specification pair
 must lie in the range $-4 \leq i,j \leq 4$. Also, as with the \cmd{\line}
 command, they must have no common divisor.
@@ -845,26 +845,26 @@ command, they must have no common divisor.
 
 \subsection{Circles}
 
-    \ltx\ can draw two kinds of circles\index{picture object!circle|seealso{circle}}\index{circle|seealso{picture object}}. 
+    \ltx\ can draw two kinds of circles\index{picture object!circle|seealso{circle}}\index{circle|seealso{picture object}}.
 One is an open circle\index{circle!open} where only
-the perimeter is drawn, and the other is a solidly filled 
+the perimeter is drawn, and the other is a solidly filled
 disk\index{circle!disk}\index{disk|see{circle}}.
 \begin{syntax}
 \cmd{\circle}\marg{diameter} \\
 \cmd{\circle*}\marg{diameter} \\
 \end{syntax}
 \glossary(circle)
-{\cs{circle}\marg{diam}}{Picture object of a open circle 
+{\cs{circle}\marg{diam}}{Picture object of a open circle
 diameter \meta{diam}.}
 \glossary(circle*)
-{\cs{circle*}\marg{diam}}{Picture object of a black closed circle 
+{\cs{circle*}\marg{diam}}{Picture object of a black closed circle
 diameter \meta{diam}.}
 
-    The reference point\indextwo{reference point}{circle} for the open circle, 
+    The reference point\indextwo{reference point}{circle} for the open circle,
 drawn by the \cmd{\circle}
-command, and the disk, which is drawn by the \cmd{\circle*} command, 
+command, and the disk, which is drawn by the \cmd{\circle*} command,
 is at the center
-of the circle. The argument to the commands is the \meta{diameter} 
+of the circle. The argument to the commands is the \meta{diameter}
 of the circle.
 
 \begin{egsource}{eg:pic10}
@@ -890,10 +890,10 @@ of the circle.
 \setlength{\unitlength}{1pt}
 \end{egresult}
 
-    Just as with the \cmd{\line} and \cmd{\vector} commands, there is only a 
+    Just as with the \cmd{\line} and \cmd{\vector} commands, there is only a
 limited range of circles\index{circle!restricted diameter} that can be drawn.
 Typically, the maximum diameter of a \cmd{\circle} is about 40 points, while
-for a \cmd{\circle*} the maximum diameter is less, being about 15 points. 
+for a \cmd{\circle*} the maximum diameter is less, being about 15 points.
 \ltx\ will choose
 the nearest sized circle to the one that you specify. Either consult your
 local guru to find what sized circles you can draw on your system, or
@@ -902,7 +902,7 @@ try some experiments by drawing a range of circles to see what happens.
 \subsubsection{Quarter circles and boxes}
 
     In \ltx\ an \cmd{\oval}\index{picture object!oval|seealso{box, rounded}}%
-\index{oval|seealso{picture object}} is a rectangular 
+\index{oval|seealso{picture object}} is a rectangular
 box\index{box!rounded|seealso{oval}} with rounded corners.
 \begin{syntax}
 \cmd{\oval}\parg{width, height}\oarg{portion} \\
@@ -910,7 +910,7 @@ box\index{box!rounded|seealso{oval}} with rounded corners.
 \glossary(oval)
 {\cs{oval}\parg{width,height}\oarg{portion}}{Picture object of a rectangular
 box, size \meta{width} by \meta{height}, with rounded corners. The optional
-\meta{portion} argument controls whether and which a quarter or a half of 
+\meta{portion} argument controls whether and which a quarter or a half of
 the object will be drawn (default is everything).}
 
     The \cmd{\oval} command has one required argument which specifies the
@@ -957,7 +957,7 @@ point\indextwo{reference point}{oval} is at the `center' of the oval.
 \setlength{\unitlength}{1pt}
 \end{egresult}
 
-    The \cmd{\oval} command also has one optional argument, \meta{portion}, 
+    The \cmd{\oval} command also has one optional argument, \meta{portion},
 which comes after
 the required argument.
  Use of the optional argument enables either half\index{box!rounded!half} or
@@ -999,8 +999,8 @@ the reference point is at the center of the `complete' oval.
 \end{egresult}
 
     Unlike the boxes described in \Sref{slpic:boxes} there is no \meta{text}
-argument for an \cmd{\oval}. If you want the rounded box to contain text, 
-then you have to place the text inside the box yourself. 
+argument for an \cmd{\oval}. If you want the rounded box to contain text,
+then you have to place the text inside the box yourself.
 The code in \eref{eg:pic12} shows
 one way of doing this; a zero-sized box is used to center the text at
 the center of the oval.
@@ -1009,7 +1009,7 @@ the center of the oval.
 \section{Repetitions}
 
     The \cmd{\multiput} command is a convenient way to place regularly spaced
-copies of an object\index{picture object!regular pattern} 
+copies of an object\index{picture object!regular pattern}
 in a picture.
 \begin{syntax}
 \cmd{\multiput}\parg{x, y}\parg{dx, dy}\marg{num}\marg{object} \\
@@ -1018,8 +1018,8 @@ in a picture.
 {\cs{multiput}\parg{x,y}\parg{dx,dy}\marg{num}\marg{object}}{Drawing
 command to place \meta{num} copies of \meta{object}, starting at coordinates
 \meta{x,y} and stepping \meta{dx,dy} for each copy after the first.}
-As you can see, this is similar to the syntax for the \cmd{\put} command, 
-except that there are two more required arguments, namely \parg{dx, dy} 
+As you can see, this is similar to the syntax for the \cmd{\put} command,
+except that there are two more required arguments, namely \parg{dx, dy}
 and \textit{num}.
 
     The \parg{dx, dy} argument is a pair of (decimal) numbers that
@@ -1029,9 +1029,9 @@ vertical movement. Positive values shift to the right or up, and negative
 numbers shift to the left or down. The \meta{num} argument specifies how many
 times the \meta{object} is to be drawn.
 
-    The code below produces \fref{flpic:scales}. 
+    The code below produces \fref{flpic:scales}.
 This example
-also shows that a \Ie{picture} can be placed 
+also shows that a \Ie{picture} can be placed
 inside\index{picture object!picture} another \Ie{picture}.
 Often it is useful to break a complex diagram up into pieces, with each
 piece being a separate \Ie{picture}. The pieces can then be individually
@@ -1181,8 +1181,8 @@ positioned within the overall diagram.
 
 
     You can also make regular
-two-dimensional\index{picture object!two-dimensional pattern} patterns 
-by using a 
+two-dimensional\index{picture object!two-dimensional pattern} patterns
+by using a
 \cmd{\multiput} pattern inside another \cmd{\multiput}. As \ltx\ will
 process each \cmd{\multiput} every time it is repeated it is often more
 convenient to store the results of the first \cmd{\multiput} in a bin
@@ -1216,7 +1216,7 @@ a storage bin must have been declared via a \cmd{\newsavebox} command before
 it can be used. I originally declared and used
 the \cs{Mybox} bin in \Sref{slpic:boxes}.
 As the above example shows, you can change the contents of a storage bin
-by utilising it in another \cmd{\savebox}. Storage bins can use up a 
+by utilising it in another \cmd{\savebox}. Storage bins can use up a
 lot of \ltx's memory. After
 you have finished with a storage bin empty it via the \cmd{\sbox}
 command with an empty last argument, as shown in the example.
@@ -1224,8 +1224,8 @@ command with an empty last argument, as shown in the example.
 \section{Bezier curves}
 
     Standard \ltx\ provides one further drawing command ---
-the \cmd{\qbezier}\index{picture object!Bezier curve|seealso{Bezier curve}} 
-command. 
+the \cmd{\qbezier}\index{picture object!Bezier curve|seealso{Bezier curve}}
+command.
 This can be used for drawing fairly arbitrary curves.
 \begin{syntax}
 \cmd{\qbezier}\oarg{num}\parg{Xs, Ys}\parg{Xm, Ym}\parg{Xe, Ye} \\
@@ -1236,17 +1236,17 @@ command to draw a quadratic Bezier curve from \meta{Xs,Ys} to \meta{Xe,Ye}
 passing near \meta{Xm,Ym}. If the optional argument is present exactly
 \meta{num} segments will be used in drawing the curve.}
     The command will draw what geometers call a \emph{quadratic Bezier
-curve}\index{Bezier curve|seealso{picture object}} from the 
+curve}\index{Bezier curve|seealso{picture object}} from the
 point \parg{Xs, Ys} to the point \parg{Xe, Ye}. The
-curve will pass somewhere near to the point \parg{Xm, Ym}. 
+curve will pass somewhere near to the point \parg{Xm, Ym}.
 
     Bezier curves are named after Pierre Bezier\index{Bezier, Pierre}
-who first used them in 1962. They are widely used in Computer Aided 
+who first used them in 1962. They are widely used in Computer Aided
 Design (CAD)
 programs and other graphics and font design systems. Descriptions, with
 varying degrees of mathematical complexity, can be found in many places:
 when I was a practicing geometer these included \cite{FAUX80},
-\cite{MORTENSON85} and \cite{FARIN90}; no doubt there are more recent 
+\cite{MORTENSON85} and \cite{FARIN90}; no doubt there are more recent
 sources available and there is a brief review in~\cite{BEZ123}.
 
 \fref{lpicf:bez} shows two of these curves. The figure was
@@ -1317,8 +1317,8 @@ produced by the code below.
 \end{figure}
 
     The three points used to specify the position and shape of the
-Bezier curve are called 
-\emph{control points}\index{Bezier curve!control points}. 
+Bezier curve are called
+\emph{control points}\index{Bezier curve!control points}.
 The curve starts at
 the first control point and is tangent to the line joining the first
 and second control points. The curve stops at the last control point
@@ -1326,12 +1326,12 @@ and is tangent to the line joining the last two control points.
 
     In \fref{lpicf:bez} the lines joining the control points for the
 first curve have been drawn in. The locations of all the control points
-for the two curves are labeled. 
+for the two curves are labeled.
 
 The second Bezier curve is the same shape
 as the first one, but rotated 180 degrees. The first control point
 of this curve is the same as the last control point of the first curve.
-This means that the two curves are joined at this point. The line, 
+This means that the two curves are joined at this point. The line,
 although it is not drawn,
 connecting the first two control points of the second curve is in the
 same direction as the line joining the last two control points of the
@@ -1344,7 +1344,7 @@ you can draw quite complex curved shapes.
 \end{syntax}
 \glossary(qbeziermax)
 {\cs{qbeziermax}}{The maximum number of segments for drawing a Bezier curve.}
-    The Bezier curves are actually drawn as a 
+    The Bezier curves are actually drawn as a
 linearized\index{Bezier curve!linearized rendition} form
 using a series of rectangular
 blobs of ink. Left to itself, \ltx\ will attempt to pick the number
@@ -1352,7 +1352,7 @@ of blobs to give the smoothest looking curve, up to a maximum number.
 (Each blob takes up space in \ltx 's internal memory, and it may run
 out of space if too many are used in one picture.) The maximum number
 of blobs per Bezier curve is set by the \cmd{\qbeziermax} command. This
-can be adjusted with the \cmd{\renewcommand} command. For example: 
+can be adjusted with the \cmd{\renewcommand} command. For example:
 \begin{lcode}
 \renewcommand{\qbeziermax}{250}
 \end{lcode}
@@ -1368,9 +1368,9 @@ exactly how many blobs to use for the curve.
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:

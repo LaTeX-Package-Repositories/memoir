@@ -17,12 +17,12 @@
 
     The class provides extensions to the standard \Ie{array} and \Ie{tabular}
 environments. These are based partly on a merging of the
- \Lpack{array}~\cite{ARRAY}, 
+ \Lpack{array}~\cite{ARRAY},
  \Lpack{dcolumn}~\cite{DCOLUMN},
- \Lpack{delarray}~\cite{DELARRAY}, 
- \Lpack{tabularx}~\cite{TABULARX}, and 
- \Lpack{booktabs}~\cite{BOOKTABS} 
- packages. 
+ \Lpack{delarray}~\cite{DELARRAY},
+ \Lpack{tabularx}~\cite{TABULARX}, and
+ \Lpack{booktabs}~\cite{BOOKTABS}
+ packages.
     Much of the material in this chapter strongly reflects the
 documentation of these packages.
 
@@ -72,7 +72,7 @@ documentation of these packages.
   {Environment for setting text elements in a tabular form.}
 \glossary(tabular*)%
   {\senv{tabular*}\marg{width}\oarg{pos}\marg{preamble}}%
-  {Environment for setting text elements in a tabular form within an overall 
+  {Environment for setting text elements in a tabular form within an overall
   \meta{width}; intercolumn spacing is adjusted to suit.}
 \glossary(tabularx)%
   {\senv{tabularx}\marg{width}\oarg{pos}\marg{preamble}}%
@@ -86,7 +86,7 @@ series are for typesetting ordinary text.
     The optional \meta{pos} argument can be one of \texttt{t}, \texttt{c},
 or \texttt{b} (the default is \texttt{c}), and controls the vertical position
 of the array or tabular; either the \texttt{t}op or the \texttt{c}enter,
-or the \texttt{b}ottom is aligned with the baseline. 
+or the \texttt{b}ottom is aligned with the baseline.
 Each row consists of elements separated by
 \&, and finished with \cmd{\\}. There may be as many rows as desired.
 The number and style of the columns is specified by the \meta{preamble}.
@@ -97,7 +97,7 @@ provide more control over the width through their \meta{width} argument.
 
 \section{The preamble}
 
-    You use the \meta{preamble} argument to the array and tabular 
+    You use the \meta{preamble} argument to the array and tabular
 environments to specify the number of columns and how you want column
 entries to appear. The preamble consists of a sequence of options, which
 are listed in \tref{tab:tabpream}.
@@ -162,7 +162,7 @@ are listed in \tref{tab:tabpream}.
       the contents is too wide.
       \\
       \texttt{D}\marg{ssep}\marg{osep}\marg{places} & Column entries aligned
-      on a `decimal point' 
+      on a `decimal point'
       \\
       \bottomrule
     \end{tabular}
@@ -178,9 +178,9 @@ are listed in \tref{tab:tabpream}.
 %\begin{egsource}{eg:tabcols}
 \begin{lcode}
 \begin{center}
-\begin{tabular}{>{\large}c >{\large\bfseries}l >{\large\itshape}c} 
+\begin{tabular}{>{\large}c >{\large\bfseries}l >{\large\itshape}c}
                 \toprule
-A   & B  & C \\ 
+A   & B  & C \\
 100 & 10 & 1 \\ \bottomrule
 \end{tabular}
 \end{center}
@@ -189,9 +189,9 @@ A   & B  & C \\
 
 %\begin{egresult}[Different column styles in a \Pe{tabular}]{eg:tabcols}
 \begin{center}
-\begin{tabular}{>{\large}c >{\large\bfseries}l >{\large\itshape}c} 
+\begin{tabular}{>{\large}c >{\large\bfseries}l >{\large\itshape}c}
                 \toprule
-A   & B  & C \\ 
+A   & B  & C \\
 100 & 10 & 1 \\ \bottomrule
 \end{tabular}
 \end{center}
@@ -222,7 +222,7 @@ A   & B  & C \\
 \end{tabular}
 \end{center}
 
-       The \lnc{\parindent} for a particular column can be changed with, 
+       The \lnc{\parindent} for a particular column can be changed with,
 for example
 \begin{lcode}
 >{\setlength{\parindent}{1cm}}p
@@ -264,7 +264,7 @@ for example
  \end{itemize}
 
 \newpage
- 
+
  \subsection{D column specifiers} \label{sec:dcolumns}
 
  \begin{recommended}
@@ -275,18 +275,18 @@ for example
  \end{recommended}
 
 
- 
+
     In financial tables dealing with pounds
 and pence or dollars and cents, column entries
 should be aligned on the separator between the numbers. The \texttt{D}
-column specifier is provided for columns which are to be aligned on 
+column specifier is provided for columns which are to be aligned on
 a `decimal point'. The specifier takes three arguments.
 \begin{syntax}
  \texttt{D}\marg{ssep}\marg{osep}\marg{places} \\
 \end{syntax}
 \begin{itemize}
 \item[\meta{ssep}] is the single character which is used as the
- separator in the source \texttt{.tex} file. Thus it will usually 
+ separator in the source \texttt{.tex} file. Thus it will usually
 be `\texttt{.}' or  `\texttt{,}'.
 
 \item[\meta{osep}] is the separator in the output, this may
@@ -295,12 +295,12 @@ be `\texttt{.}' or  `\texttt{,}'.
  always uses math mode for the digits as well as the separator.
 
 \item[\meta{places}] should be the maximum number of decimal places
- in the column (but see below for more on this). 
+ in the column (but see below for more on this).
 If this is negative, any number of decimal places can
- be used in the column, and all entries will be centred on 
- (the leading edge of) the 
- separator. Note that this can cause a column to be too wide; for instance, 
-compare  the first two columns in the example below. 
+ be used in the column, and all entries will be centred on
+ (the leading edge of) the
+ separator. Note that this can cause a column to be too wide; for instance,
+compare  the first two columns in the example below.
 \end{itemize}
 
     Here are some example specifications which, for convenience, employ
@@ -309,21 +309,21 @@ the \cmd{\newcolumntype} macro described later.
 \begin{lcode}
 \newcolumntype{d}[1]{D{.}{\cdot}{#1}}
 \end{lcode}
-    This defines \texttt{d} to be a column specifier taking a single argument 
-specifying the number of decimal places, 
+    This defines \texttt{d} to be a column specifier taking a single argument
+specifying the number of decimal places,
 and the \file{.tex} file should use `\texttt{.}' as the separator, with
 \cmd{\cdot} ($\cdot$) being used in the output.
 
 \begin{lcode}
 \newcolumntype{.}{D{.}{.}{-1}}
 \end{lcode}
-The result of this is that `\texttt{.}' specifies a column of entries to 
+The result of this is that `\texttt{.}' specifies a column of entries to
 be centered on the~`$.$'.
 
 \begin{lcode}
 \newcolumntype{,}{D{,}{,}{2}}
 \end{lcode}
-And the result of this is that `\texttt{,}' specifies a column of 
+And the result of this is that `\texttt{,}' specifies a column of
 entries with at most two decimal places after a~`$,$'.
 
  \newcolumntype{d}[1]{D{.}{\cdot}{#1}}
@@ -369,8 +369,8 @@ entries with at most two decimal places after a~`$,$'.
  characters, not necessarily `.' in this argument.) The column of figures
  is then positioned such that a number with the specified numbers of
  digits is centred in the column.
- 
-     Be careful if you have table headings inserted, say, with 
+
+     Be careful if you have table headings inserted, say, with
 \begin{lcode}
 \multicolumn{1}{c}{...}
 \end{lcode}
@@ -396,7 +396,7 @@ to produce a right aligned column.
 1       & 2       & 3        \\
 1.2     & 1.2     & 1.2      \\
 11212.2 & 11212.2 & 11212.2  \\
-.4      & .4      & .4         
+.4      & .4      & .4
 \end{tabular}
 \hfill
 \begin{tabular}[t]{|D..{-1}|D..{1}|D..{1.1}|}
@@ -405,7 +405,7 @@ to produce a right aligned column.
 \multicolumn{1}{c|}{wide heading} \\[3pt]
 1       & 2       & 3             \\
 1.2     & 1.2     & 1.2           \\
-.4      & .4      & .4  
+.4      & .4      & .4
 \end{tabular}
 \end{center}
 \end{egsource}
@@ -420,7 +420,7 @@ to produce a right aligned column.
 1       & 2       & 3        \\
 1.2     & 1.2     &1.2 \\
 11212.2 & 11212.2 &11212.2  \\
- .4     & .4      &.4         
+ .4     & .4      &.4
  \end{tabular}
  \hfill
  \begin{tabular}[t]{|D..{-1}|D..{1}|D..{1.1}|}
@@ -429,7 +429,7 @@ to produce a right aligned column.
 \multicolumn{1}{c|}{wide heading}\\[3pt]
 1       & 2       & 3        \\
 1.2     & 1.2     & 1.2 \\
-.4      & .4      & .4  
+.4      & .4      & .4
  \end{tabular}
  \end{center}
 \end{egresultplain}
@@ -444,9 +444,9 @@ to produce a right aligned column.
  this drawback, but under a wide heading a column of small right
  aligned figures is somewhat disconcerting.
 
- The notation for the \meta{places} argument also enables columns that 
+ The notation for the \meta{places} argument also enables columns that
 are centred on the mid-point
- of the separator, rather than its leading edge; for example 
+ of the separator, rather than its leading edge; for example
 \begin{lcode}
 D{+}{\,\pm\,}{3,3}
 \end{lcode}
@@ -461,11 +461,11 @@ D{+}{\,\pm\,}{3,3}
    declarations}\verb?}?
  \end{quote}
 when you have a one-off column in a table, but it gets tedious
- if you often use columns of this form. 
+ if you often use columns of this form.
 The \cmd{\newcolumntype} lets you define a new column option like, say
  \begin{quote}
    \verb?\newcolumntype{x}{>{?\meta{some declarations}\verb?}{c}<{?\meta{some
-   more declarations}\verb?}}?\hspace*{-3cm} 
+   more declarations}\verb?}}?\hspace*{-3cm}
  \end{quote}
 and you can then use the \texttt{x} column specifier in the preamble wherever
 you want a column of this kind.
@@ -477,14 +477,14 @@ you want a column of this kind.
   {\cs{newcolumntype}\marg{char}\oarg{nargs}\marg{spec}}%
   {Creates a new column type \meta{char} according to \meta{spec} (which has
    \meta{nargs} number of arguments).}
-The \meta{char} argument is the character that identifies the option 
+The \meta{char} argument is the character that identifies the option
 and \meta{spec}
 is its specification in terms of the regular preamble options.
-The \cmd{\newcolumntype} command is similar to \cmd{\newcommand} --- 
+The \cmd{\newcolumntype} command is similar to \cmd{\newcommand} ---
 \meta{spec} itself can take arguments with the optional \meta{nargs}
-argument declaring their number. 
+argument declaring their number.
 
-    For example, it is commonly required to have both math-mode and text 
+    For example, it is commonly required to have both math-mode and text
 columns in the same alignment. Defining:
 \begin{lcode}
 \newcolumntype{C}{>{$}c<{$}}
@@ -517,17 +517,17 @@ refer to the package manual for details.
  \begin{itemize}
  \item A preamble of the form \verb?{wx*{0}{abc}yz}? is treated as \verb?{wxyz}?
 
- \item An incorrect positional argument, such as \texttt{[Q]}, 
+ \item An incorrect positional argument, such as \texttt{[Q]},
  is treated as \texttt{[t]}.
 
  \item A preamble such as \verb?{cc*{2}}? with an error in
- a $*$-form will generate an error message 
+ a $*$-form will generate an error message
  that is not particularly helpful.
 
  \item Error messages generated when parsing the column specification
    refer to the preamble argument \emph{after} it has been re-written
    by the \cmd{\newcolumntype} system, not to the preamble entered by the
-   user.  
+   user.
 
  \item Repeated \texttt{<} or \texttt{>} constructions
  are allowed.  \texttt{>}\marg{decs1}\texttt{>}\marg{decs2}
@@ -536,10 +536,10 @@ refer to the package manual for details.
    The treatment of multiple \texttt{<} or \texttt{>}
 declarations may seem strange. Using the obvious ordering
 of \texttt{>}\marg{decs1}\marg{decs2} has the disadvantage
-of not allowing the settings of a  \cmd{\newcolumntype} 
+of not allowing the settings of a  \cmd{\newcolumntype}
 defined using these declarations to be overridden.
 
- \item The \cmd{\extracolsep} command may be used in \texttt{@}-expressions 
+ \item The \cmd{\extracolsep} command may be used in \texttt{@}-expressions
  as in standard \ltx, and also in \texttt{!}-expressions.
 
    The use of \cmd{\extracolsep} is subject to the following
@@ -557,14 +557,14 @@ defined using these declarations to be overridden.
 \end{lcode}
 instead.
 
- \item As noted by the \ltx\ book~\cite{LAMPORT94}, a 
+ \item As noted by the \ltx\ book~\cite{LAMPORT94}, a
    \cmd{\multicolumn}, with the exception of the first column,
    consists of the entry and the \emph{following} inter-column
    material. This means that in a tabular with the preamble
    \verb?|l|l|l|l|? input such as \verb?\multicolumn{2}{|c|}? in
    anything other than the first column is incorrect.
 
-   In the standard array/tabular implementation this error is not 
+   In the standard array/tabular implementation this error is not
    noticeable as a \verb?|? takes no horizontal space. But in the class the
    vertical lines take up their natural width and you will see two lines if
    two are specified --- another reason to avoid using \verb?|?.
@@ -579,7 +579,7 @@ instead.
 \cmd{\[} \senv{array}\oarg{pos}\marg{preamble} rows \eenv{array} \cmd{\]} \\
 \cmd{\[} \senv{array}\oarg{pos}\meta{left}\marg{preamble}\meta{right} rows \eenv{array} \cmd{\]} \\
 \end{syntax}
-    Math formula are usually centered in the columns, but a column of 
+    Math formula are usually centered in the columns, but a column of
 numbers often looks best flush right, or aligned on some distinctive
 feature. In the latter case the \texttt{D} column scheme is very handy.
 \begin{lcode}
@@ -596,7 +596,7 @@ feature. In the latter case the \texttt{D} column scheme is very handy.
     l      &   m       & 6
   \end{array} \]
 
-    Arrays are often enclosed in brackets or vertical lines or brackets 
+    Arrays are often enclosed in brackets or vertical lines or brackets
 or other symbols to
 denote math constructs like matrices. The delimiters are often large and have
 to be indicated using \cmd{\left} and \cmd{\right} commands.
@@ -613,8 +613,8 @@ to be indicated using \cmd{\left} and \cmd{\right} commands.
           \end{array} \right] \]
 
 
-    The class's \Ie{array} environment is an extension of the standard 
-environment in that it provides a system of implicit \cmd{\left} \cmd{\right} 
+    The class's \Ie{array} environment is an extension of the standard
+environment in that it provides a system of implicit \cmd{\left} \cmd{\right}
 pairs. If you want an array surrounded by parentheses, you can enter:
 \begin{lcode}
  \[  \begin{array}({cc})a&b\\c&d\end{array}   \]
@@ -662,7 +662,7 @@ Or, a little more complex
 
 
 
- As another example, a construct equivalent to plain \tx's \cmd{\cases} 
+ As another example, a construct equivalent to plain \tx's \cmd{\cases}
 could be defined by:\\
 \begin{lcode}
  \[  f(x)=\begin{array}\{{lL}.
@@ -717,31 +717,31 @@ require several wordy paragraphs --- it is not only a picture that is worth
 a thousand words.
 
     A table should have at least two columns, otherwise it is really a list,
-and many times has more. The leftmost column is often called the 
+and many times has more. The leftmost column is often called the
 \emph{stub}\index{table!column!stub}
 and it typically contains a vertical listing of the information categories
- in the other columns. The columns\index{table!column!head} 
+ in the other columns. The columns\index{table!column!head}
 have \emph{heads} (or \emph{headings}) at
 the top indicating the nature of the entries in the column, although
 it is not always necessary to provide a head for the stub if the
 heading is obvious from the table's caption. Column heads
 may include subheadings, often to specify the unit of measurement for numeric
-data. 
+data.
 
    A less simple table may need two or more levels of headings, in which
-case \emph{decked heads} are used. 
-A decked head\index{table!column!decked head} consists of a 
-\emph{spanner head}\index{table!column!spanner head} and the two or 
-more column heads it applies to. A horizontal 
-\emph{spanner rule}\index{table!column!spanner rule} is set between the  
-spanner and column heads to 
+case \emph{decked heads} are used.
+A decked head\index{table!column!decked head} consists of a
+\emph{spanner head}\index{table!column!spanner head} and the two or
+more column heads it applies to. A horizontal
+\emph{spanner rule}\index{table!column!spanner rule} is set between the
+spanner and column heads to
 show which columns belong to the spanner.
 
   Double decking, and certainly triple decking or more, should be avoided
 as it can make it difficult following them down the table. It may be possible
-to use a \emph{cut-in head}\index{table!column!cut-in head} instead of 
+to use a \emph{cut-in head}\index{table!column!cut-in head} instead of
 double decking. A cut-in head is
-one that cuts across the columns of the table and applies to all the 
+one that cuts across the columns of the table and applies to all the
 matter below it. To try and clarify, the parts of a table
 are shown diagrammatically in \tref{tab:tabparts}.
 
@@ -760,19 +760,19 @@ D    &   m     &   n     &   o   &   p  \\ \bottomrule
 \end{tabular}
 \end{table}
 
-   No mention has been made of vertical\index{table!rule!vertical} 
+   No mention has been made of vertical\index{table!rule!vertical}
 rules in a table, and this is
-deliberate. There should be no vertical rules in a table. Rules, 
-if used at all, should be horizontal\index{table!rule!horizontal} only, 
-and these should be single, 
+deliberate. There should be no vertical rules in a table. Rules,
+if used at all, should be horizontal\index{table!rule!horizontal} only,
+and these should be single,
 not double or triple. It's not that ink is expensive, or that practically
-no typesetting is done by hand any more, it is simply that the visual 
-clutter should be eliminated. 
+no typesetting is done by hand any more, it is simply that the visual
+clutter should be eliminated.
 
     For example, in \tref{tab:twoviews} which was produced from the code below,
-\tref{tab:before} is from the \ltx\ book and 
+\tref{tab:before} is from the \ltx\ book and
 \tref{tab:after} is how Simon Fear~\cite{BOOKTABS} suggests it
-should be cleaned up. Notice how both the revised code and the table 
+should be cleaned up. Notice how both the revised code and the table
 are generally simpler than the originals.
 
 \begin{table}
@@ -826,10 +826,10 @@ are generally simpler than the originals.
 }
 \end{table}
 \end{lcode}
- 
+
 
     Columns of numbers often end with a line giving the total or result.
-A horizontal rule\index{table!rule} may be drawn to separate the result 
+A horizontal rule\index{table!rule} may be drawn to separate the result
 from the rest but
 a small amount of white space may do just as well, as in \tref{tab:micawber}.
 
@@ -845,17 +845,17 @@ Some other points are:
  \end{itemize}
 
     Not every table requires all the elements mentioned above.
-For instance, in Charles Dickens' \emph{David Copperfield} (1849--1850) 
+For instance, in Charles Dickens' \emph{David Copperfield} (1849--1850)
 Mr Wilkins Micawber states:
 \begin{quote}
-`Annual income twenty pounds, annual expenditure nineteen six, 
+`Annual income twenty pounds, annual expenditure nineteen six,
 result happiness.
-Annual income twenty pounds, annual expenditure twenty pounds ought and six, 
+Annual income twenty pounds, annual expenditure twenty pounds ought and six,
 result misery.'
 \end{quote}
-This can also be represented in tabular 
+This can also be represented in tabular
 form\footnote{%
-But putting Josh Billings' (Henry Wheeler Shaw) corollary: 
+But putting Josh Billings' (Henry Wheeler Shaw) corollary:
 `Live within your income, even if you have to borrow to do it.'
 into tabular form would not work.}
  as in \tref{tab:micawber}.
@@ -871,7 +871,7 @@ Result      & happiness & misery \\ \bottomrule
 \end{table}
 
     Long narrow tables do not look well on the page. In such cases
-the table\index{table!half and half} could be set half and half 
+the table\index{table!half and half} could be set half and half
 instead, as in \tref{tab:halfhalf}.
 
 \settowidth{\versewidth}{Relative contents of odd isotopes for heavy elements}
@@ -880,9 +880,9 @@ instead, as in \tref{tab:halfhalf}.
 \begin{adjustwidth}{-5mm}{-5mm}
 \centering \addtolength{\cmidrulekern}{0.25em}
 \caption{A narrow table split half and half} \label{tab:halfhalf}
-\begin{tabularx}{\versewidth}{lclXlcl@{}} 
+\begin{tabularx}{\versewidth}{lclXlcl@{}}
 \multicolumn{7}{c}{Relative contents of odd isotopes for heavy elements}\\ \toprule
-Element & Z & \multicolumn{1}{c}{$\gamma$} & & 
+Element & Z & \multicolumn{1}{c}{$\gamma$} & &
 Element & Z & \multicolumn{1}{c}{$\gamma$} \\ \cmidrule{1-3}\cmidrule(r){5-7}
 Sm & 62 & 1.480 & & W  & 74 & 0.505 \\
 Gd & 64 & 0.691 & & Os & 76 & 0.811 \\
@@ -894,7 +894,7 @@ Dy & 66 & 0.930 & & Pt & 78 & 1.160 \\
 
 \section{Fear's rules}
 
-    Simon Fear disapproves of the default \ltx\ table\index{table!rule} 
+    Simon Fear disapproves of the default \ltx\ table\index{table!rule}
 rules and
 wrote the \Lpack{booktabs} package~\cite{BOOKTABS} to provide
 better horizontal rules. Like many typographers, he abhors vertical rules.
@@ -904,17 +904,17 @@ package which as of Summer 2023 is automatically loaded (was embedded).
 \index{table!rule|(}
 
  In the simplest of cases a table begins with a top rule, has
- a single row of column headings, then a dividing rule, 
+ a single row of column headings, then a dividing rule,
 and after the columns of data it is finished
 off with a final rule. The top and bottom rules are normally
 set heavier (i.e., thicker or darker) than any intermediate rules.
 
 
 \begin{syntax}
-\cmd{\toprule}\oarg{width} 
-\cmd{\bottomrule}\oarg{width} 
+\cmd{\toprule}\oarg{width}
+\cmd{\bottomrule}\oarg{width}
 \lnc{\heavyrulewidth} \\
-\cmd{\midrule}\oarg{width} 
+\cmd{\midrule}\oarg{width}
 \lnc{\lightrulewidth} \\
 \lnc{\aboverulesep} \lnc{\belowrulesep} \lnc{\doublerulesep} \\
 \end{syntax}
@@ -945,19 +945,19 @@ set heavier (i.e., thicker or darker) than any intermediate rules.
  All the rule commands here go immediately after the closing
 \cmd{\\} of the preceding row (except of course \cmd{\toprule}, which
  comes right after the start of the environment). Each rule has an optional
-length argument, \meta{width}, which you can use to locally change the default 
+length argument, \meta{width}, which you can use to locally change the default
 width of the rule.
 
- \cmd{\toprule} draws a rule (with a default width of \lnc{\heavyrulewidth}), 
+ \cmd{\toprule} draws a rule (with a default width of \lnc{\heavyrulewidth}),
 and \lnc{\belowrulesep} vertical space inserted below it.
 
-   \cmd{\midrule} draws a rule (default \lnc{\lightrulewidth} width) 
+   \cmd{\midrule} draws a rule (default \lnc{\lightrulewidth} width)
 with \lnc{\aboverulesep} space above it and \lnc{\belowrulesep}
-below it. 
+below it.
 
 
 \cmd{\bottomrule} draws a rule with a default width of \lnc{\heavyrulewidth}.
-There is \lnc{\aboverulesep} space above it and \lnc{\belowrulesep} space 
+There is \lnc{\aboverulesep} space above it and \lnc{\belowrulesep} space
 below it.
 
    If a rule immediately follows another the space between them is
@@ -995,7 +995,7 @@ optional trimming argument commands, which are \verb?(r)?, \verb?(l)? and \verb?
  instead of brackets for this optional argument.
 
 
-   \cmd{\cmidrule} draws a rule from column $m$ to $n$ with a default 
+   \cmd{\cmidrule} draws a rule from column $m$ to $n$ with a default
 thickness of \lnc{\cmidrulewidth}. Adjacent \cmd{\cmidrule}s,
 for example
 \begin{lcode}
@@ -1031,14 +1031,14 @@ The upper and lower rules are separated by \lnc{\cmidrulesep}.
   {Default space for \cs{addlinespace}.}
 
 
- Occasionally extra space between certain rows of a table may be helpful; 
+ Occasionally extra space between certain rows of a table may be helpful;
 for example, before the last row if this is a total.
 This is simply a matter of inserting \cmd{\addlinespace}
  after the \cmd{\\} alignment marker.
 You can think
  of \cmd{\addlinespace} as being a white rule of width \meta{width}.
  The default space is \cmd{\defaultaddspace} which gives rather
- less than a whole line space. If another rule follows 
+ less than a whole line space. If another rule follows
 the amount of whitespace is increased by \lnc{\doublerulesep}.
 
 \begin{syntax}
@@ -1097,10 +1097,10 @@ Armadillo & frozen & 8.99 \\ \bottomrule
 \index{table!row fill|(}
 \index{array!row fill|(}
 
-    The rules described previously go between rows. Sometimes it may be 
-desirable to to put a rule or something similar within a 
+    The rules described previously go between rows. Sometimes it may be
+desirable to to put a rule or something similar within a
 row.
-    
+
 \begin{syntax}
 \cmd{\downbracefill} \cmd{\hrulefill} \cmd{\upbracefill} \\
 \end{syntax}
@@ -1115,7 +1115,7 @@ row.
   {Fills a tabular column with an up brace.}
 
 Examples of \cmd{\downbracefill}, \cmd{\hrulefill}, and \cmd{\upbracefill}
-are illustrated in \tref{tab:fills}, typeset from the code below. 
+are illustrated in \tref{tab:fills}, typeset from the code below.
 Surprisingly these are
 ordinary text commands, not math mode commands.
 
@@ -1229,15 +1229,15 @@ A & B & C & D
     A table created using the \Ie{tabular} environment comes out as
 wide as it has to be to accommodate the entries. On the other hand,
 both the \Ie{tabular*} and \Ie{tabularx} environments let you specify
-the overall width\index{tabular!controlling width} 
+the overall width\index{tabular!controlling width}
 of the table via the additional \meta{width} argument.
 
     The \Ie{tabular*} environment makes any necessary adjustment by altering
-the intercolumn\index{tabular!intercolumn space} spaces while the 
+the intercolumn\index{tabular!intercolumn space} spaces while the
 \Ie{tabularx} environment alters
-the column\index{tabular!column width} widths. Those columns that can 
+the column\index{tabular!column width} widths. Those columns that can
 be adjusted are noted by
-using the letter \texttt{X}\index{tabular!X column} as the column 
+using the letter \texttt{X}\index{tabular!X column} as the column
 specifier in the \meta{format}.
 Once the correct column widths have been calculated the \texttt{X}
 columns are converted to \texttt{p} columns.
@@ -1252,9 +1252,9 @@ columns are converted to \texttt{p} columns.
 \begin{tabular}{|c|p{5.5pc}|c|p{5.5pc}|}  \hline
 \multicolumn{2}{|c|}{Multicolumn entry!} & THREE & FOUR \\ \hline
 one &
-\raggedright\arraybackslash The width of this column is fixed 
+\raggedright\arraybackslash The width of this column is fixed
 (5.5pc). & three &
-\raggedright\arraybackslash Column four will act in the same 
+\raggedright\arraybackslash Column four will act in the same
 way as column two, with the same width.\\
 \hline
 \end{tabular}
@@ -1302,7 +1302,7 @@ differences are the specifications of the environment.
  \end{tabularx}
 \vspace{\onelineskip}
 
-\verb? \begin{tabular*}{250pt}{|c|p{5.5pc}|c|p{5.5pc}|}? 
+\verb? \begin{tabular*}{250pt}{|c|p{5.5pc}|c|p{5.5pc}|}?
 
  \begin{tabular*}{250pt}{|c|p{5.5pc}|c|p{5.5pc}|}
  \hline
@@ -1319,13 +1319,13 @@ differences are the specifications of the environment.
  \end{tabular*}
 \end{figure}
 
-Note that the horizontal rules\index{tabular!rule} extend beyond the 
+Note that the horizontal rules\index{tabular!rule} extend beyond the
 last column.
 There are no \texttt{X} columns and the total width required to set
 the \Ie{tabular*} is less than the 250pt specified for the width.
 
 
-Compare the previous narrow \Ie{tabular*} with the next one which is set with 
+Compare the previous narrow \Ie{tabular*} with the next one which is set with
 \begin{lcode}
  \begin{tabular*}{300pt}%
        {|@{\extracolsep{\fill}}c|p{5.5pc}|c|p{5.5pc}|}
@@ -1354,7 +1354,7 @@ Compare the previous narrow \Ie{tabular*} with the next one which is set with
 \vspace{\onelineskip}
 \verb?\begin{tabular*}{300pt}%? \\
 \verb?      {|@{\extracolsep{\fill}}c|p{5.5pc}|c|p{5.5pc}|}?
- 
+
  \begin{tabular*}{300pt}{|@{\extracolsep{\fill}}c|p{5.5pc}|c|p{5.5pc}|}
  \hline
  \multicolumn{2}{|c|}{Multicolumn entry!}&
@@ -1375,9 +1375,9 @@ Compare the previous narrow \Ie{tabular*} with the next one which is set with
      The main differences between the \Ie{tabularx} and \Ie{tabular*}
 environments are:
  \begin{itemize}
- \item \Ie{tabularx} modifies the widths\index{tabular!column width} 
+ \item \Ie{tabularx} modifies the widths\index{tabular!column width}
  of the \emph{columns},
- whereas \Ie{tabular*} modifies the widths of the 
+ whereas \Ie{tabular*} modifies the widths of the
  intercolumn\index{tabular!intercolumn space}  \emph{spaces}.
  \item \Ie{tabular} and \Ie{tabular*} environments may be
  nested with no restriction, however if one \Ie{tabularx}
@@ -1386,7 +1386,7 @@ environments are:
  \item The body of the \Ie{tabularx} environment is in fact the
  argument to a command, and so certain constructions which are not
  allowed in command arguments (like \cmd{\verb}) may not be used.\footnote
- {Actually, \cs{verb} and \cs{verb*} may be used, but they may 
+ {Actually, \cs{verb} and \cs{verb*} may be used, but they may
  treat spaces incorrectly, and the
  argument can not contain an unmatched {\ttfamily\char`\{} or
  {\ttfamily\char`\}}, or a  {\ttfamily\char`\%} character.}
@@ -1413,10 +1413,10 @@ later \Ie{tabularx} environments will print information
  By default the \texttt{X} specification is turned into
  \verb?p?\marg{some value}. Such narrow columns often
  require a special format, which can be achieved by using the \verb?>? syntax.
-For example, \verb?>{\small}X?. Another format which is useful in narrow 
-columns is  raggedright\index{tabular!raggedright}, 
+For example, \verb?>{\small}X?. Another format which is useful in narrow
+columns is  raggedright\index{tabular!raggedright},
 however \ltx's \cmd{\raggedright} macro redefines
-\cmd{\\} in a way which conflicts with its use in  \Ie{tabular} or 
+\cmd{\\} in a way which conflicts with its use in  \Ie{tabular} or
 \Ie{array}  environments.
 
 \begin{syntax}
@@ -1432,7 +1432,7 @@ this may be used after a \cmd{\raggedright}, \cmd{\raggedleft}  or
 >{\raggedright\arraybackslash}X
 \end{lcode}
  These format specifications may of course be saved using the
- command, \cmd{\newcolumntype}\index{tabular!new column type}. 
+ command, \cmd{\newcolumntype}\index{tabular!new column type}.
 After specifying, say,
 \begin{lcode}
 \newcolumntype{Y}{>{\small\raggedright\arraybackslash}X}
@@ -1440,7 +1440,7 @@ After specifying, say,
 then \texttt{Y} could be used in the \Ie{tabularx} format
  argument.
 
- 
+
 \begin{syntax}
 \cmd{\tabularxcolumn} \\
 \end{syntax}
@@ -1467,16 +1467,16 @@ This may be changed, for instance
 so that \texttt{X} columns will be typeset as \texttt{m} columns using
 the \cmd{\small} font.
 
- Normally all \texttt{X} columns\index{tabular!X column} 
+ Normally all \texttt{X} columns\index{tabular!X column}
 in a single table are set to the
  same width, however it is possible to make \Ie{tabularx} set
  them to different widths.
- A format argument of 
+ A format argument of
 \begin{lcode}
 {>{\hsize=.5\hsize}X>{\hsize=1.5\hsize}X}
 \end{lcode}
  specifies two columns, where the second will be three times as wide as the
- first. If you think you need to do things like this try and redesign 
+ first. If you think you need to do things like this try and redesign
 your table. However, if you must you should follow these two rules.
  \begin{itemize}
  \item Make sure that the sum of the widths of all the \texttt{X}
@@ -1489,8 +1489,8 @@ your table. However, if you must you should follow these two rules.
 
 
  \Ie{tabularx} will not set \texttt{X} columns to a negative width.
-If the widths of the `normal' columns of the table already total more 
-than the requested total width you will get the warning 
+If the widths of the `normal' columns of the table already total more
+than the requested total width you will get the warning
 `\texttt{X columns too narrow (table too wide)}'.\index{X columns too narrow (table too wide)}
  The \texttt{X} columns will be set to a width of 1em
  and so the table itself will be wider than the requested total width
@@ -1510,7 +1510,7 @@ just as it does not work in the argument to any macro.
 The `poor man's \cmd{\verb}' (and
  \cmd{\verb*}) defined here is based on page 382 of the \btitle{\tx book}. As
  explained there, doing verbatim this way means that spaces are not
- treated correctly, and so \cmd{\verb*} may well be useless. 
+ treated correctly, and so \cmd{\verb*} may well be useless.
  The mechanism is quite general, and any macro which wants to allow a
  form of \cmd{\verb} to be used within its argument may
 \begin{lcode}
@@ -1518,7 +1518,7 @@ The `poor man's \cmd{\verb}' (and
 \end{lcode}
 It must ensure that the real definition is restored afterwards.
 
-    This version of \cmd{\verb} and \cmd{\verb*} are subject to the 
+    This version of \cmd{\verb} and \cmd{\verb*} are subject to the
 following restrictions:
  \begin{enumerate}
  \item Spaces in the argument are not read verbatim, but may be skipped
@@ -1555,7 +1555,7 @@ following restrictions:
 \glossary(arraystretch)%
   {\cs{arraystretch}}%
   {Multiplication factor for the normal row spacing in tabulars and arrays.}
-The macro \cmd{\arraystretch} controls the spacing between 
+The macro \cmd{\arraystretch} controls the spacing between
 rows.\index{array!row spacing}\index{tabular!row spacing} The normal
 space is multiplied by the value of \cmd{\arraystretch}, whose default
 definition is
@@ -1596,9 +1596,9 @@ was used for \tref{tab:tabpream}.
   {\cs{tabcolsep}}%
   {Half the space between columns in a tabular.}
 The length \lnc{\arraycolsep} is half the width of the horizontal space
-between columns\index{array!intercolumn space} in an \Ie{array} environment 
+between columns\index{array!intercolumn space} in an \Ie{array} environment
 and similarly the length
-\lnc{\tabcolsep} is half the space between 
+\lnc{\tabcolsep} is half the space between
 columns\index{tabular!intercolumn space} in an \Ie{tabular}
 or \Ie{tabular*} environment.
 
@@ -1618,7 +1618,7 @@ or by successive \cmd{\hline} commands.
 \subsection{Special variations on horizontal lines}
 
  The family of \texttt{tabular} environments allows
-vertical positioning\index{tabular!vertical position} 
+vertical positioning\index{tabular!vertical position}
 with respect to the baseline of
 the text in which the environment appears.  By default the
 environment appears centered, but this can be changed to
@@ -1636,7 +1636,7 @@ aligned at the horizontal rule.
  \begin{minipage}[t]{.4\linewidth}
  Tables
  \begin{tabular}[t]{l}
-   with no\\ hline\\ commands 
+   with no\\ hline\\ commands
  \end{tabular} versus \\ tables
  \begin{tabular}[t]{|l|}
   \hline
@@ -1665,17 +1665,17 @@ aligned at the horizontal rule.
 \end{syntax}
 \glossary(firsthline)%
   {\cs{firsthline}}%
-  {An \cs{hline} (the first) that does not effect vertical alignment of an 
+  {An \cs{hline} (the first) that does not effect vertical alignment of an
    array or tabular.}
 \glossary(lasthline)%
   {\cs{lasthline}}%
-  {An \cs{hline} (the last) that does not effect vertical alignment of an 
+  {An \cs{hline} (the last) that does not effect vertical alignment of an
    array or tabular.}
 \glossary(extratabsurround)%
   {\cs{extratabsurround}}
   {Adds additional space for \cs{firsthline} and \cs{lasthline}.}
 
- Using \cmd{\firsthline} and \cmd{\lasthline} will 
+ Using \cmd{\firsthline} and \cmd{\lasthline} will
  cure the problem, and the tables will align properly as long
  as their first or last line does not contain extremely large
  objects.
@@ -1683,14 +1683,14 @@ aligned at the horizontal rule.
  \begin{minipage}[t]{.4\linewidth}
  Tables
  \begin{tabular}[t]{l}
-   with no\\ line \\ commands 
+   with no\\ line \\ commands
  \end{tabular} versus \\ tables
  \begin{tabular}[t]{|l|}
   \firsthline
    with some\\ line \\ commands \\
   \lasthline
  \end{tabular} used.
- \end{minipage} 
+ \end{minipage}
  \begin{minipage}[t]{.52\linewidth}
  \begin{verbatim}
  Tables
@@ -1712,7 +1712,7 @@ aligned at the horizontal rule.
  This is useful if such tables are nested.
 
  \subsection{Handling of rules}
- 
+
  There are two possible approaches to the handling of horizontal and
  vertical rules in tables:
  \begin{enumerate}
@@ -1723,7 +1723,7 @@ aligned at the horizontal rule.
  \end{enumerate}
  The class implements the second possibility while the
  default implementation in the \ltx\ kernel implements the first
- concept. 
+ concept.
 
    With standard \ltx\ adding rules to a table will not affect the
    width or height of the table (unless double rules are used), e.g.,
@@ -1740,15 +1740,15 @@ aligned at the horizontal rule.
 
     All the tabular environments described so far put the table
 into a box\index{box}, which \ltx\ treats like a large complex
-character, and characters are not broken across\index{page!break} pages. 
+character, and characters are not broken across\index{page!break} pages.
 If you
-have a long table\index{table!long} that runs off the bottom of 
+have a long table\index{table!long} that runs off the bottom of
 the page you can turn
 to, say, the \Lpack{longtable}~\cite{LONGTABLE} or \Lpack{xtab}~\cite{XTAB}
 packages which will automatically break tables across page boundaries.
 These have various bells and whistles, such as automatically putting
-a caption at the top of each page, repeating the column heads, and 
-so forth. 
+a caption at the top of each page, repeating the column heads, and
+so forth.
 
 \subsection{Continuous tabulars}
 
@@ -1769,19 +1769,19 @@ so forth.
 \glossary(ctabular)%
   {\senv{ctabular}\oarg{pos}\marg{format}}%
   {Like \texttt{tabular} except that it will continue over a page break.}
-The \Ie{ctabular} environment is similar to \Ie{tabular}, but with a 
-couple of differences, the main one 
-being that the table will merrily continue across page\index{page!break} 
+The \Ie{ctabular} environment is similar to \Ie{tabular}, but with a
+couple of differences, the main one
+being that the table will merrily continue across page\index{page!break}
 breaks.
 The \meta{format} argument is the same as for the previous \Ie{array}
 and \Ie{tabular} environments, but the optional \meta{pos} argument
-controls the horizontal position\index{tabular!continuous!position} 
+controls the horizontal position\index{tabular!continuous!position}
 of the table, not the vertical. The
 possible argument value is one of the following characters:
 \begin{itemize}
-\item[\pixposarg{l}] left justified, 
+\item[\pixposarg{l}] left justified,
 \item[\pixposarg{c}] centered, or
-\item[\pixposarg{r}] right justified; 
+\item[\pixposarg{r}] right justified;
 \end{itemize}
 the default is \pixposarg{c}.
 
@@ -1794,7 +1794,7 @@ l & c & r \\
 l & c & r \\  \bottomrule
 \end{ctabular}
 \end{lcode}
-  
+
 \begin{ctabular}[c]{lcr}  \toprule
 LEFT & CENTER & RIGHT \\  \midrule
 l & c & r \\
@@ -1802,7 +1802,7 @@ l & c & r \\
 l & c & r \\
 l & c & r \\  \bottomrule
 \end{ctabular}
-  
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \begin{comment}
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1835,7 +1835,7 @@ l & c & r \\  \bottomrule
 % \end{comment}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-An example use is for setting two texts\index{parallel texts} in parallel, 
+An example use is for setting two texts\index{parallel texts} in parallel,
 for instance a
 poem and it's translation, without having to be concerned about page
 breaks.
@@ -1843,7 +1843,7 @@ breaks.
 \begin{ctabular}{lcl}
 Je suis Fran\c{c}oys, dont il me pois, &
 \index[lines]{Je suis Fran\c{c}oys, dont il me pois}%
-\index[lines]{I am Fran\c{c}ois, which is unfortunate}& 
+\index[lines]{I am Fran\c{c}ois, which is unfortunate}&
 I am Fran\c{c}ois, which is unfortunate, \\
 N\'{e} de Paris empr\`{e}s Pointoise, & & born in Paris near Pointoise, \\
 Et de la corde d'une toise            & & and with a six-foot stretch of rope, \\
@@ -1853,8 +1853,8 @@ S\c{c}aura mon col que mon cul poise. & & my neck will know my arse's weight. \\
 
     The \Ie{ctabular} environment will probably not be used within
 a \Ie{table} environment (which defeats the possibility of the table
-crossing page boundaries). To caption a \Ie{ctabular} you can define a 
-fixed\index{tabular!free!caption} caption\index{caption!fixed}. 
+crossing page boundaries). To caption a \Ie{ctabular} you can define a
+fixed\index{tabular!free!caption} caption\index{caption!fixed}.
 For example:
 \begin{lcode}
 \newfixedcaption{\freetabcaption}{table}
@@ -1868,7 +1868,7 @@ within a \Ie{table} float.
 
     A tabular format may be used just to list things, for example the
 names of the members of a particular organisation, or the names of
-\ltx\ environments. 
+\ltx\ environments.
 
 \index{tabular!automatic|(}
 
@@ -1882,7 +1882,7 @@ of items without having to explicitly mark the end of each row.
 \end{syntax}
 \glossary(autorows)%
   {\cs{autorows}\oarg{width}\marg{pos}\marg{num}\marg{style}\marg{entries}}%
-  {Lists the \meta{entries} in rows across \meta{num} columns in a tabular 
+  {Lists the \meta{entries} in rows across \meta{num} columns in a tabular
    fashion.}
 The \cmd{\autorows} macro lists the \meta{entries} in rows; that is,
 the entries are typeset left to right and top to bottom. The
@@ -1908,30 +1908,30 @@ closing brace.
                    eleven, twelve, thirteen, fourteen }
 \end{figure}
 
-    The \meta{pos} argument controls the horizontal 
+    The \meta{pos} argument controls the horizontal
 position\index{tabular!automatic!position} of the
 tabular and the \meta{style} argument specifies the location of the
-entries in the columns; each column\index{tabular!automatic!column style} 
+entries in the columns; each column\index{tabular!automatic!column style}
 is treated identically. The value
 of a \meta{pos} or \meta{style} argument is one of the following
 characters:
 \begin{itemize}
-\item[\pixposarg{l}] left justified, 
+\item[\pixposarg{l}] left justified,
 \item[\pixposarg{c}] centered, or
-\item[\pixposarg{r}] right justified. 
+\item[\pixposarg{r}] right justified.
 \end{itemize}
 
- Each column is normally the same 
+ Each column is normally the same
 width,\index{tabular!automatic!column width}\index{tabular!automatic!table width}
 which is large enough to accommodate
 the widest entry in the list.
 A positive \meta{width} (e.g., \verb?{0.8\textwidth}?), defines the overall
 width of the table, and the column width is calculated by dividing \meta{width}
-by the number of columns. Any negative value for the \meta{width} width lets 
-each column be wide enough for the widest entry in that column; 
-the column width is no longer a constant. 
+by the number of columns. Any negative value for the \meta{width} width lets
+each column be wide enough for the widest entry in that column;
+the column width is no longer a constant.
 
-   The examples in \fref{fig:arw} illustrate the effect of the \meta{width} 
+   The examples in \fref{fig:arw} illustrate the effect of the \meta{width}
 argument (the default value is 0pt). The principal elements of the code
 for the \figurerefname{} are:
 \begin{lcode}
@@ -1941,19 +1941,19 @@ for the \figurerefname{} are:
                    six, seven, eight, nine, ten,
                    eleven, twelve, thirteen, fourteen }
 ...
-\autorows[0pt]{c}{5}{c}{one, two, three, 
+\autorows[0pt]{c}{5}{c}{one, two, three,
                             ... fourteen }
 ...
-\autorows[0.9\textwidth]{c}{5}{c}{one, two, three, 
+\autorows[0.9\textwidth]{c}{5}{c}{one, two, three,
                                       ... fourteen }
-\caption{Changing the width of a row ordered table} 
+\caption{Changing the width of a row ordered table}
          \label{fig:arw}
 \end{figure}
 \end{lcode}
 
 \begin{figure}
 \centering
-\meta{width} = \verb?-1pt? 
+\meta{width} = \verb?-1pt?
 \autorows[-1pt]{c}{5}{c}{one, two, three, four, five,
                    six, seven, eight, nine, ten,
                    eleven, twelve, thirteen, fourteen }
@@ -1963,7 +1963,7 @@ for the \figurerefname{} are:
                    six, seven, eight, nine, ten,
                    eleven, twelve, thirteen, fourteen }
 
-\meta{width} = \verb?0.9\textwidth? 
+\meta{width} = \verb?0.9\textwidth?
 \autorows[0.9\textwidth]{c}{5}{c}{one, two, three, four, five,
                    six, seven, eight, nine, ten,
                    eleven, twelve, thirteen, fourteen }
@@ -1976,28 +1976,28 @@ for the \figurerefname{} are:
 \end{syntax}
 \glossary(autocols)%
   {\cs{autocols}\oarg{width}\marg{pos}\marg{num}\marg{style}\marg{entries}}%
-  {Lists the \meta{entries} down \meta{num} columns in a tabular 
+  {Lists the \meta{entries} down \meta{num} columns in a tabular
    fashion.}
-The \cmd{\autocols} macro lists its \meta{entries} in 
+The \cmd{\autocols} macro lists its \meta{entries} in
 columns,\index{tabular!automatic!by column} proceeding
-top to bottom and left to right. The arguments, 
+top to bottom and left to right. The arguments,
 are the same as for \cmd{\autorows}, except that a negative
-\meta{width} is treated as if it were zero. The column 
+\meta{width} is treated as if it were zero. The column
 width\index{tabular!automatic!column width}\index{tabular!automatic!table width}
-is always constant 
+is always constant
 throughout the table and is normally sufficient for the
-widest entry. A positive or zero \meta{width} has the same effect as for 
+widest entry. A positive or zero \meta{width} has the same effect as for
 \cmd{\autorows}.
 
     If you need to include a comma within one of the entries in the list
-for either \cmd{\autorows} or \cmd{\autocols} you have to use a macro. 
+for either \cmd{\autorows} or \cmd{\autocols} you have to use a macro.
 For instance:
 \begin{lcode}
 \newcommand*{\comma}{,}
 \end{lcode}
 \newcommand*{\comma}{,}
 
-The examples in \fref{fig:acw}, from the following code elements, 
+The examples in \fref{fig:acw}, from the following code elements,
 illustrate these points.
 
 \begin{lcode}
@@ -2007,9 +2007,9 @@ illustrate these points.
                    six, seven, eight, nine, ten,
                    eleven, twelve, thirteen, fourteen }
 ...
-\autocols[0.9\textwidth]{c}{5}{c}{one\comma{} two, three, 
+\autocols[0.9\textwidth]{c}{5}{c}{one\comma{} two, three,
                                             ... fourteen }
-\caption{Changing the width of a column ordered table} 
+\caption{Changing the width of a column ordered table}
 \label{fig:acw}
 \end{figure}
 \end{lcode}
@@ -2022,7 +2022,7 @@ illustrate these points.
                    six, seven, eight, nine, ten,
                    eleven, twelve, thirteen, fourteen }
 
-\meta{width} = \verb?0.9\textwidth? 
+\meta{width} = \verb?0.9\textwidth?
 \autocols[0.9\textwidth]{c}{5}{c}{one\comma{} two, three, four, five,
                    six, seven, eight, nine, ten,
                    eleven, twelve, thirteen, fourteen }
@@ -2037,9 +2037,9 @@ illustrate these points.
 
 
 
-%%% Local Variables: 
+%%% Local Variables:
 %%% mode: latex
 %%% TeX-master: "memman-master"
 %%% TeX-source-specials-mode: t
 %%% TeX-PDF-mode: t
-%%% End: 
+%%% End:
