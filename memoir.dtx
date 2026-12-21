@@ -125,7 +125,7 @@
 % \changes{v3.7k}{2020/03/25}{Maintenance} 
 % \changes{v3.7l}{2020/06/02}{Small preparation for October kernel update} 
 % \changes{v3.7m}{2020/09/10}{More preparations for October kernel update} 
-% \changes{v3.7n}{2020/10/04}{Forced # doubling in AtBegin/EndX macros
+% \changes{v3.7n}{2020/10/04}{Forced \# doubling in AtBegin/EndX macros
 % to ensure backwards compatibility} 
 % \changes{v3.7o}{2021/03/23}{Maintenance and a provide for the kernel}
 % \changes{v3.7p}{2021/06/16}{Small adjustments of memoir vs memhfixc}
@@ -135,14 +135,15 @@
 % \changes{v3.8}{2023/08/08}{Maintenance, see the README for details}
 % \changes{v3.8a}{2023/08/14}{Forgot to enable stopping if the LaTeX
 %                             format is too old}
-% \changes{v3.8.1}{2023/08/21}{Moved AddToHook from \@xfloat to
-% \@floatboxreset as the float package causes issues}
+% \changes{v3.8.1}{2023/08/21}{Moved AddToHook from \cs{@xfloat} to
+% \cs{@floatboxreset} as the float package causes issues}
 % \changes{v3.8.3}{2025/03/06}{Various updates}
 % \changes{v3.8.3b}{2025/03/10}{Bug fix}
 % \changes{v3.8.4}{2025/10/02}{Maintenance}
 % \changes{v3.8.4b}{2025/11/04}{Problem in manual}
 % \changes{v3.8.5}{2026/11/25}{Forgotten updates from June}
 % \changes{v3.9.0}{2026-12-06}{LaTeX-Package-Repositories Release}
+% \changes{v3.9.1}{2026-12-13}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 % 
 % \def\dtxfile{memoir.dtx}
 %
@@ -219,6 +220,7 @@
 % \def\fileversion{v3.8.4b}          \def\filedate{2025/11/04} 
 % \def\fileversion{v3.8.5}          \def\filedate{2026/11/25} 
 % \def\fileversion{v3.9.0}          \def\filedate{2026-12-06}
+% \def\fileversion{v3.9.1}          \def\filedate{2026-12-13}
 % \title{The LaTeX \Lpack{memoir} class for configurable book 
 %        typesetting: Source code\thanks{This
 %        file (\texttt{\dtxfile}) has version number \fileversion, last revised
@@ -228,8 +230,9 @@
 % Peter Wilson\\ 
 % Herries Press\\
 % Lars Madsen\\
-% \LaTeX\ Team\thanks
-% \url{https://github.com/LaTeX-Package-Repositories/memoir/issues}}
+% \LaTeX\ Team\thanks{%
+%   \url{https://github.com/LaTeX-Package-Repositories/memoir/issues}%
+%   }}
 % \date{\filedate}
 % \maketitle
 %
@@ -325,6 +328,7 @@
 %
 %    \begin{macrocode}
 %<*driver>
+\RequirePackage{pdfmanagement}
 \documentclass[twoside]{ltxdoc}
 \usepackage[T1]{fontenc}
 \usepackage{url,array}
@@ -374,6 +378,13 @@
 \newcommand*{\theTeXbook}{\textit{The \TeX book}}
 \let\oldllap\llap
 \def\llap#1{\oldllap{#1\quad}} % might be evil
+%    \end{macrocode}
+% Increase the number width for subsections in the ToC.
+%    \begin{macrocode}
+\makeatletter
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.7em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{4.2em}{3.7em}}
+\makeatother
 %    \end{macrocode}
 %    We want the full details printed.
 %    \begin{macrocode}
@@ -457,15 +468,15 @@
 %    Announce the name, option files and version for LaTeX2e files:
 %    \begin{macrocode}
 %<class>\ProvidesClass{memoir}%
-%<class>  [2026-12-06 v3.9.0 configurable book, report, article document class]
-%<class>\newcommand\memversion{v3.9.0, 2026-12-06}
+%<class>  [2026-12-13 v3.9.1 configurable book, report, article document class]
+%<class>\newcommand\memversion{v3.9.1, 2026-12-13}
 %    \end{macrocode}
 %
 %
 %    \begin{macrocode}
 \DeclareRelease{}{2001-01-01}{memoir-v3.8.5.cls}
 \DeclareRelease{v3.8.5}{2026-11-01}{memoir-v3.8.5.cls}
-\DeclareCurrentRelease{}{2026-12-06}
+\DeclareCurrentRelease{}{2026-12-13}
 %    \end{macrocode}
 %
 % \changes{v3.7m}{2020/08/05}{Added \cs{IfFormatAtLeastTF}}
@@ -543,7 +554,7 @@
 % it supports a little more.
 % \changes{v3.8}{2023/07/28}{replaced etoolbox by xpatch}
 %    \begin{macrocode}
-\RequirePackage{xpatch}      
+\RequirePackage{xpatch}
 %    \end{macrocode}
 %
 % (2024/01/31): There are a lot of excessive code in the class that
@@ -15357,7 +15368,7 @@
 % As of Summer 2023 we instead load \Lpack{booktabs} directly and
 % remove it from emulation. The only change from the class code and
 % the current \Lpack{booktabs} code was using \cmd{\bktabrule} which
-% never seem to be changed at all.
+% never seemed to be changed at all.
 % \changes{v3.8}{2023/07/28}{Replaced booktabs embedding by loading
 % \Lpack{booktabs}}
 %    \begin{macrocode}
@@ -27824,7 +27835,7 @@
 % \Lpack{verbatim} with loading the package}
 % Load the package instead of embedding it.
 %    \begin{macrocode}
-\RequirePackage{verbatim}      
+\RequirePackage{verbatim}
 %    \end{macrocode}
 %
 % A future update (\verb|github #1245|) to \Lpack{verbatim} will enable
@@ -31191,296 +31202,305 @@
 % \end{macro}
 % \end{macro}
 %
-%
-% \subsection{Odd/even page checking}
-%
-% It is difficult to check robustly if the current page is odd or even.
-% This code, which is based on the \Lpack{chngpage} package~\cite{CHNGPAGE}, 
-% provides a method that has proved (so far) to be robust.
-%    It works by writing out a label and on the next LaTeX run checks
-% the page reference for the label.
-%
-% \begin{macro}{\ifoddpage}
-% \begin{macro}{\oddpagetrue}
-% \begin{macro}{\oddpagefalse}
-% \begin{macro}{\ifstrictpagecheck}
-% \begin{macro}{\strictpagechecktrue}
-% \begin{macro}{\strictpagecheckfalse}
-% \begin{macro}{\strictpagecheck}
-% \begin{macro}{\easypagecheck}
-% The boolean \cs{ifoddpage} is TRUE if the checked page is odd. The
-% boolean \cs{ifstrictpagecheck} is for turning on (TRUE) and off (FALSE)
-% the strictest method of page checking. 
-% \changes{v1.61803}{2008/01/30}{Added \cs{strictpagecheck} and \cs{easypagecheck}}
-%    \begin{macrocode}
-\newif\ifoddpage
-\newif\ifstrictpagecheck
-  \strictpagecheckfalse
-\newcommand*{\strictpagecheck}{\strictpagechecktrue}
-\newcommand*{\easypagecheck}{\strictpagecheckfalse}
-
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
-% \end{macro}
-% \end{macro}
-% \end{macro}
-% \end{macro}
-% \end{macro}
-% \end{macro}
-%
-% \begin{macro}{\c@cp@cntr}
-% \begin{macro}{\cplabel}
-% The counter \verb?cp@cntr? is used to make unique labels, which start 
-% with \cs{cplabel}.
-%    \begin{macrocode}
-\newcounter{cp@cntr}
-\newcommand{\cplabel}{^_}
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
-%
-%
-% \begin{macro}{\checkoddpage}
-% This is the user level command to check for odd/even page. It does
-% a robust check for \cs{strictpagecheck} otherwise the simple minded
-% check. It sets \cs{ifoddpage} to TRUE if the page is odd, otherwise
-% it sets it to FALSE.
-%
-%    This is now fixed so that it should work for non-arabic page numbering.
-% It uses a new label/pageref variant based on the page counter value, not
-% its printed representation. This also gets rid of worrying about hyperref!!
-% The problem was discovered by Bastiaan Niels Veelo
-%
-% \changes{v1.4}{2003/11/22}{Complete rewrite of odd page checking 
-%                            (from patch v1.6)}
-%    \begin{macrocode}
-\DeclareRobustCommand{\checkoddpage}{%
-  \oddpagefalse%
-  \ifstrictpagecheck%
-    \stepcounter{cp@cntr}\pmemlabel{\cplabel\thecp@cntr}%
-    \@memcnta=\pmemlabelref{\cplabel\thecp@cntr}\relax
-    \ifodd\@memcnta\oddpagetrue\fi
-  \else
-    \ifodd\c@page\oddpagetrue\fi
-  \fi}
-
-%    \end{macrocode}
-% \end{macro}
-%
-%
-% \begin{macro}{\thepmemc@@page}
-% The value of the page counter.
-%    \begin{macrocode}
-\gdef\thepmemc@@page{\the\c@page}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\pmemprotected@write}
-% \cs{pmemprotected@write} is a modified version of the kernel's
-% \cs{protected@write}.
-%
-% This version of the macro was provided by Romano Giannetti on 15
-% July 2003.
-%    \begin{macrocode}
-\long\def\pmemprotected@write#1#2#3{%
-  \begingroup
-  \let\thepmemc@@page\relax
-  #2%
-  \let\protect\@unexpandable@protect
-  \edef\reserved@a{\write#1{#3}}%
-  \reserved@a
-  \endgroup
-  \if@nobreak\ifvmode\nobreak\fi\fi}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\pmemlabel}
-% A version of \cs{label} that uses \cs{pmemprotected@write}.
-%    \begin{macrocode}
-\newcommand{\pmemlabel}[1]{\@bsphack
-  \pmemprotected@write\@auxout{}%
-    {\string\newpmemlabel{#1}{\thepmemc@@page}}%
-  \@esphack}
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\newpmemlabel}
-% \begin{macro}{\pmemlabelref}
-% We have to be able to cope with a particular label
-% not (yet) being in the the \file{.aux} file when we come to check 
-% the page number.
-%    \begin{macrocode}
-\newcommand{\newpmemlabel}[2]{{\global\@namedef{m@#1}{#2}}}
-\newcommand{\pmemlabelref}[1]{%
-  \expandafter\ifx\csname m@#1\endcsname\relax
-    0%
-  \else
-    \csname m@#1\endcsname
-  \fi}
-
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
-%
-%  \subsection{Checking for empty arguments}
-%
-%  Like page checking, testing for an empty macro argument is more
-% difficult than it might appear at first sight.
-%
-%    The following code is from the \Lpack{ifmtarg} package~\cite{IFMTARG}.
-%
-% \begin{macro}{\@ifmtarg}
-% \begin{macro}{\@ifnotmtarg}
-% \cs{@ifmtarg}\marg{arg}\marg{code when empty}\marg{code when arg not empty} \\
-% \cs{@ifnotmtarg}\marg{arg}\marg{code when arg not empty} \\
-%    \begin{macrocode}
-\begingroup
-\catcode`\Q=3
-\long\gdef\@ifmtarg#1{\@xifmtarg#1QQ\@secondoftwo\@firstoftwo\@nil}
-\long\gdef\@xifmtarg#1#2Q#3#4#5\@nil{#4}
-\long\gdef\@ifnotmtarg#1{\@xifmtarg#1QQ\@firstofone\@gobble\@nil}
-\endgroup
-
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
-%
-%    Some example uses:
-% \begin{verbatim}
-% \newcommand{\isempty}[1]{%
-%    \@ifmtarg{#1}{\typeout{YES}}{\typeout{NO}}}
-% \newcommand{\isnotempty}[1]{%
-%    \@ifnotmtarg{#1}{\typeout{YES}}}
-%
-% \isempty{}    -> YES  \isnotempty{}    -> 
-% \isempty{   } -> YES  \isnotempty{   } -> 
-% \isempty{A}   -> NO   \isnotempty{A}   -> YES 
-% \isempty{ A } -> NO   \isnotempty{ A } -> YES 
-% \end{verbatim}
-%
-%
 % \subsection{Changing the page layout in the document}
 %
-%  You should not do this, but\ldots
-%
-% The following code is essentially from the \Lpack{chngpage} 
-% package~\cite{CHNGPAGE}.
-%
-% \begin{macro}{\ch@ngetext}
-% This macro sets the page output parameters.
+% Previously the \pkg{changepage} and \pkg{ifmtarg} packages were emulated by memoir.
+% Now we simply load the packages.
+% \changes{v3.9.1}{2026/12/13}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 %    \begin{macrocode}
-\DeclareRobustCommand{\ch@ngetext}{%
-  \setlength{\@colht}{\textheight}\setlength{\@colroom}{\textheight}%
-  \setlength{\vsize}{\textheight}\setlength{\columnwidth}{\textwidth}%
-  \if@twocolumn%
-    \advance\columnwidth-\columnsep \divide\columnwidth\tw@%
-    \@firstcolumntrue%
-  \fi%
-  \setlength{\hsize}{\columnwidth}%
-  \setlength{\linewidth}{\hsize}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\changetext}
-% \cs{changetext}\marg{H}\marg{W}\marg{E}\marg{O}\marg{G}
-% adds the given lengths to 5 main bits of the page layout. An empty
-% argument means `no change'.
-%    \begin{macrocode}
-\DeclareRobustCommand{\changetext}[5]{%
-  \@ifmtarg{#1}{}{\addtolength{\textheight}{#1}}%
-  \@ifmtarg{#2}{}{\addtolength{\textwidth}{#2}}%
-  \@ifmtarg{#3}{}{\addtolength{\evensidemargin}{#3}}%
-  \@ifmtarg{#4}{}{\addtolength{\oddsidemargin}{#4}}%
-  \@ifmtarg{#5}{}{\addtolength{\columnsep}{#5}}%
-  \ch@ngetext}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% Any given change lasts until another \cs{changetext} command is given.
-% A \cs{changetext} command should only be issued between two paragraphs.
-%
-% \cs{changetext} should not be used by anyone unless they really
-% know what they are doing. If you really know what you are doing
-% then you should know enough not to use it.
-%
-% \begin{macro}{\changepage}
-% Change the page layout, but DON'T.
-% \changes{v1.61803}{2008/01/30}{Added \cs{changepage} to match chngpage.sty}
-%    \begin{macrocode}
-\DeclareRobustCommand{\changepage}[9]{%
-  \@ifmtarg{#1}{}{\addtolength{\textheight}{#1}}%
-  \@ifmtarg{#2}{}{\addtolength{\textwidth}{#2}}%
-  \@ifmtarg{#3}{}{\addtolength{\evensidemargin}{#3}}%
-  \@ifmtarg{#4}{}{\addtolength{\oddsidemargin}{#4}}%
-  \@ifmtarg{#5}{}{\addtolength{\columnsep}{#5}}%
-  \ch@ngetext
-  \@ifmtarg{#6}{}{\addtolength{\topmargin}{#6}}%  
-  \@ifmtarg{#7}{}{\addtolength{\headheight}{#7}}%  
-  \@ifmtarg{#8}{}{\addtolength{\headsep}{#8}}%  
-  \@ifmtarg{#9}{}{\addtolength{\footskip}{#9}}}  
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \subsection{Temporarily changing the text width}
-%
-%
-% \begin{environment}{adjustwidth}
-% \begin{environment}{adjustwidth*}
-% \verb?\begin{adjustwidth}?\marg{left}\marg{right}
-% adds the given lengths to the left and right hand margins. A positive
-% value will shorten the text and a negative value will widen it. The
-% starred version of the environment will cause the
-% margin changes to switch between odd and even pages.
-%
-% This code is based on the \Lpack{chngpage} package.
-% \changes{v0.2}{2001/06/03}{Replaced optional arg of adjustwidth by adjustwidth*}
-%    \begin{macrocode}
-\newenvironment{adjustwidth}[2]{%
-  \begin{list}{}{%
-    \topsep\z@%
-    \listparindent\parindent%
-    \parsep\parskip%
-    \@ifmtarg{#1}{\setlength{\leftmargin}{\z@}}%
-                 {\setlength{\leftmargin}{#1}}%
-    \@ifmtarg{#2}{\setlength{\rightmargin}{\z@}}%
-                 {\setlength{\rightmargin}{#2}}%
-    }
-    \item[]}{\end{list}}
-
+\RequirePackage{changepage}[2026/12/13]
+\RequirePackage{ifmtarg}[2026/10/09]
 %    \end{macrocode}
 %
-%    \begin{macrocode}
-\newenvironment{adjustwidth*}[2]{%
-  \begin{list}{}{%
-    \topsep\z@%
-    \listparindent\parindent%
-    \parsep\parskip%
-    \checkoddpage
-    \ifoddpage  % odd numbered page
-      \@ifmtarg{#1}{\setlength{\leftmargin}{\z@}}%
-                   {\setlength{\leftmargin}{#1}}%
-      \@ifmtarg{#2}{\setlength{\rightmargin}{\z@}}%
-                   {\setlength{\rightmargin}{#2}}%
-    \else       % even numbered page
-      \@ifmtarg{#2}{\setlength{\leftmargin}{\z@}}%
-                   {\setlength{\leftmargin}{#2}}%
-      \@ifmtarg{#1}{\setlength{\rightmargin}{\z@}}%
-                   {\setlength{\rightmargin}{#1}}%
-    \fi
-    }
-    \item[]}{\end{list}}
-
-%    \end{macrocode}
-% \end{environment}
-% \end{environment}
-%
-%  The environments only work for complete paragraphs.
+% ^^A % \subsection{Odd/even page checking}
+% ^^A %
+% ^^A % It is difficult to check robustly if the current page is odd or even.
+% ^^A % This code, which is based on the \Lpack{chngpage} package~\cite{CHNGPAGE}, 
+% ^^A % provides a method that has proved (so far) to be robust.
+% ^^A %    It works by writing out a label and on the next LaTeX run checks
+% ^^A % the page reference for the label.
+% ^^A %
+% ^^A % \begin{macro}{\ifoddpage}
+% ^^A % \begin{macro}{\oddpagetrue}
+% ^^A % \begin{macro}{\oddpagefalse}
+% ^^A % \begin{macro}{\ifstrictpagecheck}
+% ^^A % \begin{macro}{\strictpagechecktrue}
+% ^^A % \begin{macro}{\strictpagecheckfalse}
+% ^^A % \begin{macro}{\strictpagecheck}
+% ^^A % \begin{macro}{\easypagecheck}
+% ^^A % The boolean \cs{ifoddpage} is TRUE if the checked page is odd. The
+% ^^A % boolean \cs{ifstrictpagecheck} is for turning on (TRUE) and off (FALSE)
+% ^^A % the strictest method of page checking. 
+% ^^A % \changes{v1.61803}{2008/01/30}{Added \cs{strictpagecheck} and \cs{easypagecheck}}
+% ^^A %    \begin{macrocode}
+% ^^A \newif\ifoddpage
+% ^^A \newif\ifstrictpagecheck
+% ^^A   \strictpagecheckfalse
+% ^^A \newcommand*{\strictpagecheck}{\strictpagechecktrue}
+% ^^A \newcommand*{\easypagecheck}{\strictpagecheckfalse}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A % \begin{macro}{\c@cp@cntr}
+% ^^A % \begin{macro}{\cplabel}
+% ^^A % The counter \verb?cp@cntr? is used to make unique labels, which start 
+% ^^A % with \cs{cplabel}.
+% ^^A %    \begin{macrocode}
+% ^^A \newcounter{cp@cntr}
+% ^^A \newcommand{\cplabel}{^_}
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A %
+% ^^A % \begin{macro}{\checkoddpage}
+% ^^A % This is the user level command to check for odd/even page. It does
+% ^^A % a robust check for \cs{strictpagecheck} otherwise the simple minded
+% ^^A % check. It sets \cs{ifoddpage} to TRUE if the page is odd, otherwise
+% ^^A % it sets it to FALSE.
+% ^^A %
+% ^^A %    This is now fixed so that it should work for non-arabic page numbering.
+% ^^A % It uses a new label/pageref variant based on the page counter value, not
+% ^^A % its printed representation. This also gets rid of worrying about hyperref!!
+% ^^A % The problem was discovered by Bastiaan Niels Veelo
+% ^^A %
+% ^^A % \changes{v1.4}{2003/11/22}{Complete rewrite of odd page checking 
+% ^^A %                            (from patch v1.6)}
+% ^^A %    \begin{macrocode}
+% ^^A \DeclareRobustCommand{\checkoddpage}{%
+% ^^A   \oddpagefalse%
+% ^^A   \ifstrictpagecheck%
+% ^^A     \stepcounter{cp@cntr}\pmemlabel{\cplabel\thecp@cntr}%
+% ^^A     \@memcnta=\pmemlabelref{\cplabel\thecp@cntr}\relax
+% ^^A     \ifodd\@memcnta\oddpagetrue\fi
+% ^^A   \else
+% ^^A     \ifodd\c@page\oddpagetrue\fi
+% ^^A   \fi}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A %
+% ^^A % \begin{macro}{\thepmemc@@page}
+% ^^A % The value of the page counter.
+% ^^A %    \begin{macrocode}
+% ^^A \gdef\thepmemc@@page{\the\c@page}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A % \begin{macro}{\pmemprotected@write}
+% ^^A % \cs{pmemprotected@write} is a modified version of the kernel's
+% ^^A % \cs{protected@write}.
+% ^^A %
+% ^^A % This version of the macro was provided by Romano Giannetti on 15
+% ^^A % July 2003.
+% ^^A %    \begin{macrocode}
+% ^^A \long\def\pmemprotected@write#1#2#3{%
+% ^^A   \begingroup
+% ^^A   \let\thepmemc@@page\relax
+% ^^A   #2%
+% ^^A   \let\protect\@unexpandable@protect
+% ^^A   \edef\reserved@a{\write#1{#3}}%
+% ^^A   \reserved@a
+% ^^A   \endgroup
+% ^^A   \if@nobreak\ifvmode\nobreak\fi\fi}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A % \begin{macro}{\pmemlabel}
+% ^^A % A version of \cs{label} that uses \cs{pmemprotected@write}.
+% ^^A %    \begin{macrocode}
+% ^^A \newcommand{\pmemlabel}[1]{\@bsphack
+% ^^A   \pmemprotected@write\@auxout{}%
+% ^^A     {\string\newpmemlabel{#1}{\thepmemc@@page}}%
+% ^^A   \@esphack}
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A % \begin{macro}{\newpmemlabel}
+% ^^A % \begin{macro}{\pmemlabelref}
+% ^^A % We have to be able to cope with a particular label
+% ^^A % not (yet) being in the the \file{.aux} file when we come to check 
+% ^^A % the page number.
+% ^^A %    \begin{macrocode}
+% ^^A \newcommand{\newpmemlabel}[2]{{\global\@namedef{m@#1}{#2}}}
+% ^^A \newcommand{\pmemlabelref}[1]{%
+% ^^A   \expandafter\ifx\csname m@#1\endcsname\relax
+% ^^A     0%
+% ^^A   \else
+% ^^A     \csname m@#1\endcsname
+% ^^A   \fi}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A %  \subsection{Checking for empty arguments}
+% ^^A %
+% ^^A %  Like page checking, testing for an empty macro argument is more
+% ^^A % difficult than it might appear at first sight.
+% ^^A %
+% ^^A %    The following code is from the \Lpack{ifmtarg} package~\cite{IFMTARG}.
+% ^^A %
+% ^^A % \begin{macro}{\@ifmtarg}
+% ^^A % \begin{macro}{\@ifnotmtarg}
+% ^^A % \cs{@ifmtarg}\marg{arg}\marg{code when empty}\marg{code when arg not empty} \\
+% ^^A % \cs{@ifnotmtarg}\marg{arg}\marg{code when arg not empty} \\
+% ^^A %    \begin{macrocode}
+% ^^A \begingroup
+% ^^A \catcode`\Q=3
+% ^^A \long\gdef\@ifmtarg#1{\@xifmtarg#1QQ\@secondoftwo\@firstoftwo\@nil}
+% ^^A \long\gdef\@xifmtarg#1#2Q#3#4#5\@nil{#4}
+% ^^A \long\gdef\@ifnotmtarg#1{\@xifmtarg#1QQ\@firstofone\@gobble\@nil}
+% ^^A \endgroup
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A %    Some example uses:
+% ^^A % \begin{verbatim}
+% ^^A % \newcommand{\isempty}[1]{%
+% ^^A %    \@ifmtarg{#1}{\typeout{YES}}{\typeout{NO}}}
+% ^^A % \newcommand{\isnotempty}[1]{%
+% ^^A %    \@ifnotmtarg{#1}{\typeout{YES}}}
+% ^^A %
+% ^^A % \isempty{}    -> YES  \isnotempty{}    -> 
+% ^^A % \isempty{   } -> YES  \isnotempty{   } -> 
+% ^^A % \isempty{A}   -> NO   \isnotempty{A}   -> YES 
+% ^^A % \isempty{ A } -> NO   \isnotempty{ A } -> YES 
+% ^^A % \end{verbatim}
+% ^^A %
+% ^^A %
+% ^^A % \subsection{Changing the page layout in the document}
+% ^^A %
+% ^^A %  You should not do this, but\ldots
+% ^^A %
+% ^^A % The following code is essentially from the \Lpack{chngpage} 
+% ^^A % package~\cite{CHNGPAGE}.
+% ^^A %
+% ^^A % \begin{macro}{\ch@ngetext}
+% ^^A % This macro sets the page output parameters.
+% ^^A %    \begin{macrocode}
+% ^^A \DeclareRobustCommand{\ch@ngetext}{%
+% ^^A   \setlength{\@colht}{\textheight}\setlength{\@colroom}{\textheight}%
+% ^^A   \setlength{\vsize}{\textheight}\setlength{\columnwidth}{\textwidth}%
+% ^^A   \if@twocolumn%
+% ^^A     \advance\columnwidth-\columnsep \divide\columnwidth\tw@%
+% ^^A     \@firstcolumntrue%
+% ^^A   \fi%
+% ^^A   \setlength{\hsize}{\columnwidth}%
+% ^^A   \setlength{\linewidth}{\hsize}}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A % \begin{macro}{\changetext}
+% ^^A % \cs{changetext}\marg{H}\marg{W}\marg{E}\marg{O}\marg{G}
+% ^^A % adds the given lengths to 5 main bits of the page layout. An empty
+% ^^A % argument means `no change'.
+% ^^A %    \begin{macrocode}
+% ^^A \DeclareRobustCommand{\changetext}[5]{%
+% ^^A   \@ifmtarg{#1}{}{\addtolength{\textheight}{#1}}%
+% ^^A   \@ifmtarg{#2}{}{\addtolength{\textwidth}{#2}}%
+% ^^A   \@ifmtarg{#3}{}{\addtolength{\evensidemargin}{#3}}%
+% ^^A   \@ifmtarg{#4}{}{\addtolength{\oddsidemargin}{#4}}%
+% ^^A   \@ifmtarg{#5}{}{\addtolength{\columnsep}{#5}}%
+% ^^A   \ch@ngetext}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A % Any given change lasts until another \cs{changetext} command is given.
+% ^^A % A \cs{changetext} command should only be issued between two paragraphs.
+% ^^A %
+% ^^A % \cs{changetext} should not be used by anyone unless they really
+% ^^A % know what they are doing. If you really know what you are doing
+% ^^A % then you should know enough not to use it.
+% ^^A %
+% ^^A % \begin{macro}{\changepage}
+% ^^A % Change the page layout, but DON'T.
+% ^^A % \changes{v1.61803}{2008/01/30}{Added \cs{changepage} to match chngpage.sty}
+% ^^A %    \begin{macrocode}
+% ^^A \DeclareRobustCommand{\changepage}[9]{%
+% ^^A   \@ifmtarg{#1}{}{\addtolength{\textheight}{#1}}%
+% ^^A   \@ifmtarg{#2}{}{\addtolength{\textwidth}{#2}}%
+% ^^A   \@ifmtarg{#3}{}{\addtolength{\evensidemargin}{#3}}%
+% ^^A   \@ifmtarg{#4}{}{\addtolength{\oddsidemargin}{#4}}%
+% ^^A   \@ifmtarg{#5}{}{\addtolength{\columnsep}{#5}}%
+% ^^A   \ch@ngetext
+% ^^A   \@ifmtarg{#6}{}{\addtolength{\topmargin}{#6}}%  
+% ^^A   \@ifmtarg{#7}{}{\addtolength{\headheight}{#7}}%  
+% ^^A   \@ifmtarg{#8}{}{\addtolength{\headsep}{#8}}%  
+% ^^A   \@ifmtarg{#9}{}{\addtolength{\footskip}{#9}}}  
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{macro}
+% ^^A %
+% ^^A % \subsection{Temporarily changing the text width}
+% ^^A %
+% ^^A %
+% ^^A % \begin{environment}{adjustwidth}
+% ^^A % \begin{environment}{adjustwidth*}
+% ^^A % \verb?\begin{adjustwidth}?\marg{left}\marg{right}
+% ^^A % adds the given lengths to the left and right hand margins. A positive
+% ^^A % value will shorten the text and a negative value will widen it. The
+% ^^A % starred version of the environment will cause the
+% ^^A % margin changes to switch between odd and even pages.
+% ^^A %
+% ^^A % This code is based on the \Lpack{chngpage} package.
+% ^^A % \changes{v0.2}{2001/06/03}{Replaced optional arg of adjustwidth by adjustwidth*}
+% ^^A %    \begin{macrocode}
+% ^^A \newenvironment{adjustwidth}[2]{%
+% ^^A   \begin{list}{}{%
+% ^^A     \topsep\z@%
+% ^^A     \listparindent\parindent%
+% ^^A     \parsep\parskip%
+% ^^A     \@ifmtarg{#1}{\setlength{\leftmargin}{\z@}}%
+% ^^A                  {\setlength{\leftmargin}{#1}}%
+% ^^A     \@ifmtarg{#2}{\setlength{\rightmargin}{\z@}}%
+% ^^A                  {\setlength{\rightmargin}{#2}}%
+% ^^A     }
+% ^^A     \item[]}{\end{list}}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A %
+% ^^A %    \begin{macrocode}
+% ^^A \newenvironment{adjustwidth*}[2]{%
+% ^^A   \begin{list}{}{%
+% ^^A     \topsep\z@%
+% ^^A     \listparindent\parindent%
+% ^^A     \parsep\parskip%
+% ^^A     \checkoddpage
+% ^^A     \ifoddpage  % odd numbered page
+% ^^A       \@ifmtarg{#1}{\setlength{\leftmargin}{\z@}}%
+% ^^A                    {\setlength{\leftmargin}{#1}}%
+% ^^A       \@ifmtarg{#2}{\setlength{\rightmargin}{\z@}}%
+% ^^A                    {\setlength{\rightmargin}{#2}}%
+% ^^A     \else       % even numbered page
+% ^^A       \@ifmtarg{#2}{\setlength{\leftmargin}{\z@}}%
+% ^^A                    {\setlength{\leftmargin}{#2}}%
+% ^^A       \@ifmtarg{#1}{\setlength{\rightmargin}{\z@}}%
+% ^^A                    {\setlength{\rightmargin}{#1}}%
+% ^^A     \fi
+% ^^A     }
+% ^^A     \item[]}{\end{list}}
+% ^^A 
+% ^^A %    \end{macrocode}
+% ^^A % \end{environment}
+% ^^A % \end{environment}
+% ^^A %
+% ^^A %  The environments only work for complete paragraphs.
 %
 % \subsection{Centering text}
 %
@@ -33417,13 +33437,14 @@
 % \changes{v3.7h}{2018/09/06}{\Lpack{array} no longer embedded,
 % required instead}
 % \changes{v3.8}{2023/07/28}{booktabs no longer emulated}
+% \changes{v3.9.1}{2026/12/13}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 %    \begin{macrocode}
  % \EmulatedPackage{array}[2016/10/06]
  % \EmulatedPackage{booktabs}[2016/05/16]
 \EmulatedPackage{ccaption}[2008/07/23]
-\EmulatedPackage{changepage}[2008/07/23]
+% \EmulatedPackage{changepage}[2008/07/23]
 \EmulatedPackage{chngcntr}[2008/07/23]
-\EmulatedPackage{chngpage}[2008/07/23]
+% \EmulatedPackage{chngpage}[2008/07/23]
 \EmulatedPackage{crop}
 %    \end{macrocode}
 % \changes{v3.7h}{2018/09/06}{\Lpack{dcolumn} is no longer embedded,
@@ -33440,7 +33461,7 @@
 \EmulatedPackage{enumerate}[2008/07/23]
 \EmulatedPackage{epigraph}[2008/07/23]
 %%%%%\EmulatedPackage{framed}[2008/07/23]
-\EmulatedPackage{ifmtarg}[2008/07/23]
+% \EmulatedPackage{ifmtarg}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/08}{Removed if\meta{engine} emulation}
 %    \begin{macrocode}
@@ -33521,7 +33542,7 @@
 % from \Lpack{hyperref} to \Lpack{memoir}.
 % \changes{v3.7q}{2022/02/20}{Added autoloading}
 %    \begin{macrocode}
-\AtEndPackage{hyperref}{\RequirePackage{memhfixc}}      
+\AtEndPackage{hyperref}{\RequirePackage{memhfixc}}
 %    \end{macrocode}
 %
 % \subsection{Package that should not be used with memoir}

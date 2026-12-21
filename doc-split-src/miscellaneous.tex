@@ -908,13 +908,15 @@ string is equal. This saves a lot of space compared to nested
 It is difficult to check robustly if the current page is odd or even
 but the class does provide a robust method based on writing out a
 label and then checking the page reference for the label. This
-requires at least two \ltx\ runs to stabilise. This has been extracted
-from the original \Lpack{chngpage} package (which is no longer
-available). (The class code and \Lpack{chngpage} code is similar but
-not identical. There is a later package,
-\Lpack{changepage}~\cite{CHANGEPAGE} which contains code that is
-identical to the class.)
-
+requires at least two \ltx\ runs to stabilise.
+% This has been extracted
+% from the original \Lpack{chngpage} package (which is no longer
+% available). (The class code and \Lpack{chngpage} code is similar but
+% not identical. There is a later package,
+% \Lpack{changepage}~\cite{CHANGEPAGE} which contains code that is
+% identical to the class.)
+The following commands are defined by the \Lpack{changepage} package which is
+loaded by \theclass.
 
 \begin{syntax}
 \cmd{\checkoddpage} \\

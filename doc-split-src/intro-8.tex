@@ -168,8 +168,7 @@ The \Lpack{array}, \Lpack{dcolumn}, \Lpack{delarray}, \Lpack{tabularx}
 are automatically loaded by the class. In earlier days their code were
 embedded into the class, nowadays we just load the respective
 packages. To improve the appearance of rules in tabular material the
-\Lpack{booktabs} package is also included (as a code copy, this may
-change in the future).
+\Lpack{booktabs} package is also loaded.
 
 
 
@@ -356,16 +355,16 @@ the same as those in the packages:
       \Lpack{abstract}
     \item \Lpack{appendix}
       % \item \Lpack{array}
-    \item \Lpack{booktabs}
+      % \item \Lpack{booktabs}
     \item \Lpack{ccaption}
     \item \Lpack{chngcntr}
-    \item \Lpack{chngpage}
+      % \item \Lpack{chngpage}
       % \item \Lpack{dcolumn}
       % \item \Lpack{delarray}
     \item \Lpack{enumerate}
     \item \Lpack{epigraph}
     \item \Lpack{framed}
-    \item \Lpack{ifmtarg}
+      % \item \Lpack{ifmtarg}
       % \item \Lpack{ifpdf}
     \item \Lpack{index}
     \item \Lpack{makeidx}
@@ -383,7 +382,7 @@ the same as those in the packages:
     \item \Lpack{titling}
     \item \Lpack{tocbibind}
     \item \Lpack{tocloft}
-    \item \Lpack{verbatim}
+      % \item \Lpack{verbatim}
     \item \Lpack{verse}.
     \end{lineitems}
   \end{center}
@@ -433,22 +432,25 @@ The following packages are automatically loaded by the class:
 \begin{center}
   \begin{lineitems}
     \Lpack{array}
+  \item \Lpack{booktabs}
+  \item \Lpack{changepage}
   \item \Lpack{dcolumn}
   \item \Lpack{delarray}
+  \item \Lpack{ifmtarg}
+  \item \Lpack{iftex}
+  \item \Lpack{memhfixc}~(if~\Lpack{hyperref}~is~loaded)
+  \item \Lpack{nameref}
+  \item \Lpack{shortvrb}
+  \item \Lpack{tabularx}
+  \item \Lpack{verbatim}
+  \item \Lpack{xpatch}~(it~autoloads~\Lpack{etoolbox})
 %  \item \Lpack{etex}
 %  \item \Lpack{ifetex}
-%  \item \Lpack{ifxetex}
-%  \item \Lpack{ifpdf}
 %  \item \Lpack{ifluatex}
-    \item \Lpack{iftex}
-  \item \Lpack{tabularx}
-  \item \Lpack{textcase}~(with~\texttt{overload}~option)
-  \item \Lpack{xpatch}~(it~autoloads~\Lpack{etoolbox})
-  \item \Lpack{booktabs}
-  \item \Lpack{nameref}
-  \item \Lpack{mparhack}~(if~twocolumn)
-  \item \Lpack{memhfixc}~(if~\Lpack{hyperref}~is~loaded)
-  \item \Lpack{shortvrb}
+%  \item \Lpack{ifpdf}
+%  \item \Lpack{ifxetex}
+%  \item \Lpack{mparhack}~(if~twocolumn)
+%  \item \Lpack{textcase}~(with~\texttt{overload}~option)
   \end{lineitems}
 \end{center}
 
