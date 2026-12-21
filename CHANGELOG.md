@@ -1,5 +1,11 @@
 # memoir Change Log
 
+### Changes (2026-12-21)
+
+* memoir v3.9.2
+
+  -  Remove changepage and ifmtarg emulations
+
 ### Changes (2026-12-19)
 
 * memoir v3.9.1
