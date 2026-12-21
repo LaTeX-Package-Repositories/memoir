@@ -1,0 +1,57 @@
+\documentclass{memoir}
+\input{regression-test}
+
+% from kantlipsum.sty
+\newcommand{\test}{As any dedicated reader can clearly see, the Ideal of
+practical reason is a representation of, as far as I know, the things
+in themselves; as I have shown elsewhere, the phenomena should only be
+used as a canon for our understanding. The paralogisms of practical
+reason are what first give rise to the architectonic of practical
+reason.}
+
+\showoutput
+\begin{document}
+
+\START
+
+\test
+\begin{adjustwidth}{1cm}{2cm}
+\test
+\end{adjustwidth}
+\test
+
+\begin{adjustwidth}{1cm}{2cm}
+\test
+\end{adjustwidth}
+
+\test
+\begin{adjustwidth}{}{3cm}
+\test
+\end{adjustwidth}
+\test
+\begin{adjustwidth}{3cm}{}
+\test
+\end{adjustwidth}
+
+\clearpage
+
+\test
+\begin{adjustwidth*}{1cm}{2cm}
+\test
+\end{adjustwidth*}
+\test
+
+\begin{adjustwidth*}{1cm}{2cm}
+\test
+\end{adjustwidth*}
+
+\test
+\begin{adjustwidth*}{}{3cm}
+\test
+\end{adjustwidth*}
+\test
+\begin{adjustwidth*}{3cm}{}
+\test
+\end{adjustwidth*}
+
+\end{document}
