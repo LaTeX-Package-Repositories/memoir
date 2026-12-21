@@ -1,6 +1,5 @@
 booktabs
 changepage
-fontenc
 iftex
 l3build
 latex-bin
