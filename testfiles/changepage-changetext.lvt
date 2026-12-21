@@ -1,0 +1,48 @@
+\documentclass{memoir}
+\input{regression-test}
+
+% from kantlipsum.sty
+\newcommand{\test}{As any dedicated reader can clearly see, the Ideal of
+practical reason is a representation of, as far as I know, the things
+in themselves; as I have shown elsewhere, the phenomena should only be
+used as a canon for our understanding. The paralogisms of practical
+reason are what first give rise to the architectonic of practical
+reason.}
+
+\showoutput
+\begin{document}
+
+\START
+
+\changetext{-5\baselineskip}{10em}{-5em}{-5em}{}
+\twocolumn
+\test
+
+\test
+
+\test
+
+\clearpage
+\changetext{5\baselineskip}{-10em}{5em}{5em}{}
+\onecolumn
+\test
+
+\test
+
+\test
+
+\changetext{0pt}{5em}{}{}{}%
+\test
+
+\test
+
+\test
+
+\changetext{0pt}{-5em}{}{}{}
+\test
+
+\test
+
+\test
+
+\end{document}
