@@ -9,7 +9,7 @@ you create your particular design. The class incorporates over 30 of the
 more popular packages.
 
 
-WORD OF ADVISE: It is not recommended to manually update memoir into
+WORD OF ADVICE: It is not recommended to manually update memoir into
 an old LaTeX installation. Not all changes are compatible with older
 un-updated LaTeX systems and we often make no attempt to be backwards
 compatible. Instead we assume that users use updated memoir with an
@@ -23,8 +23,8 @@ updated LaTeX installation.
     Author: Peter Wilson (Herries Press)
     Copyright 2001--2010 Peter R. Wilson
     Copyright 2011--2026 Lars Madsen
-    Copyright 2026--     LaTeX Team
-    Maintainer:LaTeX Team  https://github.com/LaTeX-Package-Repositories/memoir/issues
+    Copyright 2026--     The LaTeX Project
+    Maintainer: The LaTeX Project  https://github.com/LaTeX-Package-Repositories/memoir/issues
 
     This work may be distributed and/or modified under the
     conditions of the LaTeX Project Public License, either
