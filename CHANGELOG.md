@@ -25,7 +25,7 @@
 
 * memoir v3.9.0
 
-  -  New maintainers: LaTeX Team
+  -  New maintainers: The LaTeX Project
   -  New reporting address: https://github.com/LaTeX-Package-Repositories/memoir/issues
   -  New l3build build setup.
   -  Allow rollback to version 3.8.5 (2026-11-25)

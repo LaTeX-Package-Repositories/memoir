@@ -2,15 +2,16 @@
 %
 % mempatch.dtx
 % Author: Peter Wilson (Herries Press) herries dot press at earthlink dot net
-% Maintainer: Lars Madsen (daleif at math dot au dot dk)
+% Maintainer: The LaTeX Project
+%             (https://github.com/LaTeX-Package-Repositories/memoir)
 % Copyright 2001 -- 2010 Peter R. Wilson
 % Copyright 2011 -- 2013 Peter R. Wilson
 % Copyright 2013 -- 2026 Lars Madsen
-% Copyright 2026 --      The LaTeX Team
+% Copyright 2026 --      The LaTeX Project
 %
 % This work may be distributed and/or modified under the
 % conditions of the LaTeX Project Public License, either
-% version 1.3c of this license or (at your option) any 
+% version 1.3c of this license or (at your option) any
 % later version.
 % The latest version of the license is in
 %    https://www.latex-project.org/lppl.txt
@@ -21,7 +22,7 @@
 %
 % This work consists of the files listed in the README file.
 %
-% 
+%
 % \fi
 % \CheckSum{559}
 %
@@ -75,7 +76,7 @@
 % \def\fileversion{v6.0f} \def\filedate{2009/07/24}
 % \def\fileversion{v6.0g} \def\filedate{2010/04/19}
 %
-% \title{The LaTeX \Lpack{memoir} class for configurable book 
+% \title{The LaTeX \Lpack{memoir} class for configurable book
 %        typesetting: Code patches\thanks{This
 %        file (\dtxfile) has version number \fileversion, last revised
 %        \filedate.}}
@@ -83,7 +84,8 @@
 % \author{%
 % Peter Wilson
 % ^^A\thanks{\texttt{herries dot press at earthlink dot net}}\\
-% \\ Maintained by Lars Madsen\thanks{daleif at math dot au dot dk} \\
+% \\ Maintained by the \LaTeX\ Project%
+% \thanks{\url{https://github.com/LaTeX-Package-Repositories/memoir}} \\
 % The Herries Press
 % }
 % \date{\filedate}
@@ -93,10 +95,10 @@
 %
 % \begin{abstract}
 % The \Lpack{memoir} class is designed for typesetting
-% general books such as novels, biographies, histories, 
-% and so on, although as it supports all the functionality of the 
+% general books such as novels, biographies, histories,
+% and so on, although as it supports all the functionality of the
 % standard \Lpack{book} class it can also be used for technical writing.
-% It provides more functions than the standard class as well as 
+% It provides more functions than the standard class as well as
 % presenting a more friendly interface for the book designer.
 % It can also simulate the typesetting style of the standard \Lpack{article}
 % class.
@@ -105,7 +107,7 @@
 % Also, as more users beat on it, subtle flaws are discovered in \Lpack{memoir}
 % itself. Patching code is supplied to resolve known problems.
 %
-%    Code is also provided for new functionality that will later be 
+%    Code is also provided for new functionality that will later be
 % folded into the class code.
 % \end{abstract}
 %
@@ -114,14 +116,14 @@
 %
 % \StopEventually{}
 %
-% 
+%
 %
 % \section{Introduction}
 %
 % This document provides the commented source for packages that patch
-% the LaTeX \Lpack{memoir} class~\cite{MEMOIR}. 
+% the LaTeX \Lpack{memoir} class~\cite{MEMOIR}.
 % This class is designed for typesetting
-% general books such as novels, biographies, histories, 
+% general books such as novels, biographies, histories,
 % and so on. It has all the functionality of the standard \Lpack{book}
 % class and, as well as providing some extra functions, also provides
 % a more friendly interface for the document designer. As it can encompass
@@ -130,11 +132,11 @@
 %
 %
 %    Section~\ref{sec:docstrip} describes some
-% administrative elements and code for general use later in the 
+% administrative elements and code for general use later in the
 % specification.
 % The macros forming the package files are defined in section~\ref{sec:hyper}
 % and in section~\ref{sec:class} onwards.
-% 
+%
 % This manual is typeset according to the conventions of the
 % \LaTeX{} \textsc{docstrip} utility which enables the automatic
 % extraction of the \LaTeX{} macro source files~\cite{GOOSSENS94}.
@@ -144,7 +146,7 @@
 %
 % The next series of code contains the documentation driver file for
 % \LaTeX, i.e., the file that will produce the documentation you are
-% currently reading. This will be extracted from this file by the 
+% currently reading. This will be extracted from this file by the
 % \textsc{docstrip} program.
 %
 %    \begin{macrocode}
@@ -225,7 +227,7 @@
 %</driver>
 %    \end{macrocode}
 %
-% 
+%
 % \DoNotIndex{\',\.,\@M,\@@input,\@addtoreset,\@arabic,\@badmath}
 % \DoNotIndex{\@centercr,\@cite}\
 % \DoNotIndex{\@dotsep,\@empty,\@gobble,\@gobbletwo,\@ignoretrue}
@@ -282,7 +284,7 @@
 %    \end{macrocode}
 %
 %
-% The \Lpack{memhfixc} package provides \Lpack{hyperref} related temporary 
+% The \Lpack{memhfixc} package provides \Lpack{hyperref}-related temporary
 % fixes and extensions for current version of the \Lpack{memoir} class.
 % \begin{itemize}
 % \item  hyperref fix for part and chapter entries in the ToC (v1.0)
@@ -290,15 +292,15 @@
 % \end{itemize}
 % The class will automatically load the package after
 % \Lpack{hyperref}.
-% 
+%
 %    \begin{macrocode}
 %%
-%% The memhfixc package provides hyperref related temporary 
+%% The memhfixc package provides \Lpack{hyperref}-related temporary
 %% fixes and extensions for the memoir class.
 %%     o hyperref fix for part and chapter entries in the ToC (v1.0)
 %%     o Other fixes as and when
-%% 
-%% Only use this package in conjunction with the hyperref package. 
+%%
+%% Only use this package in conjunction with the hyperref package.
 %% Memoir will automatically load the package after hyperref, no
 %% interaction needed
 %%
@@ -330,7 +332,7 @@
 %% Version 1.0  2002/10/22
 %%
 %    \end{macrocode}
-% 
+%
 %
 %    \begin{macrocode}
 \ProvidesPackage{memhfixc}[2025/09/16 v1.24 hyperref package fixes for memoir class]
@@ -350,13 +352,13 @@
 %
 % \subsection{Patches for nameref}
 %
-% 
+%
 % \changes{v1.21}{2023/07/25}{Patches removed}
 %
 % As of Summer 2023, memoir now autoloads \Lpack{nameref} and adjusts
 % it self to it. Thus no patches needed.
 %
-% 
+%
 % \bigskip\noindent
 % We are done unless the \Lpack{hyperref} package has been loaded
 %    \begin{macrocode}
@@ -470,7 +472,7 @@
     }%
   }%
 }%
-{% already fiddled \M@sect 
+{% already fiddled \M@sect
 }
 
 %    \end{macrocode}
@@ -498,7 +500,7 @@
 % Yet another little jolly (fixed in version 1.5). \Lpack{hyperref}'s
 % \verb?\def? of \verb?\caption? cunningly messes up \Lpack{memoir}'s,
 % thereby screwing up the labels for subcaptions.
-% 
+%
 % \changes{v1.24}{2025/09/18}{Since this is just an prepend, we can do it with a patch}
 %    \begin{macrocode}
  %\let\m@moldhypcaption\caption
@@ -537,7 +539,7 @@
 %
 % \begin{macro}{\contcaption}
 % Tweak the \cs{contcaption} macro.
-% 
+%
 % \changes{v1.18}{2019/10/24}{Added a \cs{par} to get rid of a
 % sporadic space coming from \cs{refstepcounter} under hyperref}
 %    \begin{macrocode}
@@ -568,7 +570,7 @@
 % \changes{v1.22}{2023/09/10}{Because of the redef in memoir 3.8.2 we
 % no longer need this}
 % ^^A \begin{macro}{\endsidecaption}
-% ^^A % Tweak the \texttt{sidecaption} environment. I don't know why it 
+% ^^A % Tweak the \texttt{sidecaption} environment. I don't know why it
 % ^^A works but it took a lot of time trying all sorts of combinations
 % ^^A of commands to get it to do so (if it really does).
 % ^^A    \begin{macrocode}
@@ -594,8 +596,8 @@
 %
 % \begin{macro}{\sidecontcaption}
 % \begin{macro}{\endsidecontcaption}
-% Tweaks for the \texttt{sidecontcaption} environment. Again it was 
-% a miss, miss, \ldots hit method to get something that appears 
+% Tweaks for the \texttt{sidecontcaption} environment. Again it was
+% a miss, miss, \ldots hit method to get something that appears
 % to work.
 % \changes{v1.22}{2023/09/10}{Because of the redef in memoir 3.8.2 we
 % no longer need the redef of \cs{endsidecontcaption}}
@@ -633,7 +635,7 @@
 % ^^A  %\def\@mem@titlerefnolink#1{\begingroup \let\numberline\@gobble
 % ^^A  % \let\M@TitleReference\@mem@theTR % interrupt recursion of \ref
 % ^^A  % \ref*{#1}\endgroup}
-% ^^A 
+% ^^A
 % ^^A %    \end{macrocode}
 % ^^A % \end{macro}
 %
@@ -676,7 +678,7 @@
 \fi
 
 %    \end{macrocode}
-%   
+%
 % \end{macro}
 %
 % \changes{v1.16}{2013/05/14}{Added fix for \cs{@starttoc}}
@@ -726,11 +728,11 @@
 % Record the current hyperref anchor in the page note data.
 %    \begin{macrocode}
   \let\m@m@pnwrite@fourtharg\m@m@pnwrite@fourtharg@hyperref
-%    \end{macrocode}  
+%    \end{macrocode}
 % Make the note typesetter use the anchor data.
 %    \begin{macrocode}
   \let\pagenoteanchor\pagenotehyperanchor
-%    \end{macrocode}  
+%    \end{macrocode}
 % Fill in two hooks responsible for turning the note marker in the text
 % into a hyperlink. The code is more or less copied from
 % \Lpack{hyperref}'s footnote handling. TODO: Redefine this at some point.
@@ -741,7 +743,7 @@
     \stepcounter{mem@Hpagenote}%
     \global\let\Hy@saved@currentHref\@currentHref
     \hyper@makecurrent{mem@Hpagenote}%
-    \global\let\Hy@pagenote@currentHref\@currentHref 
+    \global\let\Hy@pagenote@currentHref\@currentHref
     \global\let\@currentHref\Hy@saved@currentHref
     \hyper@linkstart{link}{\Hy@pagenote@currentHref}%
   }
@@ -768,14 +770,14 @@
      \if@minipage
        \@setminipage
      \fi
-     \global\@capstartfalse% added  
+     \global\@capstartfalse% added
      \normalsize
      \@makecaption{\csname fnum@##1\endcsname}{\ignorespaces ##2}\par
   \endgroup}
 }
 %    \end{macrocode}
 %
-% The end of the \Lpack{hyperref} related patches.
+% The end of the \Lpack{hyperref}-related patches.
 %
 %    \begin{macrocode}
 %</hyper>
@@ -784,11 +786,11 @@
 %
 % \section{Patches for the class code}     \label{sec:class}
 %
-% At this date, 2008/07/23, with the simultaneous release of memoir v1.6180339 
+% At this date, 2008/07/23, with the simultaneous release of memoir v1.6180339
 % and the patch file, by definition there are no patches.
 %
 % As of 2018, we no longer generate \Lpack{mempatch}.
-% 
+%
 % \subsection{Identification} \label{sec:id}
 %
 % \changes{v2.0}{2004/01/31}{No code in mempatch.sty}
@@ -796,7 +798,7 @@
 % \changes{v2.1a}{2004/02/19}{Extra pagestyle code for handling \cs{linespread}}
 % \changes{v2.4}{2004/04/26}{Removed extraneous spaces}
 % \changes{v2.4+}{2004/04/26}{Stopped noting general changes}
-% 
+%
 %    \begin{macrocode}
 %<*patch>
 %    \end{macrocode}
@@ -855,7 +857,7 @@
 \ProvidesPackage{mempatch}[2009/07/24 v6.0f Patches for memoir class v1.6180339]
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%   Version 6.0 was released simultaneously with version 1.6180339 
+%%%   Version 6.0 was released simultaneously with version 1.6180339
 %%% of memoir.
 %%% By definition there were no patches.
 %%%
@@ -885,21 +887,21 @@
 % \bibitem[Rahtz23a]{NAMEREF}
 %  Sebastian Rahtz, Heiko Oberdiek, The \LaTeX3 Project.
 %  \newblock \emph{Section name references in LaTeX}.
-%  \newblock 2023. 
-%  \newblock (Available from CTAN (the \texttt{nameref} package) via 
+%  \newblock 2023.
+%  \newblock (Available from CTAN (the \texttt{nameref} package) via
 %            \texttt{/macros/latex/contrib/hyperref/})
 %
 %
 % \bibitem[Rahtz23b]{HYPERREF}
 %  Sebastian Rahtz, Heiko Oberdiek, The \LaTeX3 Project.
 %  \newblock \emph{Hypertext marks in LaTeX}.
-%  \newblock 2023. 
-%  \newblock (Available from CTAN via 
+%  \newblock 2023.
+%  \newblock (Available from CTAN via
 %            \texttt{/macros/latex/contrib/hyperref/})
 %
 % \bibitem[Wil23]{MEMOIR}
 % Peter Wilson.
-% \newblock \emph{The LaTeX \Lpack{memoir} class for configurable 
+% \newblock \emph{The LaTeX \Lpack{memoir} class for configurable
 %                 typesetting: Source code}.
 % \newblock July 2023.
 % \newblock (Available from CTAN in
