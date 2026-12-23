@@ -1210,7 +1210,7 @@ is along these lines:
   these.
 
 \item Pick your value for \cmd{\headskip} and use
-  \cmd{\setheaderspaces} to set this and \lnc{\headmargin}.
+  \cmd{\setheaderspaces} to set this and \lnc{\headdrop}.
 
 \item If you are going to have any marginal\index{marginalia} notes,
   use \cmd{\setmarginnotes} to specify the values for
@@ -1253,7 +1253,7 @@ Class & \ltx\ \\ \midrule
                       & \lnc{\oddsidemargin}  \\
                       & \lnc{\evensidemargin}  \\
 \lnc{\uppermargin}    &  \\
-\lnc{\headmargin}     &  \\
+\lnc{\headdrop}     &  \\
                       & \lnc{\topmargin}  \\
 \lnc{\headheight}     & \lnc{\headheight}  \\
 \lnc{\headsep}        & \lnc{\headsep}  \\
@@ -1626,7 +1626,7 @@ via
 \begin{lcode}
 \setlrmargins{*}{*}{1.618}
 \end{lcode}
-The only remaining calculation to be done is the \lnc{\headmargin} and
+The only remaining calculation to be done is the \lnc{\headdrop} and
 \lnc{\headsep}. Again this just involves using a ratio
 \begin{lcode}
 \setheaderspaces{*}{*}{1.618}
