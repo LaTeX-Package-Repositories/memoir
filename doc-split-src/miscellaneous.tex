@@ -520,7 +520,9 @@ between the end of the introduction and the start of the list.
 \section{Changing counters}
 
     This is effectively a bundling of the \Lpack{chngcntr}
-package~\cite{CHNGCNTR}.
+package~\cite{CHNGCNTR}. Commands \cs{counterwithin} and \cs{counterwithout}
+documented below are currently available in the \LaTeX\ kernel with identical
+syntax.
 
 \begin{syntax}
 \cmd{\newcounter}\marg{ctr}\oarg{within} \\
@@ -961,8 +963,11 @@ the definition of \cmd{\cplabel} must be constant for any given document.
 
    Standard \ltx\ provides the \cmd{\newpage}, \cmd{\clearpage}
 and \cmd{\cleardoublepage} commands for discontinuing the current
-page and starting a new one. The following is a bundling of the
+page and starting a new one.
+Previously, \theclass\ emulated the commands of the
 \Lpack{nextpage} package~\cite{NEXTPAGE}.
+Now, we simply load the package and keep the documentation.
+
 
 \begin{syntax}
 \cmd{\needspace}\marg{length} \\
@@ -1950,35 +1955,38 @@ emulated packages are written to the \pixfile{log} file. At the time
 of writing the emulated packages are:
 \Lpack{abstract},
 \Lpack{appendix},
-%\Lpack{array},
- \Lpack{booktabs},
+% \Lpack{array},
+% \Lpack{booktabs},
 \Lpack{ccaption},
- \Lpack{chngcntr},
- \Lpack{crop},
+% \Lpack{changepage},
+% \Lpack{chngcntr},
+\Lpack{crop},
 % \Lpack{dcolumn},
-%\Lpack{delarray},
- \Lpack{enumerate},
- \Lpack{epigraph},
- %%%%%% \Lpack{framed},
-\Lpack{ifmtarg},
- \Lpack{ifpdf},
- \Lpack{index},
- \Lpack{makeidx},
+% \Lpack{delarray},
+\Lpack{enumerate},
+\Lpack{epigraph},
+% \Lpack{framed},
+% \Lpack{ifmtarg},
+% \Lpack{ifpdf},
+\Lpack{index},
+\Lpack{makeidx},
 \Lpack{moreverb},
- \Lpack{needspace},
- \Lpack{newfile},
- \Lpack{nextpage},
+\Lpack{needspace},
+\Lpack{newfile},
+% \Lpack{nextpage},
 \Lpack{pagenote},
- \Lpack{patchcmd},
- \Lpack{parskip},
- \Lpack{setspace},
- \Lpack{shortvrb},
- \Lpack{showidx},
-%\Lpack{tabularx},
- \Lpack{titleref},
- \Lpack{tocbibind},
- \Lpack{tocloft},
-\Lpack{verbatim},
+\Lpack{patchcmd},
+\Lpack{parskip},
+\Lpack{setspace},
+% \Lpack{shortvrb},
+\Lpack{showidx},
+% \Lpack{tabularx},
+\Lpack{titleref},
+\Lpack{titling},
+\Lpack{tocbibind},
+\Lpack{tocloft},
+\Lpack{tocvsec2},
+% \Lpack{verbatim},
 and
 \Lpack{verse}.
 As well as the emulated packages \Mname\ provides functions

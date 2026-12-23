@@ -145,6 +145,8 @@
 % \changes{v3.9.0}{2026-12-06}{LaTeX-Package-Repositories Release}
 % \changes{v3.9.1}{2026-12-19}{minor documentation improvements}
 % \changes{v3.9.2}{2026-12-21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
+% \changes{v3.9.3}{2026-12-23}{Remove \pkg{chngcntr} emulation}
+% \changes{v3.9.3}{2026-12-23}{Remove \pkg{nextpage} emulation}
 %
 % \def\dtxfile{memoir.dtx}
 %
@@ -31252,61 +31254,12 @@
 %
 % \subsection{Moving from the current page}
 %
-% Much of this code is taken from the \Lpack{nextpage} package~\cite{NEXTPAGE}.
-%
-% Clear to next page is \cs{clearpage}.
-%
-% \begin{macro}{\cleartoevenpage}
-%  \cs{cleartoevenpage}\oarg{text} clears to the next even
-% numbered page,
-%  putting the optional \meta{text} on the skipped page, if any.
+% Previously the \pkg{nextpage} package was emulated by memoir.
+% Now we simply load the package~\cite{NEXTPAGE}.
+% \changes{v3.9.3}{2026/12/23}{Remove \pkg{nextpage} emulation}
 %    \begin{macrocode}
-\newcommand{\cleartoevenpage}[1][\@empty]{%
-  \clearpage%
-  \ifodd\c@page\hbox{}#1\clearpage\fi}
-
+\RequirePackage{nextpage}[2026/10/12]
 %    \end{macrocode}
-% \end{macro}
-%
-% Move to the next page without flushing floats is \cs{newpage}.
-%
-% \begin{macro}{\movetoevenpage}
-%  \cs{movetoevenpage}\oarg{text} moves to the next even
-% numbered page without flushing floats,
-%  putting the optional \meta{text} on the skipped page, if any.
-%    \begin{macrocode}
-\newcommand{\movetoevenpage}[1][\@empty]{%
-  \newpage%
-  \ifodd\c@page\hbox{}#1\newpage\fi}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% Clear to next odd numbered page is \cs{cleardoublepage}.
-%
-% \begin{macro}{\cleartooddpage}
-%  \cs{cleartooddpage}\oarg{text} clears to the next odd
-% numbered page,
-%  putting the optional \meta{text} on the skipped page, if any.
-%    \begin{macrocode}
-\newcommand{\cleartooddpage}[1][\@empty]{%
-  \clearpage%
-  \ifodd\c@page\else\hbox{}#1\clearpage\fi}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\movetooddpage}
-%  \cs{movetooddpage}\oarg{text} moves to the next odd
-% numbered page without flushing floats,
-%  putting the optional \meta{text} on the skipped page, if any.
-%    \begin{macrocode}
-\newcommand{\movetooddpage}[1][\@empty]{%
-  \newpage%
-  \ifodd\c@page\else\hbox{}#1\newpage\fi}
-
-%    \end{macrocode}
-% \end{macro}
 %
 % Example uses: \\
 % \begin{verbatim}
@@ -33149,12 +33102,13 @@
 % required instead}
 % \changes{v3.8}{2023/07/28}{booktabs no longer emulated}
 % \changes{v3.9.2}{2026/12/21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
+% \changes{v3.9.3}{2026/12/23}{Remove \pkg{chngcntr} emulation}
 %    \begin{macrocode}
  % \EmulatedPackage{array}[2016/10/06]
  % \EmulatedPackage{booktabs}[2016/05/16]
 \EmulatedPackage{ccaption}[2008/07/23]
  % \EmulatedPackage{changepage}[2008/07/23]
-\EmulatedPackage{chngcntr}[2008/07/23]
+ % \EmulatedPackage{chngcntr}[2008/07/23]
  % \EmulatedPackage{chngpage}[2008/07/23]
 \EmulatedPackage{crop}
 %    \end{macrocode}
@@ -33171,7 +33125,7 @@
  % \EmulatedPackage{delarray}[2014/10/28]
 \EmulatedPackage{enumerate}[2008/07/23]
 \EmulatedPackage{epigraph}[2008/07/23]
-%%%%%\EmulatedPackage{framed}[2008/07/23]
+ % \EmulatedPackage{framed}[2008/07/23]
  % \EmulatedPackage{ifmtarg}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/08}{Removed if\meta{engine} emulation}
@@ -33189,6 +33143,7 @@
 % emulate all of it, especially not the fix for \cs{if@firstcolumn},
 % instead load it if twocolumn }
 % \changes{v3.8.3}{2025/03/04}{Removed mparhack loading. There are packages not compatible with it, and we should not autoload it when we don't know if the user needs it.}
+% \changes{v3.9.3}{2026-12-23}{Remove \pkg{nextpage} emulation}
 %    \begin{macrocode}
  % \if@twocolumn
  %   \RequirePackage{mparhack}
@@ -33196,7 +33151,7 @@
   %\EmulatedPackage{mparhack}[2008/07/23]
 \EmulatedPackage{needspace}[2008/07/23]
 \EmulatedPackage{newfile}[2008/07/23]
-\EmulatedPackage{nextpage}[2008/07/23]
+ % \EmulatedPackage{nextpage}[2008/07/23]
 \EmulatedPackage{pagenote}[2008/07/23]
 \EmulatedPackage{parskip}[2008/07/23]
 \EmulatedPackage{patchcmd}[2008/07/23]
