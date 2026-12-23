@@ -20,8 +20,8 @@
 \usepackage{xurl}
 
 
-\providecommand{\LMnote}[2]{}  
-\providecommand{\PWnote}[2]{}  
+\providecommand{\LMnote}[2]{}
+\providecommand{\PWnote}[2]{}
 
 \newcommand\Added[1]{\sidepar{\tiny Added #1}}
 \newcommand\ToBeRemoved[1]{\sidepar{\tiny To be removed #1}}
@@ -56,7 +56,7 @@
 %%%%%%%%%%%%%%%%%%%%%%% glossary
 \makeglossary
 \changeglossactual{?}
-\changeglossnum{\@currentlabel} 
+\changeglossnum{\@currentlabel}
 \changeglossnum{\thepage}
 \changeglossnumformat{|hyperpage} %|
 \renewcommand*{\glossaryname}{Command summary}
@@ -136,7 +136,7 @@
 %%      \advance\rightskip 0pt plus 2em    % uncomment this for semi-ragged
       \parfillskip=\fill%
       \ifhmode ,\ \else\noindent\fi%
-      \ignorespaces% 
+      \ignorespaces%
       {\cftsubsectionfont ##1}~{\cftsubsectionpagefont##2}%
        \let\numberline\oldnumberline\ignorespaces%
     \fi}}
@@ -179,7 +179,7 @@
               bookmarksnumbered,
               colorlinks,
 %              ocgcolorlinks, % this only works for pdflatex
-             ]{hyperref} 
+             ]{hyperref}
   \DeclareGraphicsRule{*}{mps}{*}{}
 \else
   \usepackage[plainpages=false,
@@ -188,7 +188,7 @@
   bookmarksnumbered,
   breaklinks,
   % colorlinks,
-  ]{hyperref} 
+  ]{hyperref}
   \usepackage{breakurl}
   \DeclareGraphicsRule{*}{eps}{*}{}
 \fi
@@ -215,7 +215,7 @@
 }
 \hypersetup{
     pdftitle={The memoir class},
-    pdfauthor={Peter Wilson, maintained by Lars Madsen},
+    pdfauthor={Peter Wilson, maintained by the LaTeX Project},
     linkcolor=linkcolour,citecolor=citecolour,
     filecolor=urlcolour,urlcolor=urlcolour,
   }
@@ -261,17 +261,17 @@
 \newcommand*{\lof}{\prlof\ixlof}      % print & index LoF
 \newcommand*{\lot}{\prlot\ixlot}      % print & index LoT
 \newcommand*{\prfrontmatter}{front matter} % macros for frontmatter
-\newcommand*{\prFrontmatter}{Front matter} 
+\newcommand*{\prFrontmatter}{Front matter}
 \newcommand*{\ixfrontmatter}{\index{front matter?\prfrontmatter}}
 \newcommand*{\pixfrontmatter}{\prfrontmatter\ixfrontmatter}
 \newcommand*{\pixFrontmatter}{\prFrontmatter\ixfrontmatter}
 \newcommand*{\prmainmatter}{main matter}  % macros for mainmatter
-\newcommand*{\prMainmatter}{Main matter} 
+\newcommand*{\prMainmatter}{Main matter}
 \newcommand*{\ixmainmatter}{\index{main matter?\prmainmatter}}
 \newcommand*{\pixmainmatter}{\prmainmatter\ixmainmatter}
 \newcommand*{\pixMainmatter}{\prMainmatter\ixmainmatter}
 \newcommand*{\prbackmatter}{back matter}  % macros for backmatter
-\newcommand*{\prBackmatter}{Back matter} 
+\newcommand*{\prBackmatter}{Back matter}
 \newcommand*{\ixbackmatter}{\index{back matter?\prbackmatter}}
 \newcommand*{\pixbackmatter}{\prbackmatter\ixbackmatter}
 \newcommand*{\pixBackmatter}{\prBackmatter\ixbackmatter}
@@ -321,7 +321,7 @@
 %%% \facesubseeidx{sub} %% index typeface (see sub), and index sub
 \newcommand*{\facesubseeidx}[1]{\seeonceidx{typeface}{#1}}
 \newcommand*{\Pfontfam}[1]{\texttt{#1}}   % print name of a fontfamily
-\newcommand*{\pfontfam}[1]{\Pfontfam{#1}%  
+\newcommand*{\pfontfam}[1]{\Pfontfam{#1}%
              \index{#1 fontfam?\Pfontfam{#1} (fontfamily)}%
              \index{fontfamily!#1?\Pfontfam{#1}}}  % print/index fontfamily
 
@@ -333,7 +333,7 @@
 \newcommand*{\cstyle}[1]{\Pcstyle{#1}%
             \index{#1 chaps?\Pcstyle{#1} (chapterstyle)}%
             \index{chapterstyle!#1?\Pcstyle{#1}}}          % chapterstyle
-\newcommand*{\Phstyle}[1]{\textsl{#1}}                    
+\newcommand*{\Phstyle}[1]{\textsl{#1}}
 \newcommand*{\hstyle}[1]{\Phstyle{#1}%
              \index{#1 heads?\Phstyle{#1} (headstyles)}%
              \index{headstyles!#1?\Phstyle{#1}}}      % headstyles
@@ -375,7 +375,7 @@
 \newcommand*{\ixposarg}[1]{%
              \index{#1 (position argument)?\posarg{#1} (position argument)}}
 % print and index a positioning argument
-\newcommand*{\pixposarg}[1]{\posarg{#1}\ixposarg{#1}} 
+\newcommand*{\pixposarg}[1]{\posarg{#1}\ixposarg{#1}}
 
 %     print and index a counter representation
 \newcommand*{\pcrep}[1]{\texttt{#1}}
@@ -385,7 +385,7 @@
 \renewcommand*{\Icrep}[1]{\pcrep{#1}\ixcrep{#1}}%   % print & index counter rep
 \newcommand*{\pixcrep}[1]{\pcrep{#1}\ixcrep{#1}} % print & index counter rep
 
-% print (and index) TeX keywords                                
+% print (and index) TeX keywords
 \newcommand*{\pkey}[1]{\texttt{#1}}       % TeX keywords
 \newcommand*{\pixkey}[1]{\pkey{#1}\index{#1 key?\pkey{#1} (keyword)}%
 \index{keyword!#1?\pkey{#1}}}
@@ -411,7 +411,7 @@
 \newcommand*{\piif}[1]{\cs{#1}\index{#1?\cs{#1}}}
 
 % index command \!
-\newcommand*{\iexcl}{\index{"!?\cs{!}}}    
+\newcommand*{\iexcl}{\index{"!?\cs{!}}}
 % print and index \!
 \newcommand*{\pixabang}{\cmdprint{\!}\index{"!?\string\cs{}\texttt{"!}}}
 % print and index \\!
@@ -447,7 +447,7 @@
 \newcommand*{\tmrx}{\mathrm{x}}
 
 \newcommand*{\foredge}{fore-edge}
-\newlength{\pwlayi}\setlength{\pwlayi}{0.45\textwidth} % 
+\newlength{\pwlayi}\setlength{\pwlayi}{0.45\textwidth} %
 \newlength{\pwlayii}\setlength{\pwlayii}{0.45\pwlayi}
 
 \DeclareRobustCommand{\Vprint}[1]{\texttt{\string#1}}
@@ -464,9 +464,9 @@
 \newcommand*{\UCalphabet}{A B C D E F G H I J K L M N O P Q R S T U V W X Y Z \&}
 \newcommand*{\LCalphabet}{a b c d e f g h i j k l m n o p q r s t u v w x y z
                           1 2 3 4 5 6 7 8 9 0 ! ? fi fl}
-\newcommand*{\fox}{It was a dark and stormy night. 
+\newcommand*{\fox}{It was a dark and stormy night.
                    While all the good men were coming to the aid of the
-                   party, the quick brown dog had jumped over the fast red fox 
+                   party, the quick brown dog had jumped over the fast red fox
                    to its great surprise. The cattle had wound slowly
                    o'er the lea and I was in the dark.}
 \newcommand*{\Kafka}{`But aren't Kafka's Schlo{\ss} and {\AE}sop's
@@ -475,9 +475,9 @@ official r\^ole in fluffy souffl\'es?' }
 \newcommand*{\namesAZ}{ {\AA}ngel\aa\ Beatrice Claire
   Diana \'Erica Fran\c{c}oise Ginette H\'el\`ene Iris
   Jackie K\=aren {\L}au\.ra Mar{\'\i}a N\H{a}ta{\l}{\u\i}e {\O}ctave
-  Pauline Qu\^eneau Roxanne Sabine 
-%%  T\~a{\'\j}a 
-  T\~aja 
+  Pauline Qu\^eneau Roxanne Sabine
+%%  T\~a{\'\j}a
+  T\~aja
   Ur\v{s}ula  Vivian Wendy Xanthippe Yv{\o}nne Z\"azilie }
 
 
@@ -524,7 +524,7 @@ official r\^ole in fluffy souffl\'es?' }
                         \end{tightcenter}}
 
 %%%%% for demoing chapterstyles
-\newcommand*{\chaptext}[1]{The above is a demonstration of the \textit{#1} 
+\newcommand*{\chaptext}[1]{The above is a demonstration of the \textit{#1}
 chapterstyle. It is one of several styles that come as part of the
 \Pclass{memoir} class.}
 
@@ -602,9 +602,9 @@ chapterstyle. It is one of several styles that come as part of the
   \renewcommand\caption[1]{\DCcaption{##1. This style requires the
       \Lpack{graphicx} package}}
   \begin{demochap}[#1]{#2}}{\end{demochap}}
-  
 
-%%% comma separated in-line items 
+
+%%% comma separated in-line items
 \let\litemize\itemize \let\endlitemize\enditemize
 \renewenvironment{litemize}{\renewcommand{\item}{\unskip, }}{}
 \newenvironment{lineitems}{\litemize\renewcommand{\item}{\unskip, }}%
@@ -618,17 +618,17 @@ chapterstyle. It is one of several styles that come as part of the
   \addtolength{\showbinset}{-2\fboxrule}%
   \par\vspace{0.5\onelineskip}\noindent
   \fbox{\parbox{\showbinset}{{#1}}\vspace{0.5\onelineskip}}}
-  
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSALS
 
-% Save file as: DROP.STY               Source: FILESERV@SHSU.BITNET  
+% Save file as: DROP.STY               Source: FILESERV@SHSU.BITNET
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %  DROP.DOC <February 17, 1988>
 %  Macro for dropping and enlarging the first letter(s) of a paragraph.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Macro written by David G. Cantor, and published Fri, 12 Feb 88, in
-%  TeXhax, 1988 #16.  
+%  TeXhax, 1988 #16.
 %  Internet:  dgc@math.ucla.edu
 %  UUCP:      ...!{ihnp4, randvax, sdcrdcf, ucbvax}!ucla-cs!dgc
 %
@@ -656,18 +656,18 @@ chapterstyle. It is one of several styles that come as part of the
 %  I I  \I upon the face of the deep; and the spirit of God hov-
 %  ered over the face of the waters.
 %
-%  In the first instance the macro will pause during LaTeX processing and 
+%  In the first instance the macro will pause during LaTeX processing and
 %  ask you for the font you wish to use for you drop capital.  When you
 %  have something that looks good, then comment out box one in DROP.STY,
 %  and comment in box two, replacing "cmr10 scaled \magstep5" with the font
 %  of your choice.
 %
 %  In my opinion (DW) there are no fonts available in the standard
-%  TeX/LaTeX set that are ideal for this use, unless you go down to 9pt or 
+%  TeX/LaTeX set that are ideal for this use, unless you go down to 9pt or
 %  8pt for your text face, and this is too small.  If you have Metafont you
 %  should consider generating a cmr17 font at a magstep of two (about 25pt)
 %  or three (about 30pt), or even more, depending on the point size of your
-%  main text.  Why not go the whole hog and design some really fancy 
+%  main text.  Why not go the whole hog and design some really fancy
 %  capitals from scratch!
 %
 %%%%%%%%%%%%%%%%%%%%% BOX ONE %%%%%%%%%%%%%%%%%%%%%%%%%
@@ -729,7 +729,7 @@ chapterstyle. It is one of several styles that come as part of the
 % \begin{egsource}{label}
 \newcommand*{\egsourcecolor}{\definecolor{shadecolor}{gray}{0.9}}
 \newenvironment{egsource}[1]{%
-  \parskip\z@ \topsep\z@% 
+  \parskip\z@ \topsep\z@%
   \egsourcecolor
   \shaded
   \listeg\centerline{Source for \eref*{#1}}%\label{#1}
@@ -745,7 +745,7 @@ chapterstyle. It is one of several styles that come as part of the
 
 %%\renewenvironment{egsource}[1]{%
 %%\tegsource
-%%  \parskip\z@ \topsep\z@% 
+%%  \parskip\z@ \topsep\z@%
 %%  \egsourcecolor
 %%  \shaded
 %%  \listeg\centerline{Source for example~\ref{#1}}%\
@@ -770,7 +770,7 @@ chapterstyle. It is one of several styles that come as part of the
    \vspace{-\baselineskip}%
    \endshaded
    \noindent}
-  
+
 \newenvironment{typeseteg}{%
   \list{}{%
     \listparindent\gparindent
@@ -900,7 +900,7 @@ chapterstyle. It is one of several styles that come as part of the
     \hsize #4
     \hrule\@height\fboxrule
     \hbox\bgroup%   inner hbox
-      \vrule\@width\fboxrule \hskip\fboxsep 
+      \vrule\@width\fboxrule \hskip\fboxsep
         \vbox \@bxminto
         \bgroup% innermost vbox
         \vskip\fboxsep
@@ -1009,10 +1009,10 @@ chapterstyle. It is one of several styles that come as part of the
     \centering\bfseries
     \MakeLinkTarget[index]{}%
     \ifx\@tempa\@tempb%
-      Non letters 
+      Non letters
       \pdfbookmark[0]{Non letters}{NonLetters-idx}%
       % \label{NonLettersNonLettersNonLetters-idx}%
-    \else 
+    \else
       #1%
       \pdfbookmark[0]{#1}{#1-idx}%
       % \label{#1#1#1-idx}%
@@ -1026,7 +1026,7 @@ chapterstyle. It is one of several styles that come as part of the
   \MakeLinkTarget[index]{}
   \str_if_eq:nnTF{#1}{Symbols}
   {
-    Non~letters 
+    Non~letters
     \pdfbookmark[0]{Non~letters}{NonLetters-idx}%
   }
   {
@@ -1068,7 +1068,7 @@ chapterstyle. It is one of several styles that come as part of the
 \setmarginnotes{17pt}{51pt}{\onelineskip}
 \setheadfoot{\onelineskip}{2\onelineskip}
 \setheaderspaces{*}{2\onelineskip}{*}
-\LMnote{2010/02/05}{added \cs{setsidefeet} to get 
+\LMnote{2010/02/05}{added \cs{setsidefeet} to get
 it to use the new width for the  margin par}
 \setsidefeet{\marginparsep}{9em}%
    {\onelineskip}{0pt}%
@@ -1210,7 +1210,7 @@ it to use the new width for the  margin par}
 
 %\renewcommand\theHfootnote{\thefootnote.\thesheetsequence}
 
-  
+
 \providecommand*{\fref}[1]{\hyperref[#1]{\figurerefname~\ref*{#1}}}
 \providecommand*{\tref}[1]{\hyperref[#1]{\tablerefname~\ref*{#1}}}
 \providecommand*{\pref}[1]{\hyperref[#1]{\pagerefname~\pageref*{#1}}}
