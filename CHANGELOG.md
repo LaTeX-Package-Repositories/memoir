@@ -943,7 +943,7 @@
      \mempreaddapppagetotochook and \mempostaddapppagetotochook added to
      \appendixpage
   -  Clarification about \maxtocdepth (turns out, it is not used in memoir),
-     related to http://tex.stackexchange.com/a/97018/3929
+     related to https://tex.stackexchange.com/a/97018/3929
   -  Made sure \postchapterprecis include code such that the text after
      \chapterprecis is indented in the same manner as it would just
      after \chapter
