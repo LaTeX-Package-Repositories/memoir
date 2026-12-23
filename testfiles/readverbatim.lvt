@@ -1,0 +1,26 @@
+\input{regression-test}
+\begin{filecontents}[noheader]{myfile.txt}
+blub foo baz
+$# %^&%
+\end{filecontents}
+\documentclass{memoir}
+
+\begin{document}
+\START
+\showoutput
+
+\newinputstream{mystream}
+\newinputstream{mystreamtwo}
+\newinputstream{mystreamthree}
+\newinputstream{mystreamfour}
+\openinputfile{myfile.txt}{mystream}
+\openinputfile{myfile.txt}{mystreamtwo}
+\openinputfile{myfile.txt}{mystreamthree}
+\openinputfile{myfile.txt}{mystreamfour}
+
+\readverbatim{mystream}
+\readverbatim*{mystreamtwo}
+\readboxedverbatim{mystreamthree}
+\readboxedverbatim*{mystreamfour}
+
+\end{document}
