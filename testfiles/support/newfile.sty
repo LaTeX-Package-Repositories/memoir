@@ -173,11 +173,11 @@
   \@ifstre@mopen{#2}%
     {\@verbatim #1\relax
      \def\verbatim@in@stream{\@nameuse{#2instre@m}}%
-     \verbatim@readstre@m{#2}\endtrivlist\endgroup\@doendpe}%
+     \verbatim@readstre@m\endtrivlist\endgroup\@doendpe}%
     {\PackageError{newfile}{Stream #2 is not open}{\@ehc}\endgroup}%
 }
 
-\def\verbatim@readstre@m#1{%
+\def\verbatim@readstre@m{%
   \verbatim@startline
   \expandafter\endlinechar\expandafter\m@ne
   \expandafter\verbatim@read@file
