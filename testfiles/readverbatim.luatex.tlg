@@ -69,7 +69,7 @@ Completed box being shipped out [1]
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 ..\glue 18.06749
 ..\glue(\lineskip) 0.0
-..\vbox(550.0+0.0)x341.0, glue set 372.68735fil, direction TLT
+..\vbox(550.0+0.0)x341.0, glue set 371.88736fil, direction TLT
 ...\vbox(0.0+0.0)x0.0, direction TLT
 ....\hbox(0.0+0.0)x0.0, glue set - 348.0fil, direction TLT
 .....\glue 341.0
@@ -289,6 +289,7 @@ Completed box being shipped out [1]
 ....\glue(\parfillskip) 0.0 plus 1.0 minus 1.0
 ....\glue(\rightskip) 0.0
 ...\penalty 14
+...\rule(0.4+0.0)x341.0
 ...\penalty -51
 ...\glue 10.40039 plus 5.19965 minus 3.60004
 ...\glue -10.40039 plus -5.19965 minus -3.60004
@@ -383,6 +384,7 @@ Completed box being shipped out [1]
 ....\glue(\parfillskip) 0.0 plus 1.0 minus 1.0
 ....\glue(\rightskip) 0.0
 ...\penalty 14
+...\rule(0.4+0.0)x341.0
 ...\penalty -51
 ...\glue 10.40039 plus 5.19965 minus 3.60004
 ...\glue 0.0 plus 1.0fil
