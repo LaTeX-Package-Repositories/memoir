@@ -145,6 +145,7 @@
 % \changes{v3.9.0}{2026-12-06}{LaTeX-Package-Repositories Release}
 % \changes{v3.9.1}{2026-12-19}{minor documentation improvements}
 % \changes{v3.9.2}{2026-12-21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
+% \changes{v3.9.3}{2026-12-23}{Remove more emulations}
 %
 % \def\dtxfile{memoir.dtx}
 %
@@ -469,8 +470,8 @@
 %    Announce the name, option files and version for LaTeX2e files:
 %    \begin{macrocode}
 %<class>\ProvidesClass{memoir}%
-%<class>  [2026-12-21 v3.9.2 configurable book, report, article document class]
-%<class>\newcommand\memversion{v3.9.2, 2026-12-21}
+%<class>  [2026-12-23 v3.9.3 configurable book, report, article document class]
+%<class>\newcommand\memversion{v3.9.3, 2026-12-23}
 %    \end{macrocode}
 %
 %
@@ -29884,7 +29885,7 @@
 % Use a macro for the second main part of DA's code, and integrate it
 % with the other verbatim codes.
 %
-% \changes{v3.8.2}{2024/01/25}{Removed \cs{@maybeobeytags}}
+% \changes{v3.8.2}{2024/01/25}{Removed \cs{@maybeobeytabs}}
 %    \begin{macrocode}
 \newcommand{\setupbox@verb}{%
   \leftskip\z@skip \rightskip\z@skip
@@ -29982,10 +29983,10 @@
 % \begin{macro}{\boxedverbatiminput}
 % \begin{macro}{\boxedverbatim@input}
 % \cs{boxedverbatiminput}\marg{filename} read in filename contents as verbatim
+% \changes{v3.9.3}{2026-12-23}{Fix starred definition of \cs{boxedverbatiminput}}
 %    \begin{macrocode}
 \newcommand{\boxedverbatiminput}{\begingroup
-  \@ifstar{\let\frenchspacing\@gobble
-           \boxedverbatim@input\relax}%
+  \@ifstar{\boxedverbatim@input{\@setupverbvisiblespace\@vobeyspaces}}%
           {\boxedverbatim@input{\frenchspacing\@vobeyspaces}}}
 
 %    \end{macrocode}
@@ -30695,342 +30696,28 @@
 %
 % \subsection{The newfile package}
 %
-% The following code is from the \Lpack{newfile} package.
-% To try and avoid name clashes with other packages, each internal macro
-% in this package includes the character string `\verb?stre@m?'.
-%
-% \begin{macro}{\newoutputstream}
-% \cs{newoutputstream}\marg{stream} creates a new output stream called \meta{stream}.
-% Different files may be associated with the \meta{stream}. Note that
-% TeX permits no more than 16 output streams.
+% Previously the \Lpack{newfile} package was emulated by memoir.
+% Now we simply load the package and define two user command nots offered by
+% \Lpack{newfile}: \cs{IfStreamOpen} and \cs{readboxedverbatim}.
 %    \begin{macrocode}
-\newcommand*{\newoutputstream}[1]{%
-  \@ifundefined{#1outstre@m}%
-    {\expandafter\newwrite\csname #1outstre@m\endcsname
-     \csname newif\expandafter\endcsname
-       \csname ifstre@m#1open\endcsname
-     \global\csname stre@m#1openfalse\endcsname
-     \expandafter\ifx\csname atstreamopen#1\endcsname\relax
-       \global\@namedef{atstreamopen#1}{}%
-     \fi
-     \expandafter\ifx\csname atstreamclose#1\endcsname\relax
-       \global\@namedef{atstreamclose#1}{}%
-     \fi
-    }%
-    {\@memwarn{Output stream #1\space is already defined}}}
-
+\RequirePackage{newfile}[2026/10/11]
 %    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\newinputstream}
-% \cs{newinputstream}\marg{stream} creates a new input stream called \meta{stream}.
-% Different files may be associated with the \meta{stream}. Note that
-% TeX permits no more than 16 input streams.
-%    \begin{macrocode}
-\newcommand*{\newinputstream}[1]{%
-  \@ifundefined{#1instre@m}%
-    {\expandafter\newread\csname #1instre@m\endcsname
-     \csname newif\expandafter\endcsname
-       \csname ifstre@m#1open\endcsname
-     \global\csname stre@m#1openfalse\endcsname
-     \expandafter\ifx\csname atstreamopen#1\endcsname\relax
-       \global\@namedef{atstreamopen#1}{}%
-     \fi
-     \expandafter\ifx\csname atstreamclose#1\endcsname\relax
-       \global\@namedef{atstreamclose#1}{}%
-     \fi
-    }%
-    {\@memwarn{Input stream #1\space is already defined}}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-%    Some checking macros will be useful as some of the checks occur in
-% multiple places.
 %
 % \begin{macro}{\IfStreamOpen}
 % \cs{IfStreamOpen}\marg{stream}\marg{TRUE code}\marg{FALSE code}
 % checks if stream \meta{stream} is currently open.
 %    \begin{macrocode}
-\newcommand{\IfStreamOpen}[3]{%
-  \csname ifstre@m#1open\endcsname#2\else#3\fi}
+\newcommand{\IfStreamOpen}[3]{\@ifstre@mopen{#1}{#2}{#3}}
 %    \end{macrocode}
 % \end{macro}
-%
-% \begin{macro}{\instre@mandopen}
-% \cs{instre@mandopen}\marg{stream}\marg{TRUE code} checks if \meta{stream}
-% is an input stream and is open. If so, it executes \meta{TRUE code}.
-%    \begin{macrocode}
-\newcommand{\instre@mandopen}[2]{%
-  \@ifundefined{#1instre@m}{%
-    \@memwarn{#1\space is not an input stream}}%
-  {\IfStreamOpen{#1}{#2}{%
-    \@memwarn{Input stream #1\space is not open}}}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\instre@mandclosed}
-% \cs{instre@mandclosed}\marg{stream}\marg{TRUE code} checks if \meta{stream}
-% is an input stream and is closed (not open).
-% If so, it executes \meta{TRUE code}.
-%    \begin{macrocode}
-\newcommand{\instre@mandclosed}[2]{%
-  \@ifundefined{#1instre@m}{%
-    \@memwarn{#1\space is not an input stream}}%
-  {\IfStreamOpen{#1}{%
-    \@memwarn{Input stream #1\space is open}}{#2}}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\outstre@mandopen}
-% \cs{outstre@mandopen}\marg{stream}\marg{TRUE code} checks if \meta{stream}
-% is an output stream and is open. If so, it executes \meta{TRUE code}.
-%    \begin{macrocode}
-\newcommand{\outstre@mandopen}[2]{%
-  \@ifundefined{#1outstre@m}{%
-    \@memwarn{#1\space is not an output stream}}%
-  {\IfStreamOpen{#1}{#2}{%
-    \@memwarn{Output stream #1\space is not open}}}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\outstre@mandclosed}
-% \cs{outstre@mandclosed}\marg{stream}\marg{TRUE code} checks if \meta{stream}
-% is an output stream and is closed (not open).
-% If so, it executes \meta{TRUE code}.
-%    \begin{macrocode}
-\newcommand{\outstre@mandclosed}[2]{%
-  \@ifundefined{#1outstre@m}{%
-    \@memwarn{#1\space is not an output stream}}%
-  {\IfStreamOpen{#1}{%
-    \@memwarn{Output stream #1\space is open}}{#2}}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\openoutputfile}
-% \cs{openoutputfile}\marg{filename}\marg{stream} opens the file called
-% \meta{filename} and attaches it to the stream \meta{stream} for
-% writing. However, if the \cs{nofiles} command has been given the
-% file is \emph{not} attached to the stream. No more than one file can be
-% attached to a stream at any given time.
-%    \begin{macrocode}
-\newcommand*{\openoutputfile}[2]{%
-  \outstre@mandclosed{#2}{%
-    \global\@namedef{#1@filename}{#1}%
-    \if@filesw
-      \immediate\openout\@nameuse{#2outstre@m}=\@nameuse{#1@filename}%
-    \fi
-    \global\csname stre@m#2opentrue\endcsname%
-    \@nameuse{atstreamopen#2}}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\closeoutputstream}
-% \cs{closeoutputstream}\marg{stream} closes the stream \meta{stream}.
-%    \begin{macrocode}
-\newcommand*{\closeoutputstream}[1]{%
-  \outstre@mandopen{#1}{%
-    \@nameuse{atstreamclose#1}%
-    \immediate\closeout\@nameuse{#1outstre@m}%
-    \global\csname stre@m#1openfalse\endcsname}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\openinputfile}
-% \cs{openinputfile}\marg{filename}\marg{stream} opens the file called
-% \meta{filename} and attaches it to the stream \meta{stream} for
-% reading. The file is added to the list of files.
-% No more than one file can be attached to a stream at
-% any given time.
-%    \begin{macrocode}
-\newcommand{\openinputfile}[2]{%
-  \IfFileExists{#1}{%                   file exists
-    \instre@mandclosed{#2}{%
-      \@addtofilelist{#1}%
-      \global\@namedef{#1@filename}{#1}%
-      \immediate\openin\@nameuse{#2instre@m}=\@nameuse{#1@filename}%
-      \global\csname stre@m#2opentrue\endcsname%
-      \@nameuse{atstreamopen#2}}}%
-  {%                                    file not found
-    \typeout{No file #1.}
-  }}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\closeinputstream}
-% \cs{closeinputstream}\marg{stream} closes the stream \meta{stream}.
-%    \begin{macrocode}
-\newcommand{\closeinputstream}[1]{%
-  \instre@mandopen{#1}{%
-     \@nameuse{atstreamclose#1}%
-     \immediate\closein\@nameuse{#1instre@m}%
-     \global\csname stre@m#1openfalse\endcsname}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{environment}{writeverbatim}
-% \verb?\begin{writeverbatim}?\marg{stream} writes the contents of
-% the environment as verbatim text to the given \meta{stream}.
-%    \begin{macrocode}
-\def\writeverbatim#1{%
-  \@bsphack
-  \let\do\@makeother\dospecials
-  \catcode`\^^M\active
-  \def\verbatim@processline{%
-    \immediate\write\@nameuse{#1outstre@m}{\the\verbatim@line}}%
-  \verbatim@start}
-\def\endwriteverbatim{\@esphack}
-
-%    \end{macrocode}
-% \end{environment}
-%
-% \begin{macro}{\addtostream}
-% \cs{addtostream}\marg{stream}\marg{text} writes \meta{text} to the
-% given \meta{stream}.
-%    \begin{macrocode}
-\newcommand{\addtostream}[2]{%
-  \@bsphack
-  \outstre@mandopen{#1}{%
-    {\let\protect\string
-     \immediate\write\@nameuse{#1outstre@m}{#2}%
-    }}%
-  \@esphack}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\ifstre@mnoteof}
-% \begin{macro}{\checkstre@mnoteof}
-% \cs{checkstre@mnoteof}\marg{stream} sets \cs{ifstre@mnoteof} to TRUE if
-% \meta{stream} is not at the end of the file (i.e., it is the opposite
-% of \cs{ifeof}).
-%    \begin{macrocode}
-\newif\ifstre@mnoteof
-\newcommand{\checkstre@meof}[1]{%
-  \stre@mnoteoftrue\ifeof\@nameuse{#1instre@m}\stre@mnoteoffalse\fi}
-
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
-%
-% \begin{macro}{\readstream}
-% \cs{readstream}\marg{stream} reads the contents of
-% the given \meta{stream} as \cs{input} text.
-%    \begin{macrocode}
-\def\readstream#1{
-  \instre@mandopen{#1}{%
-    \loop \checkstre@meof{#1} \ifstre@mnoteof
-      \read\@nameuse{#1instre@m} to\temptokstre@m
-     \temptokstre@m
-    \repeat
-    }}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\readaline}
-% \cs{readaline}\marg{stream} reads what TeX considers to be one line
-% from the given \meta{stream} as \cs{input} text.
-%    \begin{macrocode}
-\def\readaline#1{
-  \instre@mandopen{#1}{%
-    \ifeof\@nameuse{#1instre@m}
-      \@memwarn{No more to read from stream #1}
-    \else
-      \read\@nameuse{#1instre@m} to\temptokstre@m
-      \temptokstre@m
-    \fi}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-%
-% \begin{macro}{\readverbatim}
-% \cs{readverbatim}\marg{stream} reads the contents of
-% the given \meta{stream} as verbatim text.
-%
-% The read verbatim code is a slight variation on code from the
-% \Lpack{verbatim} package. Most of the setup is done by the macros
-% \cs{stre@mverb@input}\marg{setup}\marg{stream} and
-% \cs{verbatim@readstre@m}\marg{stream}. Finally, \cs{verbatim@read@file}
-% is a \Lpack{verbatim} package macro.
-% \changes{v3.8.2}{2024/01/26}{Removed tabs support and added the tab
-% marking support to the starred version like we did for \cs{verbatiminput}}
-%    \begin{macrocode}
-\def\readverbatim{\begingroup
-  %\ift@bs
-  %  \def\verbatim@processline{\tabverbatim@processline}%
-  %\fi
-  \@ifstar{\stre@mverb@input{\@setupverbvisiblespace\@vobeyspaces}}%{\@maybeobeytabs}}%
-     {\stre@mverb@input{\frenchspacing\@vobeyspaces}}}%\@maybeobeytabs}}}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\stre@mverb@input}
-% \begin{macro}{\@verbinstre@m}
-% \cs{stre@mverb@input}\marg{setup}\marg{stream} is a stream
-% version of \cs{verbatim@input}. It defines \cs{@verbinstre@m}
-% to be \meta{stream}.
-%
-%    \begin{macrocode}
-\newcommand{\stre@mverb@input}[2]{%
-  \IfStreamOpen{#2}%
-    {\@verbatim #1\relax
-     \def\@verbinstre@m{\@nameuse{#2instre@m}}
-     \verb@readstre@m\endtrivlist\endgroup\@doendpe}%
-    {\@memwarn{Stream #2\space is not open}\endgroup}}
-
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
-%
-% \begin{macro}{\verb@readstre@m}
-% \cs{verb@readstre@m} is the stream analogue to \cs{verbatim@readfile}.
-%    \begin{macrocode}
-\newcommand{\verb@readstre@m}{%
-  \verbatim@startline
-  \expandafter\endlinechar\expandafter\m@ne
-  \expandafter\verbatim@read@stre@m
-  \expandafter\endlinechar\the\endlinechar\relax
-  \verbatim@finish}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\verbatim@read@stre@m}
-% \cs{verbatim@read@stre@m} is the analogue to \cs{verbatim@readfile}.
-% It gets its input from the stream \cs{@verbinstre@m}, which is defined
-% in the \cs{stre@mverb@input} macro.
-%    \begin{macrocode}
-\newcommand{\verbatim@read@stre@m}{%
-  \read\@verbinstre@m to\next
-  \ifeof\@verbinstre@m
-  \else
-    \expandafter\verbatim@addtoline\expandafter{\next}%
-    \verbatim@processline
-    \verbatim@startline
-    \expandafter\verbatim@read@stre@m
-  \fi}
-
-%    \end{macrocode}
-% \end{macro}
-%
 %
 % \begin{macro}{\readboxedverbatim}
 % \cs{readboxedverbatim}\marg{stream} is the equivalent of
-% \cs{readverbtim} except that it generates a boxed verbatim.
+% \cs{readverbatim} except that it generates a boxed verbatim.
+% \changes{v3.9.3}{2026-12-23}{Fix starred \cs{readboxedverbatim}}
 %    \begin{macrocode}
 \newcommand{\readboxedverbatim}{\begingroup
-  \@ifstar{\stre@mbvin\relax}%
+  \@ifstar{\stre@mbvin{\@setupverbvisiblespace\@vobeyspaces}}%
           {\stre@mbvin{\frenchspacing\@vobeyspaces}}}
 
 %    \end{macrocode}
@@ -31038,15 +30725,16 @@
 %
 % \begin{macro}{\stre@mbvin}
 % \cs{stre@mbvin}\marg{setup}\marg{stream} is the workhorse for
-% \cs{readboxedverbatim}, and in its turn it uses \cs{verb@readstre@m}.
+% \cs{readboxedverbatim}, and in turn it uses \cs{verbatim@readstre@m}
+% of the \pkg{newfile} package.
 %    \begin{macrocode}
 \newcommand{\stre@mbvin}[2]{%
-  \IfStreamOpen{#2}%
+  \@ifstre@mopen{#2}%
     {\setupboxverb@line
      \@verbatim #1\relax
-     \def\@verbinstre@m{\@nameuse{#2instre@m}}%
+     \def\verbatim@in@stream{\@nameuse{#2instre@m}}%
      \setupbox@verb
-     \verb@readstre@m\bvendrulehook\endtrivlist\endgroup\@doendpe}%
+     \verbatim@readstre@m\bvendrulehook\endtrivlist\endgroup\@doendpe}%
     {\@memwarn{Stream #2\space is not open}\endgroup}}
 
 %    \end{macrocode}
@@ -31252,61 +30940,12 @@
 %
 % \subsection{Moving from the current page}
 %
-% Much of this code is taken from the \Lpack{nextpage} package~\cite{NEXTPAGE}.
-%
-% Clear to next page is \cs{clearpage}.
-%
-% \begin{macro}{\cleartoevenpage}
-%  \cs{cleartoevenpage}\oarg{text} clears to the next even
-% numbered page,
-%  putting the optional \meta{text} on the skipped page, if any.
+% Previously the \pkg{nextpage} package was emulated by memoir.
+% Now we simply load the package~\cite{NEXTPAGE}.
+% \changes{v3.9.3}{2026/12/23}{Remove \pkg{nextpage} emulation}
 %    \begin{macrocode}
-\newcommand{\cleartoevenpage}[1][\@empty]{%
-  \clearpage%
-  \ifodd\c@page\hbox{}#1\clearpage\fi}
-
+\RequirePackage{nextpage}[2026/10/12]
 %    \end{macrocode}
-% \end{macro}
-%
-% Move to the next page without flushing floats is \cs{newpage}.
-%
-% \begin{macro}{\movetoevenpage}
-%  \cs{movetoevenpage}\oarg{text} moves to the next even
-% numbered page without flushing floats,
-%  putting the optional \meta{text} on the skipped page, if any.
-%    \begin{macrocode}
-\newcommand{\movetoevenpage}[1][\@empty]{%
-  \newpage%
-  \ifodd\c@page\hbox{}#1\newpage\fi}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% Clear to next odd numbered page is \cs{cleardoublepage}.
-%
-% \begin{macro}{\cleartooddpage}
-%  \cs{cleartooddpage}\oarg{text} clears to the next odd
-% numbered page,
-%  putting the optional \meta{text} on the skipped page, if any.
-%    \begin{macrocode}
-\newcommand{\cleartooddpage}[1][\@empty]{%
-  \clearpage%
-  \ifodd\c@page\else\hbox{}#1\clearpage\fi}
-
-%    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\movetooddpage}
-%  \cs{movetooddpage}\oarg{text} moves to the next odd
-% numbered page without flushing floats,
-%  putting the optional \meta{text} on the skipped page, if any.
-%    \begin{macrocode}
-\newcommand{\movetooddpage}[1][\@empty]{%
-  \newpage%
-  \ifodd\c@page\else\hbox{}#1\newpage\fi}
-
-%    \end{macrocode}
-% \end{macro}
 %
 % Example uses: \\
 % \begin{verbatim}
@@ -33149,12 +32788,13 @@
 % required instead}
 % \changes{v3.8}{2023/07/28}{booktabs no longer emulated}
 % \changes{v3.9.2}{2026/12/21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
+% \changes{v3.9.3}{2026/12/23}{Remove \pkg{chngcntr} emulation}
 %    \begin{macrocode}
  % \EmulatedPackage{array}[2016/10/06]
  % \EmulatedPackage{booktabs}[2016/05/16]
 \EmulatedPackage{ccaption}[2008/07/23]
  % \EmulatedPackage{changepage}[2008/07/23]
-\EmulatedPackage{chngcntr}[2008/07/23]
+ % \EmulatedPackage{chngcntr}[2008/07/23]
  % \EmulatedPackage{chngpage}[2008/07/23]
 \EmulatedPackage{crop}
 %    \end{macrocode}
@@ -33171,7 +32811,7 @@
  % \EmulatedPackage{delarray}[2014/10/28]
 \EmulatedPackage{enumerate}[2008/07/23]
 \EmulatedPackage{epigraph}[2008/07/23]
-%%%%%\EmulatedPackage{framed}[2008/07/23]
+ % \EmulatedPackage{framed}[2008/07/23]
  % \EmulatedPackage{ifmtarg}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/08}{Removed if\meta{engine} emulation}
@@ -33189,14 +32829,15 @@
 % emulate all of it, especially not the fix for \cs{if@firstcolumn},
 % instead load it if twocolumn }
 % \changes{v3.8.3}{2025/03/04}{Removed mparhack loading. There are packages not compatible with it, and we should not autoload it when we don't know if the user needs it.}
+% \changes{v3.9.3}{2026-12-23}{Remove \pkg{nextpage} emulation}
 %    \begin{macrocode}
  % \if@twocolumn
  %   \RequirePackage{mparhack}
  % \fi
   %\EmulatedPackage{mparhack}[2008/07/23]
 \EmulatedPackage{needspace}[2008/07/23]
-\EmulatedPackage{newfile}[2008/07/23]
-\EmulatedPackage{nextpage}[2008/07/23]
+ % \EmulatedPackage{newfile}[2008/07/23]
+ % \EmulatedPackage{nextpage}[2008/07/23]
 \EmulatedPackage{pagenote}[2008/07/23]
 \EmulatedPackage{parskip}[2008/07/23]
 \EmulatedPackage{patchcmd}[2008/07/23]
