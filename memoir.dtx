@@ -470,8 +470,8 @@
 %    Announce the name, option files and version for LaTeX2e files:
 %    \begin{macrocode}
 %<class>\ProvidesClass{memoir}%
-%<class>  [2026-12-21 v3.9.2 configurable book, report, article document class]
-%<class>\newcommand\memversion{v3.9.2, 2026-12-21}
+%<class>  [2026-12-23 v3.9.3 configurable book, report, article document class]
+%<class>\newcommand\memversion{v3.9.3, 2026-12-23}
 %    \end{macrocode}
 %
 %
@@ -29983,10 +29983,10 @@
 % \begin{macro}{\boxedverbatiminput}
 % \begin{macro}{\boxedverbatim@input}
 % \cs{boxedverbatiminput}\marg{filename} read in filename contents as verbatim
+% \changes{v3.9.3}{2026-12-23}{Fix starred definition of \cs{boxedverbatiminput}}
 %    \begin{macrocode}
 \newcommand{\boxedverbatiminput}{\begingroup
-  \@ifstar{\let\frenchspacing\@gobble
-           \boxedverbatim@input\relax}%
+  \@ifstar{\boxedverbatim@input{\@setupverbvisiblespace\@vobeyspaces}}%
           {\boxedverbatim@input{\frenchspacing\@vobeyspaces}}}
 
 %    \end{macrocode}

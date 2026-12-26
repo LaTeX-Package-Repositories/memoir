@@ -6,7 +6,7 @@
 
   -  Remove nextpage and newfile emulations
   -  Remove chngcntr emulation declaration (was already provided by the kernel)
-  -  Fix starred definition of `\readboxedverbatim`
+  -  Fix starred definition of `\boxedverbatiminput` and `\readboxedverbatim`
 
 ### Changes (2026-12-21)
 
