@@ -176,7 +176,7 @@ Completed box being shipped out [1]
 ...\glue(\parskip) 0.0
 ...\glue(\parskip) 0.0
 ...\glue(\lineskip) -10.00002
-...\hbox(22.00002+0.0)x341.0, glue set - 0.79999
+...\hbox(22.00002+0.0)x341.0, glue set 0.00002
 ....\hbox(0.0+0.0)x0.0
 .....\glue 0.0
 .....\glue 0.0
@@ -184,8 +184,8 @@ Completed box being shipped out [1]
 .....\hbox(0.0+0.0)x0.0
 .....\glue 5.0
 ....\rule(*+*)x0.4
-....\vbox(22.00002+0.0)x341.0
-.....\hbox(8.39996+3.60004)x341.0, glue set 268.00053fil
+....\vbox(22.00002+0.0)x340.2
+.....\hbox(8.39996+3.60004)x340.2, glue set 267.20053fil
 ......\rule(8.39996+3.60004)x0.0
 ......\kern 10.00002
 ......\OT1/cmtt/m/n/10 b
@@ -212,11 +212,11 @@ Completed box being shipped out [1]
 ...\glue(\parskip) 0.0
 ...\glue(\parskip) 0.0
 ...\glue(\lineskip) -10.00002
-...\hbox(22.00002+0.0)x341.0, glue set - 0.79999
+...\hbox(22.00002+0.0)x341.0, glue set 0.00002
 ....\hbox(0.0+0.0)x0.0
 ....\rule(*+*)x0.4
-....\vbox(22.00002+0.0)x341.0
-.....\hbox(8.39996+3.60004)x341.0, glue set 294.2503fil
+....\vbox(22.00002+0.0)x340.2
+.....\hbox(8.39996+3.60004)x340.2, glue set 293.4503fil
 ......\rule(8.39996+3.60004)x0.0
 ......\kern 10.00002
 ......\OT1/cmtt/m/n/10 $
@@ -255,7 +255,7 @@ Completed box being shipped out [1]
 ...\glue(\parskip) 0.0
 ...\glue(\parskip) 0.0
 ...\glue(\lineskip) -10.00002
-...\hbox(22.00002+0.0)x341.0, glue set - 0.79999
+...\hbox(22.00002+0.0)x341.0, glue set 0.00002
 ....\hbox(0.0+0.0)x0.0
 .....\glue 0.0
 .....\glue 0.0
@@ -263,8 +263,8 @@ Completed box being shipped out [1]
 .....\hbox(0.0+0.0)x0.0
 .....\glue 5.0
 ....\rule(*+*)x0.4
-....\vbox(22.00002+0.0)x341.0
-.....\hbox(8.39996+3.60004)x341.0, glue set 268.00053fil
+....\vbox(22.00002+0.0)x340.2
+.....\hbox(8.39996+3.60004)x340.2, glue set 267.20053fil
 ......\rule(8.39996+3.60004)x0.0
 ......\kern 10.00002
 ......\OT1/cmtt/m/n/10 b
@@ -291,11 +291,11 @@ Completed box being shipped out [1]
 ...\glue(\parskip) 0.0
 ...\glue(\parskip) 0.0
 ...\glue(\lineskip) -10.00002
-...\hbox(22.00002+0.0)x341.0, glue set - 0.79999
+...\hbox(22.00002+0.0)x341.0, glue set 0.00002
 ....\hbox(0.0+0.0)x0.0
 ....\rule(*+*)x0.4
-....\vbox(22.00002+0.0)x341.0
-.....\hbox(8.39996+3.60004)x341.0, glue set 294.2503fil
+....\vbox(22.00002+0.0)x340.2
+.....\hbox(8.39996+3.60004)x340.2, glue set 293.4503fil
 ......\rule(8.39996+3.60004)x0.0
 ......\kern 10.00002
 ......\OT1/cmtt/m/n/10 $
