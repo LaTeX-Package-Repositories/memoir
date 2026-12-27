@@ -1,5 +1,13 @@
 # memoir Change Log
 
+### Changes (2026-12-23)
+
+* memoir v3.9.3
+
+  -  Remove nextpage and newfile emulations
+  -  Remove chngcntr emulation declaration (was already provided by the kernel)
+  -  Fix starred definition of `\boxedverbatiminput` and `\readboxedverbatim`
+
 ### Changes (2026-12-21)
 
 * memoir v3.9.2
