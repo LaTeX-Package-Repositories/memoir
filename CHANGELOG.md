@@ -1,5 +1,11 @@
 # memoir Change Log
 
+### Changes (2026-12-27)
+
+* memoir v3.9.4
+
+  -  Remove moreverb emulation
+
 ### Changes (2026-12-23)
 
 * memoir v3.9.3

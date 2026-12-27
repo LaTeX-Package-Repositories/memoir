@@ -20,7 +20,7 @@ $#&% assdd
 \end{boxedverbatim}
 
 % moreverb env
-\begin{listing}
+\begin{listing}{3}
 $#&% assdd
 )(&^^
 \end{listing}
