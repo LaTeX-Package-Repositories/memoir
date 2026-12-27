@@ -965,9 +965,8 @@ the definition of \cmd{\cplabel} must be constant for any given document.
 and \cmd{\cleardoublepage} commands for discontinuing the current
 page and starting a new one.
 Previously, \theclass\ emulated the commands of the
-\Lpack{nextpage} package~\cite{NEXTPAGE}.
-Now, we simply load the package and keep the documentation.
-
+\Lpack{nextpage}~\cite{NEXTPAGE} and \Lpack{needspace} packages.
+Now, we simply load the packages and keep the documentation.
 
 \begin{syntax}
 \cmd{\needspace}\marg{length} \\
@@ -1971,7 +1970,7 @@ of writing the emulated packages are:
 \Lpack{index},
 \Lpack{makeidx},
 \Lpack{moreverb},
-\Lpack{needspace},
+% \Lpack{needspace},
 % \Lpack{newfile},
 % \Lpack{nextpage},
 \Lpack{pagenote},
