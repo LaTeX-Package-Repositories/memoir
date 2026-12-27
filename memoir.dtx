@@ -28025,12 +28025,12 @@
 % As noted by Zarko Cucej, have to handle
 % a following (no-) paragraph.
 %
-% If \Lpack{moreverb} is loaded, we redefine \env{boxedverbatim} after it
-% to our definition. memoir's \env{fboxverbatim} is the equivalent.
+% If \Lpack{moreverb} is loaded, we redefine \Lenv{boxedverbatim} after it
+% to our definition. memoir's \Lenv{fboxverbatim} is the equivalent.
 % \changes{v1.4}{2003/11/22}{Added \cs{@doendpe} to \cs{endboxedverbatim}
 %                            (from patch v1.8)}
 % \changes{v3.9.4}{2026/12/27}{If \pkg{moreverb} is loaded, use our definition
-%                              of \env{boxedverbatim}}
+%                              of \Lenv{boxedverbatim}}
 %    \begin{macrocode}
 \def\boxedverbatim{\begingroup
   \let\@@line\@@m@mline%    new from mempatch v4.9
