@@ -145,6 +145,7 @@
 % \changes{v3.9.1}{2026-12-19}{minor documentation improvements}
 % \changes{v3.9.2}{2026-12-21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 % \changes{v3.9.3}{2026-12-23}{Remove more emulations}
+% \changes{v3.9.4}{2026-12-27}{Remove \pkg{moreverb} emulation}
 %
 % \def\dtxfile{memoir.dtx}
 %
@@ -27643,7 +27644,8 @@
 %
 % \subsection{Writing and boxing verbatim}
 %
-%    This bunch of code is from the \Lpack{moreverb} package.
+%    This bunch of code is from the \Lpack{moreverb} package, with different
+% names so that \Lpack{moreverb} can be loaded if desired.
 %
 % \begin{environment}{verbatimoutput}
 % \verb?\begin{verbatimoutput}?\marg{filename} writes all text in its body to a
@@ -28020,8 +28022,13 @@
 % \cs{boxedverbatim(*)}.
 % As noted by Zarko Cucej, have to handle
 % a following (no-) paragraph.
+%
+% If \Lpack{moreverb} is loaded, we redefine \env{boxedverbatim} after it
+% to our definition. memoir's \env{fboxverbatim} is the equivalent.
 % \changes{v1.4}{2003/11/22}{Added \cs{@doendpe} to \cs{endboxedverbatim}
 %                            (from patch v1.8)}
+% \changes{v3.9.4}{2026/12/27}{If \pkg{moreverb} is loaded, use our definition
+%                              of \env{boxedverbatim}}
 %    \begin{macrocode}
 \def\boxedverbatim{\begingroup
   \let\@@line\@@m@mline%    new from mempatch v4.9
@@ -28032,6 +28039,12 @@
 \def\endboxedverbatim{\bvendrulehook\endtrivlist\endgroup\@doendpe}
 \@namedef{boxedverbatim*}{\let\frenchspacing\@gobble \boxedverbatim}
 \@namelet{endboxedverbatim*}\endboxverbatim
+
+\let\@m@mboxedverbatim\boxedverbatim
+\let\@m@mendboxedverbatim\endboxedverbatim
+\AddToHook{package/moreverb/after}
+  {\let\boxedverbatim\@m@mboxedverbatim
+   \let\endboxedverbatim\@m@mendboxedverbatim}
 
 %    \end{macrocode}
 % \end{macro}
@@ -30928,6 +30941,7 @@
  % \EmulatedPackage{ifmtarg}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/08}{Removed if\meta{engine} emulation}
+% \changes{v3.9.4}{2026/12/27}{Remove \pkg{moreverb} emulation}
 %    \begin{macrocode}
  %\ifm@mifetex\EmulatedPackage{ifetex}[2008/07/23]\fi
  %\ifm@mifluatex\EmulatedPackage{ifluatex}[2008/07/23]\fi
@@ -30935,7 +30949,7 @@
  %\ifm@mifxetex\EmulatedPackage{ifxetex}[2008/07/23]\fi
 \EmulatedPackage{index}[2008/07/23]
 \EmulatedPackage{makeidx}[2008/07/23]
-\EmulatedPackage{moreverb}[2008/07/23]
+ % \EmulatedPackage{moreverb}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.8.2a}{2024/01/29}{shortvrb is no longer emulated. No need to release as it is loaded before the emulation}
 % \changes{v3.7o}{2021/03/22}{removed mparhack emulation, as we don't
