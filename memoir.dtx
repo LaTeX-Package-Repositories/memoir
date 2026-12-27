@@ -29851,6 +29851,8 @@
 % use \cs{linewidth} instead of \cs{hsize}.
 % \changes{v1.61803}{2008/01/30}{Changed \cs{hsize} to \cs{linewidth} in
 %         \cs{setupboxverb@line} (mempatch v4.9)}
+% \changes{v3.9.3}{2026/12/23}{\cs{@@m@mline} over \cs{@@line} in
+%   \cs{setupboxverb@line} (gh/8)}
 %    \begin{macrocode}
 \newcommand{\setupboxverb@line}{%
   \par
@@ -29864,7 +29866,7 @@
   \def\verbatim@processline{\leavevmode
     \b@vdocount%
     \bvleftsidehook\vbox{\advance% \hsize-.8\p@ \@@line % changed to \linewidth
-                                 \linewidth-.8\p@ \@@line
+                                 \linewidth-.8\p@ \@@m@mline
       {\b@vdooutside\strut\kern\bvboxsep%
        \b@vdoinside%
        %\ift@bs
@@ -29910,7 +29912,6 @@
 %                            (from patch v1.8)}
 %    \begin{macrocode}
 \def\boxedverbatim{\begingroup
-  \let\@@line\@@m@mline%    new from mempatch v4.9
   \setupboxverb@line
   \@verbatim
   \setupbox@verb
@@ -29927,7 +29928,7 @@
 %
 %    \begin{macrocode}
 \def\boxverb@toprule{\bvtoprulehook
-  \@@line{\bvleftsidehook \bvtopmidhook \bvrightsidehook}}
+  \@@m@mline{\bvleftsidehook \bvtopmidhook \bvrightsidehook}}
 
 %    \end{macrocode}
 %
