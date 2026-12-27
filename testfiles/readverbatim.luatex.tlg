@@ -330,13 +330,17 @@ Completed box being shipped out [1]
 ......\TU/lmtt/m/n/10 l
 ......\TU/lmtt/m/n/10 u
 ......\TU/lmtt/m/n/10 b
-......\penalty 10000
-......\glue(\spaceskip) 5.25
+......\hbox(2.19444+1.11111)x5.25, glue set 0.00003fil, direction TLT
+.......\glue 0.0 plus 1.0fil minus 1.0fil
+.......\OT1/cmtt/m/n/10  
+.......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\TU/lmtt/m/n/10 f
 ......\TU/lmtt/m/n/10 o
 ......\TU/lmtt/m/n/10 o
-......\penalty 10000
-......\glue(\spaceskip) 5.25
+......\hbox(2.19444+1.11111)x5.25, glue set 0.00003fil, direction TLT
+.......\glue 0.0 plus 1.0fil minus 1.0fil
+.......\OT1/cmtt/m/n/10  
+.......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\TU/lmtt/m/n/10 b
 ......\TU/lmtt/m/n/10 a
 ......\TU/lmtt/m/n/10 z
@@ -364,8 +368,10 @@ Completed box being shipped out [1]
 ......\kern10.0
 ......\TU/lmtt/m/n/10 $
 ......\TU/lmtt/m/n/10 #
-......\penalty 10000
-......\glue(\spaceskip) 5.25
+......\hbox(2.19444+1.11111)x5.25, glue set 0.00003fil, direction TLT
+.......\glue 0.0 plus 1.0fil minus 1.0fil
+.......\OT1/cmtt/m/n/10  
+.......\glue 0.0 plus 1.0fil minus 1.0fil
 ......\TU/lmtt/m/n/10 %
 ......\TU/lmtt/m/n/10 ^
 ......\TU/lmtt/m/n/10 &
