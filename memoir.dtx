@@ -29908,6 +29908,7 @@
 % a following (no-) paragraph.
 % \changes{v1.4}{2003/11/22}{Added \cs{@doendpe} to \cs{endboxedverbatim}
 %                            (from patch v1.8)}
+% \changes{v3.9.3}{2026/12/23}{Fix definition of \env{boxedverbatim*}}
 %    \begin{macrocode}
 \def\boxedverbatim{\begingroup
   \let\@@line\@@m@mline%    new from mempatch v4.9
@@ -29916,8 +29917,14 @@
   \setupbox@verb
   \verbatim@start}
 \def\endboxedverbatim{\bvendrulehook\endtrivlist\endgroup\@doendpe}
-\@namedef{boxedverbatim*}{\let\frenchspacing\@gobble \boxedverbatim}
-\@namelet{endboxedverbatim*}\endboxverbatim
+\@namedef{boxedverbatim*}{\begingroup
+  \let\@@line\@@m@mline%    new from mempatch v4.9
+  \setupboxverb@line
+  \@verbatim
+  \@setupverbvisiblespace\@vobeyspaces % added to \boxedverbatim
+  \setupbox@verb
+  \verbatim@start}
+\@namelet{endboxedverbatim*}\endboxedverbatim
 
 %    \end{macrocode}
 % \end{macro}
