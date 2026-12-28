@@ -28029,6 +28029,7 @@
 % to our definition. memoir's \Lenv{fboxverbatim} is the equivalent.
 % \changes{v1.4}{2003/11/22}{Added \cs{@doendpe} to \cs{endboxedverbatim}
 %                            (from patch v1.8)}
+% \changes{v3.9.3}{2026/12/23}{Fix definition of \env{boxedverbatim*}}
 % \changes{v3.9.4}{2026/12/27}{If \pkg{moreverb} is loaded, use our definition
 %                              of \Lenv{boxedverbatim}}
 %    \begin{macrocode}
@@ -28039,8 +28040,14 @@
   \setupbox@verb
   \verbatim@start}
 \def\endboxedverbatim{\bvendrulehook\endtrivlist\endgroup\@doendpe}
-\@namedef{boxedverbatim*}{\let\frenchspacing\@gobble \boxedverbatim}
-\@namelet{endboxedverbatim*}\endboxverbatim
+\@namedef{boxedverbatim*}{\begingroup
+  \let\@@line\@@m@mline%    new from mempatch v4.9
+  \setupboxverb@line
+  \@verbatim
+  \@setupverbvisiblespace\@vobeyspaces % added to \boxedverbatim
+  \setupbox@verb
+  \verbatim@start}
+\@namelet{endboxedverbatim*}\endboxedverbatim
 
 \let\@m@mboxedverbatim\boxedverbatim
 \let\@m@mendboxedverbatim\endboxedverbatim

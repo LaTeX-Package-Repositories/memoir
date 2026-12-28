@@ -1,0 +1,10 @@
+# memoir dependencies
+hard booktabs
+hard changepage
+hard ifmtarg
+hard iftex
+hard nameref
+hard newfile
+hard nextpage
+hard tools
+hard xpatch
