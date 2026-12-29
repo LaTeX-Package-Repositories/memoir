@@ -1,8 +1,8 @@
 
 module = "memoir"
 
-version = "v3.9.2"
-versiondate = "2026-12-21"
+version = "v3.9.3"
+versiondate = "2026-12-27"
 
 textfiles    = {"README.md","CHANGELOG.md","DEPENDS.txt"}
 installfiles = {"*.clo","*.cls","*.sty"}

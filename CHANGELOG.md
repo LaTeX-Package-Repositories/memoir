@@ -2,17 +2,15 @@
 
 ### Changes (2026-12-27)
 
-* memoir v3.9.4
-
-  -  Remove moreverb emulation
-
-### Changes (2026-12-23)
-
 * memoir v3.9.3
 
-  -  Remove nextpage and newfile emulations
   -  Remove chngcntr emulation declaration (was already provided by the kernel)
+  -  Remove moreverb emulation
+  -  Remove needspace emulation
+  -  Remove newfile emulation
+  -  Remove nextpage emulation
   -  Fix starred definition of `\boxedverbatiminput` and `\readboxedverbatim`
+  -  Fix box alignment of `\boxedverbatiminput` and `\readboxedverbatim` (gh/8)
   -  Fix definition of `boxedverbatim*`
 
 ### Changes (2026-12-21)
