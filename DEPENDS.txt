@@ -4,6 +4,7 @@ hard changepage
 hard ifmtarg
 hard iftex
 hard nameref
+hard needspace
 hard newfile
 hard nextpage
 hard tools

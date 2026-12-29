@@ -29096,58 +29096,11 @@
 %
 % \subsection{Needing space at the bottom of a page}
 %
-% \begin{macro}{\needspace}
-% \cs{needspace}\marg{length} checks if the is \meta{length} amount
-% of vertical space left on the page. If there is not it will start
-% a new page. The code is a variant of code thought of for the
-% \Lpack{needspace} package~\cite{NEEDSPACE}.
-% \changes{v1.4}{2003/11/16}{Added patch v1.4 versions of needspace macros}
-% \changes{v3.6g}{2010/09/09}{Added a \cs{vskip0pt} at the end to make
-% it work better with \cs{section} and friends}
+% Previously, memoir defined its own version of the commands provided
+% by the \Lpack{needspace} package. As of 2026, we directly load the package.
 %    \begin{macrocode}
-\newcommand{\needspace}[1]{\begingroup\setlength{\dimen@}{#1}%
-  \vskip\z@\@plus\dimen@\penalty -100\vskip\z@\@plus-\dimen@
-  \vskip\dimen@\penalty 9999\vskip-\dimen@\vskip\z@skip\endgroup}
-
+\RequirePackage{needspace}
 %    \end{macrocode}
-% \end{macro}
-%
-% \begin{macro}{\Needspace}
-% \begin{macro}{\Needspace*}
-% \cs{Needspace} and \cs{Needspace*} are more robust versions of \cs{needspace},
-% which depends on penalties. If either \cs{needspace} or \cs{Needspace}
-% produce a short page it will be ragged bottom, even if \cs{flushbottom}
-% is in effect. The \cs{Needspace*} version honours the \cs{...bottom}
-% declaration.
-%    \begin{macrocode}
-\newcommand{\Needspace}{\@ifstar{\M@sneedsp@}{\M@needsp@}}
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
-%
-% \begin{macro}{\M@sneedsp@}
-% \begin{macro}{\M@needsp@}
-% These implement \cs{Needspace*} and \cs{needspace} respectively.
-%    \begin{macrocode}
-\newcommand{\M@sneedsp@}[1]{\par \penalty-100\begingroup
-  \setlength{\dimen@}{#1}%
-  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
-  \ifdim \dimen@>\dimen@ii
-    \break
-  \fi\endgroup}
-\newcommand{\M@needsp@}[1]{\par \penalty-100\begingroup
-  \setlength{\dimen@}{#1}%
-  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
-  \ifdim \dimen@>\dimen@ii
-    \ifdim \dimen@ii>\z@
-      \vfil
-    \fi
-    \break
-  \fi\endgroup}
-
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
 %
 %
 % \subsection{Overlong lines}
@@ -30971,8 +30924,8 @@
  % \if@twocolumn
  %   \RequirePackage{mparhack}
  % \fi
-  %\EmulatedPackage{mparhack}[2008/07/23]
-\EmulatedPackage{needspace}[2008/07/23]
+ % \EmulatedPackage{mparhack}[2008/07/23]
+ % \EmulatedPackage{needspace}[2008/07/23]
  % \EmulatedPackage{newfile}[2008/07/23]
  % \EmulatedPackage{nextpage}[2008/07/23]
 \EmulatedPackage{pagenote}[2008/07/23]
