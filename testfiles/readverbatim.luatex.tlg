@@ -220,7 +220,7 @@ Completed box being shipped out [1]
 ...\glue(\parskip) 0.0
 ...\glue(\parskip) 0.0
 ...\glue(\lineskip) -10.0
-...\hbox(22.0+0.0)x341.0, glue set - 0.79999, direction TLT
+...\hbox(22.0+0.0)x341.0, glue set 0.00002, direction TLT
 ....\localpar
 .....\localinterlinepenalty=0
 .....\localbrokenpenalty=0
@@ -233,8 +233,8 @@ Completed box being shipped out [1]
 .....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 5.0
 ....\rule(*+*)x0.4
-....\vbox(22.0+0.0)x341.0, direction TLT
-.....\hbox(8.39996+3.60004)x341.0, glue set 268.0fil, direction TLT
+....\vbox(22.0+0.0)x340.2, direction TLT
+.....\hbox(8.39996+3.60004)x340.2, glue set 267.20001fil, direction TLT
 ......\rule(8.39996+3.60004)x0.0
 ......\kern10.0
 ......\TU/lmtt/m/n/10 b
@@ -261,7 +261,7 @@ Completed box being shipped out [1]
 ...\glue(\parskip) 0.0
 ...\glue(\parskip) 0.0
 ...\glue(\lineskip) -10.0
-...\hbox(22.0+0.0)x341.0, glue set - 0.79999, direction TLT
+...\hbox(22.0+0.0)x341.0, glue set 0.00002, direction TLT
 ....\localpar
 .....\localinterlinepenalty=0
 .....\localbrokenpenalty=0
@@ -269,8 +269,8 @@ Completed box being shipped out [1]
 .....\localrightbox=null
 ....\hbox(0.0+0.0)x0.0, direction TLT
 ....\rule(*+*)x0.4
-....\vbox(22.0+0.0)x341.0, direction TLT
-.....\hbox(8.39996+3.60004)x341.0, glue set 294.25fil, direction TLT
+....\vbox(22.0+0.0)x340.2, direction TLT
+.....\hbox(8.39996+3.60004)x340.2, glue set 293.45001fil, direction TLT
 ......\rule(8.39996+3.60004)x0.0
 ......\kern10.0
 ......\TU/lmtt/m/n/10 $
@@ -309,7 +309,7 @@ Completed box being shipped out [1]
 ...\glue(\parskip) 0.0
 ...\glue(\parskip) 0.0
 ...\glue(\lineskip) -10.0
-...\hbox(22.0+0.0)x341.0, glue set - 0.79999, direction TLT
+...\hbox(22.0+0.0)x341.0, glue set 0.00002, direction TLT
 ....\localpar
 .....\localinterlinepenalty=0
 .....\localbrokenpenalty=0
@@ -322,8 +322,8 @@ Completed box being shipped out [1]
 .....\hbox(0.0+0.0)x0.0, direction TLT
 .....\glue 5.0
 ....\rule(*+*)x0.4
-....\vbox(22.0+0.0)x341.0, direction TLT
-.....\hbox(8.39996+3.60004)x341.0, glue set 268.0fil, direction TLT
+....\vbox(22.0+0.0)x340.2, direction TLT
+.....\hbox(8.39996+3.60004)x340.2, glue set 267.20001fil, direction TLT
 ......\rule(8.39996+3.60004)x0.0
 ......\kern10.0
 ......\TU/lmtt/m/n/10 b
@@ -354,7 +354,7 @@ Completed box being shipped out [1]
 ...\glue(\parskip) 0.0
 ...\glue(\parskip) 0.0
 ...\glue(\lineskip) -10.0
-...\hbox(22.0+0.0)x341.0, glue set - 0.79999, direction TLT
+...\hbox(22.0+0.0)x341.0, glue set 0.00002, direction TLT
 ....\localpar
 .....\localinterlinepenalty=0
 .....\localbrokenpenalty=0
@@ -362,8 +362,8 @@ Completed box being shipped out [1]
 .....\localrightbox=null
 ....\hbox(0.0+0.0)x0.0, direction TLT
 ....\rule(*+*)x0.4
-....\vbox(22.0+0.0)x341.0, direction TLT
-.....\hbox(8.39996+3.60004)x341.0, glue set 294.25fil, direction TLT
+....\vbox(22.0+0.0)x340.2, direction TLT
+.....\hbox(8.39996+3.60004)x340.2, glue set 293.45001fil, direction TLT
 ......\rule(8.39996+3.60004)x0.0
 ......\kern10.0
 ......\TU/lmtt/m/n/10 $

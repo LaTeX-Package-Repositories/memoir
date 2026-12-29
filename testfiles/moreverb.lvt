@@ -1,0 +1,28 @@
+\input{regression-test}
+\documentclass{memoir}
+
+\usepackage{moreverb}
+
+\begin{document}
+\START
+\showoutput
+
+% memoir env
+\begin{fboxverbatim}
+$#&% assdd
+)(&^^
+\end{fboxverbatim}
+
+% memoir env (used over moreverb definition)
+\begin{boxedverbatim}
+$#&% assdd
+)(&^^
+\end{boxedverbatim}
+
+% moreverb env
+\begin{listing}{3}
+$#&% assdd
+)(&^^
+\end{listing}
+
+\end{document}

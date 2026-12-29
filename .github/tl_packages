@@ -9,6 +9,7 @@ latex-lab
 memoir
 metafont
 mfware
+moreverb
 nameref
 needspace
 nextpage

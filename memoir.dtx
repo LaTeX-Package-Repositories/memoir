@@ -145,6 +145,7 @@
 % \changes{v3.9.1}{2026-12-19}{minor documentation improvements}
 % \changes{v3.9.2}{2026-12-21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 % \changes{v3.9.3}{2026-12-23}{Remove more emulations}
+% \changes{v3.9.4}{2026-12-27}{Remove \pkg{moreverb} emulation}
 %
 % \def\dtxfile{memoir.dtx}
 %
@@ -224,6 +225,7 @@
 % \def\fileversion{v3.9.1}          \def\filedate{2026-12-19}
 % \def\fileversion{v3.9.2}          \def\filedate{2026-12-21}
 % \def\fileversion{v3.9.3}          \def\filedate{2026-12-23}
+% \def\fileversion{v3.9.4}          \def\filedate{2026-12-27}
 %
 % \title{The \LaTeX\ \Lpack{memoir} class for configurable book
 %        typesetting: Source code\thanks{This
@@ -470,8 +472,8 @@
 %    Announce the name, option files and version for LaTeX2e files:
 %    \begin{macrocode}
 %<class>\ProvidesClass{memoir}%
-%<class>  [2026-12-23 v3.9.3 configurable book, report, article document class]
-%<class>\newcommand\memversion{v3.9.3, 2026-12-23}
+%<class>  [2026-12-27 v3.9.4 configurable book, report, article document class]
+%<class>\newcommand\memversion{v3.9.4, 2026-12-27}
 %    \end{macrocode}
 %
 %
@@ -27644,7 +27646,8 @@
 %
 % \subsection{Writing and boxing verbatim}
 %
-%    This bunch of code is from the \Lpack{moreverb} package.
+%    This bunch of code is from the \Lpack{moreverb} package, with different
+% names so that \Lpack{moreverb} can be loaded if desired.
 %
 % \begin{environment}{verbatimoutput}
 % \verb?\begin{verbatimoutput}?\marg{filename} writes all text in its body to a
@@ -27966,6 +27969,8 @@
 % use \cs{linewidth} instead of \cs{hsize}.
 % \changes{v1.61803}{2008/01/30}{Changed \cs{hsize} to \cs{linewidth} in
 %         \cs{setupboxverb@line} (mempatch v4.9)}
+% \changes{v3.9.3}{2026/12/23}{\cs{@@m@mline} over \cs{@@line} in
+%   \cs{setupboxverb@line} (gh/8)}
 %    \begin{macrocode}
 \newcommand{\setupboxverb@line}{%
   \par
@@ -27979,7 +27984,7 @@
   \def\verbatim@processline{\leavevmode
     \b@vdocount%
     \bvleftsidehook\vbox{\advance% \hsize-.8\p@ \@@line % changed to \linewidth
-                                 \linewidth-.8\p@ \@@line
+                                 \linewidth-.8\p@ \@@m@mline
       {\b@vdooutside\strut\kern\bvboxsep%
        \b@vdoinside%
        %\ift@bs
@@ -28021,12 +28026,16 @@
 % \cs{boxedverbatim(*)}.
 % As noted by Zarko Cucej, have to handle
 % a following (no-) paragraph.
+%
+% If \Lpack{moreverb} is loaded, we redefine \Lenv{boxedverbatim} after it
+% to our definition. memoir's \Lenv{fboxverbatim} is the equivalent.
 % \changes{v1.4}{2003/11/22}{Added \cs{@doendpe} to \cs{endboxedverbatim}
 %                            (from patch v1.8)}
 % \changes{v3.9.3}{2026/12/23}{Fix definition of \env{boxedverbatim*}}
+% \changes{v3.9.4}{2026/12/27}{If \pkg{moreverb} is loaded, use our definition
+%                              of \Lenv{boxedverbatim}}
 %    \begin{macrocode}
 \def\boxedverbatim{\begingroup
-  \let\@@line\@@m@mline%    new from mempatch v4.9
   \setupboxverb@line
   \@verbatim
   \setupbox@verb
@@ -28041,6 +28050,12 @@
   \verbatim@start}
 \@namelet{endboxedverbatim*}\endboxedverbatim
 
+\let\@m@mboxedverbatim\boxedverbatim
+\let\@m@mendboxedverbatim\endboxedverbatim
+\AddToHook{package/moreverb/after}
+  {\let\boxedverbatim\@m@mboxedverbatim
+   \let\endboxedverbatim\@m@mendboxedverbatim}
+
 %    \end{macrocode}
 % \end{macro}
 % \end{macro}
@@ -28049,7 +28064,7 @@
 %
 %    \begin{macrocode}
 \def\boxverb@toprule{\bvtoprulehook
-  \@@line{\bvleftsidehook \bvtopmidhook \bvrightsidehook}}
+  \@@m@mline{\bvleftsidehook \bvtopmidhook \bvrightsidehook}}
 
 %    \end{macrocode}
 %
@@ -30889,6 +30904,7 @@
  % \EmulatedPackage{ifmtarg}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/08}{Removed if\meta{engine} emulation}
+% \changes{v3.9.4}{2026/12/27}{Remove \pkg{moreverb} emulation}
 %    \begin{macrocode}
  %\ifm@mifetex\EmulatedPackage{ifetex}[2008/07/23]\fi
  %\ifm@mifluatex\EmulatedPackage{ifluatex}[2008/07/23]\fi
@@ -30896,7 +30912,7 @@
  %\ifm@mifxetex\EmulatedPackage{ifxetex}[2008/07/23]\fi
 \EmulatedPackage{index}[2008/07/23]
 \EmulatedPackage{makeidx}[2008/07/23]
-\EmulatedPackage{moreverb}[2008/07/23]
+ % \EmulatedPackage{moreverb}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.8.2a}{2024/01/29}{shortvrb is no longer emulated. No need to release as it is loaded before the emulation}
 % \changes{v3.7o}{2021/03/22}{removed mparhack emulation, as we don't
