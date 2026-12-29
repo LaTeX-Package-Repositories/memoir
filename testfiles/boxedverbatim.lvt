@@ -1,0 +1,30 @@
+\begin{filecontents}[noheader,overwrite]{myfile.txt}
+blub foo baz
+$# %^&%
+\end{filecontents}
+\input{regression-test.tex}
+\documentclass{memoir}
+
+\begin{document}
+\START
+\showoutput
+\begin{boxedverbatim}
+blub foo baz
+$# %^&%
+\end{boxedverbatim}
+
+\boxedverbatiminput{myfile.txt}
+
+\newinputstream{mystream}
+\openinputfile{myfile.txt}{mystream}
+
+\readboxedverbatim{mystream}
+
+\boxedverbatiminput*{myfile.txt}
+
+\newinputstream{mystreamtwo}
+\openinputfile{myfile.txt}{mystreamtwo}
+
+\readboxedverbatim*{mystreamtwo}
+
+\end{document}
