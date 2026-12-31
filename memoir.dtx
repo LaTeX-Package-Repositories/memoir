@@ -145,6 +145,7 @@
 % \changes{v3.9.1}{2026-12-19}{minor documentation improvements}
 % \changes{v3.9.2}{2026-12-21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 % \changes{v3.9.3}{2026-12-23}{Remove more emulations}
+% \changes{v3.9.4}{2026-12-31}{Remove unnecessary and outdated code}
 %
 % \def\dtxfile{memoir.dtx}
 %
@@ -224,6 +225,7 @@
 % \def\fileversion{v3.9.1}          \def\filedate{2026-12-19}
 % \def\fileversion{v3.9.2}          \def\filedate{2026-12-21}
 % \def\fileversion{v3.9.3}          \def\filedate{2026-12-27}
+% \def\fileversion{v3.9.4}          \def\filedate{2026-12-31}
 %
 % \title{The \LaTeX\ \Lpack{memoir} class for configurable book
 %        typesetting: Source code\thanks{This
@@ -374,6 +376,7 @@
 \newcommand*{\ctt}{\textsc{ctt}}                % comp.text.tex
 \newcommand*{\Lhook}[1]{\meta{#1}}              % name of a hook
 \newenvironment{PW}{\em}{}
+ %
 \newenvironment{dlf}{\em}{}
 \newcommand*\MarkedForDeprecation[1]{\par\noindent%
   \textcolor{red}{#1 is marked for deprecation}\par}
@@ -470,8 +473,8 @@
 %    Announce the name, option files and version for LaTeX2e files:
 %    \begin{macrocode}
 %<class>\ProvidesClass{memoir}%
-%<class>  [2026-12-27 v3.9.3 configurable book, report, article document class]
-%<class>\newcommand\memversion{v3.9.3, 2026-12-27}
+%<class>  [2026-12-31 v3.9.4 configurable book, report, article document class]
+%<class>\newcommand\memversion{v3.9.4, 2026-12-31}
 %    \end{macrocode}
 %
 %
@@ -1297,7 +1300,7 @@
 % \changes{v3.8.5}{2026/06/15}{Removed \cs{addtodef},\cs{addtodef*}, \cs{addtoiargdef}, \cs{addtoiargdef*}
 % and \cs{patchcommand}}
 %
-% The contents of this section was removed 2026/06/15. It contained
+% The content of this section was removed 2026/06/15. It contained
 % the implementation of \cs{addtodef},\cs{addtodef*}, \cs{addtoiargdef}, \cs{addtoiargdef*}
 % and \cs{patchcommand}.
 %
@@ -4735,57 +4738,6 @@
 }
 \ExplSyntaxOff
 
- %\newcommand\settypeoutlayoutunit[1]{
- %  \nametest{#1}{pt}
- %  \ifsamename
- %    \def\mem@tl@unit{#1}
- %    \def\mem@tl@unitperpt{1.0}
- %  \else
- %    \nametest{#1}{pc}
- %    \ifsamename
- %      \def\mem@tl@unit{#1}
- %      \def\mem@tl@unitperpt{0.083333}
- %    \else
- %      \nametest{#1}{in}
- %      \ifsamename
- %        \def\mem@tl@unit{#1}
- %        \def\mem@tl@unitperpt{0.013837}
- %      \else
- %        \nametest{#1}{mm}
- %        \ifsamename
- %          \def\mem@tl@unit{#1}
- %          \def\mem@tl@unitperpt{0.351459}
- %        \else
- %          \nametest{#1}{cm}
- %          \ifsamename
- %            \def\mem@tl@unit{#1}
- %            \def\mem@tl@unitperpt{0.0351459}
- %          \else
- %            \nametest{#1}{bp}
- %            \ifsamename
- %              \def\mem@tl@unit{#1}
- %              \def\mem@tl@unitperpt{0.996264}
- %            \else
- %              \nametest{#1}{dd}
- %              \ifsamename
- %                \def\mem@tl@unit{#1}
- %                \def\mem@tl@unitperpt{0.9345718}
- %              \else
- %                \nametest{#1}{cc}
- %                \ifsamename
- %                  \def\mem@tl@unit{#1}
- %                  \def\mem@tl@unitperpt{0.0778809}
- %                \else
- %                  \@memerror{Unknown unit '#1' not suitable for layout listing}{}
- %                \fi
- %              \fi
- %            \fi
- %          \fi
- %        \fi
- %      \fi
- %    \fi
- %  \fi
- %}
 %    \end{macrocode}
 % Default value is \texttt{pt}, other supported are \texttt{mm},
 % \texttt{cm}, \texttt{in}, \texttt{bp}, \texttt{dd} and \texttt{cc}.
@@ -4819,38 +4771,6 @@
 \newcommand*{\typeoutlayout}{%
   \typeout{}
   \typeout{******************************************************}
- %   \typeout{Stock height and width:
- %                  \the\stockheight\space by \the\stockwidth}
- %   \typeout{Top and edge trims:
- %                  \the\trimtop\space and \the\trimedge}
- %   \typeout{Page height and width:
- %                  \the\paperheight\space by \the\paperwidth}
- %   \typeout{Text height and width:
- %                  \the\textheight\space by \the\textwidth}
- %   \typeout{Spine and edge margins:
- %                  \the\spinemargin\space and \the\foremargin}
- %   \typeout{Upper and lower margins:
- %                  \the\uppermargin\space and \the\lowermargin}
- %   \typeout{Headheight and headsep:
- %                  \the\headheight\space and \the\headsep}
- %   \typeout{Footskip:
- %                  \the\footskip}
- %   \typeout{Columnsep and columnseprule:
- %                  \the\columnsep\space and \the\columnseprule}
- %   \typeout{Marginparsep and marginparwidth:
- %                  \the\marginparsep\space and \the\marginparwidth}
- %   \typeout{Sidecapsep and sidecapwidth:
- %                   \the\sidecapsep\space and \the\sidecapwidth}
- %   \typeout{Sidebarhsep and sidebarwidth:
- %                   \the\sidebarhsep\space and \the\sidebarwidth}
- %   \typeout{Sidebarvsep and sidebartopsep:
- %                   \the\sidebarvsep\space and \the\sidebartopsep}
- %   \typeout{Sidebarheight:
- %                   \the\dimen\sideins}
- %   \typeout{Sidefoothsep and sidefootwidth:
- %                   \the\sidefoothsep\space and \the\sidefootwidth}
- %   \typeout{Sidefootvsep and sidefootheight:
- %                   \the\sidefootvsep\space and \the\sidefootheight}
   \mem@typeouttwolengths{Stock height and width}{\stockheight}{by}{\stockwidth}
   \mem@typeouttwolengths{Top and edge trims}{\trimtop}{and}{\trimedge}
   \mem@typeouttwolengths{Page height and width}{\paperheight}{by}{\paperwidth}
@@ -4959,16 +4879,9 @@
 %    \begin{macrocode}
 \newcommand*{\fixpdflayout}{%
   \ClassWarning{memoir}{As of 2018, \string\fixpdflayout\ is no longer used}
- % \pdfpageheight=\the\stockheight
- % \pdfpagewidth=\the\stockwidth
- % \ifxetex\else
- % \ifdim\pdfvorigin=0pt\pdfvorigin=1in\fi
- % \ifdim\pdfhorigin=0pt\pdfhorigin=1in\fi
- % \fi
 }
 \newcommand*{\fixdvipslayout}{%
   \ClassWarning{memoir}{As of 2018, \string\fixdvipslayout\ is no longer used}
-  %\AtBeginDvi{\special{papersize=\the\stockwidth,\the\stockheight}}
 }
 %    \end{macrocode}
 % \end{macro}
@@ -4984,26 +4897,12 @@
 \newcommand{\typeoutstandardlayout}{%
   \typeout{}
   \typeout{******************************************************}
- %   \typeout{Page height and width:
- %                 \the\paperheight\space by \the\paperwidth}
  \mem@typeouttwolengths{Page height and width}{\paperheight}{by}{\paperwidth}
- %   \typeout{Text height and width:
- %                \the\textheight\space by \the\textwidth}
  \mem@typeouttwolengths{Text height and width}{\textheight}{by}{\textwidth}
- %   \typeout{Oddside and evenside margins:
- %                 \the\oddsidemargin\space and \the\evensidemargin}
  \mem@typeouttwolengths{Oddside and evenside margins}{\oddsidemargin}{and}{\evensidemargin}
- %   \typeout{Topmargin and footskip:
- %                 \the\topmargin\space and \the\footskip}
  \mem@typeouttwolengths{Topmargin and footskip}{\topmargin}{and}{\footskip}
- %   \typeout{Headheight and headsep:
- %                 \the\headheight\space and \the\headsep}
  \mem@typeouttwolengths{Headheight and headsep}{\headheight}{and}{\headsep}
- %   \typeout{Columnsep and columnseprule:
- %                 \the\columnsep\space and \the\columnseprule}
  \mem@typeouttwolengths{Columnsep and columnseprule}{\columnsep}{and}{\columnseprule}
- %   \typeout{Marginparsep and marginparwidth:
- %                 \the\marginparsep\space and \the\marginparwidth}
  \mem@typeouttwolengths{Marginparsep and marginparwidth}{\marginparsep}{and}{\marginparwidth}
   \typeout{******************************************************}
   \typeout{}
@@ -6265,25 +6164,6 @@
   }
 }
 \ExplSyntaxOff
- % \newcommand*{\createplainmark}[3]{%
- %   \nametest{#2}{left}%
- %   \ifsamename
- %     \@namedef{#1mark}{\markboth{\memUChead{#3}}{}}%
- %   \else
- %     \nametest{#2}{right}%
- %     \ifsamename
- %       \@namedef{#1mark}{\markright{\memUChead{#3}}}%
- %     \else
- %       \nametest{#2}{both}%
- %       \ifsamename\else
- %         \@memerror{%
- %           Unknown mark setting type `#2' for #1mark}{%
- %           I expected `left', `both' or `right'. \MessageBreak
- %           I will assume you meant `both'}%	
- %       \fi
- %       \@namedef{#1mark}{\markboth{\memUChead{#3}}{\memUChead{#3}}}%
- %     \fi
- %   \fi}
 
 %    \end{macrocode}
 % \end{macro}
@@ -6674,25 +6554,6 @@
 % automatically upper-cased. The marks for the tocbibinds also need adjusting.
 % \changes{v1.1}{2002/03/10}{Changed \cs{@ruledmarks} to cater for tocbibind}
 % \changes{v3.8.4}{2025/08/06}{We only leave the version made with our marks}
-%    \begin{macrocode}
- % \newcommand{\@ruledmarks}{%
- %   \def\chaptermark##1{%
- %     \markboth{%
- %       \ifnum \c@secnumdepth >\m@ne
- %         \if@mainmatter
- %           \thechapter. \ %
- %         \fi
- %       \fi
- %       ##1}{}}
- %   \def\sectionmark##1{\markright{##1}}
- %   \def\tocmark{\markboth{\contentsname}{}}
- %   \def\lofmark{\markboth{\listfigurename}{}}
- %   \def\lotmark{\markboth{\listtablename}{}}
- %   \def\bibmark{\markboth{\bibname}{}}
- %   \def\indexmark{\markboth{\indexname}{}}
- %   \def\glossarymark{\markboth{\glossaryname}{}}
- % }
-%    \end{macrocode}
 % Here's a version using \cs{createmark} and friends.
 %    \begin{macrocode}
 \newcommand*{\@ruledmarks}{%
@@ -6757,21 +6618,7 @@
 \makeheadposition{companion}{flushright}{flushleft}{}{}
 %    \end{macrocode}
 % \changes{v3.8.4}{2025/08/06}{might as well outcomment this as the \cs{create...} below overwrites it}
-%    \begin{macrocode}
- % \makepsmarks{companion}{%
- %   \def\chaptermark##1{\markboth{##1}{##1}}    % left mark & right marks
- %   \def\sectionmark##1{\markright{%
- %     \ifnum \c@secnumdepth>\z@
- %       \thesection. \ %
- %     \fi
- %     ##1}}
- %   \def\tocmark{\markboth{\contentsname}{\contentsname}}
- %   \def\lofmark{\markboth{\listfigurename}{\listfigurename}}
- %   \def\lotmark{\markboth{\listtablename}{\listtablename}}
- %   \def\bibmark{\markboth{\bibname}{\bibname}}
- %   \def\indexmark{\markboth{\indexname}{\indexname}}}
-%    \end{macrocode}
-% And here's a version of the above \cs{makepsmarks} using \cs{createmark} and
+% Here's a version of \cs{makepsmarks}\verb|{companion}| using \cs{createmark} and
 % \cs{createplainmark}.
 %    \begin{macrocode}
 \makepsmarks{companion}{%
@@ -7119,30 +6966,9 @@
 % \end{macro}
 % \end{macro}
 %
-%
-% \begin{macro}{\@setsize}
-% Modify the kernel command.
 % \changes{v3.8}{2023/08/08}{\cs{@setsize} redef removed. It came from
 % setspace.sty which note that it was needed for some 209 packages. In
 % the kernel it is just defined to use \cs{@setfontsize}. We remove it}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% check what this does!!!!!!!!
-%    \begin{macrocode}
- % \renewcommand*{\@setsize}[4]{%
- %   \@nomath#1%
- %   \let\@currsize#1%
- %   \baselineskip #2%
- %   \baselineskip \baselinestretch\baselineskip
- %   \parskip \baselinestretch\parskip
- %   \setbox\strutbox \hbox{%
- %     \vrule height.7\baselineskip
- %            depth .3\baselineskip
- %            width \z@}%
- %   \skip\footins \baselinestretch\skip\footins
- %   \normalbaselineskip\baselineskip#3#4}
-
-%    \end{macrocode}
-% \end{macro}
-%
 %
 % \begin{environment}{SingleSpace}
 % Environment form of \cs{SingleSpacing}. (In package was \texttt{singlespace}).
@@ -7893,15 +7719,6 @@
 % \changes{v1.6}{2004/01/28}{Added \cs{andnext} handling to \cs{author}}
 % \changes{v3.8.3}{2024/02/02}{The changes to \cs{title}, \cs{author} and \cs{date} now moved to be done via \Lpack{xpatch}. }
 %    \begin{macrocode}
- % \addtoiargdef{\title}{%
- %   \begingroup\let\footnote\@gobble}{%
- %   \begingroup
- %     \renewcommand{\thanks}[1]{}
- %     \renewcommand{\thanksmark}[1]{}
- %     \renewcommand{\thanksgap}[1]{}
- %     \protected@xdef\thetitle{#1}
- %     \endgroup\endgroup}
-
 \xpretocmd\title{\begingroup\let\footnote\@gobble}{}{\typeout{patch 1 to \string\title\space failed, please inform maintainer}}
 \xapptocmd\title{
   \begingroup%
@@ -7911,17 +7728,6 @@
      \protected@xdef\thetitle{#1}%
    \endgroup\endgroup%
 }{}{\typeout{patch 2 to \string\title\space failed, please inform maintainer}}
-
- % \addtoiargdef{\author}{%
- %   \begingroup\let\footnote\@gobble}{%
- %   \begingroup
- %     \renewcommand{\thanks}[1]{}
- %     \renewcommand{\and}{\unskip, }
- %     \renewcommand{\andnext}{\unskip, }
- %     \renewcommand{\thanksmark}[1]{}
- %     \renewcommand{\thanksgap}[1]{}
- %     \protected@xdef\theauthor{#1}
- %   \endgroup\endgroup}
 
 \xpretocmd\author{\begingroup\let\footnote\@gobble}{}{\typeout{patch 1 to \string\author\space failed, please inform maintainer}}
 \xapptocmd\author{%
@@ -7934,15 +7740,6 @@
      \protected@xdef\theauthor{#1}%
    \endgroup\endgroup%
 }{}{\typeout{patch 1 to \string\author\space failed, please inform maintainer}}
-
- % \addtoiargdef{\date}{%
- %   \begingroup\let\footnote\@gobble}{%
- %   \begingroup
- %     \renewcommand{\thanks}[1]{}
- %     \renewcommand{\thanksmark}[1]{}
- %     \renewcommand{\thanksgap}[1]{}
- %     \protected@xdef\thedate{#1}
- %   \endgroup\endgroup}
 
 \xpretocmd\date{\begingroup\let\footnote\@gobble}{}{\typeout{patch 1 to \string\date\space failed, please inform maintainer}}
 \xapptocmd\date{%
@@ -10436,31 +10233,6 @@
 % \changes{v3.8.4}{2025/09/18}{Now done using a patch instead of copying and adding one line}
 % \changes{v3.8.4}{2025/10/02}{Tagging code may touch \cs{@xsect} and then the patch fails because of catcodes}
 %    \begin{macrocode}
- % \def\@xsect#1{%
- %   \@tempskipa #1\relax
- %   \ifdim \@tempskipa>\z@
- %     \par \nobreak
- %     \vskip \@tempskipa
- %     \vskip-\parskip%<--- added 2011/03/02
- %     \@afterheading
- %   \else
- %     \@nobreakfalse
- %     \global\@noskipsectrue
- %     \everypar{%
- %       \if@noskipsec
- %         \global\@noskipsecfalse
- %        {\setbox\z@\lastbox}%
- %         \clubpenalty\@M
- %         \begingroup \@svsechd \endgroup
- %         \unskip
- %         \@tempskipa #1\relax
- %         \hskip -\@tempskipa
- %       \else
- %         \clubpenalty \@clubpenalty
- %         \everypar{}%
- %       \fi}%
- %   \fi
- %   \ignorespaces}
 \ExplSyntaxOn
  \xpatchcmd{\@xsect}{\@afterheading}
  {\vskip-\parskip\@afterheading}{}{\typeout{Patching~of~\string\@xsect~failed}}
@@ -12223,7 +11995,7 @@
 % \begin{macro}{\raggedwrap}
 %
 %   \changes{v3.8.2}{2024/01/25}{Code moved here from the verbatim
-%   section. The code where it was uses has been removed, but the
+%   section. The code where it was used has been removed, but the
 %   macro might still be interesting.}
 %
 %   \cs{raggedwrap} is a variation on \cs{raggedright} (\cs{leftskip}
@@ -13545,10 +13317,6 @@
 % of \cs{@thanks}.
 % \changes{v3.8.3}{2024/02/02}{Changed using \cs{addtoiargdef} to \cs{xapptocmd} }
 %    \begin{macrocode}
- % \addtoiargdef{\thanks}{}{%
- %   \protected@xdef\@bs@thanks{\@bs@thanks
- %     \protect\footnotetext[\the\c@footnote]{#1}}%
- %   }
 \xapptocmd\thanks{%
    \protected@xdef\@bs@thanks{\@bs@thanks
     \protect\footnotetext[\the\c@footnote]{#1}}%
@@ -14940,8 +14708,6 @@
 %    \begin{macrocode}
 \RequirePackage{dcolumn}[2014/10/28]
 %    \end{macrocode}
-% The embedded copy is outcommented for now and will be removed in a
-% later version.
 %
 % \changes{v3.7h}{2018/09/06}{Outcommented the embedded copy of
 % \Lpack{dcolumn} and replaced it with requiring the \Lpack{dcolumn} package
@@ -14956,9 +14722,6 @@
 %    \begin{macrocode}
 \RequirePackage{delarray}[2014/10/28]
 %    \end{macrocode}
-% The embedded copy is outcommented for now and will be removed in a
-% later version.
-%
 %
 %
 % \subsection{The tabularx environment}
@@ -15863,12 +15626,6 @@
 % We add extra functionality to the end of floats via cmd hooks.
 % \changes{v3.8.4}{2025/09/23}{Changed let+redef to cmd hooks.}
 %    \begin{macrocode}
- %\let\@memoldefloat\end@float
- %\def\end@float{%
- % \@memlistsubcaptions{\@captype}\@memoldefloat}
- % \let\@memoldedblfloat\end@dblfloat
- % \def\end@dblfloat{%
- %  \@memlistsubcaptions{\@captype}\@memoldedblfloat}
  \AddToHook{cmd/end@float/before}{\@memlistsubcaptions{\@captype}}
  \AddToHook{cmd/end@dblfloat/before}{\@memlistsubcaptions{\@captype}}
 
@@ -15877,7 +15634,7 @@
 % \end{macro}
 %
 %   \changes{v3.8.4}{2025/09/23}{Ooold reference to problems with
-%   fixltx2e removed, have been redundant since 2015.}
+%   fixltx2e removed, has been redundant since 2015.}
 %
 % \changes{v3.6h}{2011/02/01}{Added \cs{FloatBlock}}
 % \subsubsection{Float blockage}
@@ -16447,9 +16204,9 @@
 % Now for \cs{@contcaption}\marg{type}\marg{title}.
 % It has to flush out any subcaptions at the
 % appropriate time, as well as typesetting the caption.
-% ^^A Why is \@memlistsubcaptions being executed here? We
-% ^^A it should be enough to do it at the end of the floats.
-% ^^A Works fine if they are removed
+% ^^A Why is \@memlistsubcaptions being executed here?
+% ^^A It should be enough to do it at the end of the floats.
+% ^^A Works fine if they are removed.
 %    \begin{macrocode}
 \long\def\@contcaption#1#2{%
   \if@contbotsub
@@ -17273,7 +17030,7 @@
 %
 % \begin{macro}{\@makesubfloatcaption}
 %  This is a copy of \cs{@makesubfigurecaption}.
-% \changes{v3.6k}{2011/07/21}{Added a \cs{unskip} to remove a space if
+% \changes{v3.6k}{2011/07/21}{Added an \cs{unskip} to remove a space if
 % the text is empty}
 %    \begin{macrocode}
 \newcommand{\@makesubfloatcaption}[2]{%
@@ -17301,7 +17058,7 @@
 %
 % \begin{macro}{\memsubfig@caption}
 % This is a copy of \cs{subfig@caption}.
-% \changes{v3.6k}{2011/07/21}{Added a \cs{unskip} to remove a space if
+% \changes{v3.6k}{2011/07/21}{Added an \cs{unskip} to remove a space if
 % the text is empty}
 %    \begin{macrocode}
 \newcommand{\memsubfig@caption}[2]{%
@@ -17331,17 +17088,8 @@
 % \begin{macro}{\memsub@label}
 % Basically we want a \cmd{\label} inside the caption to set
 % \emph{two} labels with different values of
-% \cmd{\@currentlabel}. First locally \cmd{\label} is set to
-% \cmd{\mem@sublabel} defined as
+% \cmd{\@currentlabel}. This command is no longer needed so has been removed.
 % \changes{v3.8.4}{2025/09/22}{No longer needed due to reimplementation}
-%    \begin{macrocode}
- % \newcommand{\memsub@label}{%
- %   \@ifnextchar (%
- %     {\sf@memsub@label}%
- %     {\sf@memsub@label(Sub\@captype\space
- %                      \@nameuse{p@sub\@captype}%
- %                      \@nameuse{thesub\@captype})}}
-%    \end{macrocode}
 % \end{macro}
 %
 % As of summer 2023 we are autoloading \Lpack{nameref}, thus the code
@@ -17350,16 +17098,10 @@
 % don't have to look out for changes in say \Lpack{hyperref} etc.
 %
 % \begin{macro}{\sf@memsub@label}
+% Removed due to reimplementation.
 % \changes{v3.8}{2023/07/31}{Set \cs{@currentlabelname} directly
 % instead of using \cs{mem@currentlabelname}}
 % \changes{v3.8.4}{2025/09/22}{No longer needed due to reimplementation}
-%    \begin{macrocode}
- % \def\sf@memsub@label(#1)#2{%
- %   \protected@edef\@currentlabelname{#1}%
- %   % if available we can also use %  \ExpandArgs{x}\mem@set@cln{#1}
- %   \sf@@memsub@label{#2}}
-
-%    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\sf@@memsub@label}
@@ -17371,38 +17113,13 @@
 %
 % First we'd like to have a copy of the ``kernel'' \cmd{\label}
 % command. Packages may have added stuff to make a copy at begin doc.
-% \begin{macro}{\mem@kernel@label}
-% \changes{v3.8.4}{2025/09/22}{No longer needed due to reimplementation}
-%    \begin{macrocode}
- % \AtBeginDocument{
- %   \let\mem@kernel@label\label
- % }
-
-%    \end{macrocode}
-% Next we define the macro it self in terms of this
-% \changes{v3.8.4}{2025/09/22}{No longer needed due to reimplementation}
-%    \begin{macrocode}
- % \newcommand\sf@@memsub@label[1]{%
- %   \@bsphack%
- %   \mem@kernel@label{#1}% normal label
-%    \end{macrocode}
-%  Next locally redefine \cmd{\@currentlabel} so the next label only
-%  gets the sub number. TODO: make the format
-%  configurable. Additionally disable showkeys for this extra
-%  label. This way we do not need a hook into the construction to
-%  support \Lpack{showkeys} that just comes from the normal \cmd{\label}.
-%    \begin{macrocode}
- %   \begingroup%
- %   % \ExpandArgs{x}\mem@set@cln{\@nameuse{@@thesub\@captype}}
- %   \protected@edef\@currentlabel{\@nameuse{@@thesub\@captype}}% sub@label
- %   \def\showkeyslabelformat##1{}% disable showkeys for this extra label
- %   \mem@kernel@label{sub@#1}% internally generated sub@label
- %   \endgroup%
- %   \@esphack%
- % }
-
-%    \end{macrocode}
+%
+% This has been removed due to a reimplementation.
 % \end{macro}
+%
+% \begin{macro}{\mem@kernel@label}
+% This has been removed due to a reimplementation.
+% \changes{v3.8.4}{2025/09/22}{No longer needed due to reimplementation}
 % \end{macro}
 %
 % \begin{macro}{\subcaptionref}
@@ -18684,50 +18401,6 @@
 % \changes{v3.8.4}{2025/07/30}{Mark deprecated and delay definition}
 % \changes{v3.8.4}{2025/08/04}{Fixed a few typos, including \cs{pref} not using \cs{pageref}}
 % \changes{v3.8.5}{2026/06/15}{Finally removed these}
-%    \begin{macrocode}
- % \ExplSyntaxOn
- %  % helper function
- % \cs_new_protected:Npn \memoir_make_deprecated_ref_cmds:nNNN #1#2#3#4#5
- % {% #1 = starred (adds nobreakspace if not); #2: macro name; #3: ref macro; #4: macro name recommended in comment; #5: macro name we actually use
- %   \cs_if_exist:NF #2
- %   {
- %     \newcommand#2[1]{%
- %       \MarkDeprecated{#2}{from~memoir~in~2026.\MessageBreak%
- %         Define~your~own~version~in~the~preamble.~E.g.~via\MessageBreak%
- %          \string\newcommand\string#2[1]{\string#4\c_tilde_str\string#3{\c_hash_str1}}%
- %          \MessageBreak}%
- %        \IfBooleanTF{#1}
- %        {#5\ref{##1}}
- %        {#5\nobreakspace\ref{##1}}
- %     }
- %   }
- % }
- % \NewDocumentCommand\memoir@setup@deprecated@macros{smmm}{
- %   \memoir_make_deprecated_ref_cmds:nNNN {#1}#2#3#4
- % }
- % \ExplSyntaxOff
-
- % \AtBeginDocument{
- %   \memoir@setup@deprecated@macros\fref\ref\figurename\figurerefname
- %   \memoir@setup@deprecated@macros\tref\ref\tablename\tablerefname
- %   \memoir@setup@deprecated@macros\pref\pageref\pagename\pagerefname
- %   \memoir@setup@deprecated@macros\Aref\ref\appendixname\appendixrefname
- %   \memoir@setup@deprecated@macros\Bref\ref\bookname\bookrefname
- %   \memoir@setup@deprecated@macros\Pref\ref\partname\partrefname
- %   \memoir@setup@deprecated@macros\Cref\ref\chaptername\chapterrefname
- %   \memoir@setup@deprecated@macros*\Sref\ref\sectionname\sectionrefname
- % }
-
- %  % \newcommand*{\fref}[1]{\figurerefname~\ref{#1}}
- %  % \newcommand*{\tref}[1]{\tablerefname~\ref{#1}}
- %  % \newcommand*{\pref}[1]{\pagerefname~\pageref{#1}}
- %  % \newcommand*{\Aref}[1]{\appendixrefname~\ref{#1}}
- %  % \newcommand*{\Bref}[1]{\bookrefname~\ref{#1}}
- %  % \newcommand*{\Pref}[1]{\partrefname~\ref{#1}}
- %  % \newcommand*{\Cref}[1]{\chapterrefname~\ref{#1}}
- %  % \newcommand*{\Sref}[1]{\sectionrefname\ref{#1}}
-
-%    \end{macrocode}
 % \end{macro}
 % \end{macro}
 % \end{macro}
@@ -20547,70 +20220,7 @@
       \protect\setcounter~instead.}%
   }
 }
-\ExplSyntaxOff
- % \newcommand*{\@setclcnt}[2]{%
- %   \def\@setclcntok{0}% = false
- %   \nametest{#1}{none}%
- %   \ifsamename
- %     \setcounter{#2}{-10}%
- %     \def\@setclcntok{1}% = true
- %   \fi
- %   \nametest{#1}{book}%
- %   \ifsamename
- %     \setcounter{#2}{-2}%
- %     \def\@setclcntok{1}%
- %   \fi
- %   \nametest{#1}{part}%
- %   \ifsamename
- %     \setcounter{#2}{-1}%
- %     \def\@setclcntok{1}%
- %   \fi
- %   \nametest{#1}{chapter}%
- %   \ifsamename
- %     \setcounter{#2}{0}%
- %     \def\@setclcntok{1}%
- %   \fi
- %   \nametest{#1}{section}%
- %   \ifsamename
- %     \setcounter{#2}{1}%
- %     \def\@setclcntok{1}%
- %   \fi
- %   \nametest{#1}{subsection}%
- %   \ifsamename
- %     \setcounter{#2}{2}%
- %     \def\@setclcntok{1}%
- %   \fi
- %   \nametest{#1}{subsubsection}%
- %   \ifsamename
- %     \setcounter{#2}{3}%
- %     \def\@setclcntok{1}%
- %   \fi
- %   \nametest{#1}{paragraph}%
- %   \ifsamename
- %     \setcounter{#2}{4}%
- %     \def\@setclcntok{1}%
- %   \fi
- %   \nametest{#1}{subparagraph}%
- %   \ifsamename
- %     \setcounter{#2}{5}%
- %     \def\@setclcntok{1}%
- %   \fi
- %   \nametest{#1}{all}%
- %   \ifsamename
- %     \setcounter{#2}{50}%
- %     \def\@setclcntok{1}%
- %   \fi
- % %%  \if@tempswa\else
- %     \ifnum \@setclcntok = 0\relax
- %     \@memerror{%
- %       Unknown document division name (#1)
- %     }{%
- %      I'll ignore it.
- %      Type \space <return> and I'll continue.\MessageBreak
- %      If you haven't mistyped the name then use
- %      \protect\setcounter\space instead.}%
- %   \fi}
- %
+
 %    \end{macrocode}
 % \end{macro}
 %
@@ -20623,7 +20233,6 @@
 %   the macro to use to write to the toc file.
 % \changes{v3.8.3}{2024/02/13}{Added simpler implementation}
 %    \begin{macrocode}
- \ExplSyntaxOn
 \newcommand*{\settocdepth@}[2]{%
   \str_case_e:nnTF{#2}{
     {none}{          #1{toc}{\changetocdepth{-10}}}
@@ -20678,74 +20287,6 @@
     \settocdepth@{\addtocontents}{#2}%
   }%
 }
-
-
-
-
- %   \def\@chtodok{0}%   false
- %   \nametest{#1}{none}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{-10}}%
- %     \def\@chtodok{1}%   true
- %   \fi
- %   \nametest{#1}{book}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{-2}}%
- %     \def\@chtodok{1}%
- %   \fi
- %   \nametest{#1}{part}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{-1}}%
- %     \def\@chtocdok{1}%
- %   \fi
- %   \nametest{#1}{chapter}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{0}}%
- %     \def\@chtocdok{1}%
- %   \fi
- %   \nametest{#1}{section}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{1}}%
- %     \def\@chtocdok{1}%
- %   \fi
- %   \nametest{#1}{subsection}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{2}}%
- %     \def\@chtocdok{1}%
- %   \fi
- %   \nametest{#1}{subsubsection}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{3}}%
- %     \def\@chtocdok{1}%
- %   \fi
- %   \nametest{#1}{paragraph}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{4}}%
- %     \def\@chtocdok{1}%
- %   \fi
- %   \nametest{#1}{subparagraph}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{5}}%
- %     \def\@chtocdok{1}%
- %   \fi
- %   \nametest{#1}{all}%
- %   \ifsamename
- %     \addtocontents{toc}{\changetocdepth{50}}%
- %     \def\@chtocdok{1}%
- %   \fi
- %   \ifnum\@chtocdok=1\relax
- %     \@ifundefined{toclevel@#1}{%
- %       \@memwarn{Unknown toclevel for #1}%
- %     }{%
- %       \setcounter{tocdepth}{\@nameuse{toclevel@#1}}%
- %     }
- %   \else
- %     \@memerror{%
- %       Unknown document division name (#1)
- %     }{%
- %      I'll ignore it.
- %      Type \space <return> and I'll continue.}%
- %   \fi}
 
 %    \end{macrocode}
 % \end{macro}
@@ -22883,7 +22424,7 @@
 %
 % \begin{macro}{\sidebarmargin}
 % \begin{macro}{\m@msidebar@margin}
-% \changes{v1.61803398d}{2010/02/07}{removed the mention of
+% \changes{v1.61803398d}{2010/02/07}{Removed the mention of
 % \cs{sidebaroneside}, as it is deprecated}
 % \cs{sidebarmargin}\marg{side} sets the side where sidebars will be printed.
 % Valid arguments are: left, right, outer, or inner.
@@ -22987,9 +22528,9 @@
 % (dependent on the font) will determine the top alignment both initially
 % and after a page break. The setting for maximum depth does not control
 % anything; see the code further on instead.
-% \changes{v1.61803398d}{2010/02/05}{removed
+% \changes{v1.61803398d}{2010/02/05}{Removed
 % \cs{normalfont}\cs{normalsize}, as these are now in the \cs{sidebarfont}}
-% \changes{v3.6h}{2010/10/29}{the text should have the same baseline
+% \changes{v3.6h}{2010/10/29}{The text should have the same baseline
 % stretch as the rest of the page notes.}
 %    \begin{macrocode}
     \hsize\sidebarwidth
@@ -23364,7 +22905,7 @@
 % \changes{v3.6g}{2010/09/19}{Made the 'single spacing' configurable.}
 % \changes{v3.6h}{2010/20/22}{\cs{@footnotetext} is redefined later
 % on, so the \cs{m@mold@footnotetext} needs to be moved, we also
-% remove this version of \cs{@footnotetext} such that people do
+% remove this version of \cs{@footnotetext} so that people do
 % not mistake this for the `real' \cs{@footnotetext}}.
 %    \begin{macrocode}
 \renewcommand*{\@footnotemark}{%
@@ -23744,9 +23285,9 @@
 % \begin{macro}{\@plainmpfootnotetext}
 % \changes{v1.6180}{2006/06/12}{Stop font changes leaking into footnotes.
 %                  The v1.618 change was too early}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable'}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetext}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable'}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetext}}
 %    \begin{macrocode}
 \renewcommand{\@mpfootnotetext}[1]{%
   \global\setbox\@mpfootins\vbox{%
@@ -23964,9 +23505,9 @@
 % \changes{v1.6180339a}{2008/08/07}{Removed a space from
 %     \cs{m@make@footnotetext} and \cs{m@make@mpfootnotetext}
 %     (courtesy David Wilson)}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetextX}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetextX}}
 %    \begin{macrocode}
 \newcommand{\m@make@footnotetext}[1]{%
   \@namelongdef{@footnotetext#1}##1{%
@@ -23994,9 +23535,9 @@
 %
 % \begin{macro}{\m@make@mpfootnotetext}
 % \cs{m@make@mpfootnotetext}\marg{series} creates \cs{@mpfootnotetext<series>}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetextX}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetextX}}
 %    \begin{macrocode}
 \newcommand{\m@make@mpfootnotetext}[1]{%
   \@namelongdef{@mpfootnotetext#1}##1{%
@@ -24373,7 +23914,7 @@
 %
 % \begin{macro}{\@twocolfootfmt}
 % \cs{@twocolfootfmt}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetext}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetext}}
 %    \begin{macrocode}
 \newcommand{\@twocolfootfmt}[1]{%
   \@preamtwofmt
@@ -24385,8 +23926,8 @@
 % \begin{macro}{\@mptwocolfootnotetext}
 % \cs{@mptwocolfootnotetext}\marg{text} is the two column version
 % of \cs{@mpfootnotetext} for the \verb?v@r? series for minipages.
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\@mptwocolfootnotetext}[1]{%
   \global\setbox\@mpfootinsv@r\vbox{%
@@ -24478,7 +24019,7 @@
 % \cs{m@make@twocolfootfmt}\marg{series} creates
 % \cs{@twocolfootfmt}\meta{series}
 % \changes{v1.61}{2004/03/14}{Removed space from \cs{m@make@twocolfootfmt} [RS]}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetextX}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetextX}}
 %    \begin{macrocode}
 \newcommand{\m@make@twocolfootfmt}[1]{%
   \@namedef{@twocolfootfmt#1}##1{%
@@ -24569,7 +24110,7 @@
 %
 % \begin{macro}{\@threecolfootfmt}
 %
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetext}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetext}}
 %    \begin{macrocode}
 \newcommand{\@threecolfootfmt}[1]{%
   \@preamthreefmt
@@ -24674,7 +24215,7 @@
 % \cs{m@make@threecolfootfmt}\marg{series} creates
 % \cs{@threecolfootfmt}\meta{series}
 % \changes{v1.61}{2004/03/14}{Removed space from \cs{m@make@threecolfootfmt} [RS]}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetext}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetext}}
 %    \begin{macrocode}
 \newcommand{\m@make@threecolfootfmt}[1]{%
 \@namelongdef{@threecolfootfmt#1}##1{%
@@ -24848,7 +24389,7 @@
 % \begin{macro}{\@parafootfmt}
 % \cs{@parafootfmt}\marg{text} is a paragraph version of
 % \cs{@footfmt}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetext}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetext}}
 %    \begin{macrocode}
 \newcommand{\@parafootfmt}[1]{%
   \parindent=\z@
@@ -24974,7 +24515,7 @@
 % \cs{m@make@parafootfmt}\marg{series} creates
 % \cs{@parafootfmt}\meta{series}
 % \changes{v1.61}{2004/03/14}{Removed space from \cs{m@make@parafootfmt} [RS]}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetextX}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetextX}}
 %    \begin{macrocode}
 \newcommand{\m@make@parafootfmt}[1]{%
 \@namelongdef{@parafootfmt#1}##1{%
@@ -25270,67 +24811,19 @@
 % \begin{macro}{\mem@makecol}
 % DA's latest version of \cs{@makecol} (giving the standard
 % footnote order (bottom floats after footnotes)) putting the sidebar
-% insert after the others (from mempatch v4.9). The code is renewed on
-% page~\pageref{makecol} onwards.
-%    \begin{macrocode}
- % \gdef\mem@makecol{%
- %   \m@m@makecolintro
- %   \ifvoid\footins
- %     \setbox\@outputbox \box\@cclv
- %   \else
- %     \m@mopfootnote
- %   \fi
- %   \m@mdoextrafeet
- %   \m@m@makecolfloats
- %   \m@mopsidebar
- %   \m@m@makecoltext
- %   \global \maxdepth \@maxdepth}
-
-%    \end{macrocode}
+% insert after the others (from mempatch v4.9). The code is now on
+% page~\pageref{makecol}.
 % \end{macro}
 %
 % \begin{macro}{\mem@makecolbf}
 % A version of \cs{@makecol} which puts footnotes at the bottom of the page
-% (after any bottom floats). The code is renewed on
-% page~\pageref{makecol} onwards.
+% (after any bottom floats). The code is now on
+% page~\pageref{makecol}.
 % \changes{v1.618033}{2008/06/02}{Used \cs{m@mopfootnotebf} instead of
 %                     \cs{m@mopfootnote} in \cs{mem@makecolbf}}
-%    \begin{macrocode}
- % \gdef\mem@makecolbf{%
- %   \m@m@makecolintro
- %   \setbox\@outputbox \box\@cclv
- %   \m@m@makecolfloats
- %   \ifvoid\footins\else
- %     \m@mopfootnotebf
- %   \fi
- %   \m@mdoextrafeet
- %   \m@mopsidebar
- %   \m@m@makecoltext
- %   \global\maxdepth \@maxdepth}
-
-%    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\mem@makecoldblf}
-% A version of \cs{@makecol} which is a placeholder to fix the doublefloat
-% problem.
-% TODO: remove this code it is not used
-%    \begin{macrocode}
-\gdef\mem@makecoldblf{%
-  \m@m@makecolintro
-  \setbox\@outputbox \box\@cclv
-  \m@m@makecolfloats
-  \m@mopsidebar%    <- added
-  \ifvoid\footins
-  \else
-    \m@mopfootnote
-  \fi
-  \m@mdoextrafeet
-  \m@m@makecoltext
-  \global \maxdepth \@maxdepth}
-
-%    \end{macrocode}
-% \end{macro}
+% \changes{v3.9.4}{2026-12-31}{\cs{mem@makecoldblf} removed since it is unused}
 %
 % \begin{macro}{\feetabovefloat}
 % \begin{macro}{\feetbelowfloat}
@@ -25375,17 +24868,9 @@
 % \end{macro}
 %
 % \begin{macro}{\@reinserts}
-% DA's final version from last patch.
+% DA's final version from last patch. Removed since replaced below.
 % \changes{v3.6d}{2010/06/30}{There is a newer version further down
 % the code}
-%    \begin{macrocode}
- % \gdef\@reinserts{%
- % \ifvoid\footins\else\insert\footins{\unvbox\footins}\fi
- % \m@mdodoreinextrafeet
- % \ifvbox\@kludgeins\insert\@kludgeins{\unvbox\@kludgeins}\fi
- %  \ifvoid\sideins\else\insert\sideins{\unvbox\sideins}\fi}
-
-%    \end{macrocode}
 % \end{macro}
 %
 % \changes{v1.61803398d}{2010/01/25}{Added section about side footnotes}
@@ -25440,11 +24925,11 @@
   \else% regular feet
 %    \end{macrocode}
 % This is the original code for \cs{@footnotetext}.
-% \changes{v1.618033988c}{2010/02/20}{sporadic spaces removed, error
+% \changes{v1.618033988c}{2010/02/20}{Sporadic spaces removed, error
 % reported on texlive mailinglist}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
-% \changes{v3.8}{2023/07/27}{removed group around \cs{footnotetext}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
+% \changes{v3.8}{2023/07/27}{Removed group around \cs{footnotetext}}
 %    \begin{macrocode}
     \insert\footins{%
     \def\baselinestretch{\m@m@footnote@spacing}%
@@ -25547,7 +25032,7 @@
 % the width of the column of notes (\cs{sidefootwidth}),
 % and the vertical space between consecutive side footnotes
 % (\cs{sidefootvsep}).
-% \changes{v1.61803398d}{2010/02/05}{removed \cs{sidefootfont}}
+% \changes{v1.61803398d}{2010/02/05}{Removed \cs{sidefootfont}}
 %    \begin{macrocode}
 \newlength{\sidefoothsep}
 \newlength{\sidefootvsep}
@@ -26178,7 +25663,7 @@
 % \begin{macro}{\immediate@protected@write}
 % We might have to do some immediate writes. This is an immediate
 % version of the kernel \cs{protected@write}.
-% \changes{v3.7i}{2019/11/15}{changed to \cs{providecommand} and
+% \changes{v3.7i}{2019/11/15}{Changed to \cs{providecommand} and
 % removed the \cs{if@nobreak} line, also removed the edef part,
 % suggested by Davis Carlisle}
 %    \begin{macrocode}
@@ -26202,14 +25687,10 @@
 %   documents with \cs{include} as things can get out of sequence. The
 %   macro is \emph{not} documented in the manual, as it can be
 %   dangerous. If a \cs{clearpage} is executed right after, then it
-%   should be save to use. Instead of just copying code and edit, we
+%   should be safe to use. Instead of just copying code and editing, we
 %   use a \cs{NewCommandCopy} and patch it. Note that we define
 %   \cs{thepage} to do nothing here.
 %    \begin{macrocode}
- % \long\def\immediateaddtocontents#1#2{%
- %  \immediate@protected@write\@auxout%
- %  {\let\label\@gobble \let\index\@gobble \let\glossary\@gobble \let\thepage\relax}%
- %  {\string\@writefile{#1}{#2}}}
 \NewCommandCopy\immediateaddtocontents\addtocontents
 \patchcmd{\immediateaddtocontents}
   {\protected@write}%
@@ -26537,14 +26018,10 @@
 % \end{macro}
 %
 % \begin{macro}{\noteentry}
-% \changes{v3.6}{2010/12/14}{explanation was wrong}
-% \changes{v3.6h}{2011/01/19}{removed}
+% \changes{v3.6}{2010/12/14}{Explanation was wrong}
+% \changes{v3.6h}{2011/01/19}{Removed}
 % \cs{noteentry}\marg{notenum}\marg{id}\marg{text}\marg{pagenum}
 % typesets a note. This macro is not used anymore.
-%    \begin{macrocode}
- %\newcommand{\noteentry}[4]{} % not used any more!
-
-%    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\idtextinnotes}
@@ -26735,40 +26212,13 @@
 % \end{macro}
 %
 % \begin{macro}{\@sprintpagenotes}
-% Macro implementing \cs{printpagenotes*}. Removed
+% Macro implementing \cs{printpagenotes*}. Removed.
 % \changes{v3.6h}{2011/01/20}{Removed}
-%    \begin{macrocode}
- % \newcommand*{\@sprintpagenotes}{%
- %   \ifmempagenotes
- %   \notedivision
- % \IfFileExists{\jobname.ent}{%
- %   \immediate\closeout\@notefile
- %   \input{\jobname.ent}%
- %   \immediate\openout\@notefile=\jobname.ent%
- %   }{%
- %   \mempnofilewarn
- % }%
- % \fi}
-
-%    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\@printpagenotes}
-% Macro implementing \cs{printpagenotes}. Removed
+% Macro implementing \cs{printpagenotes}. Removed.
 % \changes{v3.6h}{2011/01/20}{Removed}
-%    \begin{macrocode}
- % \newcommand*{\@printpagenotes}{%
- %   \ifmempagenotes
- %     \notedivision
- %     \IfFileExists{\jobname.ent}{%
- %       \immediate\closeout\@notefile
- %       \input{\jobname.ent}%
- %      }{%
- %        \mempnofilewarn
- %      }
- %   \fi}
-
-%    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\pagenotesubhead}
@@ -27287,39 +26737,12 @@
   \end{picture}}}
 %    \end{macrocode}
 %
+% \changes{v3.6h}{2010/12/05}{Added \cs{trimmarkscolor}}
 % \changes{v3.7m}{2020/08/05}{Removed redefinition of \cs{trimmarks}
 % inside \cs{quarkmarks}, it only adds an extra group compared to the
 % normal \cs{trimmarks}}
 % Removed redefinition of \cmd{\trimmarks}, seemingly no need for it.
 %    \begin{macrocode}
-%% \renewcommand*{\trimmarks}{%
-%% %%  \special{papersize=\the\stockwidth,\the\stockheight}
-%%   {%
-%%   \vbox to \z@{\vskip-1in \vskip\trimtop % top of logical page
-%%     \hb@xt@\z@{\hskip-1in
-%%       \ifodd\c@page
-%%         \hskip\stockwidth \hskip-\trimedge \hskip-\paperwidth
-%%       \else
-%%         \if@twoside
-%%           \hskip\trimedge % left of logical page
-%%         \else
-%%           \hskip\stockwidth \hskip-\trimedge \hskip-\paperwidth
-%%         \fi
-%%       \fi
-%%       \vbox to \paperheight{%
-%%         \let\protect\relax %      <- v1.4 addition
-%    \end{macrocode}
-% We remember to add \cs{trimmarkscolor}
-% \changes{v3.6h}{2010/12.05}{added \cs{trimmarkscolor}}
-%    \begin{macrocode}
-%%         \hb@xt@\paperwidth{\trimmarkscolor\tmarktl\hfil\tmarktm\hfil\tmarktr}%
-%%         \vfil
-%%         \hb@xt@\paperwidth{\trimmarkscolor\tmarkml\hfil\tmarkmr}%
-%%         \vfil
-%%         \hb@xt@\paperwidth{\trimmarkscolor\tmarkbl\hfil\tmarkbm\hfil\tmarkbr}}%
-%%       \hss}%
-%%     \vss}}%
-%%   }
 }
 
 %    \end{macrocode}
@@ -27755,7 +27178,6 @@
 % \DeleteShortVerb
 % \end{verbatim}
 %    \begin{macrocode}
- % load shortvrb instead of embedding it
 \RequirePackage{shortvrb}
 
 %    \end{macrocode}
@@ -28506,7 +27928,7 @@
         \advance\dimen@ii -\fb@frh
         \setbox\tw@\vbox to\dimen@ii \bgroup
 %    \end{macrocode}
-% remove simulated frame and page flexibility:
+% Remove simulated frame and page flexibility:
 %    \begin{macrocode}
         \vskip -\fb@frh \@plus-\pagestretch \@minus-.8\pageshrink
         \unvbox\tw@ \unpenalty\unpenalty
@@ -29146,41 +28568,14 @@
 %
 % \subsection{Text spacing commands}
 %
-% While we're at it, new text spacing commands to supplement
+% Previously, memoir provided text spacing commands to supplement
 % the kernel's \\
 % \verb?\, (\thinspace) = 3/18 em?
 % \changes{v1.4}{2003/11/16}{Extra text spacing macros from patch v1.4}
 % \changes{v3.7l}{2020/06/02}{Added kernel wrapper}
-% As of the kernel/format update for October 2020, these will be moved
-% to the kernel, so we remove them of you are using that kernel.
-%    \begin{macrocode}
-\@ifl@t@r\fmtversion{2020-10-01}{
-  % nothing to do with newer kernel
-}{%
-%    \end{macrocode}
-% \begin{macro}{\medspace}
-% \begin{macro}{\:}
-% Medium space \verb?\: (\medspace) = 4/18 em?
-% \changes{v3.7q}{2022/02/17}{use \cs{providecommand} on \cs{medspace}}
-%    \begin{macrocode}
-\providecommand{\medspace}{\kern .22222em }
-\DeclareRobustCommand{\:}{%
-  \relax\ifmmode\mskip\medmuskip\else\medspace\fi}
-%    \end{macrocode}
-% \end{macro}
-% \end{macro}
+% As of the kernel/format update for October 2020, these have been moved
+% to the kernel, so we no longer provide them.
 %
-% \begin{macro}{\!}
-% Negative thin space (- 3/18 em).
-% Patrik Nyman (private email 2003/10/06) pointed out I had missed
-% the final \verb?\fi? !!!!.
-%    \begin{macrocode}
-\DeclareRobustCommand{\!}{%
-  \relax\ifmmode\mskip-\thinmuskip\else\negthinspace\fi}
-
-} % end kernel version wrapper
-%    \end{macrocode}
-% \end{macro}
 %
 % \subsection{Fractions and subscripts}
 %
@@ -30966,7 +30361,7 @@
 % to something more friendly to \Lpack{caption} in earlier versions of
 % the class.
 %
-% \changes{v3.7o}{2021/03/15}{removed code to reset for the caption package}
+% \changes{v3.7o}{2021/03/15}{Removed code to reset for the caption package}
 %
 % \subsection{Interaction with the \Lpack{float} package}
 %
