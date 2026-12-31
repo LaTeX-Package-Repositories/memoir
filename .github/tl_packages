@@ -16,3 +16,5 @@ nextpage
 newfile
 tex
 xpatch
+# for tests
+hyperref

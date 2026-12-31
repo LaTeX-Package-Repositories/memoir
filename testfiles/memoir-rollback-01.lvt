@@ -20,4 +20,7 @@
 \chapter{Intro}
 
 text
+
+\bookautorefname % test if correct memhfixc is loaded
+
 \end{document}
