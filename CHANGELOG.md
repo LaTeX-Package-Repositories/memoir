@@ -9,6 +9,7 @@
 * memhfixc v1.25
 
   -  Remove unnecessary and outdated code
+  -  Fix generation of rollback file memhfixc-v1.24.sty in memoir.ins (gh/15)
 
 ### Changes (2026-12-27)
 
