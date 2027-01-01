@@ -376,7 +376,7 @@
 \newcommand*{\ctt}{\textsc{ctt}}                % comp.text.tex
 \newcommand*{\Lhook}[1]{\meta{#1}}              % name of a hook
 \newenvironment{PW}{\em}{}
- %
+
 \newenvironment{dlf}{\em}{}
 \newcommand*\MarkedForDeprecation[1]{\par\noindent%
   \textcolor{red}{#1 is marked for deprecation}\par}
@@ -5777,100 +5777,15 @@
 %    \end{macrocode}
 % First define the macro \cs{ps@style}, which in turn defines the macros
 % \cs{@evenhead}, \cs{@oddhead}, \cs{@evenfoot} and \cs{@oddfoot}.
-%   \changes{v3.6d}{20101/06/24}{Factored \cs{makepagestyle}, such
+%   \changes{v3.6d}{2010/06/24}{Factored \cs{makepagestyle}, such
 %   that \cs{#1@evenhead} and friends are made using \emph{one} single
-%   macro. We keep the original code just in case.}
+%   macro.}
 %    \begin{macrocode}
   \@namedef{ps@#1}{%
       \mem@ps@HLH{#1}{head}{even}{e}%
       \mem@ps@HLH{#1}{head}{odd}{o}%
       \mem@ps@HLH{#1}{foot}{even}{e}%
       \mem@ps@HLH{#1}{foot}{odd}{o}%
- %    \@namedef{#1@evenhead}{%
-%    \end{macrocode}
-% The code for the definition of \cs{@evenhead} and friends is based on code
-% from Piet van Oostrum's \Lpack{fancyhdr} package~\cite{FANCYHDR}. The three
-% parts of the header are put into parboxes, with fills between them, and
-% the whole lot is put into a box the width of the header. Fillers are put
-% before and after the main box which control the header position.
-%
-% First the left filler which is either \cs{relax} or \cs{hss}, and then
-% start the main box.
-% \changes{v1.6180339c}{2008/12/26}{Replaced \cs{...runwidth} by \cs{...headrunwidth}
-%                       or \cs{...footrunwidth}, as appropriate for headers and footers.}
-% \changes{v1.6180339c}{2009/01/13}{Replaced \cs{parbox}\texttt[b]
-% with \cs{parbox}\texttt{[\cs{nameuse{#1headvplacement}}]} etc.}
-%    \begin{macrocode}
- %      \@nameuse{#1evenhpl}\hb@xt@\@nameuse{#1headrunwidth}{\m@mhe@dreset%
- %        \vbox{\hbox{%
-%    \end{macrocode}
-% The left part of the header.
-%    \begin{macrocode}
- %        \rlap{\parbox[\@nameuse{#1headvplacement}]{\@nameuse{#1headrunwidth}}{%
- %          \raggedright\@nameuse{#1eheadl}\strut}}\hfill
-%    \end{macrocode}
-% The center part of the header.
-%    \begin{macrocode}
- %               \parbox[\@nameuse{#1headvplacement}]{\@nameuse{#1headrunwidth}}{%
- %           \centering\@nameuse{#1eheadc}\strut}\hfill
-%    \end{macrocode}
-% The right part of the header.
-%    \begin{macrocode}
- %        \llap{\parbox[\@nameuse{#1headvplacement}]{\@nameuse{#1headrunwidth}}{%
- %         \raggedleft\@nameuse{#1eheadr}\strut}}}%
-%    \end{macrocode}
-% Finally, the header rule and finish with the right filler, which
-% is either \cs{relax} or \cs{hss}.
-%    \begin{macrocode}
- %       \@nameuse{#1headrule}}}\@nameuse{#1evenhpr}}%
-%    \end{macrocode}
-% The code for the \cs{@oddhead}, \cs{@evenfoot} and \cs{@oddfoot} follows
-% a similar pattern. Here is \cs{@oddhead}.
-%    \begin{macrocode}
- %   \@namedef{#1@oddhead}{%
- %     \@nameuse{#1oddhpl}\hb@xt@\@nameuse{#1headrunwidth}{\m@mhe@dreset%
- %       \vbox{\hbox{%
- %       \rlap{\parbox[\@nameuse{#1headvplacement}]{\@nameuse{#1headrunwidth}}{%
- %         \raggedright\@nameuse{#1oheadl}\strut}}\hfill
- %             \parbox[\@nameuse{#1headvplacement}]{\@nameuse{#1headrunwidth}}{%
- %         \centering\@nameuse{#1oheadc}\strut}\hfill
- %       \llap{\parbox[\@nameuse{#1headvplacement}]{\@nameuse{#1headrunwidth}}{%
- %         \raggedleft\@nameuse{#1oheadr}\strut}}}%
- %       \@nameuse{#1headrule}}}\@nameuse{#1oddhpr}}%
-%    \end{macrocode}
-% And \cs{@evenfoot}. For the footers the rules come \emph{before} any foot
-% entries.
-%    \begin{macrocode}
- %   \@namedef{#1@evenfoot}{%
- %     \@nameuse{#1evenfpl}\hb@xt@\@nameuse{#1footrunwidth}{\m@mhe@dreset%
- %       \vbox{\@nameuse{#1footrule}\hbox{%
- %       \rlap{\parbox[\@nameuse{#1footvplacement}]{\@nameuse{#1footrunwidth}}{%
- %         \raggedright\@nameuse{#1efootl}\strut}}\hfill
- %             \parbox[\@nameuse{#1footvplacement}]{\@nameuse{#1footrunwidth}}{%
- %         \centering\@nameuse{#1efootc}\strut}\hfill
- %       \llap{\parbox[\@nameuse{#1footvplacement}]{\@nameuse{#1footrunwidth}}{%
- %         \raggedleft\@nameuse{#1efootr}\strut}}}%
- %       }}\@nameuse{#1evenfpr}}%
-%    \end{macrocode}
-% Lastly the \cs{@oddfoot}.
-%    \begin{macrocode}
- %   \@namedef{#1@oddfoot}{%
- %     \@nameuse{#1oddfpl}\hb@xt@\@nameuse{#1footrunwidth}{\m@mhe@dreset%
- %       \vbox{\@nameuse{#1footrule}\hbox{%
- %       \rlap{\parbox[\@nameuse{#1footvplacement}]{\@nameuse{#1footrunwidth}}{%
- %         \raggedright\@nameuse{#1ofootl}\strut}}\hfill
- %             \parbox[\@nameuse{#1footvplacement}]{\@nameuse{#1footrunwidth}}{%
- %         \centering\@nameuse{#1ofootc}\strut}\hfill
- %       \llap{\parbox[\@nameuse{#1footvplacement}]{\@nameuse{#1footrunwidth}}{%
- %         \raggedleft\@nameuse{#1ofootr}\strut}}}%
- %       }}\@nameuse{#1oddfpr}}%
-%    \end{macrocode}
-% Now we define \cs{@evenhead} etc., in terms of \verb?#1@evenhead?.
-%    \begin{macrocode}
- %    \def\@evenhead{\@nameuse{#1@evenhead}}%
- %    \def\@oddhead{\@nameuse{#1@oddhead}}%
- %    \def\@evenfoot{\@nameuse{#1@evenfoot}}%
- %    \def\@oddfoot{\@nameuse{#1@oddfoot}}%
 %    \end{macrocode}
 % To finish off the definition of \cs{ps@style}, add in a hook which can be
 % defined so that it adds additional code, if required.
@@ -6182,23 +6097,6 @@
 % \changes{v3.7i}{2019/11/07}{Added notitle show option and
 % reimplemented its checking a bit}
 %    \begin{macrocode}
-  % \def\@tempa{00}
-  % \nametest{#3}{nonumber}%
-  % \ifsamename
-  %   \def\@tempa{01}%
-  % \else
-  %   \nametest{#3}{shownumber}
-  %   \ifsamename\else
-  %     \@memerror{Unknown numbering value `#3' for #1mark}%
-  %     {I expected `shownumber' or `nonumber'.\MessageBreak
-  %      I will assume you meant `shownumber'}%
-  %   \fi
-  % \fi
-  % \expandafter\if\@tempa%          compares the two \@tempa digits
-  %   \@namedef{#1marksn}##1{##1}%
-  % \else
-  %   \@namedef{#1marksn}{\@gobble}%
-  %   \fi
   \def\@tempa{1}
   \nametest{#3}{nonumber}%
   \ifsamename
@@ -6375,26 +6273,6 @@
 % \changes{v3.8.4}{2025/08/06}{No idea why this code wasn't outcommented years ago}
 %    \begin{macrocode}
   \makepagestyle{headings}
-    % \makepsmarks{headings}{%
-    %   \def\chaptermark##1{%
-    %     \markboth{\memUChead{%
-    %       \ifnum \c@secnumdepth >\m@ne
-    %         \if@mainmatter
-    %           \@chapapp\ \thechapter. \ %
-    %         \fi
-    %       \fi
-    %       ##1}}{}}%
-    %   \def\tocmark{\markboth{\memUChead{\contentsname}}{\memUChead{\contentsname}}}%
-    %   \def\lofmark{\markboth{\memUChead{\listfigurename}}{\memUChead{\listfigurename}}}%
-    %   \def\lotmark{\markboth{\memUChead{\listtablename}}{\memUChead{\listtablename}}}%
-    %   \def\bibmark{\markboth{\memUChead{\bibname}}{\memUChead{\bibname}}}%
-    %   \def\indexmark{\markboth{\memUChead{\indexname}}{\memUChead{\indexname}}}%
-    %   \def\sectionmark##1{%
-    %     \markright{\memUChead{%
-    %       \ifnum \c@secnumdepth > \z@
-    %         \thesection. \ %
-    %       \fi
-    %       ##1}}}}
 %    \end{macrocode}
 % And here's a version of the above \cs{makepsmarks} using \cs{createmark} and
 % \cs{createplainmark}.
@@ -6419,20 +6297,6 @@
 % \changes{v3.8.4}{2025/08/06}{No idea why this code wasn't outcommented years ago}
 %    \begin{macrocode}
   \makepagestyle{headings}
-    % \makepsmarks{headings}{%
-    %   \def\chaptermark##1{%
-    %     \markright{\memUChead{%
-    %       \ifnum \c@secnumdepth >\m@ne
-    %         \if@mainmatter
-    %           \@chapapp\ \thechapter. \ %
-    %         \fi
-    %       \fi
-    %       ##1}}}%
-    %   \def\tocmark{\markright{\memUChead{\contentsname}}}%
-    %   \def\lofmark{\markright{\memUChead{\listfigurename}}}%
-    %   \def\lotmark{\markright{\memUChead{\listtablename}}}%
-    %   \def\bibmark{\markright{\memUChead{\bibname}}}%
-    %   \def\indexmark{\markright{\memUChead{\indexname}}}}
 %    \end{macrocode}
 % And here's a version of the above \cs{makepsmarks} using \cs{createmark} and
 % \cs{createplainmark}.
@@ -7617,7 +7481,6 @@
   }{%
    \thispagestyle{titlingpage}%
    \if@restonecol \twocolumn \fi
-   % \if@twoside \cleardoublepage \else \clearpage \fi
    \if@twoside \mem@titlingpage@clear@for@twoside \else \mem@titlingpage@clear@for@oneside \fi
    \if\mem@titlpg@reset\setcounter{page}{\@ne}\fi}
 \newenvironment{titlingpage}{%
@@ -8357,7 +8220,6 @@
 %    \begin{macrocode}
   \def\f@rtoc{#1}%
   \@nameuse{book@f@rtoc@before@write@hook}%
-  % \phantomsection
   \mempreaddbooktotochook
   \ifnum \c@secnumdepth >-3\relax
     \refstepcounter{book}%
@@ -8415,7 +8277,6 @@
 %    \begin{macrocode}
 \long\def\@sbook#1{%
   \M@gettitle{#1}%
-  % \phantomsection
   \MakeLinkTarget[book]{}%
   \membookstarinfo{#1}%
   {\centering
@@ -8611,7 +8472,6 @@
 %    \begin{macrocode}
   \def\f@rtoc{#1}%
   \@nameuse{part@f@rtoc@before@write@hook}%
-  %\phantomsection
   \mempreaddparttotochook
   \ifnum \c@secnumdepth >-2\relax
     \refstepcounter{part}%
@@ -8670,7 +8530,6 @@
 %    \begin{macrocode}
 \long\def\@spart#1{%
   \M@gettitle{#1}%
-  % \phantomsection
   \MakeLinkTarget[part]{}%
   \mempartstarinfo{#1}%
   {\centering
@@ -9608,26 +9467,14 @@
   \renewcommand*{\chapnumfont}{\normalfont\HUGE\sffamily}
   \renewcommand*{\chaptitlefont}{\normalfont\huge\sffamily}
   \settowidth{\chapindent}{\chapnumfont 111}
-  % \renewcommand*{\chapterheadstart}{\begingroup
-  %   \vspace*{\beforechapskip}%
-  %   \begin{adjustwidth}{}{-\chapindent}%
-  %   \hrulefill
-  %   \smash{\rule{0.4pt}{15mm}}
-  %   \end{adjustwidth}\endgroup}
   \renewcommand*{\printchaptername}{}
   \renewcommand*{\chapternamenum}{}
   \renewcommand*{\printchapternum}{%
-    % \begin{adjustwidth}{}{-\chapindent}
-    % \hfill
-    % \raisebox{10mm}[0pt][0pt]{\chapnumfont \thechapter}%
-    %                           \hspace*{1em}
-    % \end{adjustwidth}\vspace*{-3.0\onelineskip}
     \chs@ell@helper{\thechapter}%
   }
   \renewcommand\printchapternonum{%
     \chs@ell@helper{}\afterchapternum}
   \renewcommand*{\printchaptertitle}[1]{%
-    %\vskip\onelineskip
     \raggedleft {\chaptitlefont ##1}\par\nobreak}}
 
 %    \end{macrocode}
@@ -9852,7 +9699,6 @@
 % Guy Verville. This version caters for unnumbered chapters.
 %    \begin{macrocode}
 \makechapterstyle{verville}{%
- % \chapterstyle{default}
   \setlength{\beforechapskip}{0pt}
   \renewcommand*{\printchaptername}{}
   \renewcommand*{\printchapternum}{%
@@ -11498,7 +11344,6 @@
 % \changes{v3.8.4}{2025/09/16}{Replaced \cs{phantomsection} by \cs{MakeLinkTarget}}
 %    \begin{macrocode}
 \def\addappheadtotoc{%
-  % \phantomsection
   \MakeLinkTarget[chapter]{}%
   \addcontentsline{toc}{chapter}{\appendixtocname}}
 %    \end{macrocode}
@@ -11624,7 +11469,6 @@
 % \changes{v3.8.4}{2025/09/16}{Replaced \cs{phantomsection} by suitable \cs{MakeLinkTarget}}
 %    \begin{macrocode}
 \def\addappheadtotoc{%
-  %\phantomsection
   \MakeLinkTarget[section]{}%
     \addcontentsline{toc}{section}{\appendixtocname}}
 %    \end{macrocode}
@@ -11728,7 +11572,6 @@
   \dlfm@m@endpart{#1}}
 \newcommand*{\dlfm@mapppage}[3]{%
   \@setuppart
-  % \phantomsection
   \MakeLinkTarget[part]{}%
   \addcontentsline{toc}{\leadpagetoclevel}{#3}%
   \partmark{#3}%
@@ -13257,7 +13100,6 @@
 \newcommand{\put@bsintoc}{%
   \ifadd@bstotoc
     \ifnumber@bs\else
-      % \phantomsection
       \MakeLinkTarget[chapter]{}%
       \addcontentsline{toc}{chapter}{\abstractname}
     \fi
@@ -14153,7 +13995,6 @@
 % \changes{v3.8.4}{2025/09/16}{Replaced \cs{phantomsection} by suitable \cs{MakeLinkTarget}}
 %    \begin{macrocode}
 \long\def\@vsptitle[#1]#2{%
-  % \phantomsection
   \M@gettitle{#1}%
   \MakeLinkTarget[\poemtoc]{}%
   \addcontentsline{toc}{\poemtoc}{#1}%
@@ -14321,7 +14162,6 @@
 % in a better place}
 %    \begin{macrocode}
 \def\@PoemTitle[#1]#2{%
-  %\phantomsection
   \ifx\poemt@c\@empty % no optional args
     \def\poemf@rtoc{#2}%
     \def\poemf@rhdr{#2}%
@@ -16722,7 +16562,6 @@
 \newcommand{\subcaption}{%
   \par
   \bgroup
-    % \let\label=\memsub@label
     \let\mem@addto@label@hook\memsub@addto@label@hook
     \ifdonemaincaption\else
       \advance\csname c@\@captype\endcsname\@ne
@@ -16784,7 +16623,6 @@
 %    \begin{macrocode}
 \newcommand{\contsubcaption}{%
   \bgroup%
-    % \let\label=\memsub@label
     \let\mem@addto@label@hook\memsub@addto@label@hook
     \@contset%
     \mem@step@subcounter%
@@ -16832,7 +16670,6 @@
 
 \newcommand{\@memsubbody}{%
   \bgroup
-  % \let\label=\memsub@label
   \let\mem@addto@label@hook\memsub@addto@label@hook
   \ifdonemaincaption\else
     \advance\csname c@\@captype\endcsname\@ne
@@ -16844,7 +16681,6 @@
 % the top.
 %    \begin{macrocode}
 % \changes{v3.7i}{2019/10/24}{Moved \cs{refstepcounter}}
-  % \refstepcounter{sub\@captype}\@contkeep%
   \leavevmode
   \@ifnextchar [%
     {\@memsubfig}%
@@ -16865,7 +16701,6 @@
 
 \newcommand{\@memcontsubbody}{%
   \bgroup
-  % \let\label=\memsub@label
   \let\mem@addto@label@hook\memsub@addto@label@hook
   \@contset
 % To help with hyperref target placement (hyperref usually uses
@@ -16874,7 +16709,6 @@
 % the top.
 %    \begin{macrocode}
 % \changes{v3.7i}{2019/10/24}{Moved \cs{refstepcounter}}
-  % \refstepcounter{sub\@captype}\@contkeep%
   \leavevmode
   \@ifnextchar [%
     {\@memsubfig}%
@@ -17615,12 +17449,6 @@
 % onesided docs. Related to \protect\url{https://tex.stackexchange.com/q/259324/3929}.
 % }
 %    \begin{macrocode}
-      % \scapmarglefttrue% 0 and 3
-      % \ifnum\m@mscapmarg>\@ne
-      %   \ifnum\m@mscapmarg<\thr@@
-      %     \scapmargleftfalse
-      %   \fi
-      % \fi
       \ifcase\m@mscapmarg\relax% 0
         \scapmarglefttrue%
       \or% 1
@@ -17708,7 +17536,6 @@
 % \changes{3.8.2}{2023/09/10}{factor refstep counter as in \cs{endsidecaption}}
 %    \begin{macrocode}
   \sidecaption@refstepcounter\@captype{memhycontfloat}
-  %\refstepcounter\@captype
   \m@mscaplabel
 %    \end{macrocode}
 % \changes{v3.7b}{2013/05/30}{Forgot the side check}
@@ -18744,7 +18571,6 @@
     \ensureonecol
     \par
     \begingroup
-      % \phantomsection
       \MakeLinkTarget[chapter]{}%
       \if##1
         \ifmem@em@starred@listof\else
@@ -19058,7 +18884,6 @@
 \newcommand*\numberlinehook[1]{}
 \renewcommand*{\numberline}[1]{%
   \numberlinehook{#1}%
-  %\hb@xt@\@tempdima{\@cftn@me\@cftbsnum #1\@cftasnum\hfil}\@cftasnumb}
   \numberlinebox\@tempdima{\@cftn@me\@cftbsnum #1\@cftasnum}\@cftasnumb}
 %    \end{macrocode}
 % \end{macro}
@@ -19150,8 +18975,6 @@
 % \changes{v3.8.3}{2025/03/03}{factoring the vertical space cmd}
 % \changes{v3.8.3b}{2025/03/10}{This contained a bug, better to not use \cs{@nameuse}}
 %    \begin{macrocode}
-      % \vskip \@nameuse{cftbefore#2skip}
-      % \mem@cft@vspace@cmd \@nameuse{cftbefore#2skip}
       \ExpandArgs{c}\mem@cft@vspace@cmd{cftbefore#2skip}
 %    \end{macrocode}
 % Start a group to keep paragraphing changes local. Set the \cs{leftskip}
@@ -19161,7 +18984,7 @@
 % \cs{cftwhatismyname} locally stores the type of toc entry. Useful
 % for hooks into general macros like \verb?\numberline?.
 %    \begin{macrocode}
-      {%\leftskip \@nameuse{cft#2indent}\relax
+      {%
        \newcommand*\cftwhatismyname{#2}%
        \memRTLleftskip \@nameuse{cft#2indent}\relax
 %    \end{macrocode}
@@ -19413,8 +19236,6 @@
 \newcommand*\booknumberlinehook[1]{}
 \newcommand{\booknumberline}[1]{%
   \booknumberlinehook{#1}%
-  % \hb@xt@\@tempdima{%
-  %   \cftbookname\@cftbsnum #1\@cftasnum\hfil}\@cftasnumb}%%\space}
   \booknumberlinebox\@tempdima{%
     \cftbookname\@cftbsnum #1\@cftasnum}\@cftasnumb}%%\space}
 
@@ -19572,8 +19393,6 @@
 \newcommand*\partnumberlinehook[1]{}
 \newcommand{\partnumberline}[1]{%
   \partnumberlinehook{#1}%
-  % \hb@xt@\@tempdima{%
-  %   \cftpartname\@cftbsnum #1\@cftasnum\hfil}\@cftasnumb}%%\space}
   \partnumberlinebox\@tempdima{%
     \cftpartname\@cftbsnum #1\@cftasnum}\@cftasnumb}%%\space}
 
@@ -19675,12 +19494,9 @@
 % 2025/03/03: Factored the vertical skip part into \cs{cftchapterbreak} to mimic \cs{part} and \cs{book}
 %    \begin{macrocode}
     \cftchapterbreak
-    % \vskip \cftbeforechapterskip
-    {%\leftskip \cftchapterindent\relax
+    {%
      \memRTLleftskip \cftchapterindent\relax
-%%%     \rightskip \@tocrmarg
      \memRTLrightskip \@tocrmarg
-%%%     \parfillskip -\rightskip
      \parfillskip -\memRTLrightskip
      \parindent \cftchapterindent\relax
      \@afterindenttrue
@@ -19692,7 +19508,6 @@
      \def\@chapapp@head{#3}%
      \settowidth{\@tempdima}{\cftchapterfont\@chapapp@head}%
      \addtolength{\@tempdima}{\cftchapternumwidth}%
-%%%     \advance\leftskip \@tempdima \null\nobreak\hskip -\leftskip
      \advance\memRTLleftskip \@tempdima \null\nobreak\hskip -\memRTLleftskip
 %    \end{macrocode}
 % \changes{v3.6k}{2012/07/29}{Added brace pair around \#1, then
@@ -19770,8 +19585,6 @@
 \newcommand*\chapternumberlinehook[1]{}
 \newcommand{\chapternumberline}[1]{%
   \chapternumberlinehook{#1}%
-  % \hb@xt@\@tempdima{\@chapapp@head\@cftbsnum #1\@cftasnum\hfil}%
-  % \@cftasnumb}
   \chapternumberlinebox\@tempdima{\@chapapp@head\@cftbsnum #1\@cftasnum}%
   \@cftasnumb}
 
@@ -20477,7 +20290,6 @@
   \chapter*{\bibname}%
   \bibmark
   \ifnobibintoc\else
-    % \phantomsection
     \addcontentsline{toc}{chapter}{\bibname}%
   \fi
   \prebibhook}
@@ -20684,7 +20496,6 @@
   \fi
   \indexmark
   \ifnoindexintoc\else
-    %\phantomsection
     \addcontentsline{toc}{chapter}{\indexname}%
   \fi
   \thispagestyle{indextitlepagestyle}\parindent\z@
@@ -20962,7 +20773,6 @@
 \AtBeginDocument{%
   \def\@@@wrindexm@m#1#2{%
     \if@filesw
-      %\immediate\write \@idxfile{\string\indexentry{#1}{#2}}%
       \immediate@protected@write\@idxfile{}{\string\indexentry{#1}{#2}}%
     \fi
     \endgroup}%
@@ -21377,7 +21187,6 @@
   \fi
   \glossarymark
   \ifnoglossaryintoc\else
-    %\phantomsection
     \addcontentsline{toc}{chapter}{\glossaryname}
   \fi
   \thispagestyle{chapter}\parindent\z@
@@ -21594,7 +21403,6 @@
 %    \begin{macrocode}
 \newcommand{\memwritetoglo}[5]{\endgroup}
 \newcommand{\@ctualm@mwritetoglo}[5]{%
-  %\immediate\write \memglofile%
   \immediate@protected@write\memglofile{}%
         {\string\glossaryentry{#1\@nameuse{memglsact\m@mgf}
         {\string\memgloterm{#2}}{\string\memglodesc{#3}}
@@ -22400,10 +22208,8 @@
 % \changes{v1.61803398d}{2010/02/05}{changed to make the text flush
 % against the text}
 %    \begin{macrocode}
-\newcommand{\sidebarform}{%\rightskip=\z@ \@plus 2em}
-  %\memRTLrightskip=\z@ \@plus 2em
-  \ifmemtortm\raggedright\else\raggedleft\fi%
-  % \ifmemtortm\memRTLrightskip=\z@ \@plus 2em\else\memRTLleftskip=\z@ \@plus 2em\fi
+\newcommand{\sidebarform}{%
+  \ifmemtortm\raggedright\else\raggedleft\fi
 }
 
 %    \end{macrocode}
@@ -23754,7 +23560,6 @@
 %    \begin{macrocode}
 \newcommand{\m@make@footstart}[1]{%
   \@namedef{@footstart#1}{%
-    %\vskip\bigskipamount
     \mem@if@flushbottomF\m@mopfn@bottom
     \vskip\skip\csname footins#1\endcsname
     \leftskip=\z@
@@ -24354,7 +24159,6 @@
 % multiply again by 4 after the division by \cs{hsize}.
 % \changes{v3.7r}{2022/07/28}{Changed calculation}
 %    \begin{macrocode}
-   %\multiply\dimen0 by 1024
    \multiply\dimen0 by 256
    \divide\dimen0   by \hsize
    \multiply\dimen0 by 4
@@ -24449,7 +24253,6 @@
 % Similar issue with arithmetic overflow as mentioned with \cs{paragraphfootnotes}.
 % \changes{v3.7r}{2022/07/28}{Changed calculation}
 %    \begin{macrocode}
-   %\multiply\dimen0 by 1024
    \multiply\dimen0 by 256
    \divide\dimen0   by \hsize
    \multiply\dimen0 by 4
@@ -24659,40 +24462,6 @@
     \@makecol\@opcol
     \clearpage
   \fi
-  % older version
-  %   \setbox\@tempboxa\vsplit\@cclv to\z@ \unvbox\@tempboxa
-  %   \setbox\@tempboxa\box\@cclv
-  %   \xdef\@deferlist{\@toplist\@botlist\@deferlist}%
-  %   \global\let\@toplist\@empty
-  %   \global\let\@botlist\@empty
-  %   \global\@colroom\@colht
-  %   \ifx \@currlist\@empty
-  %   \else
-  %     \@latexerr{Float(s) lost}\@ehb
-  %     \global\let\@currlist\@empty
-  %   \fi
-  %   \@makefcolumn\@deferlist
-  %   \@whilesw\if@fcolmade \fi{\@opcol\@makefcolumn\@deferlist}%
-  %   \if@twocolumn
-  %     \if@firstcolumn
-  %       \xdef\@dbldeferlist{\@dbltoplist\@dbldeferlist}%
-  %       \global\let\@dbltoplist\@empty
-  %       \global\@colht\textheight
-  %       \begingroup
-  %         \@dblfloatplacement
-  %         \@makefcolumn\@dbldeferlist
-  %         \@whilesw\if@fcolmade \fi{\@outputpage
-  %                                   \@makefcolumn\@dbldeferlist}%
-  %       \endgroup
-  %     \else
-  %       \vbox{}\clearpage
-  %     \fi
-  %   \fi
-  % \else
-  %   \setbox\@cclv\vbox{\box\@cclv\vfil}%
-  %   \@makecol\@opcol
-  %   \clearpage
-  % \fi
 }
 %    \end{macrocode}
 % Replace the kernel's \cs{@doclearpage}.
@@ -25210,7 +24979,6 @@
 % \changes{v3.7q}{2022/02/17}{Added this fix for \Lpack{footmisc}}
 % \changes{v3.8.4}{2025/09/24}{Removed format check as we use format of at least 2023/06/01}
 %    \begin{macrocode}
- % adding to "hook" in footmisc
 \AddToHook{cmd/@makecol@appendblocks/after}{\m@mdoextrafeet\m@mopsidefoot\m@mopsidebar}
 
 %    \end{macrocode}
@@ -25665,17 +25433,14 @@
 % version of the kernel \cs{protected@write}.
 % \changes{v3.7i}{2019/11/15}{Changed to \cs{providecommand} and
 % removed the \cs{if@nobreak} line, also removed the edef part,
-% suggested by Davis Carlisle}
+% suggested by David Carlisle}
 %    \begin{macrocode}
 \providecommand{\immediate@protected@write}[3]{%
   \begingroup
   #2%
   \let\protect\@unexpandable@protect
-  %\edef\reserved@a{\immediate\write#1{#3}}%
-  %\reserved@a
   \immediate\write#1{#3}%
   \endgroup
-  %\if@nobreak\ifvmode\nobreak\fi\fi%
 }
 
 %    \end{macrocode}
@@ -25825,7 +25590,6 @@
 % \changes{v3.8.4}{2025/09/16}{There is no need for a \cs{phantomsection} here as there is a \cs{refstepcounter} just above}
 %    \begin{macrocode}
   \ifm@mpnpageopt%
-    %\phantomsection%
     \label{pagenote\thepagenoteshadow-\thesheetsequence}%
   \fi%
 %    \end{macrocode}
@@ -26150,7 +25914,6 @@
 \newcommand\startnoteentrystart[4]{% number; manual id; auto label; href anchor
   \prenoteinnotes%
   \noteidinnotes{#1}{#2}%
-  % \phantomsection%
   \MakeLinkTarget[pagenote]{}%
   \@ifmtarg{#2}{\def\@currentlabel{#1}}{\def\@currentlabel{#2}}%
   \def\@currentcounter{pagenote}%
@@ -27407,11 +27170,7 @@
                                  \linewidth-.8\p@ \@@m@mline
       {\b@vdooutside\strut\kern\bvboxsep%
        \b@vdoinside%
-       %\ift@bs
-       %  \tabverbatim@processline
-       %\else
          \the\verbatim@line
-       %\fi
        \hss}%
      \kern\bvboxsep}\bvrightsidehook\par}}
 
@@ -27816,7 +27575,6 @@
      \hrule\@width\hsize\@height\z@
      \penalty-100 % put depth into height
  \egroup
-  % {\showoutput\showbox\@tempboxa}%
  \begingroup
    \fb@put@frame\FrameCommand\FirstFrameCommand
  \endgroup}
@@ -30194,7 +29952,6 @@
 % \changes{v3.7d}{2014/11/05}{Redone \cs{chaptername} adjustment plus
 % \pstyle{headings} under \Lopt{article} option}
 %    \begin{macrocode}
-  %\renewcommand{\chaptername}{}
   \if@twoside
     \addtopsmarks{headings}{}{%
       \createmark{chapter}{left}{shownumber}{}{. \ }
@@ -30276,40 +30033,26 @@
 % \changes{v3.9.2}{2026/12/21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 % \changes{v3.9.3}{2026/12/23}{Remove \pkg{chngcntr} emulation}
 %    \begin{macrocode}
- % \EmulatedPackage{array}[2016/10/06]
- % \EmulatedPackage{booktabs}[2016/05/16]
 \EmulatedPackage{ccaption}[2008/07/23]
- % \EmulatedPackage{changepage}[2008/07/23]
- % \EmulatedPackage{chngcntr}[2008/07/23]
- % \EmulatedPackage{chngpage}[2008/07/23]
 \EmulatedPackage{crop}
 %    \end{macrocode}
 % \changes{v3.7h}{2018/09/06}{\Lpack{dcolumn} is no longer embedded,
 % emulation removed. We require it instead}
 %    \begin{macrocode}
- % \EmulatedPackage{dcolumn}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/06}{Adjusted the date for \Lpack{delarray},
 % the code is the same}
 % \changes{v3.7h}{2018/09/06}{\Lpack{delarray} is no longer embedded,
 % emulation removed. We require it instead}
 %    \begin{macrocode}
- % \EmulatedPackage{delarray}[2014/10/28]
 \EmulatedPackage{enumerate}[2008/07/23]
 \EmulatedPackage{epigraph}[2008/07/23]
- % \EmulatedPackage{framed}[2008/07/23]
- % \EmulatedPackage{ifmtarg}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/08}{Removed if\meta{engine} emulation}
 % \changes{v3.9.3}{2026/12/27}{Remove \pkg{moreverb} emulation}
 %    \begin{macrocode}
- %\ifm@mifetex\EmulatedPackage{ifetex}[2008/07/23]\fi
- %\ifm@mifluatex\EmulatedPackage{ifluatex}[2008/07/23]\fi
- %\ifm@mifpdf\EmulatedPackage{ifpdf}[2008/07/23]\fi
- %\ifm@mifxetex\EmulatedPackage{ifxetex}[2008/07/23]\fi
 \EmulatedPackage{index}[2008/07/23]
 \EmulatedPackage{makeidx}[2008/07/23]
- % \EmulatedPackage{moreverb}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.8.2a}{2024/01/29}{shortvrb is no longer emulated. No need to release as it is loaded before the emulation}
 % \changes{v3.7o}{2021/03/22}{removed mparhack emulation, as we don't
@@ -30318,13 +30061,6 @@
 % \changes{v3.8.3}{2025/03/04}{Removed mparhack loading. There are packages not compatible with it, and we should not autoload it when we don't know if the user needs it.}
 % \changes{v3.9.3}{2026-12-23}{Remove \pkg{nextpage} emulation}
 %    \begin{macrocode}
- % \if@twocolumn
- %   \RequirePackage{mparhack}
- % \fi
- % \EmulatedPackage{mparhack}[2008/07/23]
- % \EmulatedPackage{needspace}[2008/07/23]
- % \EmulatedPackage{newfile}[2008/07/23]
- % \EmulatedPackage{nextpage}[2008/07/23]
 \EmulatedPackage{pagenote}[2008/07/23]
 \EmulatedPackage{parskip}[2008/07/23]
 \EmulatedPackage{patchcmd}[2008/07/23]
@@ -30333,7 +30069,6 @@
 %
 % \changes{v3.8.3}{2025/03/05}{Forgot to remove shortvrb emulation in 3.8.2}
 %    \begin{macrocode}
- % \EmulatedPackage{shortvrb}[2008/07/23]
 \EmulatedPackage{showidx}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/02}{Updated the embedded version of \Lpack{tabularx} to v2.11 2016/02/03}
@@ -30341,13 +30076,11 @@
 % but a required package}
 % \changes{v3.8.2a}{2024/01/29}{shortvrb is no longer emulated. No need to release as it is loaded before the emulation}
 %    \begin{macrocode}
- % \EmulatedPackage{tabularx}[2016/02/03]
 \EmulatedPackage{titleref}[2008/07/23]
 \EmulatedPackage{titling}[2008/07/23]
 \EmulatedPackage{tocbibind}[2008/07/23]
 \EmulatedPackage{tocloft}[2008/07/23]
 \EmulatedPackage{tocvsec2}[2008/07/23]
- % \EmulatedPackage{verbatim}[2008/07/23]
 \EmulatedPackage{verse}[2008/07/23]
 
 %    \end{macrocode}

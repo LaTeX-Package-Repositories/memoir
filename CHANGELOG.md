@@ -6,6 +6,10 @@
 
   -  Remove unnecessary and outdated code
 
+* memhfixc v1.25
+
+  -  Remove unnecessary and outdated code
+
 ### Changes (2026-12-27)
 
 * memoir v3.9.3
