@@ -113,7 +113,7 @@
 % \changes{v3.7b}{2013/05/30}{Bugfix, sidecaption}
 % \changes{v3.7c}{2015/03/05}{Bugfix}
 % \changes{v3.7d}{2015/04/23}{Misc. bugfixes}
-% \changes{v3.7e}{2015/07/08}{Per request from LaTeX Team, etex is not
+% \changes{v3.7e}{2015/07/08}{Per request from \LaTeX{} Team, etex is not
 %                             autoloaded on newer kernels}
 % \changes{v3.7f}{2016/05/16}{Maintenance, luatex85 and booktabs update}
 %
@@ -132,7 +132,7 @@
 % \changes{v3.7r}{2022/07/29}{Maintenance}
 % \changes{v3.7.19}{2022/11/17}{Maintenance}
 % \changes{v3.8}{2023/08/08}{Maintenance, see the README for details}
-% \changes{v3.8a}{2023/08/14}{Forgot to enable stopping if the LaTeX
+% \changes{v3.8a}{2023/08/14}{Forgot to enable stopping if the \LaTeX{}
 %                             format is too old}
 % \changes{v3.8.1}{2023/08/21}{Moved AddToHook from \cs{@xfloat} to
 % \cs{@floatboxreset} as the float package causes issues}
@@ -142,7 +142,7 @@
 % \changes{v3.8.4b}{2025/11/04}{Problem in manual}
 % \changes{v3.8.5}{2026/11/25}{Forgotten updates from June}
 % \changes{v3.9.0}{2026-12-06}{LaTeX-Package-Repositories Release}
-% \changes{v3.9.1}{2026-12-19}{minor documentation improvements}
+% \changes{v3.9.1}{2026-12-19}{Minor documentation improvements}
 % \changes{v3.9.2}{2026-12-21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 % \changes{v3.9.3}{2026-12-23}{Remove more emulations}
 % \changes{v3.9.4}{2026-12-31}{Remove unnecessary and outdated code}
@@ -264,7 +264,7 @@
 % \section{Introduction}
 %
 % This document provides the commented source
-% for the LaTeX \Lpack{memoir} class, which is designed for typesetting
+% for the \LaTeX{} \Lpack{memoir} class, which is designed for typesetting
 % general books such as novels, biographies, histories,
 % and so on. It has all the functionality of the standard \Lpack{book}
 % class and, as well as providing some extra functions, also provides
@@ -299,14 +299,14 @@
 % revisions to the text.
 %
 %    As this is a new class, by default it does not support the old
-% LaTeX v2.09
+% \LaTeX{} v2.09
 % font commands, namely the \cs{bf}, \cs{sl}, \cs{it} and \cs{sc} commands;
 % it warns about using the \cs{em} command but does support it.
 %
 %
 % I hope that apart from the font commands the class
 % is compatible with
-% `standard' LaTeX.
+% `standard' \LaTeX.
 %
 %    Development of this class would never have been started without
 % the wonderful work done by Leslie Lamport and others~\cite{CLASSES}
@@ -335,14 +335,7 @@
 \RequirePackage{pdfmanagement}
 \documentclass[twoside]{ltxdoc}
 \usepackage[T1]{fontenc}
-\usepackage{url,array}
-%%\usepackage[draft=false,
-%%            plainpages=false,
-%%            pdfpagelabels,
-%%            bookmarksnumbered,
-%%            hyperindex=true
-%%           ]{hyperref}  % Doesn't work with indexing of \DescribeMacro
-\providecommand{\phantomsection}{} % just in case hyperref not used
+\usepackage{array}
 %    \end{macrocode}
 %
 %    We do want an index, using linenumbers, but not update information.
@@ -454,7 +447,7 @@
 %
 % \section{Identification} \label{sec:id}
 %
-% The \Lpack{memoir} document class can only be used with LaTeX2e, so
+% The \Lpack{memoir} document class can only be used with \LaTeXe, so
 % we make sure that an appropriate message is displayed when another
 % \TeX{} format is used.
 % \changes{v3.8}{2023/08/02}{Added requirement on the kernel}
@@ -470,7 +463,7 @@
 % know the numeric value of the golden ration very well}
 %
 %
-%    Announce the name, option files and version for LaTeX2e files:
+%    Announce the name, option files and version for \LaTeXe files:
 %    \begin{macrocode}
 %<class>\ProvidesClass{memoir}%
 %<class>  [2026-12-31 v3.9.4 configurable book, report, article document class]
@@ -557,7 +550,7 @@
 % of overwriting kernel macros, we will now require the
 % \Lpack{etoolbox} package. (2023/07/28) changed to \Lpack{xpatch} as
 % it supports a little more.
-% \changes{v3.8}{2023/07/28}{replaced etoolbox by xpatch}
+% \changes{v3.8}{2023/07/28}{Replaced etoolbox by xpatch}
 %    \begin{macrocode}
 \RequirePackage{xpatch}
 %    \end{macrocode}
@@ -741,7 +734,7 @@
 % and \meta{name2} must both be either macro names (including the backslash)
 % or must both not be macro names. That is, you cannot do
 % \verb?\nametest{\cs}{cs}?.
-% \changes{v1.61803398d}{2010/02/13}{added some \% because the macro
+% \changes{v1.61803398d}{2010/02/13}{Added some \% because the macro
 % was leaking spaces}
 %    \begin{macrocode}
 \newif\ifsamename
@@ -1039,7 +1032,7 @@
 % of the ones the class provides) and it eliminates the need for us to
 % redefine \cmd{\InputIfFileExists}.
 % \changes{v3.7m}{2020/08/06}{Reimplemented file/package/class hooks}
-% \changes{v3.8.4}{2025/09/24}{removed format check}
+% \changes{v3.8.4}{2025/09/24}{Removed format check}
 %
 % As mentioned in \cite{LTHOOKS,LTFILEHOOK} the kernel provides hooks
 % at the start of files, packages and classes. The class you implement
@@ -1065,7 +1058,7 @@
 % We add a \cs{temp} trick suggested by David Carlisle as the old code
 % required \texttt{\#} doubling and the new does not. To be backwards
 % compatible we force required \texttt{\#} doubling.
-% \changes{v3.7q}{2022/01/07}{The LaTeX team reversed the order of the
+% \changes{v3.7q}{2022/01/07}{The \LaTeX{} team reversed the order of the
 % hook name}
 %    \begin{macrocode}
 \newcommand\AtBeginFile[2]{\def\temp{\AddToHook{file/#1/before}{#2}}\temp}
@@ -1089,7 +1082,7 @@
 % We add a \cs{temp} trick suggested by David Carlisle as the old code
 % required \#\ doubling and the new does not. To be backwards
 % compatible we force required \#\ doubling.
-% \changes{v3.7q}{2022/01/07}{The LaTeX team reversed the order of the
+% \changes{v3.7q}{2022/01/07}{The \LaTeX{} team reversed the order of the
 % hook name}
 %    \begin{macrocode}
 \newcommand\AtBeginPackage[2]{\def\temp{\AddToHook{package/#1/before}{#2}}\temp}
@@ -1113,7 +1106,7 @@
 % We add a \cs{temp} trick suggested by David Carlisle as the old code
 % required \#\ doubling and the new does not. To be backwards
 % compatible we force required \#\ doubling.
-% \changes{v3.7q}{2022/01/07}{The LaTeX team reversed the order of the
+% \changes{v3.7q}{2022/01/07}{The \LaTeX{} team reversed the order of the
 % hook name}
 % \begin{macrocode}
 \newcommand\AtBeginClass[2]{\def\temp{\AddToHook{class/#1/before}{#2}}\temp}
@@ -1180,7 +1173,7 @@
 %
 % \subsection{For package documentation}
 %
-% Some macros that may be useful for documenting LaTeX code. These
+% Some macros that may be useful for documenting \LaTeX{} code. These
 % have principally come from \texttt{doc.dtx}.
 %
 % \begin{macro}{\bs}
@@ -1274,7 +1267,7 @@
 % about its use in \cite{IFTEX}.
 % \changes{v3.7i}{2019/11/11}{Changed
 % ifX package loading to just loading the new \Lpack{iftex}
-% package. At the request of the LaTeX Project Team.}
+% package. At the request of the \LaTeX{} Project Team.}
 %    \begin{macrocode}
 \RequirePackage{iftex}[2019/11/07]
 %    \end{macrocode}
@@ -1283,7 +1276,7 @@
 % \begin{macro}{\ifpdf}
 % True if the output mode is PDF. Useful if for example you are
 % working in an environment where you need to provide explicit code
-% for the LaTeX+dvips route.
+% for the \LaTeX+dvips route.
 % \end{macro}
 % \begin{macro}{\ifxetex}
 % True if the XeTeX engine is being used.
@@ -1339,7 +1332,7 @@
 % headers, i.e. the `left' part of the header is typeset as the
 % `right' part.
 % \changes{v3.6h}{2010/10/22}{Added \cs{mem@RTLmainraggedX} macros}
-% \changes{v3.6k}{2011/06/24}{the \cs{mem@RTLvX} macros should point
+% \changes{v3.6k}{2011/06/24}{The \cs{mem@RTLvX} macros should point
 % at \cs{vX} not \cs{X}}
 %    \begin{macrocode}
 \newcommand*{\memRTLleftskip}{\leftskip}
@@ -1562,7 +1555,7 @@
 % \begin{macro}{\stockbvi}
 % \begin{macro}{\stockbvii}
 % The B series, B0 --- B7.
-% \changes{v3.7i}{2019/11/04}{added B7 stock}
+% \changes{v3.7i}{2019/11/04}{Added B7 stock}
 %    \begin{macrocode}
 \newcommand*{\stockbo}  {\stockheight=1414mm \stockwidth=1000mm}
 \newcommand*{\stockbi}  {\stockheight=1000mm \stockwidth=707mm}
@@ -1691,7 +1684,7 @@
 % \begin{macro}{\pageavi}
 % \begin{macro}{\pageavii}
 % The A series, A0 --- A7.
-% \changes{v3.7i}{2019/11/04}{added A7 paper}
+% \changes{v3.7i}{2019/11/04}{Added A7 paper}
 %    \begin{macrocode}
 \newcommand*{\pageao}  {\paperheight=1189mm \paperwidth=841mm}
 \newcommand*{\pageai}  {\paperheight=841mm \paperwidth=594mm}
@@ -2238,7 +2231,7 @@
 % \texttt{OT1} respectively, giving Knuth's original Computer Modern Roman
 % font at a set of fixed sizes (maximum of 24.88pt). If we are to have
 % any size font we have to go to a scalable font. As the Latin Modern font
-% is a scalable version of Computer Modern, and all modern LaTeX distributions
+% is a scalable version of Computer Modern, and all modern \LaTeX{} distributions
 % include it, I am using this by default.
 %
 % By defining these three macros \emph{before}
@@ -3052,7 +3045,7 @@
 % \begin{macro}{\smallskipamount}
 % \begin{macro}{\medskipamount}
 % \begin{macro}{\bigskipamount}
-% The values for these three parameters are set in the LaTeX kernel.
+% The values for these three parameters are set in the \LaTeX{} kernel.
 % Historically they have been size invariant, but I have changed them for
 % the larger sizes (\cs{smallskipamount} is 1/4 the fontsize, and the others
 % each double up on the next lower).
@@ -4873,7 +4866,7 @@
 % ^^A % as \cs{fixpdflayout} does for \file{pdf} output.
 % \changes{v1.4}{2003/11/22}{Added \cs{fixpdflayout} (from patch v1.6)}
 % \changes{v1.4}{2003/12/01}{Added \cs{fixdvipslayout} }
-% \changes{v1.61803398}{2009/08/17}{on ctt dynamotwain suggested a
+% \changes{v1.61803398}{2009/08/17}{On ctt dynamotwain suggested a
 % change to \cs{fixpdflayout} and the following \cs{AtBeginDocument}
 % such that the \cs{special} is not output when running xelatex}
 %    \begin{macrocode}
@@ -4891,7 +4884,7 @@
 % \begin{macro}{\typeoutstandardlayout}
 % Types out the current values of the standard page layout parameters.
 % \changes{v1.0a}{2002/01/25}{Added \cs{typeoutstandardlayout}}
-% \changes{v3.6g}{2010/09/17}{changed such that the user can change
+% \changes{v3.6g}{2010/09/17}{Changed such that the user can change
 % the unit being used}
 %    \begin{macrocode}
 \newcommand{\typeoutstandardlayout}{%
@@ -5698,7 +5691,7 @@
 %    \end{macrocode}
 % In footers the line goes before the text, so we test and add the
 % footline if \texttt{\#2} equals \texttt{foot}.
-% \changes{v3.6h}{2010/10/06}{added the entry wrapper}
+% \changes{v3.6h}{2010/10/06}{Added the entry wrapper}
 % \changes{v3.6h}{201010/10/21}{Added the header/footer measuring feature.}
 % For the header/footer measuring stuff we look at \#2 and make the
 % suiting macro from that value.
@@ -5710,7 +5703,7 @@
 %    \end{macrocode}
 % \changes{v3.7d}{2015/04/22}{Moved \cs{...footruleprefix} outside
 % \cs{...footrule}. Otherwise copy does not work correctly. Reported
-% at https://tex.stackexchange.com/q/231454/3929}
+% at \url{https://tex.stackexchange.com/q/231454/3929}}
 %    \begin{macrocode}
       \mem@hfboxer{\nametest{#2}{foot}\ifsamename%
           \begingroup% to prevent colors from bleeding into the footer
@@ -5748,7 +5741,7 @@
         \fi%
       }}\@nameuse{#1#3#2pr}}%
 %    \end{macrocode}
-% And end by letting the LaTeX head/foot use our version
+% And end by letting the \LaTeX{} head/foot use our version
 %    \begin{macrocode}
   \@namedef{@#3#2}{\@nameuse{#1@#3#2}}%
 }
@@ -5778,7 +5771,7 @@
 % First define the macro \cs{ps@style}, which in turn defines the macros
 % \cs{@evenhead}, \cs{@oddhead}, \cs{@evenfoot} and \cs{@oddfoot}.
 %   \changes{v3.6d}{2010/06/24}{Factored \cs{makepagestyle}, such
-%   that \cs{#1@evenhead} and friends are made using \emph{one} single
+%   that \cs{\#1@evenhead} and friends are made using \emph{one} single
 %   macro.}
 %    \begin{macrocode}
   \@namedef{ps@#1}{%
@@ -5882,7 +5875,7 @@
   \makerunningwidth{#1}[\@nameuse{#2footrunwidth}]{\@nameuse{#2headrunwidth}}%
 %    \end{macrocode}
 % Specify the \cs{headposition}.
-% \changes{v3.6k}{2012/05/31}{some macro renaming}
+% \changes{v3.6k}{2012/05/31}{Some macro renaming}
 %    \begin{macrocode}
   \@namedef{#1evenheadpl}{\@nameuse{#2evenheadpl}}%
   \@namedef{#1oddheadpl}{\@nameuse{#2oddheadpl}}%
@@ -5897,7 +5890,7 @@
   \makeheadfootvposition{#1}{\@nameuse{#2headvplacement}}{\@nameuse{#2footvplacement}}%
 %    \end{macrocode}
 % Specify the feet
-% \changes{v3.6k}{2012/05/31}{some macro renaming}
+% \changes{v3.6k}{2012/05/31}{Some macro renaming}
 %    \begin{macrocode}
   \@namedef{#1evenfootpl}{\@nameuse{#2evenfootpl}}%
   \@namedef{#1oddfootpl}{\@nameuse{#2oddfootpl}}%
@@ -6060,7 +6053,7 @@
 % difference between plain and regular marks, is that plain marks use
 % a fixed text, whereas regular marks receive dynamic text and thus
 % is given an argument.
-% \changes{v3.8.4}{2025/08/06}{Redone via \cs{str_case:nnF}}
+% \changes{v3.8.4}{2025/08/06}{Redone via \cs{str\_case:nnF}}
 %    \begin{macrocode}
 \ExplSyntaxOn
 \NewDocumentCommand\createplainmark{ mmm }
@@ -6481,7 +6474,7 @@
 \makeheadrule{companion}{\headwidth}{\normalrulethickness}
 \makeheadposition{companion}{flushright}{flushleft}{}{}
 %    \end{macrocode}
-% \changes{v3.8.4}{2025/08/06}{might as well outcomment this as the \cs{create...} below overwrites it}
+% \changes{v3.8.4}{2025/08/06}{Might as well outcomment this as the \cs{create...} below overwrites it}
 % Here's a version of \cs{makepsmarks}\verb|{companion}| using \cs{createmark} and
 % \cs{createplainmark}.
 %    \begin{macrocode}
@@ -6645,7 +6638,7 @@
 % \cs{pagenumbering}\marg{style} is the normal version whereas
 % the starred version does not reset the counter.
 % \changes{v1.0}{2001/09/21}{Added \cs{pagenumbering} and \cs{pagenumbering*} }
-% \changes{v3.8}{2023/05/08}{Reimplemented as a single macro via \RenewDocumentCommand}
+% \changes{v3.8}{2023/05/08}{Reimplemented as a single macro via \cs{RenewDocumentCommand}}
 %    \begin{macrocode}
 \RenewDocumentCommand\pagenumbering{sm}{%
   \gdef\thepage{\csname @#2\endcsname \c@page}%
@@ -7297,7 +7290,7 @@
 % for typesetting ToC entries.
 % \changes{v1.2}{2002/08/10}{Minor changes to \cs{makethanksmark}}
 % \changes{v1.61803398}{2009/07/17}{Added bidi support to \cs{makethanksmark}}
-% \changes{v1.61803398b}{2009/09/21}{fixed typo, \cs{thanksmarksep}
+% \changes{v1.61803398b}{2009/09/21}{Fixed typo, \cs{thanksmarksep}
 % not \cs{thanksmark}}
 %    \begin{macrocode}
 \newcommand{\makethanksmark}{%
@@ -7542,7 +7535,7 @@
 % \begin{macro}{\keepthetitle}
 % This macro undefines all the titling commands except for
 % \cs{thetitle}, \cs{theauthor} and \cs{thedate}.
-% \changes{v1.6}{2004/01/28}{changed \cs{keepthetitle} to cater for \cs{andnext}}
+% \changes{v1.6}{2004/01/28}{Changed \cs{keepthetitle} to cater for \cs{andnext}}
 %    \begin{macrocode}
 \newcommand{\keepthetitle}{%
   \@bsmtitlempty
@@ -8742,7 +8735,7 @@
 %                            in \cs{@chapter}}
 % \changes{v1.61803}{2008/01/30}{Added \cs{f@rbody} to \cs{@chapter},
 %      plus newchapter flag (mempatch v4.5)}
-% \changes{v1.6180339g}{2009/07/13}{added \cs{m@mpn@new@schapfalse}
+% \changes{v1.6180339g}{2009/07/13}{Added \cs{m@mpn@new@schapfalse}
 % otherwise both might end up true at the same time}
 %    \begin{macrocode}
 \def\@chapter[#1]#2{%
@@ -9035,7 +9028,7 @@
 % \changes{v1.4}{2003/11/16}{Added \cs{M@gettitle} to \cs{@schapter}}
 % \changes{v1.61803}{2008/01/30}{Changed \cs{@schapter} like
 %          \cs{@chapter} (mempatch v4.5)}
-% \changes{v1.6180339g}{2009/07/13}{added \cs{m@mpn@new@chapfalse}
+% \changes{v1.6180339g}{2009/07/13}{Added \cs{m@mpn@new@chapfalse}
 % otherwise both might end up true at the same time}
 % \changes{v3.8.4}{2025/09/16}{Added a link target}
 %    \begin{macrocode}
@@ -9293,7 +9286,7 @@
 % \begin{macro}{\chs@bringhurst}
 % My bringhurst style.
 % \changes{v1.61803398}{2009/07/17}{Added bidi support to bringhurst chapterstyle}
-% \changes{c3.6k}{2012/09/18}{\cs{MakeLowercase} $\to$ \cs{MakeTextLowercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeLowercase} $\to$ \cs{MakeTextLowercase}}
 % \changes{v3.8.4}{2025/08/08}{Reverted \cs{Make...case} change}
 %    \begin{macrocode}
 \makechapterstyle{bringhurst}{%
@@ -9524,7 +9517,7 @@
 % This requires the \Lpack{graphicx} package,
 % \changes{v1.61803398c}{2009/11/15}{Updated to provide a better
 % unnumbered look}
-% \changes{v3.6d}{2010/05/13}{the unnumbered version may be executed
+% \changes{v3.6d}{2010/05/13}{The unnumbered version may be executed
 % in a context where \cs{thechapter} is not well-defined, replaced with
 % a 1}
 %    \begin{macrocode}
@@ -9627,8 +9620,8 @@
 % \textit{memoir: chapter headings capitalize math symbols}. I have modified
 % it to cater for multiline titles, appendices, and unnumbered
 % chapters.
-% \changes{c3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
-% \changes{c3.6k}{2012/09/18}{\cs{MakeLowercase} $\to$ \cs{MakeTextLowercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeLowercase} $\to$ \cs{MakeTextLowercase}}
 % \changes{v3.8.4}{2025/08/08}{Reverted \cs{Make...case} change}
 %    \begin{macrocode}
 \makechapterstyle{thatcher}{%
@@ -9940,7 +9933,7 @@
 % \changes{v1.4}{2003/11/22}{Added extra optional arg to \cs{@startsection}
 %                            (from patch v1.4)}
 % \item make sure it is not effected by a non-zero \cs{parskip}
-%   \changes{v3.6j}{2011/03/02}{added the above feature}
+%   \changes{v3.6j}{2011/03/02}{Added the above feature}
 % \item store the name of the type in \cs{m@msecn@me}
 % \end{itemize}
 % The original is in \file{latex.ltx}. \\
@@ -10075,7 +10068,7 @@
 % \begin{macro}{\@xsect}
 %   In order to fulfill removing the effect that a non-zero
 %   \cs{parskip} has on the sectional spacing after the title, we also have to patch
-%   the kernel \cs{@xsect}. (The original is found in latex.ltx)
+%   the kernel \cs{@xsect}. (The original is found in \texttt{latex.ltx})
 % \changes{v3.8.4}{2025/09/18}{Now done using a patch instead of copying and adding one line}
 % \changes{v3.8.4}{2025/10/02}{Tagging code may touch \cs{@xsect} and then the patch fails because of catcodes}
 %    \begin{macrocode}
@@ -10719,7 +10712,7 @@
 %
 % \begin{macro}{\@pfbreakgap}
 % Unstarred version of \cs{pfbreak}.
-% \changes{v3.6h}{2010/10/06}{fixed \cs{@pfbreakgab} kudos to DA for
+% \changes{v3.6h}{2010/10/06}{Fixed \cs{@pfbreakgab} kudos to DA for
 % the fix}
 %    \begin{macrocode}
 \newcommand{\@pfbreakgap}{%
@@ -10748,7 +10741,7 @@
 %
 % \begin{macro}{\@spfbreakgap}
 % Starred version of \cs{pfbreak}.
-% \changes{v3.6h}{2010/10/06}{fixed \cs{@pfbreakgab} kudos to DA for
+% \changes{v3.6h}{2010/10/06}{Fixed \cs{@pfbreakgab} kudos to DA for
 % the fix}
 %    \begin{macrocode}
 \newcommand{\@spfbreakgap}{%
@@ -10961,7 +10954,7 @@
 % \begin{macro}{\hds@bringhurst}
 % Head styles based on Bringhurst's book
 % \changes{v1.61803398}{2009/07/17}{Added bidi support to bringhurst headstyles}
-% \changes{c3.6k}{2012/09/18}{\cs{MakeLowercase} $\to$ \cs{MakeTextLowercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeLowercase} $\to$ \cs{MakeTextLowercase}}
 % \changes{v3.8.4}{2025/08/08}{Reverted \cs{Make...case} change}
 %    \begin{macrocode}
 \makeheadstyles{bringhurst}{%
@@ -10999,7 +10992,7 @@
 %
 % \begin{macro}{\hds@crosshead}
 % Head styles based on one of Bringhurst's suggestions.
-% \changes{c3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
 % \changes{v3.8.4}{2025/08/08}{Reverted \cs{Make...case} change}
 %    \begin{macrocode}
 \makeheadstyles{crosshead}{%
@@ -11036,8 +11029,8 @@
 %
 % \begin{macro}{\hds@dowding}
 % Head styles based on Dowding's \textit{Finer Points}.
-% \changes{c3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
-% \changes{c3.6k}{2012/09/18}{\cs{MakeLowercase} $\to$ \cs{MakeTextLowercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeLowercase} $\to$ \cs{MakeTextLowercase}}
 % \changes{v3.8.4}{2025/08/08}{Reverted \cs{Make...case} change}
 %    \begin{macrocode}
 \makeheadstyles{dowding}{%
@@ -11111,7 +11104,7 @@
 %
 % \begin{macro}{\hds@ntglike}
 % Head styles based on the NTG classes (\texttt{boek.cls}).
-% \changes{c3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
 % \changes{v3.8.4}{2025/08/08}{Reverted \cs{Make...case} change}
 %    \begin{macrocode}
 \makeheadstyles{ntglike}{%
@@ -11152,7 +11145,7 @@
 % \begin{macro}{\hds@tandh}
 % Head styles based on Thames \& Hudson \textit{Typography}.
 % \changes{v1.61803398}{2009/07/17}{Added bidi support to tandh headstyles}
-% \changes{c3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
 % \changes{v3.8.4}{2025/08/08}{Reverted \cs{Make...case} change}
 %    \begin{macrocode}
 \makeheadstyles{tandh}{%
@@ -11191,7 +11184,7 @@
 % \begin{macro}{\hds@wilsondob}
 % Head styles based on Adrian Wilson's \textit{The Design of Books}.
 % \changes{v1.61803398}{2009/07/17}{Added bidi support to wilsondob headstyles}
-% \changes{c3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
+% \changes{v3.6k}{2012/09/18}{\cs{MakeUppercase} $\to$ \cs{MakeTextUppercase}}
 % \changes{v3.8.4}{2025/08/08}{Reverted \cs{Make...case} change}
 %    \begin{macrocode}
 \makeheadstyles{wilsondob}{%
@@ -11753,7 +11746,7 @@
 % This is a version of \cs{centering} that can be used to center a wide
 % float with respect to the text block (normally the left of a wide float
 % is aligned with the left of the textblock). This can only be used for
-% centering something where LaTeX knows the width (e.g., a figure or a
+% centering something where \LaTeX{} knows the width (e.g., a figure or a
 % table / tabular).
 %
 %  This is a modified version of code by Robin Fairbairns
@@ -11844,10 +11837,9 @@
 %   \cs{raggedwrap} is a variation on \cs{raggedright} (\cs{leftskip}
 %   is set to \cs{@totalleftmargin} instead of 0pt), and seems to have
 %   fixed the problem with the original code which used
-%   \cs{raggedright}.  \changes{v1.61803}{2008/01/30}{Added
-%   \cs{raggedwrap} (mempatch v4.4)}
-%   \changes{v1.61803398}{2009/07/18}{Added bidi support to
-%   \cs{raggedwrap}}
+%   \cs{raggedright}.
+%   \changes{v1.61803}{2008/01/30}{Added \cs{raggedwrap} (mempatch v4.4)}
+%   \changes{v1.61803398}{2009/07/18}{Added bidi support to \cs{raggedwrap}}
 %    \begin{macrocode}
 \newcommand*{\raggedwrap}{%
   \@rightskip\@flushglue
@@ -13214,7 +13206,7 @@
 % \end{macro}
 %
 %
-% \changes{v3.8.3}{2024/02/05}{folly deleted the outcommented code for \cs{poemline}, have been outcommented for years.}
+% \changes{v3.8.3}{2024/02/05}{Fully deleted the outcommented code for \cs{poemline}, have been outcommented for years.}
 %
 % \begin{macro}{\linenumberfont}
 % \begin{macro}{\vlvnumfont}
@@ -15496,7 +15488,7 @@
 \def\mem@fb@topblock{\suppressfloats[t]}
 %    \end{macrocode}
 % \changes{v3.7d}{2015/03/12}{\cs{\@dbldeferlist} may be removed in a
-% coming LaTeX kernel update}
+% coming \LaTeX{} kernel update}
 %    \begin{macrocode}
 \def\FloatBlock{\par\begingroup \let\@elt\relax
  \edef\@tempa{\mem@fb@botlist\@deferlist\@dbldeferlist}%
@@ -16779,7 +16771,7 @@
 %    \end{macrocode}
 % We move the refstep business here to help \Lpack{hyperref} get
 % better anchors.
-% \changes{v3.7i}{2019/10/24}{moved counter stepping, additionally
+% \changes{v3.7i}{2019/10/24}{Moved counter stepping, additionally
 % changed \cs{vtop} to \cs{vbox}, otherwise we align the images at the
 % top}
 % \changes{v3.8.4}{2025/09/24}{Moved the boxing of the contents in
@@ -16939,7 +16931,7 @@
 % \end{macro}
 %
 % \begin{macro}{\sf@@memsub@label}
-% \changes{v3.8}{2023/07/31}{reimplemented}
+% \changes{v3.8}{2023/07/31}{Reimplemented}
 % This sets two labels, the user given one an one prefixed by
 % \verb?sub@?. The difference between them is the value of
 % \cmd{\@currentlabel}. For the latter we will additionally locally
@@ -17533,7 +17525,7 @@
   \m@mscapend@fbox
   \addtocounter{\@captype}{\m@ne}
 %    \end{macrocode}
-% \changes{3.8.2}{2023/09/10}{factor refstep counter as in \cs{endsidecaption}}
+% \changes{3.8.2}{2023/09/10}{Factor refstep counter as in \cs{endsidecaption}}
 %    \begin{macrocode}
   \sidecaption@refstepcounter\@captype{memhycontfloat}
   \m@mscaplabel
@@ -18538,9 +18530,9 @@
 % \begin{macro}{\X}
 % Typeset the listing title and entries,
 % with both a normal and starred version.
-% \changes{v1.61803398}{2009/08/08}{changed such that it only use one
+% \changes{v1.61803398}{2009/08/08}{Changed such that it only uses one
 % internal macro}
-% \changes{v1.61803398}{2009/08/09}{chose a better name for the
+% \changes{v1.61803398}{2009/08/09}{Chose a better name for the
 % internal macro}
 %    \begin{macrocode}
    \@namedef{#1}{\@ifstar{\@nameuse{mem@#1}{01}}{\@nameuse{mem@#1}{00}}}
@@ -18550,7 +18542,7 @@
 % \begin{macro}{\mem@X}
 % \begin{macro}{\cftZbeforelisthook}
 % \begin{macro}{\cftZafterlisthook}
-% \changes{v1.61803398}{2009/08/08}{introduced \cs{mem@X} to replace
+% \changes{v1.61803398}{2009/08/08}{Introduced \cs{mem@X} to replace
 % \cs{@starZ} and \cs{@plainZ}}
 %   In earlier version of the class, we used two macros \cs{@starZ}
 %   and \cs{@plainZ}, to reduce code we now only use one, the argument
@@ -18559,8 +18551,8 @@
 %   list file contents. Additionally we have added a hook before the
 %   title is being executed, it comes after \cs{phantomsection} but
 %   before any \cs{addcontentsline}
-% \changes{v1.61803398d}{2010/02/14}{added the before and after hooks}
-% \changes{v3.7i}{2019/10/25}{moved the @\#2maketitle until after the
+% \changes{v1.61803398d}{2010/02/14}{Added the before and after hooks}
+% \changes{v3.7i}{2019/10/25}{Moved the @\#2maketitle until after the
 % \cs{addcontentsline}, that way the hyperref anchor is above the
 % title, not below it. }
 % \changes{v3.8.4}{2025/09/16}{Replaced \cs{phantomsection} by \cs{MakeLinkTarget}}
@@ -18665,7 +18657,7 @@
 %   switch that can be used to emulate the starred list of. After the
 %   macro \cs{KeepFromToc} the memoir created (non-starred) `list of'
 %   will behave as their starred counterpart.
-% \changes{v1.61803398}{2009/08/08}{LM: added \cs{KeepFromToc}}
+% \changes{v1.61803398}{2009/08/08}{LM: Added \cs{KeepFromToc}}
 %    \begin{macrocode}
 \newif\ifmem@em@starred@listof
 \newcommand\KeepFromToc{\mem@em@starred@listoftrue}
@@ -18873,7 +18865,7 @@
 % \cs{@cftasnum} and \cs{@cftasnumb}
 % (see \file{ltsect.dtx} for the original
 % definition).
-% \changes{v1.61803398d}{2010/02/13}{added \cs{numberlinehook}}
+% \changes{v1.61803398d}{2010/02/13}{Added \cs{numberlinehook}}
 % We also add a hook, that initially does nothing, but
 % might be redefined to record say widths of \meta{secnum}s. In order
 % to tell the owner of the \cs{numberline}'s apart, check the value of
@@ -18972,7 +18964,7 @@
     \ifnum \@nameuse{c@#3depth} > #4\relax
 %    \end{macrocode}
 % Add some vertical space.
-% \changes{v3.8.3}{2025/03/03}{factoring the vertical space cmd}
+% \changes{v3.8.3}{2025/03/03}{Factoring the vertical space cmd}
 % \changes{v3.8.3b}{2025/03/10}{This contained a bug, better to not use \cs{@nameuse}}
 %    \begin{macrocode}
       \ExpandArgs{c}\mem@cft@vspace@cmd{cftbefore#2skip}
@@ -18980,7 +18972,7 @@
 % Start a group to keep paragraphing changes local. Set the \cs{leftskip}
 % to the entry's indentation.
 % \begin{macro}{\cftwhatismyname}
-% \changes{v1.61803398d}{2010/02/13}{added \cs{cftwhatismyname}}
+% \changes{v1.61803398d}{2010/02/13}{Added \cs{cftwhatismyname}}
 % \cs{cftwhatismyname} locally stores the type of toc entry. Useful
 % for hooks into general macros like \verb?\numberline?.
 %    \begin{macrocode}
@@ -19017,7 +19009,7 @@
 % \cs{@cftaqsnum}, and \cs{@cftasnumb} are defined. We set all these to
 % the values for this entry.
 % \changes{v3.6k}{2012/07/30}{Added brace pair around
-% \cs{nameuse\{cft#2name\}}, then
+% \cs{@nameuse}\texttt{\{cft\#2name\}}, then
 % \cs{cftXfont} can end with say \cs{MakeUppercase}}
 %    \begin{macrocode}
        \settowidth{\@tempdima}{\@nameuse{cft#2font}{\@nameuse{cft#2name}}}%
@@ -19138,7 +19130,7 @@
 % argument. Does nothing by default.
 % \changes{v1.61803}{2008/01/30}{Added \cs{cftXformatpnum} (Dan Leucking
 %                   mempatch v4.9)}
-% \changes{v1.61803398d}{2010/02/13}{added hook into page number formatter}
+% \changes{v1.61803398d}{2010/02/13}{Added hook into page number formatter}
 %    \begin{macrocode}
   \@namedef{cft#2formatpnumhook}##1{}
   \@namedef{cft#2formatpnum}##1{%
@@ -19193,7 +19185,7 @@
 %                      and \cs{partnumberline}
 %                      (per Lars Henrik Gam Madsen mempatch v5.1)}
 % \changes{v1.61803398}{2009/07/18}{Added bidi support to \cs{l@book}}
-% \changes{v1.61803398d}{2010/02/13}{added hook into the book numberline}
+% \changes{v1.61803398d}{2010/02/13}{Added hook into the book numberline}
 % \changes{v3.6k}{2012/07/22}{Factored the general box out of \cs{booknumberline}}
 % \changes{v3.8.3}{2025/03/06}{Factored out the penalty}
 % \changes{v3.8.4}{2025/08/15}{Fixed typo, need \cs{cftbeforebookpenalty} not \cs{cftbeforepartpenalty}, even if they have the same value }
@@ -19262,8 +19254,8 @@
 % \begin{macro}{\cftbookfillnum}
 % \begin{macro}{\cftbookformatpnum}
 % \begin{macro}{\cftbookformatpnumhook}
-% \changes{v1.61803398d}{2010/02/13}{added hook into \cs{cftbookformatpnum}}
-% \changes{v3.8.3}{2025/03/06}{added \cs{cftbeforebookpenalty}}
+% \changes{v1.61803398d}{2010/02/13}{Added hook into \cs{cftbookformatpnum}}
+% \changes{v3.8.3}{2025/03/06}{Added \cs{cftbeforebookpenalty}}
 %    \begin{macrocode}
 \newlength{\cftbeforebookskip}
   \setlength{\cftbeforebookskip}{2.25em \@plus\p@}
@@ -19387,7 +19379,7 @@
 % \changes{v1.3}{2002/11/14}{Added \cs{partnumberline}}
 % \changes{v1.61803}{2008/01/30}{Added a space after the number in
 %         \cs{partnumberline} (mempatch v4.4)}
-% \changes{v1.61803398d}{2010/02/13}{added hook into part numberline}
+% \changes{v1.61803398d}{2010/02/13}{Added hook into part numberline}
 % \changes{v3.6k}{2012/07/22}{Factored out the box command}
 %    \begin{macrocode}
 \newcommand*\partnumberlinehook[1]{}
@@ -19421,7 +19413,7 @@
 % \changes{v1.3}{2002/10/10}{Changed \cs{cftpartnumwidth} to cater for
 %                            use of \cs{numberline} in the ToC}
 % \changes{v1.61803}{2008/01/30}{Added \cs{cftpartformatpnum} (mempatch v4.9)}
-% \changes{v1.61803398d}{2010/02/13}{added hook into \cs{cftpartformatpnum}}
+% \changes{v1.61803398d}{2010/02/13}{Added hook into \cs{cftpartformatpnum}}
 % \changes{v3.8.3}{2025/03/06}{Added \cs{cftbeforepartpenalty}}
 %    \begin{macrocode}
   \newlength{\cftbeforepartskip}
@@ -19579,7 +19571,7 @@
 % It's default definition is identical to \cs{numberline}.
 % \changes{v1.3}{2002/11/14}{Added \cs{chapternumberline}}
 % \changes{v1.618}{2005/09/03}{Added \cs{@chapapp@head} to \cs{chapternumberline} (mempatch v3.12)}
-% \changes{v1.61803398d}{2010/02/13}{added hook into chapter numberline}
+% \changes{v1.61803398d}{2010/02/13}{Added hook into chapter numberline}
 % \changes{v3.6k}{2012/07/22}{Factored out the box command}
 %    \begin{macrocode}
 \newcommand*\chapternumberlinehook[1]{}
@@ -19610,7 +19602,7 @@
 %  These are the user commands to control the typesetting of Chapter entries.
 %  They are initialised to give the standard appearance.
 % \changes{v1.61803}{2008/01/30}{Added \cs{cftchapterformatpnum} (mempatch v4.9)}
-% \changes{v1.61803398d}{2010/02/13}{added hook into \cs{cftchapterformatpnum}}
+% \changes{v1.61803398d}{2010/02/13}{Added hook into \cs{cftchapterformatpnum}}
 % \changes{v3.8.3}{2025/03/06}{Added \cs{cftbeforechapterpenalty}}
 %    \begin{macrocode}
   \newlength{\cftbeforechapterskip}
@@ -20284,7 +20276,7 @@
 % \changes{v3.7g}{2018/02/28}{Removed \cs{phantomsection} before
 % \cs{addcontentsline} as it is no longer needed, and causes the
 % hyperlink target to the bibliography to be below the title, reported
-% via \texttt{https://tex.stackexchange.com/a/396303/3929}}
+% via \url{https://tex.stackexchange.com/a/396303/3929}}
 %    \begin{macrocode}
 \newcommand{\@memb@bchap}{%
   \chapter*{\bibname}%
@@ -20312,7 +20304,7 @@
 % The definition of the \texttt{thebibliography} environment in this class is not
 % quite the same as in the standard classes!
 %
-% \changes{v0.2}{2001/06/03}{Deleted starred version of thebibliography}
+% \changes{v0.2}{2001/06/03}{Deleted starred version of \Lenv{thebibliography}}
 % \changes{v1.4}{2003/02/27}{Replaced initial code in the bibliography
 %                            environment by \cs{bibsection} (patch 1.3)}
 %    \begin{macrocode}
@@ -20762,7 +20754,7 @@
 % a document so \cs{@@@wrindexm@m} must be disabled for one of these reads
 % otherwise the index entries will be doubled up. Initially I disabled it
 % after the first read. It eventually dawned on me that this meant two
-% LaTeX runs to update the \file{idx}. Enabling it for the second read
+% \LaTeX{} runs to update the \file{idx}. Enabling it for the second read
 % means that the \file{idx} file is updated at the end of each run.
 % \changes{v1.618}{2005/09/02}{Made \cs{@@@wrindexm@m} obey \cs{nofiles}}
 % \changes{v1.618}{2005/09/25}{\cs{@@@wrindexm@m} now reads the aux
@@ -21129,7 +21121,7 @@
 %
 % \section{Glossaries}
 %
-% Standard LaTeX provides little and insufficient support for
+% Standard \LaTeX{} provides little and insufficient support for
 % glossaries, just a \cs{makeglossary} and \cs{glossary} commands.
 % This class does somewhat better. The code follows along the lines
 % of that for indexes.
@@ -21494,7 +21486,7 @@
 %
 % \subsection{A simple interface for specifying locations}
 %
-% \changes{v1.61803398d}{2010/01/25}{added}
+% \changes{v1.61803398d}{2010/01/25}{Added}
 %
 % The \Lpack{memoir} class as of December 2009 supports \cs{marginpar},
 % \cs{sidepar}, and \cs{sidebar} for placing information in a margin.
@@ -21628,7 +21620,7 @@
 % away in the kernel's \texttt{output} routine. A couple of minor changes are made
 % to the kernel code. The first is at the beginning where I have added
 % the \cs{checkoddpage} page checking code.
-% \changes{v1.618033988d}{2010/02/26}{fixed twoside -> left marrgin
+% \changes{v1.618033988d}{2010/02/26}{Fixed twoside -> left marrgin
 % bug, reported by Frank Wikstr\"om, on private email}
 % In the new margin placement syntax, there is a new syntax: always
 % left, in twoside mode. This cannot be implemented using the normal
@@ -21646,7 +21638,7 @@
         \if@firstcolumn \@tempcnta\m@ne \fi
     \else
 %    \end{macrocode}
-% \changes{v1.618033988d}{2010/02/26}{added as a part of the above
+% \changes{v1.618033988d}{2010/02/26}{Added as a part of the above
 % mentioned fix}
 % Here we add the new stuff. We make use of the fact that we have
 % hidden all the page checking in \verb?\m@mwhich@margin?, and we only
@@ -21830,7 +21822,7 @@
 %
 % \changes{v1.6180339c}{2008/12/24}{Changed \cs{parnopar} to limit its effect
 % to a single instance}
-% \changes{v3.6e}{2010/08/17}{made \cs{parnopar} sit inside a group}
+% \changes{v3.6e}{2010/08/17}{Made \cs{parnopar} sit inside a group}
 %    \begin{macrocode}
 \newcommand*{\parnopar}{{\parfillskip=0pt\par\parskip=0pt\noindent}}
 
@@ -21951,7 +21943,7 @@
 % \begin{macro}{\sideparform}
 % The font to be used for \cs{sidepar}s and the alignment for it.
 % \changes{v1.61803398d}{2010/02/04}{Changed default font}
-% \changes{v1.61803398d}{2010/02/05}{added \cs{sideparform}}
+% \changes{v1.61803398d}{2010/02/05}{Added \cs{sideparform}}
 % The \cs{sideparform} holds code that will set the text flush against
 % the edge of the text.\footnote{One might consider redefining this
 % using the \cs{RaggedRight} and \cs{RaggedLeft} macros from the
@@ -21982,7 +21974,7 @@
 %          (mempatch v4.9)}
 % \changes{v1.61803398d}{2010/01/25}{\cs{@sidepar} changed to fit the
 % interface just added}
-% \changes{v1.61803398d}{2010/02/05}{added \cs{sideparform}}
+% \changes{v1.61803398d}{2010/02/05}{Added \cs{sideparform}}
 % \changes{v3.6h}{2010/10/29}{The inserted text should have the same
 % baseline stretch as the rest of the page notes.}
 %    \begin{macrocode}
@@ -22064,7 +22056,7 @@
 % \end{verbatim}
 %
 % The following started off (2002/03/19) as my attempt to rewrite the above
-% into a form suitable for LaTeX, and this class in particular.
+% into a form suitable for \LaTeX, and this class in particular.
 %
 % Donald Arseneau came up with some improvements to my sidebar code.
 % The impetus
@@ -22205,7 +22197,7 @@
 % \end{verbatim}
 % \changes{v1.4}{2003/11/22}{Added \cs{sidebarform} (from patch v1.5)}
 % \changes{v1.61803398}{2009/07/18}{Added bidi support to \cs{sidebarform}}
-% \changes{v1.61803398d}{2010/02/05}{changed to make the text flush
+% \changes{v1.61803398d}{2010/02/05}{Changed to make the text flush
 % against the text}
 %    \begin{macrocode}
 \newcommand{\sidebarform}{%
@@ -22216,16 +22208,12 @@
 % \end{macro}
 %
 % \begin{macro}{\ifsidebaroneside}
-% Flag for oneside.
+% Flag for oneside. Not used so removed.
 % \changes{v1.61}{2004/04/05}{Added \cs{ifsidebaroneside}}
-% \changes{v1.61803398d}{2010/02/07}{flagged as deprecated, the macro
+% \changes{v1.61803398d}{2010/02/07}{Flagged as deprecated, the macro
 % is not used at all, kept just to ensure that documents does not
 % crash, TO BE DELETED}
-%    \begin{macrocode}
-\newif\ifsidebaroneside
-  \if@twoside\sidebaronesidefalse\else\sidebaronesidetrue\fi
-
-%    \end{macrocode}
+% \changes{v3.9.4}{2026/12/31}{\cs{ifsidebaroneside} removed}
 % \end{macro}
 %
 % \begin{macro}{\sidebarmargin}
@@ -22277,13 +22265,12 @@
 % pages it is put in the margin next to the column where \cs{sidebar}
 % is called, otherwise it is put in the outer (foredge) margin, except
 % for the oneside option when it is put into the right hand margin.
-% This can be separately controlled via \cs{ifsidebaroneside}.
 % Emanuele Vicentini (private email, 2004/04/05)
 % suggested to code for the oneside option.
 % \changes{v1.61}{2004/04/05}{Changed \cs{sidecontents} for oneside option}
 % \changes{v1.618}{2005/09/03}{Changed \cs{sidecontents} for \cs{sidebarmargin}}
 % \changes{v1.61803}{2008/01/30}{Modified \cs{sidecontents} (mempatch v4.6)}
-% \changes{v1.61803398d}{2010/01/15}{changed to use
+% \changes{v1.61803398d}{2010/01/15}{Changed to use
 % \cs{m@mwhich@margin} for determining whether to move right or left}
 %    \begin{macrocode}
 \newcommand{\sidecontents}{\hbox to \z@{%
@@ -22865,7 +22852,7 @@
 % from \file{ltfloat.dtx}.
 % \changes{v1.0}{2001/10/30}{Added \cs{footref}}
 %    \begin{macrocode}
-% \changes{v3.7o}{2021/02/24}{in 2021/05 \cs{footref} will be in the
+% \changes{v3.7o}{2021/02/24}{In 2021/05 \cs{footref} will be in the
 % kernel, thus we make it provide}
 \providecommand{\footref}[1]{%
   \begingroup
@@ -22880,7 +22867,7 @@
 % on Jeremy Gibbons \textit{`Footnotes with verbatim material'}
 % in the column \textit{`Hey --- it works'} (edited by Jeremy Gibbons),
 % TeX and TUG NEWS, vol 2 no. 4, p 9, October 1993. I have updated
-% the basic code so that it works for LaTeX2e.
+% the basic code so that it works for \LaTeXe.
 %
 % \begin{macro}{\verbfootnote}
 % \begin{macro}{\@xverbfootnote}
@@ -22910,8 +22897,8 @@
 %
 % I'm not at all sure about the color bits, though!
 % \changes{v1.618}{2005/09/02}{Fixed colors in \cs{verbfootnote} (mempatch v2.3)}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
-% \changes{v3.8}{2023/07/27}{replaced hardcoded \cs{foornotesize}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
+% \changes{v3.8}{2023/07/27}{Replaced hardcoded \cs{footnotesize}
 % by \cs{foottextfont}}
 %    \begin{macrocode}
 \long\def\@verbfootnotetext{%
@@ -22960,8 +22947,8 @@
 % \begin{macro}{\@verbmpfootnotetext}
 %    Footnotes in minipages are a little different, so another
 % version of \cs{...footnotetext}.
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
-% \changes{v3.8}{2023/07/27}{replaced hardcoded \cs{foornotesize}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
+% \changes{v3.8}{2023/07/27}{Replaced hardcoded \cs{foornotesize}
 % by \cs{foottextfont}}
 %    \begin{macrocode}
 \long\def\@verbmpfootnotetext{%
@@ -23233,7 +23220,7 @@
   \m@makefootmarkstyle{#1}%                      -> \footmarkstyle#1
 %    \end{macrocode}
 % \changes{3.7i}{2019/05/24}{@makefntext\#1 should of course be
-% long. Reported on TSE by meide, https://tex.stackexchange.com/q/491303/3929}
+% long. Reported on TSE by meide, \url{https://tex.stackexchange.com/q/491303/3929}}
 %    \begin{macrocode}
   \@namelongdef{@makefntext#1}##1{\@nameuse{makefootmark#1} ##1}%
   \m@make@footstart{#1}%                         -> \@footstart#1
@@ -23328,7 +23315,7 @@
       \color@begingroup
       \@nameuse{@makefntext#1}{%
 %    \end{macrocode}
-% \changes{v3.8.2}{2024/01/03}{Bug: \#\#1 needs to be outside of \cs{@nameuse}, reported in \url{https://tex.stackexchange.com/questions/706033/footnotes-defined-with-newfootnoteseries-dont-work/}}
+% \changes{v3.8.2}{2024/01/03}{Bug: \#\#1 needs to be outside of \cs{@nameuse}, reported in \url{https://tex.stackexchange.com/q/706033/208544}}
 %    \begin{macrocode}
         \rule\z@\footnotesep\ignorespaces\@nameuse{foottextfont#1}##1%
         \@finalstrut\strutbox}%
@@ -23686,8 +23673,8 @@
 % \cs{@twocolfootnotetext}\marg{text} is the two column version of
 % \cs{@footnotetext} for the \verb?v@r? series.
 % \changes{v1.618}{2005/09/03}{Added missing percent to \cs{@twocolfootnotetext} (mempatch v3.1)}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\@twocolfootnotetext}[1]{\insert\footinsv@r{%
   \def\baselinestretch{\m@m@footnote@spacing}%
@@ -23777,8 +23764,8 @@
 % \begin{macro}{\m@make@twocolfootnotetext}
 % \cs{m@make@twocolfootnotetext}\marg{series} creates
 % \cs{@twocolfootnotetext}\meta{series}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\m@make@twocolfootnotetext}[1]{%
   \@namelongdef{@twocolfootnotetext#1}##1{%
@@ -23800,8 +23787,8 @@
 % \begin{macro}{\m@make@mptwocolfootnotetext}
 % \cs{m@make@mptwocolfootnotetext}\marg{series} creates
 % \cs{@mptwocolfootnotetext}\meta{series}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\m@make@mptwocolfootnotetext}[1]{%
 \@namelongdef{@mptwocolfootnotetext#1}##1{%
@@ -23883,8 +23870,8 @@
 % \begin{macro}{\@threecolfootnotetext}
 % \cs{@threecolfootnotetext}\marg{text} is the three column version of
 % \cs{@footnotetext}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\@threecolfootnotetext}[1]{\insert\footinsv@r{%
   \def\baselinestretch{\m@m@footnote@spacing}%
@@ -23927,8 +23914,8 @@
 % \begin{macro}{\@mpthreecolfootnotetext}
 % \cs{@mpthreecolfootnotetext}\marg{text} is the three column version of
 % \cs{@mpfootnotetext}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\@mpthreecolfootnotetext}[1]{%
   \global\setbox\@mpfootinsv@r\vbox{%
@@ -23974,8 +23961,8 @@
 % \begin{macro}{\m@make@threecolfootnotetext}
 % \cs{m@make@threecolfootnotetext}\marg{series} creates
 % \cs{@threecolfootnotetext}\meta{series}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\m@make@threecolfootnotetext}[1]{%
 \@namelongdef{@threecolfootnotetext#1}##1{%
@@ -23996,8 +23983,8 @@
 % \begin{macro}{\m@make@mpthreecolfootnotetext}
 % \cs{m@make@mpthreecolfootnotetext}\marg{series} creates
 % \cs{@mpthreecolfootnotetext}\meta{series}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\m@make@mpthreecolfootnotetext}[1]{%
 \@namelongdef{@mpthreecolfootnotetext#1}##1{%
@@ -24171,8 +24158,8 @@
 % \begin{macro}{\@parafootnotetext}
 % \cs{@parafootnotetext}\marg{text} is a paragraph version of
 % \cs{@footnotetext}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\@parafootnotetext}[1]{\insert\footinsv@r{
   \def\baselinestretch{\m@m@footnote@spacing}%
@@ -24206,8 +24193,8 @@
 % \begin{macro}{\@mpparafootnotetext}
 % \cs{@mpparafootnotetext}\marg{text} is a paragraph version of
 % \cs{@mpfootnotetext}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{adding the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Adding the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\@mpparafootnotetext}[1]{%
   \global\setbox\@mpfootinsv@r\vbox{%
@@ -24268,8 +24255,8 @@
 % \begin{macro}{\m@make@parafootnotetext}
 % \cs{m@make@parafootnotetext}\marg{series} creates
 % \cs{@parafootnotetext}\meta{series}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\m@make@parafootnotetext}[1]{%
 \@namelongdef{@parafootnotetext#1}##1{%
@@ -24292,8 +24279,8 @@
 % \begin{macro}{\m@make@mpparafootnotetext}
 % \cs{m@make@mpparafootnotetext}\marg{series} creates
 % \cs{@mpparafootnotetext}\meta{series}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\m@make@mpparafootnotetext}[1]{%
 \@namelongdef{@mpparafootnotetext#1}##1{%
@@ -24678,8 +24665,8 @@
   \ifm@mfnmargin%   use marginpar
 %    \end{macrocode}
 % Use \cs{marginpar} for placing the footnote.
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
     \marginpar{%
     \def\baselinestretch{\m@m@footnote@spacing}%
@@ -24817,7 +24804,7 @@
 % sets the specifications for the side footnotes. An `*' means `use
 % the current
 % value'.
-% \changes{v1.61803398d}{2010/02/05}{changed \cs{sidefootfont} to
+% \changes{v1.61803398d}{2010/02/05}{Changed \cs{sidefootfont} to
 % \cs{sidefoottextfont}}
 %
 %    \begin{macrocode}
@@ -24908,7 +24895,7 @@
 % I haven't found a way to automatically
 % adjust for these, which is why the \cs{sidefootadjust} length is
 % there to enable manual adjustment.
-% \changes{v1.61803398d}{2010/02/05}{changed \cs{sidefootfont}
+% \changes{v1.61803398d}{2010/02/05}{Changed \cs{sidefootfont}
 % to \cs{sidefoottextfont}}
 %    \begin{macrocode}
   \vtop to 0pt{%    original
@@ -24983,7 +24970,7 @@
 
 %    \end{macrocode}
 %
-% \changes{v1.618033988b}{2010/02/17}{a bf was missing in \cs{m@mopfootnotebf}}
+% \changes{v1.618033988b}{2010/02/17}{A bf was missing in \cs{m@mopfootnotebf}}
 % \changes{v3.7c}{2013/11/28}{Spurious space}
 %    \begin{macrocode}
 \gdef\mem@makecolbf{%
@@ -25103,10 +25090,10 @@
 % \end{macro}
 %
 % \begin{macro}{\@sidefootnotetext}
-% \changes{v1.61803398d}{2010/02/05}{changed \cs{sidefootfont}
+% \changes{v1.61803398d}{2010/02/05}{Changed \cs{sidefootfont}
 % to \cs{sidefoottextfont}}
-% \changes{v3.6g}{2010/09/19}{made 'single spacing' configurable}
-% \changes{v3.8}{2023/07/26}{added the missing \cs{@currentcounter}}
+% \changes{v3.6g}{2010/09/19}{Made 'single spacing' configurable}
+% \changes{v3.8}{2023/07/26}{Added the missing \cs{@currentcounter}}
 %    \begin{macrocode}
 \newcommand{\@sidefootnotetext}[1]{\insert\sidefootins{%
   \hsize\sidefootwidth
@@ -25277,7 +25264,7 @@
 % \begin{macro}{\sidefootmarkwidth}
 % \begin{macro}{\sidefootmarksep}
 % \begin{macro}{\sidefootparindent}
-% \changes{v1.61803398d}{2010/02/04}{changed the defaults for
+% \changes{v1.61803398d}{2010/02/04}{Changed the defaults for
 % \cs{sidefootmarkwidth} and \cs{sidefootmarksep} to zero, from 1em
 % and -1em, looks better with the narrow margins}
 %    \begin{macrocode}
@@ -25696,7 +25683,7 @@
 %  Let the user change pagenotes to footnotes, or vice-versa. In either
 % case the optional argument is ignored.
 % \changes{v3.6h}{2010/12/07}{\cs{footnote} should be long}
-% \changes{v3.6h}{2010/12/09}{because of the way
+% \changes{v3.6h}{2010/12/09}{Because of the way
 % \cs{pagenote} is defined, we cannot redefine \cs{footnote} to have
 % any arguments, we need to go another route}
 % \changes{v3.6h}{2010/12/09}{Added a check for the race condition}
@@ -25876,7 +25863,7 @@
 % \end{macro}
 % \end{macro}
 %
-% \changes{v3.6h}{2010/12/14}{typo}
+% \changes{v3.6h}{2010/12/14}{Typo}
 % \changes{v3.6h}{2011/01/19}{There is no reason to use two macros to
 % implement a starred and non starred version in this case.}
 % \begin{macro}{\printpagenotes}
@@ -25902,12 +25889,12 @@
 % \begin{macro}{\pagenoteanchor}
 % \begin{macro}{\pagenotebyanchor}
 %   Utility macros to handle page note formatting and hyperlinks.
-%   \changes{v3.6k}{2013/05/16}{altered to use four arguments instead of three}
+%   \changes{v3.6k}{2013/05/16}{Altered to use four arguments instead of three}
 %   \changes{v3.6k}{2013/05/16}{Added page note anchor}
 %   \changes{v3.6k}{2013/05/17}{Forgot about labels in the note text.}
 %   \changes{v3.7g}{2018/01/03}{Added \cs{phantomsection}, otherwise
-%   \cs{label} does not work correctly. Reported in \texttt{https://tex.stackexchange.com/q/408448/3929}}
-%  \changes{v3.8}{2023/07/26}{added \cs{@currentcounter} and
+%   \cs{label} does not work correctly. Reported in \url{https://tex.stackexchange.com/q/408448/3929}}
+%  \changes{v3.8}{2023/07/26}{Added \cs{@currentcounter} and
 %  defined that \cs{@currentlabel} points to}
 % \changes{v3.8.4}{2025/09/16}{Replaced \cs{phantomsection} with \cs{MakeLinkTarget}}
 %    \begin{macrocode}
@@ -26136,7 +26123,7 @@
 %             but none of the other memoir specific trim marks stuff \ldots
 %
 % \item[crop] \ldots I'm not a memoir expert. crop.sty respects all the
-%  usual LaTeX paper dimensions and simply puts the marks around the
+%  usual \LaTeX{} paper dimensions and simply puts the marks around the
 % page. It works with all standard classes and the KOMA classes. memoir
 % seems to do things completely differently \ldots
 %
@@ -26152,7 +26139,7 @@
 % \item[crop] You've just taken code from it \verb?...:->?
 %
 %    crop doesn't have its own idea at all. It just uses that of DEK
-% and LaTeX, which says, that the reference point of the output box
+% and \LaTeX, which says, that the reference point of the output box
 % in the output routine is assumed 1 inch to the left [later corrected
 % to right] and 1 inch down
 % from the upper left (virtual) paper corner.
@@ -26163,7 +26150,7 @@
 % \cs{evensidemargin} and \cs{oddsidemargin} are unchanged and refer still
 % to the logical page (modulo 1 inch).
 %
-%    The memoir class, in contrast (mis)uses the LaTeX margins
+%    The memoir class, in contrast (mis)uses the \LaTeX{} margins
 % \cs{even(odd)sidemargin} for that purpose.
 %
 %    Thus, the meaning of \cs{even(odd)sidemargin} is different
@@ -26195,7 +26182,7 @@
 %   a logical page. Up to version 1.0 the macro used \cs{setlength}
 %   for adjusting the \cs{unitlength} but Henrik Holm (Message to
 %   \ctt{} on 2002/01/04) discovered that if the \Lpack{calc} package
-%   is used then LaTeX complains about a missing number.
+%   is used then \LaTeX{} complains about a missing number.
 % \changes{v1.0a}{2002/01/04}{Removed \cs{setlength} from \cs{trimmark}. Stops
 %                 problem with the calc package.}
 %    \begin{macrocode}
@@ -28287,7 +28274,7 @@
 %
 % \subsection{Overlong lines}
 %
-% LaTeX provides \cs{fussy} and \cs{sloppy} to control the amount of slack
+% \LaTeX{} provides \cs{fussy} and \cs{sloppy} to control the amount of slack
 % in a line while trying to make justified lines. Their definitions are:
 % \begin{verbatim}
 % \def\fussy{%
@@ -29834,7 +29821,7 @@
 %
 % \begin{macro}{\listoffigures}
 % \begin{macro}{\listoffigures*}
-% These macros request that LaTeX produces a list of figures.
+% These macros request that \LaTeX{} produces a list of figures.
 % The LoF heading is added to the ToC unless the starred
 % version is used.
 % \changes{v1.3}{2002/11/14}{Added \cs{kill@lastcounter} after new
@@ -29877,7 +29864,7 @@
 %
 % \begin{macro}{\listoftables}
 % \begin{macro}{\listoftables*}
-% These macros request that LaTeX produces a list of tables.
+% These macros request that \LaTeX{} produces a list of tables.
 % The LoT heading is added to the ToC unless the starred
 % version is used.
 % \changes{v1.3}{2002/11/14}{Added \cs{kill@lastcounter} after new
@@ -30029,7 +30016,7 @@
 % \Lpack{array} package}
 % \changes{v3.7h}{2018/09/06}{\Lpack{array} no longer embedded,
 % required instead}
-% \changes{v3.8}{2023/07/28}{booktabs no longer emulated}
+% \changes{v3.8}{2023/07/28}{\Lpack{booktabs} no longer emulated}
 % \changes{v3.9.2}{2026/12/21}{Remove \pkg{changepage} and \pkg{ifmtarg} emulations}
 % \changes{v3.9.3}{2026/12/23}{Remove \pkg{chngcntr} emulation}
 %    \begin{macrocode}
@@ -30049,17 +30036,17 @@
 \EmulatedPackage{epigraph}[2008/07/23]
 %    \end{macrocode}
 % \changes{v3.7g}{2018/03/08}{Removed if\meta{engine} emulation}
-% \changes{v3.9.3}{2026/12/27}{Remove \pkg{moreverb} emulation}
+% \changes{v3.9.3}{2026/12/27}{Removed \pkg{moreverb} emulation}
 %    \begin{macrocode}
 \EmulatedPackage{index}[2008/07/23]
 \EmulatedPackage{makeidx}[2008/07/23]
 %    \end{macrocode}
-% \changes{v3.8.2a}{2024/01/29}{shortvrb is no longer emulated. No need to release as it is loaded before the emulation}
-% \changes{v3.7o}{2021/03/22}{removed mparhack emulation, as we don't
+% \changes{v3.8.2a}{2024/01/29}{\Lpack{shortvrb} is no longer emulated. No need to release as it is loaded before the emulation}
+% \changes{v3.7o}{2021/03/22}{Removed mparhack emulation, as we don't
 % emulate all of it, especially not the fix for \cs{if@firstcolumn},
 % instead load it if twocolumn }
 % \changes{v3.8.3}{2025/03/04}{Removed mparhack loading. There are packages not compatible with it, and we should not autoload it when we don't know if the user needs it.}
-% \changes{v3.9.3}{2026-12-23}{Remove \pkg{nextpage} emulation}
+% \changes{v3.9.3}{2026-12-23}{Removed \pkg{nextpage} emulation}
 %    \begin{macrocode}
 \EmulatedPackage{pagenote}[2008/07/23]
 \EmulatedPackage{parskip}[2008/07/23]
@@ -30074,7 +30061,7 @@
 % \changes{v3.7g}{2018/03/02}{Updated the embedded version of \Lpack{tabularx} to v2.11 2016/02/03}
 % \changes{v3.7h}{2018/09/08}{\Lpack{tabularx} is no longer emulated,
 % but a required package}
-% \changes{v3.8.2a}{2024/01/29}{shortvrb is no longer emulated. No need to release as it is loaded before the emulation}
+% \changes{v3.8.2a}{2024/01/29}{\Lpack{shortvrb} is no longer emulated. No need to release as it is loaded before the emulation}
 %    \begin{macrocode}
 \EmulatedPackage{titleref}[2008/07/23]
 \EmulatedPackage{titling}[2008/07/23]
@@ -30160,7 +30147,7 @@
 }
 %    \end{macrocode}
 %   \changes{v3.8.3}{2024/03/04}{Added warning about sectsty, probably
-%   now needed as sectsty is unusable in modern LaTeX}
+%   now needed as sectsty is unusable in modern \LaTeX}
 %    \begin{macrocode}
 \AtBeginPackage{sectsty}{
   \@memwarn{%
@@ -30378,7 +30365,7 @@ keyword "\\glossaryentry"
 % \bibitem[Fai03]{FOOTMISC}
 % Robin Fairbairns.
 % \newblock \emph{\Lpack{footmisc} --- a portmanteau package for
-%            customising footnotes in LaTeX}.
+%            customising footnotes in \LaTeX}.
 % \newblock February 2003.
 % \newblock (Available from CTAN in
 %            \texttt{macros/latex/contrib/footmisc})
@@ -30401,7 +30388,7 @@ keyword "\\glossaryentry"
 %
 % \bibitem[GMS94]{GOOSSENS94}
 % Michel Goossens, Frank Mittelbach, and Alexander Samarin.
-% \newblock \emph{The LaTeX Companion}.
+% \newblock \emph{The \LaTeX{} Companion}.
 % \newblock Addison-Wesley Publishing Company, 1994.
 %
 %
@@ -30415,7 +30402,7 @@ keyword "\\glossaryentry"
 %
 % \bibitem[KWG]{TUFTE}
 % Bil Kleb, Bill Wood, and Kevin Godby.
-% \newblock \emph{Tufte LaTeX}.
+% \newblock \emph{Tufte \LaTeX}.
 % \newblock December 2009.
 % \newblock (Available from CTAN in \texttt{macros/latex/contrib/tufte-latex/})
 %
@@ -30427,7 +30414,7 @@ keyword "\\glossaryentry"
 %
 % \bibitem[LMB99]{CLASSES}
 % Leslie Lamport, Frank Mittelbach and Johannes Braams.
-% \newblock \emph{Standard Document Classes for LaTeX version 2e}.
+% \newblock \emph{Standard Document Classes for \LaTeX{} version 2e}.
 % \newblock September, 1999.
 % \newblock (Available from CTAN as
 %            \texttt{/macros/latex/base/classes.dtx})
@@ -30440,7 +30427,7 @@ keyword "\\glossaryentry"
 %
 %  \bibitem[MC98]{ARRAY}
 %  Frank Mittelbach and David Carlisle.
-%  \newblock \emph{A new implementation of LaTeX's tabular and array
+%  \newblock \emph{A new implementation of \LaTeX's tabular and array
 %                  environment}
 %  \newblock April 2017.
 %  \newblock (Available from CTAN in
@@ -30468,7 +30455,7 @@ keyword "\\glossaryentry"
 %
 % \bibitem[Oos96]{FANCYHDR}
 % Piet van Oostrum.
-% \newblock \emph{Page layout in LaTeX}.
+% \newblock \emph{Page layout in \LaTeX}.
 % \newblock June, 1996.
 % \newblock (Available from CTAN in
 %            \texttt{/macros/latex/contrib/fancyhdr})
@@ -30476,14 +30463,14 @@ keyword "\\glossaryentry"
 %
 % \bibitem[Rah23]{NAMEREF}
 % Sebastian Rahtz, Heiko Oberdiek, The \LaTeX{} project.
-% \newblock \emph{Section name references in LaTeX}.
+% \newblock \emph{Section name references in \LaTeX}.
 % \newblock 2023.
 % \newblock (Available from CTAN in
 %            \texttt{/macros/latex/contrib/hyperref})
 %
 % \bibitem[Rah02]{HYPERREF}
 % Sebastian Rahtz.
-% \newblock \emph{Hypertext marks in LaTeX}.
+% \newblock \emph{Hypertext marks in \LaTeX}.
 % \newblock March 2002.
 % \newblock (Available from CTAN in
 %            \texttt{/macros/latex/contrib/hyperref})
@@ -30498,7 +30485,7 @@ keyword "\\glossaryentry"
 %
 % \bibitem[SRR01]{VERBATIM}
 % Rainer Sch\"{o}pf, Bernd Raichle and Chris Rowley.
-% \newblock \emph{A new implementation of LaTeX's verbatim and verbatim*
+% \newblock \emph{A new implementation of \LaTeX's verbatim and verbatim*
 %                 environments}.
 % \newblock March, 2001.
 % \newblock (Available from CTAN in
@@ -30604,7 +30591,7 @@ keyword "\\glossaryentry"
 %
 % \bibitem[Wil01j]{VERSE}
 % Peter Wilson.
-% \newblock \emph{Typesetting simple verse with LaTeX}.
+% \newblock \emph{Typesetting simple verse with \LaTeX}.
 % \newblock August, 2001.
 % \newblock (Available from CTAN in
 %            \texttt{/macros/latex/contrib/verse})
@@ -30613,7 +30600,7 @@ keyword "\\glossaryentry"
 % \bibitem[Wil03]{LEDMAC}
 % Peter Wilson.
 % \newblock \emph{\Lpack{ledmac}: A presumptuous attempt to port EDMAC and
-%                 TABMAC to LaTeX}.
+%                 TABMAC to \LaTeX}.
 % \newblock August 2003.
 % \newblock (Available from CTAN in
 %            \texttt{macros/latex/contrib/ledmac})
