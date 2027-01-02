@@ -24,7 +24,6 @@
 %
 %
 % \fi
-% \CheckSum{559}
 %
 % \def\dtxfile{\texttt{mempatch.dtx}}
 % \def\fileversion{v1.0} \def\filedate{2003/10/04}
@@ -91,8 +90,6 @@
 % \date{\filedate}
 % \maketitle
 %
-%  ^^A \MakeShortVerb{\=}
-%
 % \begin{abstract}
 % The \Lpack{memoir} class is designed for typesetting
 % general books such as novels, biographies, histories,
@@ -151,8 +148,8 @@
 %
 %    \begin{macrocode}
 %<*driver>
+\RequirePackage{pdfmanagement}
 \documentclass[twoside]{ltxdoc}
-\usepackage{url}
 %    \end{macrocode}
 %
 %    We do want an index, using linenumbers, but not update information.
@@ -302,8 +299,9 @@
 %%
 %% Only use this package in conjunction with the hyperref package.
 %% Memoir will automatically load the package after hyperref, no
-%% interaction needed
+%% interaction needed.
 %%
+%% Version 1.25  2026/12/31
 %% Version 1.24  2025/09/16
 %% Version 1.23  2025/03/06
 %% Version 1.22  2023/09/10
@@ -335,7 +333,7 @@
 %
 %
 %    \begin{macrocode}
-\ProvidesPackage{memhfixc}[2025/09/16 v1.24 hyperref package fixes for memoir class]
+\ProvidesPackage{memhfixc}[2026/12/31 v1.25 hyperref package fixes for memoir class]
 %    \end{macrocode}
 %
 % \begin{macro}{\M@hfixcfinish}
@@ -503,8 +501,6 @@
 %
 % \changes{v1.24}{2025/09/18}{Since this is just an prepend, we can do it with a patch}
 %    \begin{macrocode}
- %\let\m@moldhypcaption\caption
- %\renewcommand{\caption}{\donemaincaptiontrue\m@moldhypcaption}
 \xpretocmd\caption{\donemaincaptiontrue}
 {}{\typeout{Preto patch for \string\caption\space failed}}
 
@@ -569,30 +565,6 @@
 %
 % \changes{v1.22}{2023/09/10}{Because of the redef in memoir 3.8.2 we
 % no longer need this}
-% ^^A \begin{macro}{\endsidecaption}
-% ^^A % Tweak the \texttt{sidecaption} environment. I don't know why it
-% ^^A works but it took a lot of time trying all sorts of combinations
-% ^^A of commands to get it to do so (if it really does).
-% ^^A    \begin{macrocode}
- % \def\endsidecaption{%
- % \m@mscapend@fbox
- % \H@refstepcounter{\@captype}%
- % \hyper@makecurrent{\@captype}%
- % \m@mscaplabel
-% ^^A    \end{macrocode}
-% ^^A\changes{v1.17}{2013/05/30}{Forgot to add \cs{m@mscapcheckside}}
-% ^^A    \begin{macrocode}
- % \m@mscapcheckside %<--- added 2013/05/30
- % \begin{lrbox}{\m@mscap@capbox}%
- %   \begin{minipage}[c]{\sidecapwidth}%
- %     \sidecapstyle
- %     \@caption\@captype[\m@mscap@fortoc]{\m@mscap@forcap}%
- %   \end{minipage}%
- % \end{lrbox}%
- % \m@mscapopboxes}
-
-%  ^^A   \end{macrocode}
-% ^^A \end{macro}
 %
 % \begin{macro}{\sidecontcaption}
 % \begin{macro}{\endsidecontcaption}
@@ -605,39 +577,11 @@
 \renewcommand*{\sidecontcaption}{%
   \refstepcounter{memhycontfloat}%
   \@sidecontcaption}
- % \def\endsidecontcaption{%
- % \m@mscapend@fbox
- % \addtocounter{\@captype}{\m@ne}\H@refstepcounter{\@captype}%
- % \hyper@makecurrent{memhycontfloat}%
- % \m@mscaplabel
-% ^^A    \end{macrocode}
-% ^^A \changes{v1.17}{2013/05/30}{Forgot to add \cs{m@mscapcheckside}}
-% ^^A    \begin{macrocode}
- % \m@mscapcheckside %<--- added 2013/05/30
- % \begin{lrbox}{\m@mscap@capbox}%
- %   \begin{minipage}[c]{\sidecapwidth}%
- %     \sidecapstyle
- %     \@contcaption\@captype{\m@mscap@forcap}%
- %   \end{minipage}%
- % \end{lrbox}%
- % \m@mscapopboxes}
 
 %    \end{macrocode}
 % \end{macro}
 % \end{macro}
 %
-% ^^A % \begin{macro}{\@mem@titlerefnolink}
-% ^^A %   \Lpack{hyperref} provide a \cs{ref*} command that does not give a
-% ^^A %   hyperlink under \Lpack{hyperref}, we extend \cs{titleref} to
-% ^^A %   support it.
-% ^^A %   \changes{v1.21}{2023/08/07}{removed}
-% ^^A %    \begin{macrocode}
-% ^^A  %\def\@mem@titlerefnolink#1{\begingroup \let\numberline\@gobble
-% ^^A  % \let\M@TitleReference\@mem@theTR % interrupt recursion of \ref
-% ^^A  % \ref*{#1}\endgroup}
-% ^^A
-% ^^A %    \end{macrocode}
-% ^^A % \end{macro}
 %
 % \begin{macro}{\printpageinnoteshyperref}
 % When \Lpack{hyperref} is active, page references in the page notes
@@ -683,40 +627,6 @@
 %
 % \changes{v1.16}{2013/05/14}{Added fix for \cs{@starttoc}}
 % \changes{v1.20}{2022/11/17}{Patch removed, by 2022 hyperref no longer change \cs{@starttoc}}
-% ^^A \begin{macro}{\@starttoc}
-% ^^A In memoir we altered \cs{@starttoc} such that \cs{tableofcontents}
-% ^^A could be used multiple times. \Lpack{hyperref} resets this. So here
-% ^^A is our reset of that reset.
-% ^^A   \begin{macrocode}
-% ^^A % patch removed as per 2022 hyperref does not touch \@starttoc
-% ^^A % \Hy@AtBeginDocument{%
-% ^^A %   \ifx\hyper@last\@undefined
-% ^^A %    \def\@starttoc#1{%
-% ^^A %      \begingroup\makeatletter
-% ^^A %        \IfFileExists{\jobname.#1}{%
-% ^^A %          \Hy@WarningNoLine{%
-% ^^A %            old #1 file detected, not used; run LaTeX again%
-% ^^A %          }%
-% ^^A %        }{}%
-% ^^A %        \if@filesw
-% ^^A %    \end{macrocode}
-% ^^A We rewrite this part to match our definition. The rest is a copy
-% ^^A from \texttt{hyperref.sty}.
-% ^^A %    \begin{macrocode}
-% ^^A %        \AtEndDocument{%
-% ^^A %          \expandafter\ifx\csname tf@#1\endcsname\relax
-% ^^A %            \expandafter\newwrite\csname tf@#1\endcsname
-% ^^A %            \immediate\openout \csname tf@#1\endcsname \jobname.#1\relax
-% ^^A %          \fi
-% ^^A %        }
-% ^^A %        \fi
-% ^^A %        \@nobreakfalse
-% ^^A %     \endgroup
-% ^^A %    }%
-% ^^A %  \fi
-% ^^A  % }
-% ^^A %    \end{macrocode}
-% ^^A  \end{macro}
 %
 % \changes{v3.6k}{2013/05/16}{Added hyperref support for page notes}
 % In order to enable hyperlinks for page notes, we need a few extra
@@ -885,17 +795,17 @@
 % \newblock Addison-Wesley Publishing Company, 1994.
 %
 % \bibitem[Rahtz23a]{NAMEREF}
-%  Sebastian Rahtz, Heiko Oberdiek, The \LaTeX3 Project.
+%  Sebastian Rahtz, Heiko Oberdiek, The \LaTeX\ Project.
 %  \newblock \emph{Section name references in LaTeX}.
-%  \newblock 2023.
+%  \newblock 2026.
 %  \newblock (Available from CTAN (the \texttt{nameref} package) via
-%            \texttt{/macros/latex/contrib/hyperref/})
+%            \texttt{/macros/latex/contrib/nameref/})
 %
 %
 % \bibitem[Rahtz23b]{HYPERREF}
-%  Sebastian Rahtz, Heiko Oberdiek, The \LaTeX3 Project.
+%  Sebastian Rahtz, Heiko Oberdiek, The \LaTeX\ Project.
 %  \newblock \emph{Hypertext marks in LaTeX}.
-%  \newblock 2023.
+%  \newblock 2026.
 %  \newblock (Available from CTAN via
 %            \texttt{/macros/latex/contrib/hyperref/})
 %
@@ -914,23 +824,3 @@
 % \ Finale
 %
 \endinput
-
-%% \CharacterTable
-%%  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
-%%   Lower-case    \a\b\c\d\e\f\g\h\i\j\k\l\m\n\o\p\q\r\s\t\u\v\w\x\y\z
-%%   Digits        \0\1\2\3\4\5\6\7\8\9
-%%   Exclamation   \!     Double quote  \"     Hash (number) \#
-%%   Dollar        \$     Percent       \%     Ampersand     \&
-%%   Acute accent  \'     Left paren    \(     Right paren   \)
-%%   Asterisk      \*     Plus          \+     Comma         \,
-%%   Minus         \-     Point         \.     Solidus       \/
-%%   Colon         \:     Semicolon     \;     Less than     \<
-%%   Equals        \=     Greater than  \>     Question mark \?
-%%   Commercial at \@     Left bracket  \[     Backslash     \\
-%%   Right bracket \]     Circumflex    \^     Underscore    \_
-%%   Grave accent  \`     Left brace    \{     Vertical bar  \|
-%%   Right brace   \}     Tilde         \~}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
