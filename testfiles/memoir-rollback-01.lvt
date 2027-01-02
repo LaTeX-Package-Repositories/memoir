@@ -5,6 +5,7 @@
 
 %should load rollback versions
 \documentclass[12pt]{memoir}[=2026-11-01]
+\usepackage{hyperref}
 \title{Basic memoir test}
 \date{2026-12-03}
 \author{Team}
@@ -20,4 +21,7 @@
 \chapter{Intro}
 
 text
+
+\bookautorefname % test if correct memhfixc is loaded
+
 \end{document}
